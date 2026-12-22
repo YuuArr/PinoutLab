@@ -82,6 +82,10 @@ Codespace mati sendiri setelah 30 menit tidak dipakai. Untuk demo berikutnya, bu
 
 Saat server mati, situs tetap jalan: kode bawaan semua proyek dan semua kode Raspberry Pi tetap bisa dijalankan. Kode ESP32/Arduino/ATmega yang diubah memberi pesan bahwa server sedang tidak aktif.
 
+### Server di laptop sendiri (Windows)
+
+Dengan Docker Desktop: `docker build -t rangkai-compiler compiler` sekali, lalu `docker run --rm -p 7860:7860 rangkai-compiler` setiap kali demo, dan buka simulator dengan `?server=http://localhost:7860`. Setelah demo, klik dua kali `scripts/windows/matikan-server.bat` untuk menghentikan server, menutup Docker Desktop, dan mematikan WSL.
+
 ### Server tetap (opsional)
 
 Folder `compiler/` juga bisa di-deploy sebagai layanan Docker biasa (port dari `$PORT`, bawaan 7860), misalnya di Render dengan **Root Directory** = `compiler`, **Language** = Docker, dan **Health Check Path** = `/health`. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamatnya. Kebanyakan layanan seperti ini meminta kartu kredit. Server ini berjalan dengan 256 MB RAM: kompilasi ESP32 terukur ±16 detik, AVR ±2 detik.
