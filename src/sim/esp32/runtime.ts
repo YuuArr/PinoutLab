@@ -1,0 +1,191 @@
+import type { SimBus } from '../bus';
+import type { Clock } from '../clock';
+import { VirtualClock } from '../clock';
+import { ESP32_INPUT_ONLY, esp32PinId } from '../boardPins';
+import type { InputChannel } from '../inputs';
+import type { SimEvent } from '../protocol';
+import { Emitter } from '../emitter';
+
+export interface EngineHost {
+  clock: Clock;
+  inputs: InputChannel;
+  bus: SimBus;
+  emit: (e: SimEvent) => void;
+}
+
+export interface LoopEngine {
+  started: boolean;
+  setup(): void;
+  loop(): void;
+}
+
+// Nilai mode dari Arduino.h tiruan.
+const MODE: Record<number, 'input' | 'output' | 'pullup' | 'pulldown'> = { 0x01: 'input', 0x03: 'output', 0x05: 'pullup', 0x09: 'pulldown' };
+const WL_CONNECTED = 3;
+const WL_DISCONNECTED = 6;
+/** Waktu tersambung WiFi tiruan. */
+const WIFI_CONNECT_US = 1_500_000;
+/** Lama sendMessage ke server Telegram. */
+const TELEGRAM_SEND_US = 150_000;
+const ADC_MAX = 4095;
+const ADC_VREF = 3.3;
+
+export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise<LoopEngine> {
+  const { clock, inputs, bus } = host;
+  bus.inputs = inputs;
+  const out = new Emitter(host.emit, clock, bus);
+  let memory: WebAssembly.Memory | undefined;
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const str = (p: number, n: number) => decoder.decode(new Uint8Array(memory!.buffer, p, n));
+  const warned = new Set<string>();
+  const warnOnce = (key: string, message: string) => {
+    if (warned.has(key)) return;
+    warned.add(key);
+    out.event({ t: 'warn', message });
+  };
+  const pinOf = (gpio: number): string | undefined => {
+    const id = esp32PinId(gpio);
+    if (!id) warnOnce(`gpio${gpio}`, `GPIO${gpio} tidak tersedia di header ESP32 DevKit V1, jadi perintah untuk pin ini diabaikan.`);
+    return id;
+  };
+  const now = () => {
+    clock.tick();
+    return clock.nowUs();
+  };
+  let wifi: { ssid: string; at: number; announced: boolean } | undefined;
+
+  const env = {
+    pin_mode(gpio: number, mode: number) {
+      const pin = pinOf(gpio);
+      const m = MODE[mode] ?? 'input';
+      if (!pin) return;
+      if (ESP32_INPUT_ONLY.has(gpio) && (m === 'output' || m === 'pullup' || m === 'pulldown')) {
+        warnOnce(`io${gpio}`, `GPIO${gpio} hanya bisa input (tanpa pull-up/pull-down), jadi tidak bisa dipakai sebagai OUTPUT. Pindahkan ke pin lain.`);
+        return;
+      }
+      bus.setMode(pin, m, now());
+      out.dirty();
+    },
+    pin_write(gpio: number, v: number) {
+      const pin = pinOf(gpio);
+      if (!pin || ESP32_INPUT_ONLY.has(gpio)) return;
+      bus.write(pin, v ? 1 : 0, now());
+      out.dirty();
+    },
+    pin_read(gpio: number) {
+      const pin = pinOf(gpio);
+      return pin ? bus.read(pin, now()) : 0;
+    },
+    adc_read(gpio: number) {
+      const pin = pinOf(gpio);
+      if (!pin) return 0;
+      return Math.round(Math.max(0, Math.min(1, bus.volts(pin, now()) / ADC_VREF)) * ADC_MAX);
+    },
+    pwm_set(gpio: number, freq: number, duty1e4: number) {
+      const pin = pinOf(gpio);
+      if (!pin || ESP32_INPUT_ONLY.has(gpio)) return;
+      bus.setPwm(pin, freq, duty1e4 / 10000, now());
+      out.dirty();
+    },
+    tone_set(gpio: number, freq: number) {
+      const pin = pinOf(gpio);
+      if (!pin) return;
+      bus.setTone(pin, freq, now());
+      out.dirty();
+    },
+    clock_us: () => now(),
+    sleep_us: (us: number) => out.sleep(us),
+    pulse_in(gpio: number, level: number, timeout: number) {
+      const pin = pinOf(gpio);
+      if (!pin) return 0;
+      const r = bus.pulseIn(pin, level ? 1 : 0, timeout, now());
+      out.sleep(r.wait);
+      return r.width;
+    },
+    rand_u32: () => Math.floor(Math.random() * 0x1_0000_0000) >>> 0,
+    serial_write: (p: number, n: number) => out.serial(str(p, n)),
+    serial_avail: () => inputs.available('serial'),
+    serial_read: () => inputs.read('serial'),
+    bt_begin: (p: number, n: number) => out.event({ t: 'bt-begin', name: str(p, n) }),
+    bt_write: (p: number, n: number) => out.event({ t: 'bt', text: str(p, n) }),
+    bt_avail: () => inputs.available('bt'),
+    bt_read: () => inputs.read('bt'),
+    wifi_begin(p: number, n: number) {
+      wifi = { ssid: str(p, n), at: now() + WIFI_CONNECT_US, announced: false };
+      out.event({ t: 'wifi', ssid: wifi.ssid, connected: false });
+    },
+    wifi_status() {
+      if (!wifi) return WL_DISCONNECTED;
+      if (now() < wifi.at) return WL_DISCONNECTED;
+      if (!wifi.announced) {
+        wifi.announced = true;
+        out.event({ t: 'wifi', ssid: wifi.ssid, connected: true });
+      }
+      return WL_CONNECTED;
+    },
+    tg_send(cp: number, cn: number, tp: number, tn: number) {
+      if (!wifi || now() < wifi.at) {
+        warnOnce('tg-offline', 'Pesan Telegram tidak terkirim karena WiFi belum tersambung.');
+        return 0;
+      }
+      out.event({ t: 'telegram', chat: str(cp, cn), text: str(tp, tn) });
+      out.sleep(TELEGRAM_SEND_US);
+      return 1;
+    },
+    tg_poll: () => (wifi && now() >= wifi.at ? inputs.telegramCount() : 0),
+    tg_read(field: number, buf: number, cap: number) {
+      const m = inputs.telegramPeek();
+      if (!m) return 0;
+      const bytes = encoder.encode([m.text, m.chat, m.from][field] ?? '');
+      const n = Math.min(bytes.length, cap);
+      new Uint8Array(memory!.buffer, buf, n).set(bytes.subarray(0, n));
+      return n;
+    },
+    tg_pop: () => inputs.telegramPop(),
+    unsupported: (p: number, n: number) => warnOnce(`u:${str(p, n)}`, `${str(p, n)} belum didukung simulator.`),
+    emscripten_notify_memory_growth: () => {},
+  };
+
+  const wasi = {
+    fd_write: () => 0,
+    fd_close: () => 0,
+    fd_seek: () => 0,
+    proc_exit: () => {},
+    environ_sizes_get: () => 0,
+    environ_get: () => 0,
+    clock_time_get: () => 0,
+  };
+
+  const { instance } = await WebAssembly.instantiate(wasm, { env, wasi_snapshot_preview1: wasi });
+  const exp = instance.exports as {
+    memory: WebAssembly.Memory;
+    _initialize?: () => void;
+    rk_setup: () => void;
+    rk_loop: () => void;
+  };
+  memory = exp.memory;
+  exp._initialize?.();
+
+  const engine: LoopEngine = {
+    started: false,
+    setup() {
+      engine.started = true;
+      exp.rk_setup();
+      out.flush();
+    },
+    loop() {
+      exp.rk_loop();
+      clock.tick();
+      out.maybeFlush();
+    },
+  };
+  return engine;
+}
+
+/** Jalankan mesin selama `ms` milidetik jam virtual (tes golden). */
+export function runFor(engine: LoopEngine, ms: number, clock: VirtualClock): void {
+  const end = clock.nowUs() + ms * 1000;
+  if (!engine.started) engine.setup();
+  while (clock.nowUs() < end) engine.loop();
+}

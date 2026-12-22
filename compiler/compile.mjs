@@ -146,7 +146,7 @@ export function sourceHash(board, source) {
 }
 
 /**
- * @returns {Promise<{ok:true, format:'wasm'|'hex', data:Uint8Array, hash:string} | {ok:false, errors:{line:number,message:string,hint:string}[]}>}
+ * @returns {Promise<{ok:true, format:'wasm'|'hex', data:Uint8Array<ArrayBuffer>, hash:string} | {ok:false, errors:{line:number,message:string,hint:string}[]}>}
  */
 export async function compile(board, source) {
   const rejected = sanitize(source, board);
