@@ -1,0 +1,35 @@
+// Fungsi yang disediakan simulator di browser (modul "env" WebAssembly).
+#pragma once
+#include <stdint.h>
+#include <stddef.h>
+
+#define RK_IMPORT(name) __attribute__((import_module("env"), import_name(#name)))
+
+extern "C" {
+RK_IMPORT(pin_mode) void rk_pin_mode(int pin, int mode);
+RK_IMPORT(pin_write) void rk_pin_write(int pin, int value);
+RK_IMPORT(pin_read) int rk_pin_read(int pin);
+RK_IMPORT(adc_read) int rk_adc_read(int pin);
+/** duty dalam per sepuluh ribu periode; freq 0 = PWM mati. */
+RK_IMPORT(pwm_set) void rk_pwm_set(int pin, double freq, double duty1e4);
+RK_IMPORT(tone_set) void rk_tone_set(int pin, double freq);
+RK_IMPORT(clock_us) double rk_clock_us(void);
+RK_IMPORT(sleep_us) void rk_sleep_us(double us);
+RK_IMPORT(pulse_in) double rk_pulse_in(int pin, int level, double timeout_us);
+RK_IMPORT(rand_u32) uint32_t rk_rand_u32(void);
+RK_IMPORT(serial_write) void rk_serial_write(const char* p, size_t n);
+RK_IMPORT(serial_avail) int rk_serial_avail(void);
+RK_IMPORT(serial_read) int rk_serial_read(void);
+RK_IMPORT(bt_begin) void rk_bt_begin(const char* p, size_t n);
+RK_IMPORT(bt_write) void rk_bt_write(const char* p, size_t n);
+RK_IMPORT(bt_avail) int rk_bt_avail(void);
+RK_IMPORT(bt_read) int rk_bt_read(void);
+RK_IMPORT(wifi_begin) void rk_wifi_begin(const char* p, size_t n);
+RK_IMPORT(wifi_status) int rk_wifi_status(void);
+RK_IMPORT(tg_send) int rk_tg_send(const char* chat, size_t chat_n, const char* text, size_t text_n);
+RK_IMPORT(tg_poll) int rk_tg_poll(void);
+/** field: 0 = teks, 1 = chat_id, 2 = nama pengirim. Mengembalikan panjang. */
+RK_IMPORT(tg_read) int rk_tg_read(int field, char* buf, size_t cap);
+RK_IMPORT(tg_pop) void rk_tg_pop(void);
+RK_IMPORT(unsupported) void rk_unsupported(const char* p, size_t n);
+}
