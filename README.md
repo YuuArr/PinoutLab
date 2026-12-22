@@ -37,7 +37,7 @@ BASE_URL=https://alamat-situs.pages.dev npm run e2e -- tests/e2e/home.spec.ts
 
 - `src/sim` — mesin simulasi: netlist dan level sinyal, model komponen, runtime ESP32 (WebAssembly), AVR (avr8js), Raspberry Pi (Pyodide), dan worker
 - `src/simulator` — halaman `/simulator/`: papan kerja, editor, panel Serial/HP/Telegram, klien server kompilasi
-- `compiler/` — server kompilasi untuk kode yang diubah pengguna (Docker, untuk Hugging Face Spaces)
+- `compiler/` — server kompilasi untuk kode yang diubah pengguna (Docker)
 
 ## Simulator
 
@@ -50,7 +50,7 @@ Dari mana program berasal:
 
 ### Server kompilasi
 
-Alamat server diatur lewat variabel build `PUBLIC_COMPILE_URL`, misalnya `https://nama-anda-rangkai-compiler.hf.space`. Tanpa variabel ini, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server belum diatur.
+Alamat server diatur lewat variabel build `PUBLIC_COMPILE_URL`, misalnya `https://rangkai-compiler.onrender.com`. Tanpa variabel ini, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server belum diatur.
 
 Menjalankan server di komputer sendiri (butuh Docker):
 
@@ -66,13 +66,15 @@ docker run --rm -p 7860:7860 -e ALLOW_ORIGIN=http://localhost:4321 rangkai-compi
 PUBLIC_COMPILE_URL=http://localhost:7860 npm run dev
 ```
 
-Membuat Space gratis di Hugging Face:
-1. Buat Space baru: **SDK Docker**, visibilitas Public, hardware CPU basic (gratis).
-2. Salin isi folder `compiler/` ke repo Space tersebut (README-nya sudah berisi front matter `sdk: docker`, `app_port: 7860`), lalu push.
-3. Di **Settings → Variables**, isi `ALLOW_ORIGIN` dengan alamat situs, misalnya `https://rangkai.pages.dev`.
-4. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamat Space, lalu build ulang.
+Deploy gratis di Render:
+1. Di dashboard Render: **New → Web Service**, sambungkan repo ini.
+2. Isi **Root Directory** = `compiler`, **Language** = Docker, **Instance Type** = Free, dan **Health Check Path** = `/health`.
+3. Setelah situs online, tambahkan environment variable `ALLOW_ORIGIN` berisi alamat situs, misalnya `https://rangkai.pages.dev` (tanpa garis miring di akhir).
+4. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamat layanan Render, lalu build ulang.
 
-Space gratis tidur setelah lama tak dipakai. Simulator menampilkan "Menyalakan server kompilasi… (bisa ± 1 menit)" saat menunggu server bangun.
+Layanan gratis tidur setelah lama tak dipakai. Simulator menampilkan "Menyalakan server kompilasi… (bisa ± 1 menit)" saat menunggu server bangun. Dengan batas tier gratis (512 MB, 0.1 CPU), kompilasi ESP32 terukur sekitar 12 detik dan AVR di bawah 1 detik.
+
+Hugging Face Spaces juga bisa dipakai, tetapi Docker Space sekarang memerlukan langganan PRO.
 
 ### Toolchain untuk `npm run precompile` dan tes kompilasi
 
@@ -101,7 +103,7 @@ sudo apt-get install -y emscripten gcc-avr avr-libc arduino-core-avr
    - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi (boleh dikosongkan)
 4. Simpan. Setiap push ke branch utama akan otomatis dibuild ulang.
 
-Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Satu-satunya server adalah server kompilasi di Hugging Face, yang juga gratis.
+Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Satu-satunya server adalah server kompilasi, yang juga bisa dijalankan gratis.
 
 ## Data yang masih perkiraan
 

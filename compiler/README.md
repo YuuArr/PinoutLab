@@ -47,4 +47,6 @@ Docker:
 docker build -t rangkai-compiler . && docker run -p 7860:7860 rangkai-compiler
 ```
 
-Hugging Face Spaces: buat Space baru dengan SDK **Docker**, lalu unggah isi folder `compiler/` ini (termasuk README ini, karena bagian atasnya adalah konfigurasi Space). Setel variabel `ALLOW_ORIGIN` ke domain situs, mis. `https://rangkai.pages.dev`.
+Render (gratis): lihat langkah deploy di README utama repo.
+
+Hugging Face Spaces (Docker Space memerlukan langganan PRO): buat Space baru dengan SDK **Docker**, lalu unggah isi folder `compiler/` ini (termasuk README ini, karena bagian atasnya adalah konfigurasi Space). Setel variabel `ALLOW_ORIGIN` ke domain situs, mis. `https://rangkai.pages.dev`.
