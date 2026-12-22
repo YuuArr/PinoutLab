@@ -1,0 +1,12 @@
+{
+  "name": "Rangkai — server kompilasi",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "containerEnv": { "RANGKAI_BUILD_DIR": "/home/vscode/.cache/rangkai-build" },
+  "postCreateCommand": "bash .devcontainer/warm-up.sh",
+  "postStartCommand": "bash .devcontainer/start-server.sh",
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": { "label": "Server kompilasi", "onAutoForward": "notify" }
+  }
+}

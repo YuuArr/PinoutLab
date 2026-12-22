@@ -1,4 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { compile } from '../../compiler/compile.mjs';
 import { expect, test, type Page } from '@playwright/test';
 
 async function open(page: Page, slug: string) {
@@ -71,7 +73,7 @@ test.describe('simulator', () => {
     await expect(page.locator('[data-status]')).toContainText('Rangkaian berubah, jalankan ulang.');
   });
 
-  test('pin di kode berbeda dari rangkaian: LED tetap padam', async ({ page }) => {
+  test('tanpa server kompilasi: kode yang diubah memberi pesan jelas', async ({ page }) => {
     await open(page, 'rk-010');
     await page.evaluate(() => localStorage.clear());
     const editor = page.locator('.cm-content');
@@ -85,6 +87,50 @@ test.describe('simulator', () => {
     await page.locator('[data-run]').click();
     // Tanpa server kompilasi, kode yang diubah tidak bisa dijalankan dan pesannya jelas.
     await expect(page.locator('[data-warnings]')).toContainText(/Server kompilasi/);
+  });
+
+  test('?server= dipakai untuk kode yang diubah; pin di kode beda dari rangkaian → LED luar tetap padam', async ({ page }) => {
+    test.setTimeout(120_000);
+    const SERVER = 'https://rangkai-test.example';
+    const blink = readFileSync('src/content/projects/rk-010/blink.ino', 'utf8');
+    const edited = blink.replace('LED_LUAR = 8;', 'LED_LUAR = 7;');
+    // Server kompilasi palsu yang memakai compiler sungguhan, di proses tes.
+    const requests: string[] = [];
+    await page.route(`${SERVER}/compile`, async (route) => {
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' } });
+      const { board, source } = route.request().postDataJSON() as { board: string; source: string };
+      requests.push(source);
+      const r = await compile(board, source);
+      const body = r.ok ? { ok: true, format: r.format, data: Buffer.from(r.data).toString('base64'), hash: r.hash } : r;
+      return route.fulfill({ status: r.ok ? 200 : 400, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+    });
+
+    await page.goto(`/simulator/?proyek=rk-010&server=${encodeURIComponent(SERVER)}`);
+    await expect(page.locator('[data-server]')).toContainText('rangkai-test.example');
+    await page.evaluate(() => localStorage.removeItem('rangkai:proyek:rk-010'));
+    const editor = page.locator('.cm-content');
+    await editor.click();
+    await page.keyboard.press('Control+Home');
+    await page.keyboard.press('End');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.type('7;');
+    await run(page);
+    expect(requests[0]).toContain('LED_LUAR = 7;');
+
+    // LED L (D13) di board tetap berkedip, LED luar di D8 tidak pernah menyala.
+    await expect(part(page, 'uno').locator('[data-led="D13"]')).toHaveAttribute('fill', '#FFB020', { timeout: 5000 });
+    for (let i = 0; i < 6; i++) {
+      await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(0);
+      await page.waitForTimeout(400);
+    }
+
+    // Alamat tersimpan untuk kunjungan berikutnya, dan bisa dilupakan.
+    await page.goto('/simulator/?proyek=rk-010');
+    await expect(page.locator('[data-server]')).toBeVisible();
+    await page.getByRole('link', { name: 'lupakan' }).click();
+    await expect(page.locator('[data-run]')).toBeVisible();
+    await expect(page.locator('[data-server]')).toHaveCount(0);
   });
 
   test('memasang kabel dengan klik pin, lalu tersimpan setelah muat ulang', async ({ page }) => {

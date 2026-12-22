@@ -50,7 +50,7 @@ Dari mana program berasal:
 
 ### Server kompilasi
 
-Alamat server diatur lewat variabel build `PUBLIC_COMPILE_URL`, misalnya `https://rangkai-compiler.onrender.com`. Tanpa variabel ini, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server belum diatur.
+Alamat server diambil dari parameter `?server=` di tautan (lalu disimpan di browser), atau dari variabel build `PUBLIC_COMPILE_URL`. Tanpa keduanya, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server sedang tidak aktif.
 
 Menjalankan server di komputer sendiri (butuh Docker):
 
@@ -66,15 +66,25 @@ docker run --rm -p 7860:7860 -e ALLOW_ORIGIN=http://localhost:4321 rangkai-compi
 PUBLIC_COMPILE_URL=http://localhost:7860 npm run dev
 ```
 
-Deploy gratis di Render:
-1. Di dashboard Render: **New → Web Service**, sambungkan repo ini.
-2. Isi **Root Directory** = `compiler`, **Language** = Docker, **Instance Type** = Free, dan **Health Check Path** = `/health`.
-3. Setelah situs online, tambahkan environment variable `ALLOW_ORIGIN` berisi alamat situs, misalnya `https://rangkai.pages.dev` (tanpa garis miring di akhir).
-4. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamat layanan Render, lalu build ulang.
+### Demo portofolio dengan GitHub Codespaces (gratis, tanpa kartu kredit)
 
-Layanan gratis tidur setelah lama tak dipakai. Simulator menampilkan "Menyalakan server kompilasi… (bisa ± 1 menit)" saat menunggu server bangun. Dengan batas tier gratis (512 MB, 0.1 CPU), kompilasi ESP32 terukur sekitar 12 detik dan AVR di bawah 1 detik.
+Server cukup dinyalakan saat demo. Repo ini sudah berisi `.devcontainer/`, jadi Codespaces langsung memasang toolchain dan menyalakan server.
 
-Hugging Face Spaces juga bisa dipakai, tetapi Docker Space sekarang memerlukan langganan PRO.
+1. Di GitHub, buka repo ini, lalu **Code → Codespaces → Create codespace on main**. Pembuatan pertama butuh beberapa menit.
+2. Setelah terbuka, buka tab **PORTS**. Klik kanan port **7860 (Server kompilasi)**, lalu **Port Visibility → Public**.
+3. Salin alamat port itu, misalnya `https://nama-codespace-7860.app.github.dev`.
+4. Bagikan tautan simulator dengan parameter `server`:
+   `https://alamat-situs/simulator/?proyek=rk-030&server=https://nama-codespace-7860.app.github.dev`
+
+Alamat server disimpan di browser pengunjung, jadi tautan berikutnya cukup tanpa `server=`. Tautan "lupakan" di bawah papan kerja (atau `?server=hapus`) menghapusnya. Hanya alamat `https://` (atau `http://localhost`) yang diterima.
+
+Codespace mati sendiri setelah 30 menit tidak dipakai. Untuk demo berikutnya, buka lagi codespace yang sama dari menu **Code → Codespaces**: alamatnya tetap sama selama codespace tidak dihapus. Akun GitHub gratis mendapat kuota Codespaces bulanan; hentikan codespace setelah demo agar kuota tidak terpakai.
+
+Saat server mati, situs tetap jalan: kode bawaan semua proyek dan semua kode Raspberry Pi tetap bisa dijalankan. Kode ESP32/Arduino/ATmega yang diubah memberi pesan bahwa server sedang tidak aktif.
+
+### Server tetap (opsional)
+
+Folder `compiler/` juga bisa di-deploy sebagai layanan Docker biasa (port dari `$PORT`, bawaan 7860), misalnya di Render dengan **Root Directory** = `compiler`, **Language** = Docker, dan **Health Check Path** = `/health`. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamatnya. Kebanyakan layanan seperti ini meminta kartu kredit. Server ini berjalan dengan 256 MB RAM: kompilasi ESP32 terukur ±16 detik, AVR ±2 detik.
 
 ### Toolchain untuk `npm run precompile` dan tes kompilasi
 
@@ -100,7 +110,7 @@ sudo apt-get install -y emscripten gcc-avr avr-libc arduino-core-avr
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Environment variable: `NODE_VERSION` = `22`
-   - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi (boleh dikosongkan)
+   - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi tetap (boleh dikosongkan bila memakai Codespaces)
 4. Simpan. Setiap push ke branch utama akan otomatis dibuild ulang.
 
 Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Satu-satunya server adalah server kompilasi, yang juga bisa dijalankan gratis.

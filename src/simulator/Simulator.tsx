@@ -10,6 +10,7 @@ import { getProgram, idbCache, type CompileError, type ProgramFormat } from './c
 import { addPart, removePart, removeWire } from './edit';
 import { InputsPanel, PhonePanel, SerialMonitor, TelegramPanel, Warnings } from './Panels';
 import { clearSaved, loadSaved, saveWork } from './storage';
+import { resolveCompileUrl, type ServerSource } from './serverUrl';
 import { Palette, WireForm } from './Tools';
 import { useEngine } from './useEngine';
 import { Workbench, type Selection } from './Workbench';
@@ -41,9 +42,13 @@ function engineBoardOf(type: PartId): EngineBoard | undefined {
 
 export function Simulator({ projects, manifest, compileUrl }: SimulatorProps) {
   const slug = useMemo(() => new URLSearchParams(window.location.search).get('proyek') ?? '', []);
+  const server = useMemo(
+    () => resolveCompileUrl({ buildUrl: compileUrl, search: window.location.search, storage: window.localStorage }),
+    [compileUrl],
+  );
   const project = projects.find((p) => p.slug === slug);
   if (!project) return <ProjectPicker projects={projects} unknown={slug} />;
-  return <Bench key={project.slug} project={project} manifest={manifest} compileUrl={compileUrl.replace(/\/+$/, '')} />;
+  return <Bench key={project.slug} project={project} manifest={manifest} compileUrl={server.url} serverSource={server.source} />;
 }
 
 function ProjectPicker({ projects, unknown }: { projects: SimProject[]; unknown: string }) {
@@ -72,9 +77,10 @@ interface BenchProps {
   project: SimProject;
   manifest: SimulatorProps['manifest'];
   compileUrl: string;
+  serverSource: ServerSource;
 }
 
-function Bench({ project, manifest, compileUrl }: BenchProps) {
+function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const saved = useMemo(() => loadSaved(project.slug), [project.slug]);
   const [circuit, setCircuit] = useState<Circuit>(saved?.circuit ?? project.circuit);
   const [code, setCode] = useState(saved?.code ?? project.sketch);
@@ -245,6 +251,12 @@ function Bench({ project, manifest, compileUrl }: BenchProps) {
               ? 'Simulasi berjalan. Tahan klik pada tombol tekan untuk menekannya. Mengubah rangkaian akan menghentikan simulasi.'
               : 'Klik satu pin lalu pin lain untuk memasang kabel. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah.'}
           </p>
+          {(serverSource === 'link' || serverSource === 'saved') && (
+            <p className="sim-hint muted" data-server={compileUrl}>
+              Server kompilasi: <span className="mono">{new URL(compileUrl).host}</span> ·{' '}
+              <a href={`?proyek=${project.slug}&server=hapus`}>lupakan</a>
+            </p>
+          )}
         </section>
 
         <section className="sim-code-col" aria-label="Kode">

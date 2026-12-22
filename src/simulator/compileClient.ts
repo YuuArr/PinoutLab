@@ -17,7 +17,7 @@ export interface CompileCache {
 export interface CompileDeps {
   fetch: typeof fetch;
   cache: CompileCache;
-  /** Alamat server kompilasi (PUBLIC_COMPILE_URL), tanpa garis miring di akhir. */
+  /** Alamat server kompilasi (lihat serverUrl.ts), tanpa garis miring di akhir. */
   url: string;
   onStatus: (status: string) => void;
 }
@@ -30,7 +30,7 @@ export interface ProgramRequest {
 }
 
 export const SLOW_STATUS = 'Menyalakan server kompilasi… (bisa ± 1 menit)';
-/** Server di Hugging Face tidur bila lama tak dipakai; setelah 3 detik tunggu, beri tahu pengguna. */
+/** Server gratis tidur bila lama tak dipakai; setelah 3 detik tunggu, beri tahu pengguna. */
 const SLOW_AFTER_MS = 3000;
 const TIMEOUT_MS = 120_000;
 
@@ -58,7 +58,7 @@ export async function getProgram(req: ProgramRequest, deps: CompileDeps): Promis
   }
   const cached = await deps.cache.get(hash);
   if (cached) return { ok: true, ...cached };
-  if (!deps.url) return fail('Server kompilasi belum diatur (PUBLIC_COMPILE_URL). Kode bawaan tetap bisa dijalankan.');
+  if (!deps.url) return fail('Server kompilasi sedang tidak aktif, jadi kode yang diubah belum bisa dijalankan. Kode bawaan tetap bisa dijalankan.');
 
   deps.onStatus('Mengompilasi…');
   const slow = setTimeout(() => deps.onStatus(SLOW_STATUS), SLOW_AFTER_MS);

@@ -92,9 +92,9 @@ describe('compileClient', () => {
     expect(!r.ok && r.errors[0].message).toMatch(/Server kompilasi tidak bisa dihubungi/);
   });
 
-  test('tanpa alamat server → error yang menyebut PUBLIC_COMPILE_URL', async () => {
+  test('tanpa alamat server → pesan bahwa server sedang tidak aktif', async () => {
     const d = deps(async () => new Response(''), { url: '' });
     const r = await getProgram({ board: 'esp32', source: 'x' }, d);
-    expect(!r.ok && r.errors[0].message).toMatch(/PUBLIC_COMPILE_URL/);
+    expect(!r.ok && r.errors[0].message).toMatch(/sedang tidak aktif.*Kode bawaan/);
   });
 });
