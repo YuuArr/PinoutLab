@@ -17,6 +17,8 @@ export interface PlacedPart {
   y: number;
   rotation?: Rotation;
   scale?: number;
+  /** Nilai komponen, mis. '220 Ω' untuk resistor. */
+  props?: { value?: string };
 }
 
 /** `via` = titik belok kabel dalam px gambar rangkaian. */

@@ -31,3 +31,9 @@
 
 .skip { position: absolute; left: 12px; top: -48px; padding: 8px 12px; background: var(--c-text); color: #fff; border-radius: 6px; z-index: 10; }
 .skip:focus { top: 12px; }
+
+/* Motor TT berputar saat simulasi; dimatikan oleh prefers-reduced-motion di tokens.css. */
+@keyframes motor-spin { to { transform: rotate(360deg); } }
+.motor-maju { animation: motor-spin 0.6s linear infinite; }
+.motor-mundur { animation: motor-spin 0.6s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) { .motor-spin { animation: none; } }

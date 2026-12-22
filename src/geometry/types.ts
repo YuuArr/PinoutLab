@@ -24,7 +24,16 @@ export type PartId =
   | 'rpi4-b'
   | 'hc-sr04'
   | 'sg90'
-  | 'power-rail';
+  | 'power-rail'
+  | 'led-5mm'
+  | 'resistor'
+  | 'button-6mm'
+  | 'buzzer'
+  | 'potentiometer'
+  | 'l298n'
+  | 'tt-motor'
+  | 'battery-2x18650'
+  | 'power-5v';
 
 export interface PartDef {
   id: PartId;
