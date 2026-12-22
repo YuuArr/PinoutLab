@@ -1,0 +1,42 @@
+export type Voltage = '3V3' | '5V' | 'VIN' | 'none';
+export type PinKind = 'gpio' | 'power' | 'ground' | 'control' | 'nc';
+
+/** Koordinat dalam mm, dari pojok kiri atas part pada tampak atas. */
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface PinDef {
+  id: string;
+  label: string;
+  at: Point;
+  kind: PinKind;
+  voltage: Voltage;
+  func: string;
+  warn?: string;
+}
+
+export type PartId =
+  | 'esp32-devkit-v1'
+  | 'arduino-uno-r3'
+  | 'atmega328p-dip28'
+  | 'rpi4-b'
+  | 'hc-sr04'
+  | 'sg90'
+  | 'power-rail';
+
+export interface PartDef {
+  id: PartId;
+  name: string;
+  /** Ukuran dalam mm. */
+  size: { w: number; h: number };
+  pins: PinDef[];
+  /** Asal data geometri dan pin. */
+  source: string;
+}
+
+/** Pitch header standar 0.1 inci. */
+export const PITCH_MM = 2.54;
+/** Skala gambar: px per mm. */
+export const PX_PER_MM = 10;
