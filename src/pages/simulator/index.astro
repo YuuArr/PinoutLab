@@ -1,8 +1,8 @@
 ---
-import manifest from '../../public/compiled/manifest.json';
-import Base from '../layouts/Base.astro';
-import { listProjects } from '../lib/loadProject';
-import { Simulator, type SimProject } from '../simulator/Simulator';
+import manifest from '../../../public/compiled/manifest.json';
+import Base from '../../layouts/Base.astro';
+import { listProjects } from '../../lib/loadProject';
+import { Simulator, type SimProject } from '../../simulator/Simulator';
 
 const projects: SimProject[] = (await listProjects()).map((p) => ({
   slug: p.slug,

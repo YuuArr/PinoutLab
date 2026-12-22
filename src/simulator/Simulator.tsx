@@ -52,6 +52,7 @@ function ProjectPicker({ projects, unknown }: { projects: SimProject[]; unknown:
       <h1>Simulator</h1>
       {unknown && <p className="callout">Proyek “{unknown}” tidak ditemukan. Pilih salah satu di bawah.</p>}
       <p className="lead">Pilih proyek untuk dibuka di papan kerja. Rangkaian dan kode bisa diubah, lalu dijalankan langsung di browser.</p>
+      <p><a href="/simulator/dukungan/">Lihat fungsi dan library yang didukung</a></p>
       <ul className="sim-picker-list">
         {projects.map((p) => (
           <li key={p.slug}>

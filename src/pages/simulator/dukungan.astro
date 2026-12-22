@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COMPONENTS, SUPPORT } from '../../simulator/support';
+---
+<Base title="Yang didukung simulator — Rangkai" description="Daftar fungsi, library, dan komponen yang bisa dijalankan simulator Rangkai untuk ESP32, Arduino Uno, ATmega328P, dan Raspberry Pi.">
+  <section class="wrap head">
+    <p class="crumb"><a href="/simulator/">Simulator</a> / Dukungan</p>
+    <h1>Yang didukung simulator</h1>
+    <p class="lead">Simulator menjalankan kode asli, bukan animasi. Daftar ini menunjukkan fungsi dan library yang sudah ditiru. Kode di luar daftar ditolak dengan pesan yang menjelaskan alasannya.</p>
+  </section>
+
+  <section class="wrap list">
+    {SUPPORT.map((b) => (
+      <article class="board" id={b.board.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+        <h2>{b.board}</h2>
+        <p class="engine">{b.engine}</p>
+        <div class="groups">
+          {b.groups.map((g) => (
+            <div>
+              <h3>{g.title}</h3>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <h3>Batasan</h3>
+        <ul class="limits">{b.limits.map((l) => <li>{l}</li>)}</ul>
+      </article>
+    ))}
+    <article class="board">
+      <h2>Komponen virtual</h2>
+      <ul>{COMPONENTS.map((c) => <li>{c}</li>)}</ul>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 12px; }
+  .crumb { margin: 0 0 14px; font-size: 14px; color: var(--c-muted); }
+  .crumb a { color: var(--c-muted); }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .list { display: grid; gap: 20px; padding-top: 20px; padding-bottom: 64px; }
+  .board { border: 1px solid var(--c-line); border-radius: 12px; padding: 22px 24px; min-width: 0; }
+  .board h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+  .engine { margin: 6px 0 0; color: var(--c-muted); font-size: 15px; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; margin-top: 10px; }
+  h3 { margin: 16px 0 4px; font-size: 13px; font-family: var(--font-mono); font-weight: 500; color: var(--c-accent-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+  ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65; }
+  .limits li { color: #3D4248; }
+</style>

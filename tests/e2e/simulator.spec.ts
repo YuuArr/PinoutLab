@@ -92,11 +92,13 @@ test.describe('simulator', () => {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     const wires = page.locator('[data-workbench] [data-wire]');
+    await expect(wires.first()).toBeVisible();
     const before = await wires.count();
     await part(page, 'uno').locator('[data-pin="D7"] [data-hit]').click();
     await part(page, 'uno').locator('[data-pin="GND-1"] [data-hit]').click();
     await expect(wires).toHaveCount(before + 1);
     await page.reload();
+    await expect(page.locator('[data-run]')).toBeVisible();
     await expect(wires).toHaveCount(before + 1);
     page.once('dialog', (d) => d.accept());
     await page.getByRole('button', { name: 'Kembalikan ke bawaan' }).click();
@@ -122,5 +124,14 @@ test.describe('simulator — semua ukuran layar', () => {
     await page.goto('/simulator/');
     await expect(page.getByRole('heading', { name: 'Simulator' })).toBeVisible();
     await expect(page.locator('a[href="/simulator/?proyek=rk-030"]')).toBeVisible();
+  });
+
+  test('halaman dukungan memuat keempat board dan bersih dari pelanggaran aksesibilitas', async ({ page }) => {
+    await page.goto('/simulator/dukungan/');
+    for (const b of ['ESP32 DevKit V1', 'Arduino Uno R3', 'ATmega328P (DIP-28)', 'Raspberry Pi 4 Model B']) {
+      await expect(page.getByRole('heading', { name: b, level: 2 })).toBeVisible();
+    }
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
   });
 });

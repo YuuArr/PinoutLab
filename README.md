@@ -11,7 +11,8 @@ Situs belajar mikrokontroler (ESP32, Arduino, AVR, Raspberry Pi) berbahasa Indon
 | `npm test` | Tes unit (Vitest) |
 | `npm run e2e` | Tes end-to-end (Playwright: build, preview, lalu tes di 1440px dan 375px) |
 | `npm run check` | Pemeriksaan tipe Astro + TypeScript |
-| `npm run build` | Build statis ke `dist/` |
+| `npm run build` | Build statis ke `dist/` (menyalin Pyodide ke `public/pyodide/` lebih dulu) |
+| `npm run precompile` | Mengompilasi kode bawaan semua proyek ke `public/compiled/` (butuh toolchain, lihat di bawah) |
 
 Kalau Playwright tidak menemukan browsernya, jalankan `npx playwright install chromium`, atau arahkan ke Chromium lokal:
 
@@ -34,11 +35,59 @@ BASE_URL=https://alamat-situs.pages.dev npm run e2e -- tests/e2e/home.spec.ts
 - `src/content/projects/<slug>/` — satu proyek: `project.json`, `circuit.json`, `notes.json`, file kode
 - `src/lib/loadProject.ts` — memuat dan memvalidasi proyek; build gagal bila ada pin yang salah
 
+- `src/sim` — mesin simulasi: netlist dan level sinyal, model komponen, runtime ESP32 (WebAssembly), AVR (avr8js), Raspberry Pi (Pyodide), dan worker
+- `src/simulator` — halaman `/simulator/`: papan kerja, editor, panel Serial/HP/Telegram, klien server kompilasi
+- `compiler/` — server kompilasi untuk kode yang diubah pengguna (Docker, untuk Hugging Face Spaces)
+
+## Simulator
+
+Halaman `/simulator/?proyek=<slug>` memuat rangkaian dan kode proyek. Simulasi berjalan di Web Worker dan butuh `SharedArrayBuffer`, jadi situs dikirim dengan header `Cross-Origin-Opener-Policy: same-origin` dan `Cross-Origin-Embedder-Policy: require-corp` (lihat `astro.config.mjs` dan `public/_headers`). Daftar API yang didukung ada di `/simulator/dukungan/` (`src/simulator/support.ts`).
+
+Dari mana program berasal:
+1. Kode bawaan proyek: file di `public/compiled/` hasil `npm run precompile`. Tes gagal dengan pesan "jalankan npm run precompile" bila file itu usang.
+2. Kode yang diubah: cache IndexedDB di browser, atau dikirim ke server kompilasi.
+3. Raspberry Pi: Python dijalankan langsung di browser, tanpa server.
+
+### Server kompilasi
+
+Alamat server diatur lewat variabel build `PUBLIC_COMPILE_URL`, misalnya `https://nama-anda-rangkai-compiler.hf.space`. Tanpa variabel ini, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server belum diatur.
+
+Menjalankan server di komputer sendiri (butuh Docker):
+
+```bash
+docker build -t rangkai-compiler compiler
+```
+
+```bash
+docker run --rm -p 7860:7860 -e ALLOW_ORIGIN=http://localhost:4321 rangkai-compiler
+```
+
+```bash
+PUBLIC_COMPILE_URL=http://localhost:7860 npm run dev
+```
+
+Membuat Space gratis di Hugging Face:
+1. Buat Space baru: **SDK Docker**, visibilitas Public, hardware CPU basic (gratis).
+2. Salin isi folder `compiler/` ke repo Space tersebut (README-nya sudah berisi front matter `sdk: docker`, `app_port: 7860`), lalu push.
+3. Di **Settings → Variables**, isi `ALLOW_ORIGIN` dengan alamat situs, misalnya `https://rangkai.pages.dev`.
+4. Isi `PUBLIC_COMPILE_URL` di Cloudflare Pages dengan alamat Space, lalu build ulang.
+
+Space gratis tidur setelah lama tak dipakai. Simulator menampilkan "Menyalakan server kompilasi… (bisa ± 1 menit)" saat menunggu server bangun.
+
+### Toolchain untuk `npm run precompile` dan tes kompilasi
+
+Di Debian/Ubuntu:
+
+```bash
+sudo apt-get install -y emscripten gcc-avr avr-libc arduino-core-avr
+```
+
 ## Menambah proyek
 
 1. Buat folder `src/content/projects/<slug>/`.
 2. Isi `project.json` (skema di `src/lib/projectSchema.ts`), file kode bernama sama dengan `sketchName`, `notes.json` (penjelasan per baris), dan `circuit.json`.
-3. Jalankan `npm test`. Pin yang tidak ada, atau catatan untuk baris kosong, akan ditolak dengan pesan berisi path filenya.
+3. Untuk board selain Raspberry Pi, jalankan `npm run precompile` dan commit isi `public/compiled/`.
+4. Jalankan `npm test`. Pin yang tidak ada, catatan untuk baris kosong, atau hasil kompilasi yang usang akan ditolak dengan pesan yang jelas.
 
 ## Deploy ke Cloudflare Pages (gratis)
 
@@ -49,9 +98,10 @@ BASE_URL=https://alamat-situs.pages.dev npm run e2e -- tests/e2e/home.spec.ts
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Environment variable: `NODE_VERSION` = `22`
+   - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi (boleh dikosongkan)
 4. Simpan. Setiap push ke branch utama akan otomatis dibuild ulang.
 
-Situs ini sepenuhnya statis, jadi tidak ada fungsi server atau biaya.
+Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Satu-satunya server adalah server kompilasi di Hugging Face, yang juga gratis.
 
 ## Data yang masih perkiraan
 
