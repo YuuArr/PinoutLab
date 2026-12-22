@@ -11,6 +11,15 @@ const SHORT_NAME: Record<PartId, string> = {
   'hc-sr04': 'HC-SR04',
   sg90: 'Servo',
   'power-rail': 'Breadboard',
+  'led-5mm': 'LED',
+  resistor: 'Resistor',
+  'button-6mm': 'Tombol',
+  buzzer: 'Buzzer',
+  potentiometer: 'Potensiometer',
+  l298n: 'L298N',
+  'tt-motor': 'Motor',
+  'battery-2x18650': 'Baterai',
+  'power-5v': 'Catu 5V',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {
