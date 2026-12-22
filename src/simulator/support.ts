@@ -51,6 +51,24 @@ export const SUPPORT: BoardSupport[] = [
   },
 ];
 
+/** Penerjemah di browser: dipakai untuk kode ESP32/Uno/ATmega yang diubah bila server kompilasi tidak ada. */
+export const INTERPRETER: BoardSupport = {
+  board: 'Penerjemah di browser (tanpa server)',
+  engine:
+    'Kode bawaan proyek selalu memakai program asli hasil kompilasi. Kode ESP32, Arduino Uno, dan ATmega328P yang Anda ubah dijalankan penerjemah C/C++ di browser bila server kompilasi tidak aktif. Ukuran int, luapan angka, dan pembagian bilangan bulat mengikuti board aslinya (int 16 bit di Uno dan ATmega, 32 bit di ESP32).',
+  groups: [
+    { title: 'Bahasa', items: ['Tipe: int, long, unsigned, byte, char, bool, float, double, uint8_t–uint64_t, int8_t–int64_t, String, const char*', 'Array (juga 2 dimensi) dan array sebagai parameter', 'Fungsi, rekursi, nilai bawaan parameter, variabel static', 'if, switch, for, while, do-while, break, continue, operator ? :', '#define tanpa parameter, enum, const'] },
+    { title: 'Arduino', items: ['Semua fungsi Dasar ESP32 dan Uno di atas, termasuk ledc* di ESP32', 'Serial, BluetoothSerial, WiFi, WiFiClientSecure, UniversalTelegramBot, Servo / ESP32Servo', 'String (length, substring, indexOf, toInt, toFloat, trim, replace, dll.)', 'bitRead, bitSet, bitClear, bitWrite, lowByte, highByte, sq, sqrt, pow, sin, cos'] },
+    { title: 'ATmega328P (C murni)', items: ['DDRB/C/D, PORTB/C/D, PINB/C/D beserta nama bit (PB5, DDB5, PORTD2, PIND2, …)', '_BV, _delay_ms, _delay_us'] },
+  ],
+  limits: [
+    'Belum didukung: class/struct buatan sendiri, pointer (kecuali teks const char*), referensi (&), template, makro dengan parameter, goto.',
+    'Interrupt (attachInterrupt, ISR, sei) dan register AVR selain DDRx/PORTx/PINx belum didukung; gunakan polling di dalam perulangan.',
+    'Waktu bisa sedikit berbeda dari chip asli (beberapa mikrodetik per perintah).',
+    'Kesalahan saat berjalan (pembagian dengan nol, indeks array di luar batas, rekursi tanpa akhir) menghentikan simulasi dengan nomor baris.',
+  ],
+};
+
 export const COMPONENTS = [
   'LED 5 mm (menyala sesuai arus; kecerahan mengikuti PWM)',
   'Resistor (dihitung sebagai hambatan seri)',

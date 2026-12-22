@@ -7,7 +7,11 @@ export interface CompileError {
 }
 
 export type ProgramFormat = 'wasm' | 'hex';
-export type CompileOutcome = { ok: true; format: ProgramFormat; data: Uint8Array } | { ok: false; errors: CompileError[] };
+export type CompileOutcome =
+  | { ok: true; interpret?: false; format: ProgramFormat; data: Uint8Array }
+  /** Tanpa server: kode dijalankan penerjemah di browser. note berisi alasan bila server sebenarnya diharapkan ada. */
+  | { ok: true; interpret: true; note: string }
+  | { ok: false; errors: CompileError[] };
 
 export interface CompileCache {
   get(hash: string): Promise<{ format: ProgramFormat; data: Uint8Array } | undefined>;
@@ -35,6 +39,7 @@ const SLOW_AFTER_MS = 3000;
 const TIMEOUT_MS = 120_000;
 
 const fail = (message: string): CompileOutcome => ({ ok: false, errors: [{ line: 0, message, hint: '' }] });
+const interpret = (note = ''): CompileOutcome => ({ ok: true, interpret: true, note });
 
 /** sha256(board \0 source) — sama dengan sourceHash di server dan manifest. */
 export async function sha256(board: string, source: string): Promise<string> {
@@ -58,7 +63,7 @@ export async function getProgram(req: ProgramRequest, deps: CompileDeps): Promis
   }
   const cached = await deps.cache.get(hash);
   if (cached) return { ok: true, ...cached };
-  if (!deps.url) return fail('Server kompilasi sedang tidak aktif, jadi kode yang diubah belum bisa dijalankan. Kode bawaan tetap bisa dijalankan.');
+  if (!deps.url) return interpret();
 
   deps.onStatus('Mengompilasi…');
   const slow = setTimeout(() => deps.onStatus(SLOW_STATUS), SLOW_AFTER_MS);
@@ -77,7 +82,7 @@ export async function getProgram(req: ProgramRequest, deps: CompileDeps): Promis
     await deps.cache.put(hash, body.format, data);
     return { ok: true, format: body.format, data };
   } catch {
-    return fail('Server kompilasi tidak bisa dihubungi. Periksa koneksi lalu coba lagi. Kode bawaan tetap bisa dijalankan.');
+    return interpret('Server kompilasi tidak bisa dihubungi, jadi kode dijalankan dengan penerjemah di browser.');
   } finally {
     clearTimeout(slow);
     clearTimeout(timeout);

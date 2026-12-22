@@ -24,6 +24,9 @@ export interface EngineView {
   error?: string;
 }
 
+/** Status saat kode dijalankan penerjemah di browser. */
+export const INTERPRET_STATUS = 'Berjalan (penerjemah di browser)';
+
 const EMPTY: EngineView = { status: 'idle', statusText: '', parts: {}, serial: '', bt: [], telegram: [], warnings: [] };
 /** Serial Monitor menyimpan paling banyak 20 000 karakter terakhir. */
 const SERIAL_LIMIT = 20_000;
@@ -73,6 +76,8 @@ function apply(v: EngineView, e: SimEvent): EngineView {
 export interface StartParams {
   board: EngineBoard;
   program: Uint8Array | string;
+  /** Jalankan kode sumber dengan penerjemah di browser (tanpa server kompilasi). */
+  interpret?: boolean;
   circuit: Circuit;
   boardId: string;
 }
@@ -114,7 +119,7 @@ export function useEngine() {
       setView((v) => ({ ...v, status: 'stopped', error: `Simulasi gagal dimuat: ${e.message || 'worker error'}` }));
     };
     worker.current = w;
-    setView({ ...EMPTY, status: 'running', statusText: 'Berjalan' });
+    setView({ ...EMPTY, status: 'running', statusText: p.interpret ? INTERPRET_STATUS : 'Berjalan' });
     const msg: StartMessage = { t: 'start', ...p, inputs: sab, partIds };
     w.postMessage(msg);
   }, [flush]);

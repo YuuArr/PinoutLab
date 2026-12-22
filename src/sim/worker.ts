@@ -20,6 +20,17 @@ async function start(m: StartMessage): Promise<void> {
   const inputs = new SharedInputs(m.inputs, m.partIds);
   const bus = new SimBus(m.circuit, m.boardId);
   const clock = new RealClock(new Int32Array(new SharedArrayBuffer(4)));
+  if (m.interpret && m.board !== 'pi') {
+    const { createInterpreter } = await import('./interp');
+    const engine = createInterpreter(m.program as string, m.board, { clock, inputs, bus, emit });
+    if (engine.kind === 'loop') {
+      engine.setup();
+      for (;;) engine.loop();
+    }
+    if (engine.main()) emit({ t: 'stopped', reason: 'main() selesai' });
+    else emit({ t: 'stopped', reason: 'error' });
+    return;
+  }
   if (m.board === 'esp32') {
     const { createEsp32 } = await import('./esp32/runtime');
     const engine = await createEsp32(m.program as Uint8Array<ArrayBuffer>, { clock, inputs, bus, emit });

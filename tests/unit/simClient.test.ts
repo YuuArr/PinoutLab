@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { getProgram, memoryCache, SLOW_STATUS, type CompileDeps } from '../../src/simulator/compileClient';
+import { getProgram, memoryCache, sha256, SLOW_STATUS, type CompileDeps } from '../../src/simulator/compileClient';
 import { clearSaved, loadSaved, saveWork } from '../../src/simulator/storage';
 import type { Circuit } from '../../src/circuit/types';
 
@@ -83,18 +83,25 @@ describe('compileClient', () => {
     expect(await pending).toMatchObject({ ok: true });
   });
 
-  test('server mati → error yang jelas', async () => {
+  test('server mati → kode dijalankan penerjemah di browser, dengan catatan', async () => {
     const d = deps(async () => {
       throw new TypeError('Failed to fetch');
     });
     const r = await getProgram({ board: 'esp32', source: 'x' }, d);
-    expect(r.ok).toBe(false);
-    expect(!r.ok && r.errors[0].message).toMatch(/Server kompilasi tidak bisa dihubungi/);
+    expect(r).toMatchObject({ ok: true, interpret: true });
+    expect(r.ok && r.interpret && r.note).toMatch(/tidak bisa dihubungi.*penerjemah/);
   });
 
-  test('tanpa alamat server → pesan bahwa server sedang tidak aktif', async () => {
+  test('tanpa alamat server → langsung penerjemah, tanpa catatan', async () => {
     const d = deps(async () => new Response(''), { url: '' });
     const r = await getProgram({ board: 'esp32', source: 'x' }, d);
-    expect(!r.ok && r.errors[0].message).toMatch(/sedang tidak aktif.*Kode bawaan/);
+    expect(r).toEqual({ ok: true, interpret: true, note: '' });
+  });
+
+  test('kode bawaan tetap memakai program asli walau tanpa server', async () => {
+    const hash = await sha256('uno', 'bawaan');
+    const d = deps(async () => new Response(new Uint8Array([1, 2])), { url: '' });
+    const r = await getProgram({ board: 'uno', source: 'bawaan', builtin: { slug: 'rk-010', hash, format: 'hex' } }, d);
+    expect(r).toMatchObject({ ok: true, format: 'hex' });
   });
 });

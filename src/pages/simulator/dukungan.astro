@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { COMPONENTS, SUPPORT } from '../../simulator/support';
+import { COMPONENTS, INTERPRETER, SUPPORT } from '../../simulator/support';
 ---
 <Base title="Yang didukung simulator — Rangkai" description="Daftar fungsi, library, dan komponen yang bisa dijalankan simulator Rangkai untuk ESP32, Arduino Uno, ATmega328P, dan Raspberry Pi.">
   <section class="wrap head">
@@ -10,7 +10,7 @@ import { COMPONENTS, SUPPORT } from '../../simulator/support';
   </section>
 
   <section class="wrap list">
-    {SUPPORT.map((b) => (
+    {[...SUPPORT, INTERPRETER].map((b) => (
       <article class="board" id={b.board.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
         <h2>{b.board}</h2>
         <p class="engine">{b.engine}</p>

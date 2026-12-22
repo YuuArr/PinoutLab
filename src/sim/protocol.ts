@@ -22,6 +22,8 @@ export interface StartMessage {
   board: EngineBoard;
   /** wasm/hex hasil kompilasi, atau kode Python untuk Raspberry Pi. */
   program: Uint8Array | string;
+  /** true: program berisi kode sumber Arduino/C yang dijalankan penerjemah di browser. */
+  interpret?: boolean;
   circuit: Circuit;
   boardId: string;
   inputs: SharedArrayBuffer;

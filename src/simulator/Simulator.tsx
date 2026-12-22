@@ -140,13 +140,32 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
         engine.setError('');
         return;
       }
+      if (r.interpret) {
+        // Tanpa server kompilasi: periksa kode di browser, lalu jalankan dengan penerjemah.
+        const { checkSource } = await import('../sim/interp');
+        if (id !== runId.current) return;
+        const errors = checkSource(engineBoard, code);
+        if (errors.length) {
+          setCompileErrors(errors);
+          engine.setError(r.note);
+          return;
+        }
+        engine.start({ board: engineBoard, program: code, interpret: true, circuit, boardId: board.id });
+        applyInputs();
+        setAnnounce(r.note ? `${r.note} Simulasi berjalan.` : 'Simulasi berjalan dengan penerjemah di browser.');
+        return;
+      }
       program = r.data;
     }
     engine.start({ board: engineBoard, program, circuit, boardId: board.id });
+    applyInputs();
+    setAnnounce('Simulasi berjalan.');
+  };
+
+  const applyInputs = () => {
     const inputs = engine.inputs.current;
     Object.entries(values).forEach(([k, v]) => inputs?.setValue(k, v));
     Object.entries(pressed).forEach(([k, v]) => inputs?.setPressed(k, v));
-    setAnnounce('Simulasi berjalan.');
   };
 
   const stop = () => {

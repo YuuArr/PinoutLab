@@ -13,6 +13,16 @@ async function run(page: Page) {
   await expect(page.locator('[data-status]')).toHaveAttribute('data-status', 'running');
 }
 
+/** Ganti dua karakter terakhir di baris pertama editor ("8;" pada RK-010). */
+async function editFirstLine(page: Page, text: string) {
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('Control+Home');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.type(text);
+}
+
 const part = (page: Page, id: string) => page.locator(`[data-workbench] [data-part-id="${id}"]`);
 
 test.describe('simulator', () => {
@@ -73,20 +83,26 @@ test.describe('simulator', () => {
     await expect(page.locator('[data-status]')).toContainText('Rangkaian berubah, jalankan ulang.');
   });
 
-  test('tanpa server kompilasi: kode yang diubah memberi pesan jelas', async ({ page }) => {
+  test('tanpa server kompilasi: kode yang diubah dijalankan penerjemah di browser', async ({ page }) => {
     await open(page, 'rk-010');
     await page.evaluate(() => localStorage.clear());
-    const editor = page.locator('.cm-content');
-    await editor.click();
-    await page.keyboard.press('Control+Home');
-    await page.keyboard.press('End');
-    await page.keyboard.press('Backspace');
-    await page.keyboard.press('Backspace');
-    await page.keyboard.type('7;');
+    await editFirstLine(page, '8 ;');
     await page.route('**/compile', (r) => r.abort());
     await page.locator('[data-run]').click();
-    // Tanpa server kompilasi, kode yang diubah tidak bisa dijalankan dan pesannya jelas.
-    await expect(page.locator('[data-warnings]')).toContainText(/Server kompilasi/);
+    await expect(page.locator('[data-status]')).toHaveAttribute('data-status', 'running');
+    await expect(page.locator('[data-status]')).toContainText('penerjemah');
+    // LED luar di pin 8 tetap berkedip.
+    await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(1);
+    await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(0);
+  });
+
+  test('tanpa server kompilasi: kesalahan kode ditunjukkan dengan nomor baris', async ({ page }) => {
+    await open(page, 'rk-010');
+    await page.evaluate(() => localStorage.clear());
+    await editFirstLine(page, '8');
+    await page.locator('[data-run]').click();
+    await expect(page.locator('[data-warnings]')).toContainText(/titik koma/);
+    await expect(page.locator('[data-status]')).not.toHaveAttribute('data-status', 'running');
   });
 
   test('?server= dipakai untuk kode yang diubah; pin di kode beda dari rangkaian → LED luar tetap padam', async ({ page }) => {

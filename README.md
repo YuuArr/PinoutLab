@@ -35,9 +35,9 @@ BASE_URL=https://alamat-situs.pages.dev npm run e2e -- tests/e2e/home.spec.ts
 - `src/content/projects/<slug>/` — satu proyek: `project.json`, `circuit.json`, `notes.json`, file kode
 - `src/lib/loadProject.ts` — memuat dan memvalidasi proyek; build gagal bila ada pin yang salah
 
-- `src/sim` — mesin simulasi: netlist dan level sinyal, model komponen, runtime ESP32 (WebAssembly), AVR (avr8js), Raspberry Pi (Pyodide), dan worker
+- `src/sim` — mesin simulasi: netlist dan level sinyal, model komponen, runtime ESP32 (WebAssembly), AVR (avr8js), Raspberry Pi (Pyodide), penerjemah C/C++ di browser (`src/sim/interp`), dan worker
 - `src/simulator` — halaman `/simulator/`: papan kerja, editor, panel Serial/HP/Telegram, klien server kompilasi
-- `compiler/` — server kompilasi untuk kode yang diubah pengguna (Docker)
+- `compiler/` — server kompilasi opsional untuk kode yang diubah pengguna (Docker)
 
 ## Simulator
 
@@ -45,12 +45,13 @@ Halaman `/simulator/?proyek=<slug>` memuat rangkaian dan kode proyek. Simulasi b
 
 Dari mana program berasal:
 1. Kode bawaan proyek: file di `public/compiled/` hasil `npm run precompile`. Tes gagal dengan pesan "jalankan npm run precompile" bila file itu usang.
-2. Kode yang diubah: cache IndexedDB di browser, atau dikirim ke server kompilasi.
-3. Raspberry Pi: Python dijalankan langsung di browser, tanpa server.
+2. Kode yang diubah: cache IndexedDB di browser, atau dikirim ke server kompilasi bila alamatnya diatur.
+3. Tanpa server kompilasi (atau server tidak bisa dihubungi): kode yang diubah diperiksa dan dijalankan penerjemah C/C++ di browser (`src/sim/interp`). Ukuran `int`, luapan angka, dan perilaku pin mengikuti board aslinya; `tests/unit/interpDiff.test.ts` membandingkannya dengan program asli setiap proyek.
+4. Raspberry Pi: Python dijalankan langsung di browser, tanpa server.
 
 ### Server kompilasi
 
-Alamat server diambil dari parameter `?server=` di tautan (lalu disimpan di browser), atau dari variabel build `PUBLIC_COMPILE_URL`. Tanpa keduanya, kode bawaan tetap jalan dan kode yang diubah memberi pesan bahwa server sedang tidak aktif.
+Alamat server diambil dari parameter `?server=` di tautan (lalu disimpan di browser), atau dari variabel build `PUBLIC_COMPILE_URL`. Tanpa keduanya, semua kode tetap jalan: kode bawaan memakai program asli, kode yang diubah memakai penerjemah di browser. Server hanya perlu bila ingin kompilasi asli (avr-gcc / clang) untuk kode yang diubah.
 
 Menjalankan server di komputer sendiri (butuh Docker):
 
@@ -80,7 +81,7 @@ Alamat server disimpan di browser pengunjung, jadi tautan berikutnya cukup tanpa
 
 Codespace mati sendiri setelah 30 menit tidak dipakai. Untuk demo berikutnya, buka lagi codespace yang sama dari menu **Code → Codespaces**: alamatnya tetap sama selama codespace tidak dihapus. Akun GitHub gratis mendapat kuota Codespaces bulanan; hentikan codespace setelah demo agar kuota tidak terpakai.
 
-Saat server mati, situs tetap jalan: kode bawaan semua proyek dan semua kode Raspberry Pi tetap bisa dijalankan. Kode ESP32/Arduino/ATmega yang diubah memberi pesan bahwa server sedang tidak aktif.
+Saat server mati, situs tetap jalan: kode bawaan memakai program asli, dan kode ESP32/Arduino/ATmega yang diubah dijalankan penerjemah di browser.
 
 ### Server di laptop sendiri (Windows)
 
@@ -114,10 +115,10 @@ sudo apt-get install -y emscripten gcc-avr avr-libc arduino-core-avr
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Environment variable: `NODE_VERSION` = `22`
-   - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi tetap (boleh dikosongkan bila memakai Codespaces)
+   - Environment variable: `PUBLIC_COMPILE_URL` = alamat server kompilasi tetap (opsional; kosongkan agar semua kode yang diubah berjalan dengan penerjemah di browser)
 4. Simpan. Setiap push ke branch utama akan otomatis dibuild ulang.
 
-Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Satu-satunya server adalah server kompilasi, yang juga bisa dijalankan gratis.
+Situs ini statis. Header isolasi untuk simulator ada di `public/_headers` dan ikut terpasang otomatis. Tidak ada server yang wajib: server kompilasi hanya tambahan.
 
 ## Data yang masih perkiraan
 
