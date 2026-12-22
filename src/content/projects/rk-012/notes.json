@@ -1,0 +1,21 @@
+[
+  { "line": 1, "why": "Memanggil library Servo, supaya servo bisa diputar cukup dengan menyebut sudutnya." },
+  { "line": 2, "why": "Membuat objek servo bernama palang. Anggap saja nama panggilan untuk servo kita." },
+  { "line": 3, "why": "Memberi nama pada nomor pin. Angka 9 dan 10 sesuai label pin di board (lihat Gambar 1)." },
+  { "line": 5, "why": "setup() dijalankan SEKALI saat Arduino menyala. Isinya persiapan." },
+  { "line": 6, "why": "Pin TRIG mengirim sinyal ke sensor, jadi diatur sebagai OUTPUT." },
+  { "line": 7, "why": "Pin ECHO menerima pantulan dari sensor, jadi diatur sebagai INPUT." },
+  { "line": 8, "why": "Menyambungkan servo ke pin 6. Tanda ~ di samping angka 6 pada board berarti pin ini mendukung PWM." },
+  { "line": 10, "why": "loop() dijalankan BERULANG-ULANG tanpa henti, ratusan kali per detik." },
+  { "line": 11, "why": "Membaca jarak dari sensor dalam sentimeter, lalu menyimpannya di variabel cm. Fungsi bacaJarak() ada di bawah." },
+  { "line": 12, "why": "Kalau jarak kurang dari 20 cm, berarti ada kendaraan di depan palang.", "tryIt": "ganti 20 menjadi 50, lalu jalankan. Palang terbuka saat kendaraan masih jauh." },
+  { "line": 13, "why": "Memutar servo ke 90°, artinya palang terangkat.", "tryIt": "ganti 90 menjadi 45. Palang hanya terangkat setengah." },
+  { "line": 14, "why": "Menunggu 3000 milidetik (3 detik) sebelum lanjut.", "tryIt": "ganti menjadi 500. Apa yang terjadi?" },
+  { "line": 16, "why": "Mengembalikan servo ke 0°, artinya palang turun." },
+  { "line": 19, "why": "Fungsi buatan sendiri yang mengukur jarak lalu mengembalikan hasilnya dalam cm (tipe long = bilangan bulat besar)." },
+  { "line": 20, "why": "Pastikan TRIG LOW dulu supaya pulsa berikutnya bersih." },
+  { "line": 22, "why": "Pulsa HIGH di TRIG menyuruh sensor memancarkan 8 gelombang ultrasonik 40 kHz." },
+  { "line": 23, "why": "Pulsa pemicu harus minimal 10 mikrodetik (lihat datasheet HC-SR04)." },
+  { "line": 25, "why": "pulseIn mengukur berapa lama pin ECHO HIGH, dalam mikrodetik. Angka 30000 = batas tunggu 30 ms; kalau tidak ada pantulan, hasilnya 0.", "tryIt": "hapus angka 30000. Saat tidak ada benda di depan sensor, loop jadi tertahan hingga 1 detik." },
+  { "line": 26, "why": "Bunyi merambat 0.0343 cm per mikrodetik. Dibagi 2 karena gelombang pergi lalu kembali." }
+]
