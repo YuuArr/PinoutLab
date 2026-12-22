@@ -35,9 +35,10 @@ function readBody(req) {
 }
 
 /**
- * @param {{compile:(board:string, source:string)=>Promise<any>, ratePerMinute?:number, allowOrigin?:string}} opts
+ * @param {{compile:(board:string, source:string)=>Promise<any>, ratePerMinute?:number, allowOrigin?:string, now?:()=>number}} opts
+ * @returns {import('node:http').Server & { rateLimitedIps: () => number }}
  */
-export function createServer({ compile, ratePerMinute = 10, allowOrigin = '*' }) {
+export function createServer({ compile, ratePerMinute = 10, allowOrigin = '*', now: clock = Date.now }) {
   const cache = new Map();
   const hits = new Map();
   const cors = {
@@ -47,8 +48,17 @@ export function createServer({ compile, ratePerMinute = 10, allowOrigin = '*' })
     'cross-origin-resource-policy': 'cross-origin',
   };
 
+  let lastSweep = clock();
+  /** Buang IP yang tidak punya kompilasi di jendela terakhir, paling sering sekali per jendela. */
+  const sweep = (now) => {
+    if (now - lastSweep < WINDOW_MS) return;
+    lastSweep = now;
+    for (const [ip, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(ip);
+  };
+
   const limited = (ip) => {
-    const now = Date.now();
+    const now = clock();
+    sweep(now);
     const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
     if (recent.length >= ratePerMinute) {
       hits.set(ip, recent);
@@ -58,7 +68,7 @@ export function createServer({ compile, ratePerMinute = 10, allowOrigin = '*' })
     return false;
   };
 
-  return createHttpServer(async (req, res) => {
+  const server = createHttpServer(async (req, res) => {
     try {
       if (req.method === 'OPTIONS') return send(res, 204, {}, cors);
       if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true }, cors);
@@ -92,6 +102,7 @@ export function createServer({ compile, ratePerMinute = 10, allowOrigin = '*' })
       return send(res, 500, { ok: false, errors: [{ line: 0, message: 'Server kompilasi mengalami kesalahan.', hint: '' }] }, cors);
     }
   });
+  return Object.assign(server, { rateLimitedIps: () => hits.size });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

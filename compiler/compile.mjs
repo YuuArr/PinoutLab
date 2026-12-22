@@ -38,9 +38,18 @@ class CompileError extends Error {
   }
 }
 
+/**
+ * Lingkungan minimal untuk compiler: hanya yang dibutuhkan toolchain. Rahasia server (token, kunci API)
+ * tidak ikut diwariskan, jadi tidak ada di /proc/<pid>/environ proses compiler.
+ */
+function toolchainEnv() {
+  const keep = ['PATH', 'HOME', 'LANG', 'LC_ALL', 'TMPDIR'];
+  return Object.fromEntries(Object.entries(process.env).filter(([k]) => keep.includes(k) || /^EM(SDK|_)/.test(k)));
+}
+
 function run(cmd, args, cwd) {
   return new Promise((resolve, reject) => {
-    execFile(cmd, args, { cwd, timeout: COMPILE_TIMEOUT_MS, killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024}, (err, _out, stderr) => {
+    execFile(cmd, args, { cwd, env: toolchainEnv(), timeout: COMPILE_TIMEOUT_MS, killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024}, (err, _out, stderr) => {
       if (err?.killed) reject(new CompileError('sketch.ino:0: error: Kompilasi melebihi batas waktu 30 detik.'));
       else if (err) reject(new CompileError(String(stderr || err.message)));
       else resolve(String(stderr));
@@ -107,12 +116,33 @@ function demangle(sym) {
   return m ? m[2].slice(0, Number(m[1])) : sym;
 }
 
+/**
+ * Pemeriksaan kedua, pada hasil kompilasi antara. Pemeriksaan teks di sanitize.mjs bisa diakali dengan
+ * token paste (a##b → asm) atau penggabungan string (".inc" "bin"); di assembly/IR keduanya sudah utuh.
+ */
+const GAS_FILE_DIRECTIVES = /\.(incbin|include|macro|irpc?|altmacro|purgem)\b/i;
+const ASM_REJECTED = 'Assembly (asm) dan direktif .incbin/.include tidak diizinkan di server kompilasi.';
+
+async function checkAssembly(file) {
+  if (GAS_FILE_DIRECTIVES.test(await readFile(file, 'utf8'))) throw new CompileError(`sketch.ino:0: error: ${ASM_REJECTED}`);
+}
+
+async function checkLlvmIr(file) {
+  const ir = await readFile(file, 'utf8');
+  if (/^module asm/m.test(ir) || /\b(call|invoke|callbr)\b[^\n]*\basm\b/.test(ir)) {
+    throw new CompileError(`sketch.ino:0: error: ${ASM_REJECTED}`);
+  }
+}
+
 async function compileEsp32(work, source) {
   await writeFile(join(work, 'sketch.cpp'), addPrototypes(source));
   const sdk = await esp32Sdk();
+  await run('emcc', [...EMCC_FLAGS, '-S', '-emit-llvm', 'sketch.cpp', '-o', 'sketch.ll'], work);
+  await checkLlvmIr(join(work, 'sketch.ll'));
+  await run('emcc', ['-O2', '-c', 'sketch.ll', '-o', 'sketch.o'], work);
   const out = join(work, 'sketch.wasm');
   await run('emcc', [
-    ...EMCC_FLAGS, 'sketch.cpp', sdk, '-o', out,
+    '-O2', 'sketch.o', sdk, '-o', out,
     '-sSTANDALONE_WASM', '--no-entry', '-sERROR_ON_UNDEFINED_SYMBOLS=0', '-sALLOW_MEMORY_GROWTH=1', '-Wno-undefined',
   ], work);
   const data = new Uint8Array(await readFile(out));
@@ -126,7 +156,10 @@ async function compileEsp32(work, source) {
 async function compileUno(work, source) {
   await writeFile(join(work, 'sketch.cpp'), addPrototypes(source));
   const { core, servo } = await unoLibs();
-  await run('avr-g++', [...AVR_CPP, ...AVR_DEFS, ...AVR_INC(), 'sketch.cpp', '-o', 'sketch.o'], work);
+  const cppFlags = AVR_CPP.filter((f) => f !== '-c');
+  await run('avr-g++', ['-S', ...cppFlags, ...AVR_DEFS, ...AVR_INC(), 'sketch.cpp', '-o', 'sketch.s'], work);
+  await checkAssembly(join(work, 'sketch.s'));
+  await run('avr-gcc', ['-mmcu=atmega328p', '-c', 'sketch.s', '-o', 'sketch.o'], work);
   await run('avr-gcc', ['-Os', '-Wl,--gc-sections', '-mmcu=atmega328p', '-o', 'sketch.elf', 'sketch.o', servo, core, '-lm'], work);
   await run('avr-objcopy', ['-O', 'ihex', '-R', '.eeprom', 'sketch.elf', 'sketch.hex'], work);
   return { format: 'hex', data: new Uint8Array(await readFile(join(work, 'sketch.hex'))) };
@@ -134,12 +167,20 @@ async function compileUno(work, source) {
 
 async function compileAtmega(work, source) {
   await writeFile(join(work, 'main.c'), source);
-  await run('avr-gcc', ['-mmcu=atmega328p', '-DF_CPU=8000000UL', '-Os', '-std=gnu11', 'main.c', '-o', 'main.elf'], work);
+  await run('avr-gcc', ['-S', '-mmcu=atmega328p', '-DF_CPU=8000000UL', '-Os', '-std=gnu11', 'main.c', '-o', 'main.s'], work);
+  await checkAssembly(join(work, 'main.s'));
+  await run('avr-gcc', ['-mmcu=atmega328p', '-c', 'main.s', '-o', 'main.o'], work);
+  await run('avr-gcc', ['-mmcu=atmega328p', 'main.o', '-o', 'main.elf'], work);
   await run('avr-objcopy', ['-O', 'ihex', '-R', '.eeprom', 'main.elf', 'main.hex'], work);
   return { format: 'hex', data: new Uint8Array(await readFile(join(work, 'main.hex'))) };
 }
 
 const BUILDERS = { esp32: compileEsp32, uno: compileUno, atmega328p: compileAtmega };
+
+/** Path absolut server (direktori kerja, toolchain) diganti nama berkasnya saja. */
+export function stripPaths(text) {
+  return text.replace(/(?:\/[\w.+-]+)+\/([\w.+-]+)/g, '$1');
+}
 
 export function sourceHash(board, source) {
   return createHash('sha256').update(`${board}\u0000${source}`).digest('hex');
@@ -159,7 +200,8 @@ export async function compile(board, source) {
   } catch (e) {
     if (!(e instanceof CompileError)) throw e;
     const errors = translateErrors(e.stderr);
-    return { ok: false, errors: errors.length ? errors : [{ line: 0, message: 'Kompilasi gagal.', hint: e.stderr.split('\n').slice(-5).join('\n') }] };
+    const list = errors.length ? errors : [{ line: 0, message: 'Kompilasi gagal.', hint: e.stderr.split('\n').slice(-5).join('\n') }];
+    return { ok: false, errors: list.map((x) => ({ ...x, message: stripPaths(x.message), hint: stripPaths(x.hint) })) };
   } finally {
     await rm(work, { recursive: true, force: true });
   }

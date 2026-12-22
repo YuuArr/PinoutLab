@@ -55,3 +55,20 @@ describe('server kompilasi', () => {
     expect((await post({ board: 'esp32', source: 'x'.repeat(200_000) }, '10.0.0.11')).status).toBe(413);
   });
 });
+
+describe('rate limit tidak menimbun memori', () => {
+  test('IP yang sudah lewat jendelanya dibuang', async () => {
+    let now = 0;
+    const s = createServer({ compile: fakeCompile, ratePerMinute: 3, now: () => now });
+    await new Promise<void>((res) => s.listen(0, '127.0.0.1', () => res()));
+    const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}/compile`;
+    const hit = (ip: string, source: string) =>
+      fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ board: 'esp32', source }) });
+    for (let i = 0; i < 50; i++) await hit(`10.1.0.${i}`, `kode ${i}`);
+    expect(s.rateLimitedIps()).toBe(50);
+    now = 61_000;
+    await hit('10.2.0.1', 'kode akhir');
+    expect(s.rateLimitedIps()).toBe(1);
+    await new Promise<void>((res) => s.close(() => res()));
+  });
+});
