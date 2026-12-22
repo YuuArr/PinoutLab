@@ -114,6 +114,24 @@ test.describe('simulator', () => {
     await expect(page.locator('[data-status]')).not.toHaveAttribute('data-status', 'running');
   });
 
+  test('Kembalikan ke bawaan membersihkan pesan kesalahan dan Serial Monitor', async ({ page }) => {
+    await open(page, 'rk-030');
+    await page.evaluate(() => localStorage.clear());
+    await run(page);
+    const btn = page.locator('[data-press="btn"]');
+    await btn.dispatchEvent('pointerdown');
+    await expect(page.locator('[data-serial]')).toContainText('Tombol ditekan');
+    await btn.dispatchEvent('pointerup');
+    await page.locator('[data-stop]').click();
+    await editFirstLine(page, '4');
+    await page.locator('[data-run]').click();
+    await expect(page.locator('[data-warnings]')).toContainText(/titik koma/);
+    page.once('dialog', (d) => d.accept());
+    await page.getByRole('button', { name: 'Kembalikan ke bawaan' }).click();
+    await expect(page.locator('[data-warnings]')).toHaveCount(0);
+    await expect(page.locator('[data-serial]')).not.toContainText('Tombol');
+  });
+
   test('?server= dipakai untuk kode yang diubah; pin di kode beda dari rangkaian → LED luar tetap padam', async ({ page }) => {
     test.setTimeout(120_000);
     const SERVER = 'https://rangkai-test.example';

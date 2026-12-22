@@ -126,9 +126,18 @@ export function useEngine() {
 
   useEffect(() => () => worker.current?.terminate(), []);
 
+  /** Hentikan dan kosongkan semua keluaran (Serial, HP, Telegram, peringatan, error). */
+  const clear = useCallback(() => {
+    worker.current?.terminate();
+    worker.current = null;
+    inputs.current = null;
+    queue.current = [];
+    setView(EMPTY);
+  }, []);
+
   const setCompiling = useCallback((text: string) => setView((v) => ({ ...v, status: 'compiling', statusText: text, error: undefined })), []);
   const setError = useCallback((error: string) => setView((v) => ({ ...v, status: 'idle', statusText: '', error })), []);
   const userLine = useCallback((kind: 'bt' | 'telegram', text: string) => setView((v) => ({ ...v, [kind]: [...v[kind], { who: 'user', text }] })), []);
 
-  return { view, start, stop, setCompiling, setError, userLine, inputs };
+  return { view, start, stop, clear, setCompiling, setError, userLine, inputs };
 }

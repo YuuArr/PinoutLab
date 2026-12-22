@@ -176,7 +176,10 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
 
   const reset = () => {
     if (!window.confirm('Kembalikan rangkaian dan kode ke bawaan proyek? Perubahan Anda akan hilang.')) return;
-    if (running) stop();
+    runId.current++;
+    engine.clear();
+    setCompileErrors([]);
+    setSerialCut(0);
     clearSaved(project.slug);
     setCircuit(project.circuit);
     setCode(project.sketch);
