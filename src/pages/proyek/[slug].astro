@@ -33,7 +33,7 @@ const firstTry = notes.find((n) => n.tryIt)?.line;
           <div><dt>Waktu</dt><dd>± {meta.minutes} menit</dd></div>
         </dl>
       </div>
-      <span class="btn btn-dark" data-simulator-link aria-disabled="true">Buka di simulator <span class="soon">segera hadir</span></span>
+      <a class="btn btn-dark" data-simulator-link href={`/simulator/?proyek=${Astro.props.project.slug}`}>Buka di simulator</a>
     </div>
   </section>
 

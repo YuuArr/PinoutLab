@@ -5,6 +5,9 @@ import { PX_PER_MM, type PartId, type PinDef } from '../geometry/types';
 import { getPart } from '../parts/registry';
 
 export type { PartState };
+/** Jari-jari area klik/arah kursor di sekitar pad pin. */
+const PIN_HIT_PX = 9;
+
 export type Rotation = 0 | 90 | 180 | 270;
 
 export interface PartViewProps {
@@ -43,6 +46,7 @@ export function PartView({ partId, x, y, rotation = 0, scale = 1, state = {}, sh
           <g key={pin.id} data-pin={pin.id} data-x={px} data-y={py}>
             <title>{pinTooltip(pin)}</title>
             {art.pad(pin, px, py)}
+            <circle data-hit cx={px} cy={py} r={PIN_HIT_PX} fill="transparent" />
             {label && (
               <text
                 x={label.x}

@@ -11,4 +11,6 @@ export default defineConfig({
   output: 'static',
   integrations: [react()],
   server: { headers: ISOLATION_HEADERS },
+  // Worker simulasi memuat mesin per board secara dinamis, jadi butuh format ES.
+  vite: { worker: { format: 'es' } },
 });

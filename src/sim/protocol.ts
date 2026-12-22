@@ -1,4 +1,5 @@
 import type { PartState } from '../art/types';
+import type { Circuit } from '../circuit/types';
 
 /** Kejadian dari mesin simulasi ke UI. */
 export type SimEvent =
@@ -10,4 +11,19 @@ export type SimEvent =
   | { t: 'telegram'; chat: string; text: string }
   | { t: 'warn'; message: string }
   | { t: 'error'; message: string }
+  | { t: 'status'; text: string }
   | { t: 'stopped'; reason: string };
+
+export type EngineBoard = 'esp32' | 'uno' | 'atmega328p' | 'pi';
+
+/** Pesan UI → worker untuk memulai simulasi. */
+export interface StartMessage {
+  t: 'start';
+  board: EngineBoard;
+  /** wasm/hex hasil kompilasi, atau kode Python untuk Raspberry Pi. */
+  program: Uint8Array | string;
+  circuit: Circuit;
+  boardId: string;
+  inputs: SharedArrayBuffer;
+  partIds: string[];
+}

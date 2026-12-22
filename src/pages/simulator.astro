@@ -1,0 +1,22 @@
+---
+import manifest from '../../public/compiled/manifest.json';
+import Base from '../layouts/Base.astro';
+import { listProjects } from '../lib/loadProject';
+import { Simulator, type SimProject } from '../simulator/Simulator';
+
+const projects: SimProject[] = (await listProjects()).map((p) => ({
+  slug: p.slug,
+  code: p.meta.code,
+  title: p.meta.title,
+  board: p.meta.board,
+  sketchName: p.meta.sketchName,
+  circuit: p.circuit,
+  sketch: p.sketch,
+}));
+const compileUrl = import.meta.env.PUBLIC_COMPILE_URL ?? '';
+const programs = Object.fromEntries(Object.entries(manifest).map(([slug, m]) => [slug, { hash: m.hash, format: m.format as 'wasm' | 'hex' }]));
+---
+<Base title="Simulator — Rangkai" description="Rakit rangkaian, ubah kode, dan jalankan ESP32, Arduino, ATmega328P, atau Raspberry Pi langsung di browser.">
+  <Simulator client:only="react" projects={projects} manifest={programs} compileUrl={compileUrl} />
+  <noscript><p class="wrap">Simulator butuh JavaScript aktif.</p></noscript>
+</Base>

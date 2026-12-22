@@ -28,8 +28,8 @@ test.describe('halaman proyek RK-012', () => {
     await expect(page.getByText('Memutar servo ke 90°, artinya palang terangkat.')).toBeVisible();
   });
 
-  test('tombol simulator ditandai belum tersedia', async ({ page }) => {
-    await expect(page.locator('[data-simulator-link]')).toHaveAttribute('aria-disabled', 'true');
+  test('tombol simulator membuka proyek ini di simulator', async ({ page }) => {
+    await expect(page.locator('[data-simulator-link]')).toHaveAttribute('href', '/simulator/?proyek=rk-012');
   });
 
   test('tidak ada scroll horizontal', async ({ page }) => {
