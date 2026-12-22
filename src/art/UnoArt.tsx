@@ -67,7 +67,7 @@ function Icsp() {
 }
 
 export const unoArt: PartArt = {
-  draw: () => (
+  draw: (state) => (
     <>
       <path
         d={`M0 8 Q0 0 8 0 H${W - 30} L${W} 30 V${H - 8} Q${W} ${H} ${W - 8} ${H} H8 Q0 ${H} 0 ${H - 8} Z`}
@@ -90,7 +90,15 @@ export const unoArt: PartArt = {
       <Text x={285} y={207} size={8} fill="#3B4046" anchor="middle">16.000</Text>
       {['L', 'TX', 'RX'].map((t, i) => (
         <g key={t}>
-          <rect x={232} y={132 + i * 20} width={9} height={13} fill="#F1C232" />
+          <rect
+            data-led={t === 'L' ? 'D13' : undefined}
+            x={232}
+            y={132 + i * 20}
+            width={9}
+            height={13}
+            fill={t === 'L' && state.led ? '#FFB020' : '#F1C232'}
+            opacity={t === 'L' && !state.led ? 0.55 : 1}
+          />
           <Text x={250} y={143 + i * 20}>{t}</Text>
         </g>
       ))}

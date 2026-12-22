@@ -1,7 +1,8 @@
 import type { PartState } from '../art/types';
 import type { Circuit, PlacedPart } from '../circuit/types';
 import type { SimBus } from './bus';
-import type { Driver, Netlist } from './netlist';
+import { getPart } from '../parts/registry';
+import type { Driver, NetLevel, Netlist } from './netlist';
 
 /** Sensor menunggu ± 8 siklus 40 kHz sebelum ECHO naik. */
 const ECHO_DELAY_US = 250;
@@ -12,6 +13,17 @@ const MAX_RANGE_CM = 400;
 const NO_ECHO_US = 38_000;
 const DEFAULT_DISTANCE_CM = 100;
 const TRIG_MIN_US = 10;
+
+/** Servo SG90: 500–2400 µs → 0–180°. */
+const SERVO_MIN_US = 500;
+const SERVO_MAX_US = 2400;
+const SERVO_ACCEPT_US: [number, number] = [400, 2600];
+
+interface Servo {
+  part: PlacedPart;
+  angle: number;
+  highSince?: number;
+}
 
 interface Sonar {
   part: PlacedPart;
@@ -24,12 +36,14 @@ interface Sonar {
 export class Models {
   lastT = 0;
   private readonly sonars: Sonar[];
+  private readonly servos: Servo[];
 
   constructor(
     private readonly circuit: Circuit,
     private readonly bus: SimBus,
   ) {
     this.sonars = circuit.parts.filter((p) => p.type === 'hc-sr04').map((part) => ({ part }));
+    this.servos = circuit.parts.filter((p) => p.type === 'sg90').map((part) => ({ part, angle: 90 }));
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -42,9 +56,20 @@ export class Models {
 
   onChange(tUs: number): void {
     this.lastT = Math.max(this.lastT, tUs);
-    if (!this.sonars.length) return;
+    if (!this.sonars.length && !this.servos.length) return;
     const n = this.bus.netlist();
     const levels = this.bus.levels(tUs);
+    for (const sv of this.servos) {
+      const sig = levels.get(this.net(n, sv.part.id, 'SIG'))?.level;
+      if (sig === 1 && sv.highSince === undefined) sv.highSince = tUs;
+      if (sig !== 1 && sv.highSince !== undefined) {
+        const width = tUs - sv.highSince;
+        sv.highSince = undefined;
+        if (width >= SERVO_ACCEPT_US[0] && width <= SERVO_ACCEPT_US[1] && this.powered(levels, n, sv.part.id, '5V', 'GND')) {
+          sv.angle = pulseToAngle(width);
+        }
+      }
+    }
     for (const s of this.sonars) {
       const trig = levels.get(this.net(n, s.part.id, 'TRIG'))?.level;
       if (trig === 1 && s.trigHighSince === undefined) s.trigHighSince = tUs;
@@ -102,7 +127,111 @@ export class Models {
     return end('1') + (end('3') - end('1')) * v;
   }
 
-  partStates(_tUs: number): Record<string, PartState> {
-    return {};
+  /** PWM dari pin board yang menjadi driver sebuah net. */
+  private pwmOf(lv: NetLevel | undefined): { freq: number; duty: number } | undefined {
+    const [part, pin] = (lv?.driver.source ?? '').split('.');
+    if (part !== this.bus.boardId || lv?.driver.kind !== 'signal') return undefined;
+    return this.bus.pins.get(pin)?.pwm;
   }
+
+  partStates(tUs: number): Record<string, PartState> {
+    const n = this.bus.netlist();
+    const levels = this.bus.levels(tUs);
+    const lv = (part: string, pin: string) => levels.get(this.net(n, part, pin));
+    const boardGround = new Set(
+      this.circuit.parts
+        .filter((p) => p.id === this.bus.boardId)
+        .flatMap((p) => getPart(p.type).pins.filter((pin) => pin.kind === 'ground').map((pin) => this.net(n, p.id, pin.id))),
+    );
+    const motors = this.motorDrive(n, lv, boardGround);
+    const out: Record<string, PartState> = {};
+    for (const part of this.circuit.parts) {
+      const id = part.id;
+      switch (part.type) {
+        case 'esp32-devkit-v1':
+          out[id] = { led: this.bus.pins.get('R-D2')?.mode === 'output' && this.bus.pins.get('R-D2')?.level === 1 };
+          break;
+        case 'arduino-uno-r3':
+          out[id] = { led: this.bus.pins.get('D13')?.mode === 'output' && this.bus.pins.get('D13')?.level === 1 };
+          break;
+        case 'led-5mm': {
+          const a = lv(id, 'A');
+          const on = a?.level === 1 && lv(id, 'K')?.level === 0;
+          out[id] = { on, brightness: on ? (this.pwmOf(a)?.duty ?? 1) : 0 };
+          break;
+        }
+        case 'resistor':
+          out[id] = { value: part.props?.value ?? '' };
+          break;
+        case 'button-6mm':
+          out[id] = { pressed: this.bus.inputs.pressed().has(id) };
+          break;
+        case 'buzzer':
+          out[id] = { on: lv(id, 'P')?.level === 1 && lv(id, 'N')?.level === 0 };
+          break;
+        case 'potentiometer':
+          out[id] = { value: this.bus.inputs.value(id) ?? 0.5 };
+          break;
+        case 'hc-sr04':
+          out[id] = { distanceCm: this.bus.inputs.value(id) ?? DEFAULT_DISTANCE_CM };
+          break;
+        case 'sg90': {
+          const sv = this.servos.find((x) => x.part.id === id)!;
+          const powered = this.powered(levels, n, id, '5V', 'GND');
+          const pwm = this.pwmOf(lv(id, 'SIG'));
+          if (powered && pwm && pwm.freq >= 40 && pwm.freq <= 400) {
+            const width = (pwm.duty * 1e6) / pwm.freq;
+            if (width >= SERVO_ACCEPT_US[0] && width <= SERVO_ACCEPT_US[1]) sv.angle = pulseToAngle(width);
+          }
+          out[id] = { servoAngle: Math.round(sv.angle * 10) / 10, powered };
+          break;
+        }
+        case 'l298n':
+          out[id] = { powered: lv(id, '12V')?.level === 1 && lv(id, 'GND')?.level === 0 };
+          break;
+        case 'tt-motor':
+          out[id] = { speed: motors.get(id) ?? 0 };
+          break;
+        default:
+          break;
+      }
+    }
+    return out;
+  }
+
+  /** Kecepatan motor (-1..1) yang digerakkan L298N, per id motor. */
+  private motorDrive(n: Netlist, lv: (part: string, pin: string) => NetLevel | undefined, boardGround: Set<number>): Map<string, number> {
+    const speeds = new Map<string, number>();
+    for (const drv of this.circuit.parts.filter((p) => p.type === 'l298n')) {
+      const id = drv.id;
+      const powered = lv(id, '12V')?.level === 1 && lv(id, 'GND')?.level === 0;
+      if (!powered || !boardGround.has(this.net(n, id, 'GND'))) continue;
+      const channel = (a: string, b: string, en: string) => {
+        const enNet = this.net(n, id, en);
+        const enabled = n.nets[enNet].length > 1 ? (lv(id, en)?.level === 1 ? (this.pwmOf(lv(id, en))?.duty ?? 1) : 0) : 1;
+        const ia = lv(id, a);
+        const ib = lv(id, b);
+        const strength = (x: NetLevel | undefined) => (x?.level === 1 ? (this.pwmOf(x)?.duty ?? 1) : 0);
+        return (strength(ia) - strength(ib)) * enabled;
+      };
+      const outputs: [string, string, number][] = [
+        ['OUT1', 'OUT2', channel('IN1', 'IN2', 'ENA')],
+        ['OUT3', 'OUT4', channel('IN3', 'IN4', 'ENB')],
+      ];
+      for (const m of this.circuit.parts.filter((p) => p.type === 'tt-motor')) {
+        const m1 = this.net(n, m.id, 'M1');
+        const m2 = this.net(n, m.id, 'M2');
+        for (const [o1, o2, speed] of outputs) {
+          if (m1 === this.net(n, id, o1) && m2 === this.net(n, id, o2)) speeds.set(m.id, speed);
+          if (m1 === this.net(n, id, o2) && m2 === this.net(n, id, o1)) speeds.set(m.id, -speed);
+        }
+      }
+    }
+    return speeds;
+  }
+}
+
+function pulseToAngle(us: number): number {
+  const a = ((us - SERVO_MIN_US) / (SERVO_MAX_US - SERVO_MIN_US)) * 180;
+  return Math.max(0, Math.min(180, a));
 }
