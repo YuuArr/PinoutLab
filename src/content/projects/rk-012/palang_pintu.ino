@@ -9,11 +9,13 @@ void setup() {
 }
 void loop() {
   long cm = bacaJarak();
-  if (cm < 20) {
+  if (cm > 0 && cm < 20) {
     palang.write(90);
     delay(3000);
+  } else {
+    palang.write(0);
   }
-  palang.write(0);
+  delay(60);
 }
 
 long bacaJarak() {

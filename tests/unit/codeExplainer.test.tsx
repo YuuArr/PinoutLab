@@ -19,14 +19,14 @@ describe('CodeExplainer', () => {
   test('baris kosong dan } tanpa penjelasan bukan tombol dan bukan target Tab', () => {
     setup();
     expect(line(4).tagName).not.toBe('BUTTON');
-    expect(line(15).tagName).not.toBe('BUTTON');
+    expect(line(17).tagName).not.toBe('BUTTON');
     expect(line(4).getAttribute('tabindex')).toBeNull();
   });
 
   test('klik baris 12 menampilkan penjelasan dan saran coba ubah', async () => {
     setup();
     await userEvent.click(line(12));
-    expect(screen.getByText(/Kalau jarak kurang dari 20 cm/)).toBeTruthy();
+    expect(screen.getByText(/Kalau jarak lebih dari 0 dan kurang dari 20 cm/)).toBeTruthy();
     expect(screen.getByText(/Coba ubah/)).toBeTruthy();
     expect(line(12).getAttribute('aria-pressed')).toBe('true');
   });
@@ -47,11 +47,11 @@ describe('CodeExplainer', () => {
     expect(line(12).getAttribute('aria-pressed')).toBe('true');
   });
 
-  test('panah atas dari baris 13 melompati baris tanpa penjelasan', async () => {
+  test('panah atas dari baris 18 melompati baris tanpa penjelasan', async () => {
     setup();
-    await userEvent.click(line(16));
+    await userEvent.click(line(18));
     await userEvent.keyboard('{ArrowUp}');
-    expect(line(14).getAttribute('aria-pressed')).toBe('true');
+    expect(line(16).getAttribute('aria-pressed')).toBe('true');
   });
 
   test('panel penjelasan diumumkan pembaca layar', () => {

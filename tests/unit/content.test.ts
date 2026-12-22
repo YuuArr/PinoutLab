@@ -35,7 +35,7 @@ describe('proyek RK-012', () => {
     expect(src).toContain('long bacaJarak()');
     expect(src).toContain('pulseIn(ECHO, HIGH');
     expect(src).toContain('0.0343 / 2');
-    expect(src.split('\n')[11]).toBe('  if (cm < 20) {');
+    expect(src.split('\n')[11]).toBe('  if (cm > 0 && cm < 20) {');
   });
 
   test('pin yang tidak ada membuat proyek gagal dimuat dengan pesan berisi path', () => {
@@ -58,5 +58,32 @@ describe('proyek RK-012', () => {
 
   test('listProjects memuat RK-012', async () => {
     expect((await listProjects()).map((p) => p.slug)).toContain('rk-012');
+  });
+});
+
+describe('RK-012 — perilaku sketch (temuan review)', () => {
+  test('pembacaan 0 (tidak ada pantulan) tidak membuka palang', async () => {
+    const { sketch: src } = await loadProject('rk-012');
+    expect(src).toContain('if (cm > 0 && cm < 20) {');
+  });
+
+  test('palang hanya ditutup di cabang else, dan ada jeda antar-pengukuran', async () => {
+    const lines = (await loadProject('rk-012')).sketch.split('\n');
+    const close = lines.findIndex((l) => l.includes('palang.write(0)'));
+    expect(lines[close - 1].trim()).toBe('} else {');
+    expect(lines).toContain('  delay(60);');
+  });
+
+  test('catatan servo tidak mengaitkan Servo library dengan pin PWM', async () => {
+    const { notes: ns, sketch: src } = await loadProject('rk-012');
+    const attachLine = src.split('\n').findIndex((l) => l.includes('palang.attach(6)')) + 1;
+    const why = ns.find((n) => n.line === attachLine)?.why ?? '';
+    expect(why).toMatch(/pin digital mana pun/);
+    expect(why).not.toMatch(/berarti pin ini mendukung PWM\.$/);
+  });
+
+  test('catatan baris if menjelaskan arti hasil 0', async () => {
+    const { notes: ns } = await loadProject('rk-012');
+    expect(ns.find((n) => n.line === 12)?.why).toMatch(/hasilnya 0/);
   });
 });
