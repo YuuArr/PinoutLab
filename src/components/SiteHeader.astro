@@ -1,0 +1,32 @@
+---
+const links = [
+  { href: '/#proyek', label: 'Proyek' },
+  { href: '/#jalur', label: 'Jalur belajar' },
+  { href: '/#board', label: 'Board & pinout' },
+];
+---
+<header class="hdr">
+  <nav class="wrap hdr-nav" aria-label="Utama">
+    <a href="/" class="hdr-logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="5" y="5" width="12" height="12" rx="1.5" fill="#121416"></rect>
+        <path d="M8 1v4M14 1v4M8 17v4M14 17v4M1 8h4M1 14h4M17 8h4M17 14h4" stroke="#B4532A" stroke-width="1.6"></path>
+      </svg>
+      Rangkai
+    </a>
+    <ul class="hdr-links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <span class="btn btn-sm hdr-sim" aria-disabled="true">Simulator <span class="soon">segera hadir</span></span>
+  </nav>
+</header>
+
+<style>
+  .hdr { border-bottom: 1px solid var(--c-line); background: var(--c-bg); }
+  .hdr-nav { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 10px; padding-bottom: 10px; }
+  .hdr-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .hdr-links { display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .hdr-links a { color: #3D4248; text-decoration: none; }
+  .hdr-links a:hover { color: var(--c-accent-dark); text-decoration: underline; }
+  @media (max-width: 640px) { .hdr-sim { display: none; } }
+</style>

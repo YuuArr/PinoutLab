@@ -1,0 +1,91 @@
+[
+  {
+    "line": 1,
+    "why": "Memanggil library Servo, supaya servo bisa diputar cukup dengan menyebut sudutnya."
+  },
+  {
+    "line": 2,
+    "why": "Membuat objek servo bernama palang. Anggap saja nama panggilan untuk servo kita."
+  },
+  {
+    "line": 3,
+    "why": "Memberi nama pada nomor pin. Angka 9 dan 10 sesuai label pin di board (lihat Gambar 1)."
+  },
+  {
+    "line": 5,
+    "why": "setup() dijalankan SEKALI saat Arduino menyala. Isinya persiapan."
+  },
+  {
+    "line": 6,
+    "why": "Pin TRIG mengirim sinyal ke sensor, jadi diatur sebagai OUTPUT."
+  },
+  {
+    "line": 7,
+    "why": "Pin ECHO menerima pantulan dari sensor, jadi diatur sebagai INPUT."
+  },
+  {
+    "line": 8,
+    "why": "Menyambungkan servo ke pin 6. Library Servo bisa memakai pin digital mana pun; pin 6 dipilih karena masih kosong. Tanda ~ di board menandai pin PWM perangkat keras untuk analogWrite(), bukan syarat untuk servo."
+  },
+  {
+    "line": 10,
+    "why": "loop() dijalankan BERULANG-ULANG tanpa henti selama Arduino menyala."
+  },
+  {
+    "line": 11,
+    "why": "Membaca jarak dari sensor dalam sentimeter, lalu menyimpannya di variabel cm. Fungsi bacaJarak() ada di bawah."
+  },
+  {
+    "line": 12,
+    "why": "Kalau jarak lebih dari 0 dan kurang dari 20 cm, berarti ada kendaraan di depan palang. Syarat cm > 0 penting: bila sensor tidak menerima pantulan, hasilnya 0, dan tanpa syarat ini palang ikut terbuka.",
+    "tryIt": "hapus bagian cm > 0 &&, lalu arahkan sensor ke ruang kosong. Palang terbuka sendiri."
+  },
+  {
+    "line": 13,
+    "why": "Memutar servo ke 90°, artinya palang terangkat.",
+    "tryIt": "ganti 90 menjadi 45. Palang hanya terangkat setengah."
+  },
+  {
+    "line": 14,
+    "why": "Menunggu 3000 milidetik (3 detik) sebelum lanjut.",
+    "tryIt": "ganti menjadi 500. Apa yang terjadi?"
+  },
+  {
+    "line": 15,
+    "why": "else = kalau syarat di atas TIDAK terpenuhi (tidak ada kendaraan), jalankan bagian ini."
+  },
+  {
+    "line": 16,
+    "why": "Mengembalikan servo ke 0°, artinya palang turun. Ditaruh di dalam else supaya servo tidak sempat bergerak turun saat kendaraan masih ada."
+  },
+  {
+    "line": 18,
+    "why": "Jeda 60 ms antar-pengukuran. Datasheet HC-SR04 menyarankan minimal 60 ms supaya pantulan lama tidak terbaca sebagai pengukuran baru.",
+    "tryIt": "hapus baris ini. Pembacaan jarak jadi lebih sering meloncat."
+  },
+  {
+    "line": 21,
+    "why": "Fungsi buatan sendiri yang mengukur jarak lalu mengembalikan hasilnya dalam cm (tipe long = bilangan bulat besar)."
+  },
+  {
+    "line": 22,
+    "why": "Pastikan TRIG LOW dulu supaya pulsa berikutnya bersih."
+  },
+  {
+    "line": 24,
+    "why": "Pulsa HIGH di TRIG menyuruh sensor memancarkan 8 gelombang ultrasonik 40 kHz."
+  },
+  {
+    "line": 25,
+    "why": "Pulsa pemicu harus minimal 10 mikrodetik (lihat datasheet HC-SR04)."
+  },
+  {
+    "line": 27,
+    "why": "pulseIn mengukur berapa lama pin ECHO HIGH, dalam mikrodetik. Angka 30000 = batas tunggu 30 ms; kalau tidak ada pantulan, hasilnya 0.",
+    "tryIt": "hapus angka 30000. Saat tidak ada benda di depan sensor, loop jadi tertahan hingga 1 detik."
+  },
+  {
+    "line": 28,
+    "why": "Bunyi merambat 0.0343 cm per mikrodetik. Dibagi 2 karena gelombang pergi lalu kembali."
+  }
+]

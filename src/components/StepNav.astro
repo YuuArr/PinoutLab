@@ -1,0 +1,26 @@
+---
+interface Props {
+  active: number;
+}
+
+const STEPS = ['Komponen', 'Rangkaian', 'Kode', 'Jalankan', 'Otak-atik'];
+const { active } = Astro.props;
+---
+<nav aria-label="Langkah" class="sn">
+  <ol class="wrap sn-list">
+    {
+      STEPS.map((s, i) => (
+        <li aria-current={i + 1 === active ? 'step' : undefined} class:list={{ 'sn-active': i + 1 === active }}>
+          {`${i + 1}. ${s}`}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .sn { border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+  .sn-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 auto; font-size: 15px; }
+  .sn-list li { padding: 14px 0; color: var(--c-muted); }
+  .sn-active { color: var(--c-text) !important; font-weight: 600; box-shadow: inset 0 -2px 0 var(--c-accent); }
+</style>
