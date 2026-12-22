@@ -85,6 +85,15 @@ export class Models {
     }
   }
 
+  /** Waktu perubahan keluaran komponen berikutnya setelah t (tepi ECHO), untuk mesin AVR. */
+  nextTransition(tUs: number): number | undefined {
+    let next: number | undefined;
+    for (const s of this.sonars) {
+      for (const at of [s.echoStart, s.echoEnd]) if (at !== undefined && at > tUs && (next === undefined || at < next)) next = at;
+    }
+    return next;
+  }
+
   /** Keluaran komponen sebagai driver: ECHO HC-SR04. */
   drivers(tUs: number, n: Netlist): Driver[] {
     return this.sonars.map((s) => ({
