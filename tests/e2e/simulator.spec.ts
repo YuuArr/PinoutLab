@@ -83,6 +83,15 @@ test.describe('simulator', () => {
     await expect(page.locator('[data-status]')).toContainText('Rangkaian berubah, jalankan ulang.');
   });
 
+  test('file simulator gagal dimuat (sesaat setelah deploy) → halaman memuat ulang sendiri', async ({ page }) => {
+    let failures = 0;
+    // Gagalkan file komponen Simulator dua kali (muat pertama dan coba ulang Astro), lalu izinkan.
+    await page.route(/\/_astro\/Simulator\.[^/]*\.js/, (route) => (failures++ < 2 ? route.abort() : route.continue()));
+    await page.goto('/simulator/?proyek=rk-030');
+    await expect(page.locator('[data-run]')).toBeVisible({ timeout: 15_000 });
+    expect(failures).toBeGreaterThanOrEqual(3);
+  });
+
   test('tanpa server kompilasi: kode yang diubah dijalankan penerjemah di browser', async ({ page }) => {
     await open(page, 'rk-010');
     await page.evaluate(() => localStorage.clear());
