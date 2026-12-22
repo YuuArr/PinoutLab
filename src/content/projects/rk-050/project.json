@@ -1,0 +1,38 @@
+{
+  "code": "RK-050",
+  "title": "LED berkedip dengan gpiozero",
+  "summary": "Program Python pertama di Raspberry Pi: LED di GPIO17 berkedip setiap detik memakai library gpiozero.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO17 (pin fisik 11) lewat resistor 220 Ω, katoda ke GND (pin fisik 9)",
+  "components": [
+    "Raspberry Pi 4 Model B",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "2 kabel jumper female-male"
+  ],
+  "notes": [
+    "Pin GPIO Raspberry Pi hanya tahan 3.3V. Jangan sambungkan 5V ke pin GPIO."
+  ],
+  "concepts": [
+    {
+      "title": "Penomoran BCM vs fisik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Python: while True",
+      "minutes": 3,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-010)",
+      "href": "/proyek/rk-010/"
+    }
+  ],
+  "sketchName": "kedip.py"
+}

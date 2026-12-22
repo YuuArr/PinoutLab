@@ -1,0 +1,32 @@
+[
+  {
+    "line": 1,
+    "why": "gpiozero adalah library Python yang membuat GPIO mudah dipakai."
+  },
+  {
+    "line": 2,
+    "why": "sleep(detik) membuat program menunggu."
+  },
+  {
+    "line": 4,
+    "why": "17 adalah nomor BCM (GPIO17), bukan nomor pin fisik. Di header, GPIO17 ada di pin fisik 11.",
+    "tryIt": "Ganti 17 menjadi 27. LED tidak menyala karena kabelnya tetap di GPIO17."
+  },
+  {
+    "line": 6,
+    "why": "Perulangan tanpa akhir. Hentikan dengan tombol Stop."
+  },
+  {
+    "line": 7,
+    "why": "GPIO17 menjadi 3.3V, LED menyala."
+  },
+  {
+    "line": 8,
+    "why": "Tunggu satu detik.",
+    "tryIt": "Coba sleep(0.2)."
+  },
+  {
+    "line": 9,
+    "why": "GPIO17 menjadi 0V, LED padam."
+  }
+]

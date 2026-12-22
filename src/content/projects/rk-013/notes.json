@@ -1,0 +1,31 @@
+[
+  {
+    "line": 1,
+    "why": "A0 adalah pin analog: bisa membaca tegangan 0 sampai 5V."
+  },
+  {
+    "line": 2,
+    "why": "Pin 9 bertanda ~, artinya bisa mengeluarkan PWM."
+  },
+  {
+    "line": 6,
+    "why": "Membuka Serial Monitor untuk melihat angka pembacaan."
+  },
+  {
+    "line": 10,
+    "why": "analogRead menghasilkan 0 (0V) sampai 1023 (5V).",
+    "tryIt": "Putar potensiometer dan perhatikan angkanya di Serial Monitor."
+  },
+  {
+    "line": 11,
+    "why": "analogWrite menerima 0 sampai 255, jadi nilai 0 sampai 1023 dibagi 4."
+  },
+  {
+    "line": 12,
+    "why": "PWM: pin dinyalakan-dimatikan sangat cepat. Makin lama nyalanya, makin terang LED."
+  },
+  {
+    "line": 14,
+    "why": "Jeda singkat supaya Serial Monitor tidak terlalu ramai."
+  }
+]

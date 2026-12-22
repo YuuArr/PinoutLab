@@ -1,0 +1,40 @@
+[
+  {
+    "line": 1,
+    "why": "Memberi nama pada nomor pin. Angka 4 adalah GPIO4, berlabel D4 di board.",
+    "tryIt": "Ganti angka 4 menjadi 5 lalu jalankan. LED tidak menyala karena kabelnya tetap di D4."
+  },
+  {
+    "line": 2,
+    "why": "Tombol tersambung ke GPIO18 (label D18)."
+  },
+  {
+    "line": 5,
+    "why": "Membuka Serial Monitor dengan kecepatan 115200 baud, kecepatan umum untuk ESP32."
+  },
+  {
+    "line": 6,
+    "why": "LED dikendalikan oleh ESP32, jadi pin-nya OUTPUT."
+  },
+  {
+    "line": 7,
+    "why": "Pull-up internal menarik pin ke HIGH saat tombol dilepas. Saat ditekan, pin tersambung ke GND sehingga terbaca LOW.",
+    "tryIt": "Ganti menjadi INPUT saja. Tanpa pull-up, pin mengambang dan pembacaannya tidak menentu di alat asli."
+  },
+  {
+    "line": 10,
+    "why": "Menyimpan keadaan tombol sebelumnya, supaya pesan hanya dicetak saat berubah."
+  },
+  {
+    "line": 13,
+    "why": "Karena memakai pull-up, logikanya terbalik: LOW berarti ditekan."
+  },
+  {
+    "line": 14,
+    "why": "Operator ?: memilih HIGH bila ditekan, LOW bila tidak."
+  },
+  {
+    "line": 19,
+    "why": "Jeda kecil mengurangi efek pantulan (bouncing) kontak tombol."
+  }
+]

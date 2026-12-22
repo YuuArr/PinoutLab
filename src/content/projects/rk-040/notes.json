@@ -1,0 +1,31 @@
+[
+  {
+    "line": 1,
+    "why": "Berisi nama-nama register ATmega328P seperti DDRB dan PORTB."
+  },
+  {
+    "line": 2,
+    "why": "Menyediakan _delay_ms. Lamanya dihitung dari F_CPU (8 MHz)."
+  },
+  {
+    "line": 4,
+    "why": "Tanpa Arduino tidak ada setup() dan loop(). Program dimulai dari main()."
+  },
+  {
+    "line": 5,
+    "why": "Bit 5 di DDRB = 1 menjadikan PB5 (pin 19) sebagai output. |= mengubah satu bit tanpa mengganggu bit lain.",
+    "tryIt": "Ganti DDB5 menjadi DDB4. LED tidak menyala karena PB5 kembali menjadi input."
+  },
+  {
+    "line": 6,
+    "why": "Perulangan tanpa akhir, sama seperti loop() di Arduino."
+  },
+  {
+    "line": 7,
+    "why": "XOR membalik bit 5: HIGH menjadi LOW, LOW menjadi HIGH."
+  },
+  {
+    "line": 8,
+    "why": "Tunggu 500 ms, jadi LED berganti keadaan dua kali per detik."
+  }
+]

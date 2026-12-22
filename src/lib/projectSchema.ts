@@ -1,6 +1,23 @@
 import { z } from 'zod';
 
-const partId = z.enum(['esp32-devkit-v1', 'arduino-uno-r3', 'atmega328p-dip28', 'rpi4-b', 'hc-sr04', 'sg90', 'power-rail']);
+const partId = z.enum([
+  'esp32-devkit-v1',
+  'arduino-uno-r3',
+  'atmega328p-dip28',
+  'rpi4-b',
+  'hc-sr04',
+  'sg90',
+  'power-rail',
+  'led-5mm',
+  'resistor',
+  'button-6mm',
+  'buzzer',
+  'potentiometer',
+  'l298n',
+  'tt-motor',
+  'battery-2x18650',
+  'power-5v',
+]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });
 
@@ -28,6 +45,7 @@ export const circuitSchema = z.object({
       y: z.number(),
       rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).optional(),
       scale: z.number().positive().optional(),
+      props: z.object({ value: z.string().min(1).optional() }).optional(),
     }),
   ),
   wires: z.array(

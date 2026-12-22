@@ -1,0 +1,42 @@
+{
+  "code": "RK-010",
+  "title": "LED berkedip",
+  "summary": "Program pertama di Arduino: LED di D8 dan LED onboard berkedip setiap satu detik.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di D8 lewat resistor 220 Ω, katoda ke GND",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "3 kabel jumper"
+  ],
+  "notes": [
+    "LED onboard berlabel L tersambung ke D13 di dalam board, jadi tidak perlu kabel."
+  ],
+  "concepts": [
+    {
+      "title": "setup() dan loop()",
+      "minutes": 4,
+      "href": "#"
+    },
+    {
+      "title": "Kenapa LED butuh resistor",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P dengan register (RK-040)",
+      "href": "/proyek/rk-040/"
+    },
+    {
+      "title": "Raspberry Pi (RK-050)",
+      "href": "/proyek/rk-050/"
+    }
+  ],
+  "sketchName": "blink.ino"
+}

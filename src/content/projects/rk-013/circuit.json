@@ -1,0 +1,159 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "r",
+      "type": "resistor",
+      "x": 520,
+      "y": 120,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led-5mm",
+      "x": 660,
+      "y": 10
+    },
+    {
+      "id": "pot",
+      "type": "potentiometer",
+      "x": 470,
+      "y": 760
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D9"
+      },
+      "to": {
+        "part": "r",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 457,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led",
+        "pin": "A"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 676,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "led",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 702,
+          "y": 180
+        },
+        {
+          "x": 330,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "1"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-1"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 421,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "W"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "A0"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 550,
+          "y": 980
+        },
+        {
+          "x": 570,
+          "y": 980
+        },
+        {
+          "x": 570,
+          "y": 740
+        },
+        {
+          "x": 548,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "3"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 600,
+          "y": 1000
+        },
+        {
+          "x": 396,
+          "y": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "line": 1,
+    "why": "Library GPIO klasik Raspberry Pi, disingkat GPIO."
+  },
+  {
+    "line": 4,
+    "why": "Nomor BCM untuk LED."
+  },
+  {
+    "line": 5,
+    "why": "Nomor BCM untuk tombol (pin fisik 13)."
+  },
+  {
+    "line": 7,
+    "why": "BCM = pakai nomor GPIO. Pilihan lain GPIO.BOARD = pakai nomor pin fisik."
+  },
+  {
+    "line": 8,
+    "why": "LED sebagai output."
+  },
+  {
+    "line": 9,
+    "why": "Pull-up internal: pin terbaca HIGH saat tombol dilepas, LOW saat ditekan."
+  },
+  {
+    "line": 11,
+    "why": "try/finally memastikan cleanup tetap dijalankan walau program dihentikan."
+  },
+  {
+    "line": 13,
+    "why": "Logika terbalik karena pull-up: LOW berarti ditekan."
+  },
+  {
+    "line": 14,
+    "why": "Nyalakan LED hanya saat tombol ditekan.",
+    "tryIt": "Balik logikanya supaya LED padam saat ditekan."
+  },
+  {
+    "line": 15,
+    "why": "Jeda 20 ms agar CPU tidak bekerja 100% hanya untuk membaca tombol."
+  },
+  {
+    "line": 17,
+    "why": "Mengembalikan semua pin ke input agar aman."
+  }
+]

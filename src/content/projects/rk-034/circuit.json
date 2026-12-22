@@ -1,0 +1,326 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "hc",
+      "type": "hc-sr04",
+      "x": 420,
+      "y": 0,
+      "scale": 0.85
+    },
+    {
+      "id": "r1k",
+      "type": "resistor",
+      "x": 420,
+      "y": 300,
+      "props": {
+        "value": "1 kΩ"
+      }
+    },
+    {
+      "id": "r2k",
+      "type": "resistor",
+      "x": 560,
+      "y": 360,
+      "props": {
+        "value": "2 kΩ"
+      }
+    },
+    {
+      "id": "r",
+      "type": "resistor",
+      "x": 420,
+      "y": 601,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led-5mm",
+      "x": 560,
+      "y": 470
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": 700,
+      "y": 400
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "hc",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-VIN"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 579,
+          "y": 230
+        },
+        {
+          "x": 30,
+          "y": 230
+        },
+        {
+          "x": 30,
+          "y": 718
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "hc",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 644,
+          "y": 250
+        },
+        {
+          "x": 380,
+          "y": 250
+        },
+        {
+          "x": 380,
+          "y": 692
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "hc",
+        "pin": "TRIG"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D23"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 600,
+          "y": 270
+        },
+        {
+          "x": 360,
+          "y": 270
+        },
+        {
+          "x": 360,
+          "y": 362
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "hc",
+        "pin": "ECHO"
+      },
+      "to": {
+        "part": "r1k",
+        "pin": "1"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 622,
+          "y": 290
+        },
+        {
+          "x": 429,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r1k",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D18"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 531,
+          "y": 330
+        },
+        {
+          "x": 400,
+          "y": 330
+        },
+        {
+          "x": 400,
+          "y": 514
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r1k",
+        "pin": "2"
+      },
+      "to": {
+        "part": "r2k",
+        "pin": "1"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 569,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r2k",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 671,
+          "y": 420
+        },
+        {
+          "x": 390,
+          "y": 420
+        },
+        {
+          "x": 390,
+          "y": 692
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D4"
+      },
+      "to": {
+        "part": "r",
+        "pin": "1"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 415,
+          "y": 616
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led",
+        "pin": "A"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 576,
+          "y": 616
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "led",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 602,
+          "y": 700
+        },
+        {
+          "x": 330,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D19"
+      },
+      "to": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 410,
+          "y": 489
+        },
+        {
+          "x": 410,
+          "y": 460
+        },
+        {
+          "x": 722,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 798,
+          "y": 720
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 340,
+          "y": 692
+        }
+      ]
+    }
+  ]
+}

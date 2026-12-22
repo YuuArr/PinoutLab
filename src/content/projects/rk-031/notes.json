@@ -1,0 +1,52 @@
+[
+  {
+    "line": 1,
+    "why": "Library Bluetooth Classic bawaan ESP32. Membuat ESP32 terlihat seperti port serial di HP."
+  },
+  {
+    "line": 3,
+    "why": "Objek Bluetooth bernama bt, dipakai seperti Serial."
+  },
+  {
+    "line": 5,
+    "why": "Empat pin arah motor. IN1/IN2 untuk motor kiri, IN3/IN4 untuk motor kanan."
+  },
+  {
+    "line": 10,
+    "why": "Fungsi bantu: satu baris untuk mengatur keempat pin sekaligus."
+  },
+  {
+    "line": 19,
+    "why": "Nama ini yang muncul di daftar perangkat Bluetooth HP.",
+    "tryIt": "Ganti namanya, lalu cari lagi di panel HP."
+  },
+  {
+    "line": 24,
+    "why": "Motor dimatikan saat baru menyala supaya mobil tidak langsung jalan."
+  },
+  {
+    "line": 29,
+    "why": "Hanya membaca bila ada huruf yang dikirim HP."
+  },
+  {
+    "line": 31,
+    "why": "F = maju: IN1 HIGH dan IN2 LOW membuat arus mengalir satu arah lewat motor.",
+    "tryIt": "Kirim F dari panel HP dan lihat kedua roda berputar."
+  },
+  {
+    "line": 32,
+    "why": "B = mundur: polaritas dibalik, motor berputar ke arah sebaliknya."
+  },
+  {
+    "line": 33,
+    "why": "L = belok kiri: roda kiri mundur, roda kanan maju, mobil berputar di tempat."
+  },
+  {
+    "line": 35,
+    "why": "S = berhenti: semua pin LOW."
+  },
+  {
+    "line": 36,
+    "why": "Membalas ke HP supaya pengguna tahu perintahnya diterima."
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "code": "RK-034",
+  "title": "Alarm jarak ke Telegram",
+  "summary": "Sensor ultrasonik menjaga pintu. Bila ada benda lebih dekat dari 20 cm, LED dan buzzer menyala dan ESP32 mengirim pesan ke bot Telegram.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 50,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 dengan TRIG ke D23 dan ECHO ke D18 lewat pembagi tegangan 1k/2k, VCC ke VIN, LED ke D4 lewat 220 Ω, buzzer ke D19",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Sensor ultrasonik HC-SR04",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "LED merah + resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Breadboard",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "ECHO HC-SR04 mengeluarkan 5V, sedangkan pin ESP32 hanya tahan 3.3V. Pembagi 1k/2k menurunkannya menjadi ± 3.3V.",
+    "Ganti TOKEN_BOT_ANDA dengan token dari @BotFather dan CHAT_ID dengan id chat Anda. Jangan unggah token asli ke internet."
+  ],
+  "concepts": [
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Membuat bot Telegram",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "WiFi di ESP32",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno + servo (RK-012)",
+      "href": "/proyek/rk-012/"
+    }
+  ],
+  "sketchName": "alarm_telegram.ino"
+}

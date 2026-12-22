@@ -1,0 +1,39 @@
+{
+  "code": "RK-030",
+  "title": "LED dan tombol",
+  "summary": "Tombol tekan menyalakan LED. Contoh paling dasar membaca masukan digital dengan pull-up internal ESP32.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah lewat resistor 220 Ω ke D4, tombol tekan antara D18 dan GND",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "5 kabel jumper male-male"
+  ],
+  "notes": [
+    "Kaki panjang LED adalah anoda (+). Pasang ke arah resistor, kaki pendek ke GND."
+  ],
+  "concepts": [
+    {
+      "title": "Digital input dan pull-up",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Kenapa LED butuh resistor",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno",
+      "href": "#"
+    }
+  ],
+  "sketchName": "tombol_led.ino"
+}

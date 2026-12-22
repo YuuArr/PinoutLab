@@ -1,0 +1,39 @@
+{
+  "code": "RK-051",
+  "title": "Tombol dan LED dengan RPi.GPIO",
+  "summary": "Membaca tombol di GPIO27 dengan pull-up internal dan menyalakan LED di GPIO17 memakai library klasik RPi.GPIO.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, tombol antara GPIO27 (pin fisik 13) dan GND (pin fisik 14), LED di GPIO17 (pin fisik 11) lewat 220 Ω ke GND (pin fisik 9)",
+  "components": [
+    "Raspberry Pi 4 Model B",
+    "Tombol tekan 6 mm",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "4 kabel jumper female-male"
+  ],
+  "notes": [
+    "GPIO.cleanup() mengembalikan pin ke keadaan aman saat program dihentikan."
+  ],
+  "concepts": [
+    {
+      "title": "Pull-up internal",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "try / finally",
+      "minutes": 3,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 (RK-030)",
+      "href": "/proyek/rk-030/"
+    }
+  ],
+  "sketchName": "tombol_led.py"
+}

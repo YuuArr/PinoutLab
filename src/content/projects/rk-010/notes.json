@@ -1,0 +1,36 @@
+[
+  {
+    "line": 1,
+    "why": "LED tambahan dipasang di pin 8.",
+    "tryIt": "Ganti 8 menjadi 7 tanpa memindah kabel. LED luar tidak menyala, persis seperti di alat asli."
+  },
+  {
+    "line": 3,
+    "why": "setup() berjalan sekali saat Arduino menyala."
+  },
+  {
+    "line": 4,
+    "why": "Pin 8 diatur sebagai OUTPUT agar bisa memberi tegangan ke LED."
+  },
+  {
+    "line": 5,
+    "why": "LED_BUILTIN adalah nama lain untuk pin 13, LED berlabel L di board."
+  },
+  {
+    "line": 8,
+    "why": "loop() diulang terus-menerus selama Arduino menyala."
+  },
+  {
+    "line": 9,
+    "why": "HIGH = 5V. Arus mengalir lewat resistor dan LED menyala."
+  },
+  {
+    "line": 11,
+    "why": "Berhenti 1000 milidetik (1 detik).",
+    "tryIt": "Ubah menjadi 200 agar kedipannya lebih cepat."
+  },
+  {
+    "line": 12,
+    "why": "LOW = 0V. LED padam."
+  }
+]

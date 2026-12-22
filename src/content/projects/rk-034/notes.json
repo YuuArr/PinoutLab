@@ -1,0 +1,72 @@
+[
+  {
+    "line": 1,
+    "why": "Library WiFi bawaan ESP32."
+  },
+  {
+    "line": 3,
+    "why": "Library populer untuk bot Telegram. Di simulator, pesannya muncul di panel Telegram virtual."
+  },
+  {
+    "line": 5,
+    "why": "Nama dan sandi WiFi. Di alat asli, isi dengan WiFi Anda."
+  },
+  {
+    "line": 7,
+    "why": "Token bot dari @BotFather. Ini contoh; token asli itu rahasia seperti kata sandi."
+  },
+  {
+    "line": 10,
+    "why": "TRIG di D23. D5 sengaja dihindari karena termasuk strapping pin."
+  },
+  {
+    "line": 11,
+    "why": "ECHO masuk ke D18 lewat pembagi tegangan 1k/2k."
+  },
+  {
+    "line": 14,
+    "why": "Jarak batas alarm dalam sentimeter.",
+    "tryIt": "Ubah ke 50, lalu geser slider jarak di simulator."
+  },
+  {
+    "line": 18,
+    "why": "Penanda supaya pesan Telegram hanya terkirim sekali per kejadian, bukan setiap 200 ms."
+  },
+  {
+    "line": 23,
+    "why": "Pulsa HIGH 10 µs memerintahkan sensor mengirim gelombang ultrasonik."
+  },
+  {
+    "line": 26,
+    "why": "pulseIn mengukur lama ECHO bernilai HIGH, dalam mikrodetik. Batas tunggu 30000 µs."
+  },
+  {
+    "line": 27,
+    "why": "Setiap 58 µs pulsa = 1 cm jarak (bolak-balik dengan kecepatan suara 343 m/s)."
+  },
+  {
+    "line": 36,
+    "why": "Mulai menyambung ke WiFi."
+  },
+  {
+    "line": 37,
+    "why": "Menunggu sampai WiFi tersambung. Titik dicetak setiap setengah detik."
+  },
+  {
+    "line": 42,
+    "why": "Melewati pemeriksaan sertifikat HTTPS. Praktis untuk belajar, kurang aman untuk produk."
+  },
+  {
+    "line": 47,
+    "why": "Benar bila jarak terbaca dan lebih kecil dari batas."
+  },
+  {
+    "line": 51,
+    "why": "Mengirim pesan ke chat Telegram Anda.",
+    "tryIt": "Ubah teks pesannya, lalu dekatkan benda di simulator."
+  },
+  {
+    "line": 54,
+    "why": "Begitu benda menjauh, alarm siap melapor lagi."
+  }
+]

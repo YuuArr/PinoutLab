@@ -1,0 +1,39 @@
+{
+  "code": "RK-013",
+  "title": "Dimmer LED dengan potensiometer",
+  "summary": "Putar potensiometer untuk mengatur terang LED. Mengenal analogRead dan analogWrite (PWM).",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer dengan kaki tengah ke A0, LED di pin ~9 lewat resistor 220 Ω",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Potensiometer 10 kΩ",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "6 kabel jumper"
+  ],
+  "notes": [
+    "analogWrite hanya bekerja di pin bertanda ~ (3, 5, 6, 9, 10, 11)."
+  ],
+  "concepts": [
+    {
+      "title": "ADC: membaca tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "PWM: meredupkan LED",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan ledcWrite",
+      "href": "#"
+    }
+  ],
+  "sketchName": "dimmer.ino"
+}

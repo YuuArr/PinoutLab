@@ -1,0 +1,302 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 60
+    },
+    {
+      "id": "drv",
+      "type": "l298n",
+      "x": 620,
+      "y": 240
+    },
+    {
+      "id": "motorA",
+      "type": "tt-motor",
+      "x": 260,
+      "y": 140,
+      "scale": 0.5
+    },
+    {
+      "id": "motorB",
+      "type": "tt-motor",
+      "x": 740,
+      "y": 140,
+      "scale": 0.5
+    },
+    {
+      "id": "bat",
+      "type": "battery-2x18650",
+      "x": 1100,
+      "y": 640,
+      "scale": 0.6
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D25"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "IN1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 44,
+          "y": 400
+        },
+        {
+          "x": 44,
+          "y": 660
+        },
+        {
+          "x": 895,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D26"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "IN2"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 36,
+          "y": 425
+        },
+        {
+          "x": 36,
+          "y": 672
+        },
+        {
+          "x": 921,
+          "y": 672
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D27"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "IN3"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 28,
+          "y": 451
+        },
+        {
+          "x": 28,
+          "y": 684
+        },
+        {
+          "x": 946,
+          "y": 684
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D33"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "IN4"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 20,
+          "y": 374
+        },
+        {
+          "x": 20,
+          "y": 696
+        },
+        {
+          "x": 972,
+          "y": 696
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bat",
+        "pin": "P"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "12V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 700,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bat",
+        "pin": "N"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1130,
+          "y": 756
+        },
+        {
+          "x": 751,
+          "y": 756
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "drv",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 751,
+          "y": 700
+        },
+        {
+          "x": 20,
+          "y": 700
+        },
+        {
+          "x": 20,
+          "y": 552
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "drv",
+        "pin": "OUT1"
+      },
+      "to": {
+        "part": "motorA",
+        "pin": "M1"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "drv",
+        "pin": "OUT2"
+      },
+      "to": {
+        "part": "motorA",
+        "pin": "M2"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 580,
+          "y": 471
+        },
+        {
+          "x": 580,
+          "y": 222
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "drv",
+        "pin": "OUT3"
+      },
+      "to": {
+        "part": "motorB",
+        "pin": "M1"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 1100,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 190
+        },
+        {
+          "x": 1072,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "drv",
+        "pin": "OUT4"
+      },
+      "to": {
+        "part": "motorB",
+        "pin": "M2"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1120,
+          "y": 471
+        },
+        {
+          "x": 1120,
+          "y": 222
+        },
+        {
+          "x": 1072,
+          "y": 222
+        }
+      ]
+    }
+  ]
+}

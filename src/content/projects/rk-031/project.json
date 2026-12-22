@@ -1,0 +1,45 @@
+{
+  "code": "RK-031",
+  "title": "Mobil RC lewat Bluetooth",
+  "summary": "ESP32 menerima huruf F, B, L, R, S dari HP lewat Bluetooth dan menggerakkan dua motor DC melalui driver L298N.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, driver motor L298N dengan IN1 sampai IN4 ke D25, D26, D27, D33, dua motor TT, baterai 2×18650 ke 12V, GND bersama",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Driver motor L298N",
+    "2 motor TT + roda",
+    "Baterai 2×18650 + holder",
+    "9 kabel jumper",
+    "HP Android dengan aplikasi terminal Bluetooth"
+  ],
+  "notes": [
+    "GND baterai, GND L298N, dan GND ESP32 wajib disatukan. Tanpa ground bersama, motor bergerak acak.",
+    "Biarkan jumper ENA dan ENB terpasang supaya kedua motor selalu aktif."
+  ],
+  "concepts": [
+    {
+      "title": "H-bridge: membalik arah motor",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Bluetooth Serial di ESP32",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Kecepatan dengan PWM di ENA/ENB",
+      "href": "#"
+    }
+  ],
+  "sketchName": "mobil_bluetooth.ino"
+}

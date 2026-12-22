@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "precompile": "node scripts/precompile.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

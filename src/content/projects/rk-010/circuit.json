@@ -1,0 +1,82 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "r",
+      "type": "resistor",
+      "x": 520,
+      "y": 120,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led-5mm",
+      "x": 660,
+      "y": 10
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D8"
+      },
+      "to": {
+        "part": "r",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 482,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led",
+        "pin": "A"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 676,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "led",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 702,
+          "y": 180
+        },
+        {
+          "x": 330,
+          "y": 180
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "code": "RK-040",
+  "title": "Lampu kedip dengan register",
+  "summary": "ATmega328P tanpa board Arduino: menyalakan LED di PB5 langsung lewat register DDRB dan PORTB, dengan osilator internal 8 MHz.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V, LED di PB5 (pin 19) lewat 220 Ω",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ",
+    "LED merah + resistor 220 Ω",
+    "Programmer USBasp",
+    "Breadboard",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip baru biasanya berjalan 1 MHz. Atur fuse ke osilator internal 8 MHz (lfuse 0xE2) supaya F_CPU = 8 MHz benar.",
+    "Tanpa resistor 10 kΩ, pin RESET mengambang dan chip bisa reset sendiri."
+  ],
+  "concepts": [
+    {
+      "title": "Register DDR, PORT, PIN",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit: |=, ^=, <<",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Fuse dan sumber clock",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-010)",
+      "href": "/proyek/rk-010/"
+    }
+  ],
+  "sketchName": "kedip_register.c"
+}
