@@ -1,0 +1,13 @@
+{
+  "parts": [
+    { "id": "uno", "type": "arduino-uno-r3", "x": 0, "y": 0 },
+    { "id": "rail", "type": "power-rail", "x": 0, "y": 600 },
+    { "id": "hc", "type": "hc-sr04", "x": 800, "y": 0, "rotation": 90, "scale": 0.8 }
+  ],
+  "wires": [
+    { "from": { "part": "uno", "pin": "5V" }, "to": { "part": "rail", "pin": "P+0" }, "color": "red" },
+    { "from": { "part": "uno", "pin": "GND-1" }, "to": { "part": "rail", "pin": "N-0" }, "color": "black" },
+    { "from": { "part": "uno", "pin": "GND-1" }, "to": { "part": "hc", "pin": "GND" }, "color": "black", "via": [{ "x": 700, "y": 300 }] },
+    { "from": { "part": "hc", "pin": "TRIG" }, "to": { "part": "uno", "pin": "D9" }, "color": "yellow" }
+  ]
+}
