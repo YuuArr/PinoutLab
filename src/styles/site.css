@@ -1,0 +1,33 @@
+/* Tata letak situs. Nilai warna/font dari tokens.css. */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; }
+.btn-dark { background: var(--c-text); color: #fff; }
+.btn-dark:hover { background: #2A2E33; color: #fff; }
+.btn-line { border-color: var(--c-line); color: var(--c-text); background: var(--c-bg); }
+.btn-line:hover { border-color: var(--c-text); }
+.btn[aria-disabled='true'] { background: var(--c-surface); color: var(--c-muted); border-color: var(--c-line); cursor: not-allowed; }
+.btn-sm { padding: 8px 12px; font-size: 14px; border-radius: 6px; }
+.soon { font-size: 12px; font-family: var(--font-mono); }
+
+.eyebrow { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--c-muted); }
+.eyebrow-accent { color: var(--c-accent-dark); }
+.section { padding: 48px 0; }
+.section + .section { border-top: 1px solid var(--c-line); }
+.h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.lead { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: #3D4248; max-width: 660px; }
+.muted { color: var(--c-muted); }
+
+.callout { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid var(--c-accent); background: var(--c-note); font-size: 14px; line-height: 1.55; color: #3D4248; }
+
+.figure { margin: 0; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-surface); padding: 16px; min-width: 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { margin-top: 8px; font-size: 13px; color: var(--c-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { border: 1px solid var(--c-line); border-radius: 12px; padding: 24px; background: var(--c-bg); min-width: 0; }
+
+.skip { position: absolute; left: 12px; top: -48px; padding: 8px 12px; background: var(--c-text); color: #fff; border-radius: 6px; z-index: 10; }
+.skip:focus { top: 12px; }

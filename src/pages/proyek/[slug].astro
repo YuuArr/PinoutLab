@@ -1,0 +1,111 @@
+---
+import { CodeExplainer } from '../../components/CodeExplainer';
+import ConnectionTable from '../../components/ConnectionTable.astro';
+import StepNav from '../../components/StepNav.astro';
+import Base from '../../layouts/Base.astro';
+import { listProjects, type Project } from '../../lib/loadProject';
+import { getPart } from '../../parts/registry';
+import { CircuitView } from '../../render/CircuitView';
+
+export async function getStaticPaths() {
+  const projects = await listProjects();
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { meta, circuit, sketch, notes } = Astro.props.project;
+const board = getPart(meta.board);
+const firstTry = notes.find((n) => n.tryIt)?.line;
+---
+<Base title={`${meta.code} ${meta.title} — Rangkai`} description={meta.summary}>
+  <section class="wrap head">
+    <p class="crumb"><a href="/#proyek">Proyek</a> / {board.name} / {meta.code}</p>
+    <div class="head-row">
+      <div class="head-text">
+        <h1>{meta.title}</h1>
+        <p class="lead">{meta.summary}</p>
+        <dl class="meta">
+          <div><dt>Board</dt><dd>{board.name}</dd></div>
+          <div><dt>Tingkat</dt><dd>{meta.level}</dd></div>
+          <div><dt>Waktu</dt><dd>± {meta.minutes} menit</dd></div>
+        </dl>
+      </div>
+      <span class="btn btn-dark" data-simulator-link aria-disabled="true">Buka di simulator <span class="soon">segera hadir</span></span>
+    </div>
+  </section>
+
+  <StepNav active={2} />
+
+  <section class="wrap sec rig">
+    <figure class="figure rig-fig">
+      <CircuitView circuit={circuit} label={meta.circuitLabel} />
+      <figcaption><span>Gambar 1 — Rangkaian tampak atas. Arahkan kursor ke kabel atau pin untuk melihat sambungannya.</span></figcaption>
+    </figure>
+    <div class="rig-side">
+      <h2 class="h3">Yang kamu butuhkan</h2>
+      <ul class="parts">{meta.components.map((c) => <li>{c}</li>)}</ul>
+      <h2 class="h3 mt-lg">Daftar sambungan</h2>
+      <ConnectionTable circuit={circuit} />
+      {meta.notes.map((n) => <p class="callout">{n}</p>)}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2 class="h3">Kode dan penjelasannya</h2>
+    <div class="mt">
+      <CodeExplainer client:visible filename={meta.sketchName} source={sketch} notes={notes} initialLine={firstTry} />
+    </div>
+  </section>
+
+  <section class="wrap sec two">
+    <div>
+      <h2 class="h3">Konsep terkait</h2>
+      <ul class="links">
+        {meta.concepts.map((c) => (
+          <li>
+            {c.href === '#' ? <span>{c.title}</span> : <a href={c.href}>{c.title}</a>}
+            <span class="muted mono">{c.href === '#' ? 'segera hadir' : `${c.minutes} mnt`}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="h3">Proyek ini untuk board lain</h2>
+      <ul class="links">
+        {meta.variants.map((v) => (
+          <li>
+            {v.href === '#' ? <span>{v.title}</span> : <a href={v.href}>{v.title}</a>}
+            {v.href === '#' && <span class="muted mono">segera hadir</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 28px; }
+  .crumb { margin: 0 0 14px; font-size: 14px; color: var(--c-muted); }
+  .crumb a { color: var(--c-muted); }
+  .head-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
+  .head-text { flex: 1 1 560px; min-width: 0; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 28px; margin: 18px 0 0; font-size: 14px; }
+  .meta dt { color: var(--c-muted); }
+  .meta dd { margin: 2px 0 0; font-weight: 500; }
+  .sec { padding-top: 32px; padding-bottom: 16px; }
+  .h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .mt { margin-top: 12px; }
+  .mt-lg { margin-top: 24px; }
+  .rig { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+  @media (max-width: 960px) { .rig { grid-template-columns: minmax(0, 1fr); } }
+  .parts { margin: 10px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .links { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .links li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
+  .links .mono { font-size: 12px; }
+</style>

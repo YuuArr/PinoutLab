@@ -59,3 +59,13 @@ describe('CodeExplainer', () => {
     expect(document.querySelector('[aria-live="polite"]')?.textContent).toContain('Baris');
   });
 });
+
+describe('CodeExplainer — nama aksesibel', () => {
+  test('nama tombol baris memuat teks yang terlihat (nomor dan kode)', () => {
+    setup();
+    const btn = line(2);
+    expect(btn.getAttribute('aria-label')).toBeNull();
+    expect(btn.textContent).toContain('Baris 2');
+    expect(btn.textContent).toContain('Servo palang;');
+  });
+});

@@ -1,0 +1,43 @@
+---
+import { connectionRows } from '../circuit/resolve';
+import type { Circuit } from '../circuit/types';
+import { WIRE_HEX } from '../circuit/types';
+
+interface Props {
+  circuit: Circuit;
+}
+
+const rows = connectionRows(Astro.props.circuit);
+---
+<div class="ct" data-connections>
+  <table>
+    <caption class="visually-hidden">Daftar sambungan kabel</caption>
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Dari</th><th scope="col">Ke</th><th scope="col">Kabel</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td class="mono muted">{r.n}</td>
+            <td>{r.from}</td>
+            <td>{r.to}</td>
+            <td class="ct-color">
+              <span class="ct-swatch" style={`background:${WIRE_HEX[r.color]}`} aria-hidden="true" />
+              {r.colorName}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ct { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 500; color: var(--c-muted); padding: 8px 10px; border-bottom: 1px solid var(--c-text); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--c-line); }
+  .ct-color { white-space: nowrap; }
+  .ct-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid #0000001f; }
+</style>

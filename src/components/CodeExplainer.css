@@ -1,4 +1,5 @@
 .cx { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+@media (min-width: 861px) { .cx-note { position: sticky; top: 16px; } }
 @media (max-width: 860px) { .cx { grid-template-columns: minmax(0, 1fr); } }
 
 .cx-code { background: var(--c-editor); border-radius: 12px; overflow: hidden; min-width: 0; }

@@ -1,5 +1,8 @@
 ---
 import '../styles/tokens.css';
+import '../styles/site.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
   title: string;
@@ -23,6 +26,11 @@ const { title, description = 'Belajar mikrokontroler dengan simulator di browser
     />
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <SiteHeader />
+    <main id="isi">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>

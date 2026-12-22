@@ -1,6 +1,123 @@
 ---
+import BoardCard from '../components/BoardCard.astro';
+import { HeroBoard } from '../components/HeroBoard';
 import Base from '../layouts/Base.astro';
+import { listProjects } from '../lib/loadProject';
+import { getPart } from '../parts/registry';
+
+const projects = await listProjects();
+
+const boards = [
+  { partId: 'esp32-devkit-v1', spec: '30 pin · Wi-Fi + Bluetooth · 3.3V logic', viewBox: '-10 -10 302 575', stage: 'Simulator: tahap 1' },
+  { partId: 'arduino-uno-r3', spec: 'ATmega328P · 14 digital, 6 analog · 5V', viewBox: '-40 -10 740 560', stage: 'Simulator: tahap 2' },
+  { partId: 'atmega328p-dip28', spec: 'AVR murni · pemrograman register', viewBox: '-110 -20 320 400', stage: 'Simulator: tahap 2' },
+  { partId: 'rpi4-b', spec: 'Header GPIO 40 pin · Python', viewBox: '-10 -10 900 600', stage: 'Simulator: tahap 3' },
+] as const;
+
+const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Bluetooth', 'IoT & notifikasi'];
 ---
-<Base title="Rangkai">
-  <main class="wrap"><h1>Rangkai</h1></main>
+<Base title="Rangkai — belajar mikrokontroler">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow eyebrow-accent">ESP32 · Arduino · AVR · Raspberry Pi</p>
+      <h1>Belajar mikrokontroler dengan board yang sama persis seperti di mejamu.</h1>
+      <p class="lead">Rangkai kabel ke pin yang benar, tulis kode, lalu jalankan. Setiap baris kode dijelaskan dalam bahasa Indonesia.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#proyek">Cari proyek untuk tugasku</a>
+        <a class="btn btn-line" href="#jalur">Belajar dari nol</a>
+      </div>
+    </div>
+    <figure class="figure hero-fig">
+      <HeroBoard />
+      <figcaption><span>ESP32 DevKit V1 · tampak atas</span><span>Arahkan kursor ke pin untuk melihat fungsinya</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="panel">
+        <p class="eyebrow">01 — Punya tugas?</p>
+        <h2 class="h2 mt">Temukan proyek yang mirip tugasmu</h2>
+        <label for="cari" class="lbl">Alat apa yang diminta?</label>
+        <input id="cari" type="search" class="search" placeholder="contoh: palang pintu otomatis" autocomplete="off" data-project-search />
+      </div>
+      <div class="panel" id="jalur">
+        <p class="eyebrow">02 — Mulai dari nol?</p>
+        <h2 class="h2 mt">Jalur belajar bertahap</h2>
+        <ol class="path">
+          {path.map((p, i) => <li><span class="mono eyebrow-accent">{i + 1}</span>{p}</li>)}
+        </ol>
+        <p class="muted small">Materi jalur belajar sedang disusun.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="board">
+    <div class="wrap">
+      <h2 class="h2">Ilustrasi sesuai board asli</h2>
+      <p class="lead">Urutan dan label pin mengikuti silkscreen board aslinya, jadi rangkaian di sini bisa langsung dipindah ke alat sungguhan.</p>
+      <div class="grid-4 mt-lg">
+        {boards.map((b) => <BoardCard {...b} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyek">
+    <div class="wrap">
+      <h2 class="h2">Proyek</h2>
+      <ul class="plist">
+        {
+          projects.map((p) => (
+            <li data-project data-search={`${p.meta.code} ${p.meta.title} ${p.meta.summary} ${getPart(p.meta.board).name}`.toLowerCase()}>
+              <a href={`/proyek/${p.slug}/`} class="prow">
+                <span class="mono muted">{p.meta.code}</span>
+                <span class="prow-title">{p.meta.title}</span>
+                <span class="muted">{getPart(p.meta.board).name}</span>
+                <span class="muted">{p.meta.level}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted" data-project-empty hidden>Belum ada proyek yang cocok. Coba kata lain, misalnya nama sensor atau aktuatornya.</p>
+    </div>
+  </section>
 </Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-project-search]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const empty = document.querySelector<HTMLElement>('[data-project-empty]');
+  input?.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      const hit = words.every((w) => (item.dataset.search ?? '').includes(w));
+      item.hidden = !hit;
+      if (hit) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+  h1 { margin: 14px 0 0; font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-fig { max-width: 560px; justify-self: center; width: 100%; }
+  .mt { margin-top: 8px; }
+  .mt-lg { margin-top: 28px; }
+  .small { font-size: 14px; margin: 12px 0 0; }
+  .lbl { display: block; margin-top: 20px; font-size: 14px; font-weight: 500; }
+  .search { margin-top: 8px; width: 100%; padding: 12px 14px; font: inherit; border: 1px solid #8A9097; border-radius: 8px; }
+  .search:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+  .path { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .path li { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 15px; }
+  .plist { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .plist li[hidden] { display: none; }
+  .prow { display: grid; grid-template-columns: 90px minmax(0, 2fr) minmax(0, 1fr) 100px; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--c-line); text-decoration: none; font-size: 15px; }
+  .prow:hover .prow-title { color: var(--c-accent-dark); text-decoration: underline; }
+  .prow-title { font-weight: 500; }
+  @media (max-width: 640px) { .prow { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>

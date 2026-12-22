@@ -43,7 +43,10 @@ export function CodeExplainer({ filename, source, notes, initialLine }: CodeExpl
             const n = i + 1;
             const content = (
               <>
-                <span className="cx-n" aria-hidden="true">{n}</span>
+                <span className="cx-n">
+                  <span className="visually-hidden">Baris </span>
+                  {n}
+                </span>
                 <span className="cx-src">{code || ' '}</span>
               </>
             );
@@ -61,7 +64,6 @@ export function CodeExplainer({ filename, source, notes, initialLine }: CodeExpl
                 data-line={n}
                 className="cx-line cx-pick"
                 aria-pressed={n === selected}
-                aria-label={`Baris ${n}: ${code.trim()}`}
                 ref={(el) => {
                   if (el) buttons.current.set(n, el);
                   else buttons.current.delete(n);

@@ -1,0 +1,33 @@
+---
+import type { PartId } from '../geometry/types';
+import { getPart } from '../parts/registry';
+import { BoardFigure } from './BoardFigure';
+
+interface Props {
+  partId: PartId;
+  spec: string;
+  viewBox: string;
+  stage: string;
+}
+
+const { partId, spec, viewBox, stage } = Astro.props;
+const part = getPart(partId);
+---
+<article class="bc" data-board-card>
+  <div class="bc-fig"><BoardFigure partId={partId} viewBox={viewBox} /></div>
+  <div class="bc-body">
+    <h3 class="bc-name">{part.name}</h3>
+    <p class="bc-spec">{spec}</p>
+    <p class="bc-stage">{stage}</p>
+  </div>
+</article>
+
+<style>
+  .bc { display: flex; flex-direction: column; border: 1px solid var(--c-line); border-radius: 10px; overflow: hidden; background: var(--c-bg); }
+  .bc-fig { background: var(--c-surface); border-bottom: 1px solid var(--c-line); padding: 20px; height: 220px; display: flex; align-items: center; justify-content: center; }
+  .bc-fig :global(svg) { max-width: 100%; max-height: 100%; display: block; }
+  .bc-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .bc-name { margin: 0; font-size: 16px; font-weight: 600; }
+  .bc-spec, .bc-stage { margin: 0; font-size: 14px; color: var(--c-muted); }
+  .bc-stage { font-family: var(--font-mono); font-size: 12px; }
+</style>
