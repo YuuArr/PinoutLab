@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES, CONCEPTS } from '../../content/concepts';
+---
+<Base title="Konsep — Rangkai" description="Penjelasan singkat konsep pemrograman dan elektronika yang dipakai di proyek Rangkai.">
+  <section class="wrap head">
+    <p class="eyebrow eyebrow-accent">Konsep</p>
+    <h1>Pahami satu konsep, pakai di banyak proyek.</h1>
+    <p class="lead">Penjelasan singkat beserta contoh kode untuk Arduino, ESP32, ATmega328P, dan Raspberry Pi. Setiap halaman menunjukkan proyek yang memakai konsep itu.</p>
+  </section>
+  <section class="wrap cats">
+    {
+      CATEGORIES.map((cat) => (
+        <section class="cat" aria-labelledby={`k-${cat}`}>
+          <h2 class="h3" id={`k-${cat}`}>{cat}</h2>
+          <ul class="list">
+            {CONCEPTS.filter((c) => c.category === cat).map((c) => (
+              <li>
+                <a href={`/konsep/${c.slug}/`}>{c.title}</a>
+                <span class="muted mono small">{c.minutes} mnt</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 48px; padding-bottom: 24px; }
+  h1 { margin: 12px 0 0; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; padding-bottom: 56px; }
+  @media (max-width: 960px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cats { grid-template-columns: minmax(0, 1fr); } }
+  .h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
+  .small { font-size: 12px; white-space: nowrap; }
+</style>

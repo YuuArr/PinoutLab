@@ -49,3 +49,25 @@ test.describe('jalur belajar', () => {
     }
   });
 });
+
+test.describe('halaman konsep', () => {
+  test('konsep di halaman proyek menuju halaman konsep, lalu kembali ke proyek', async ({ page }) => {
+    await page.goto('/proyek/rk-032/');
+    await page.getByRole('link', { name: 'PWM dan duty cycle' }).click();
+    await expect(page).toHaveURL(/\/konsep\/pwm\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('PWM dan duty cycle');
+    await expect(page.locator('pre').first()).toBeVisible();
+    await page.getByRole('link', { name: /RK-032/ }).click();
+    await expect(page).toHaveURL(/\/proyek\/rk-032\/$/);
+  });
+
+  test('daftar konsep tampil per kategori dan bersih dari pelanggaran aksesibilitas serius', async ({ page }) => {
+    await page.goto('/konsep/');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
+    for (const url of ['/konsep/', '/konsep/register-ddr-port-pin/']) {
+      await page.goto(url);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'), url).toEqual([]);
+    }
+  });
+});

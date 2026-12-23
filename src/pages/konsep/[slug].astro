@@ -1,0 +1,87 @@
+---
+import InlineCode from '../../components/InlineCode.astro';
+import Base from '../../layouts/Base.astro';
+import { CONCEPTS, conceptFor, type Concept } from '../../content/concepts';
+import { listProjects } from '../../lib/loadProject';
+import { getPart } from '../../parts/registry';
+
+export function getStaticPaths() {
+  return CONCEPTS.map((concept) => ({ params: { slug: concept.slug }, props: { concept } }));
+}
+
+interface Props {
+  concept: Concept;
+}
+
+const { concept } = Astro.props;
+const projects = (await listProjects()).filter((p) => p.meta.concepts.some((c) => conceptFor(c.title)?.slug === concept.slug));
+const related = CONCEPTS.filter((c) => c.category === concept.category && c.slug !== concept.slug);
+---
+<Base title={`${concept.title} — Konsep Rangkai`} description={concept.summary}>
+  <article class="wrap art">
+    <p class="crumb"><a href="/konsep/">Konsep</a> / {concept.category}</p>
+    <h1>{concept.title}</h1>
+    <p class="lead">{concept.summary}</p>
+    <p class="muted small">± {concept.minutes} menit membaca</p>
+
+    <div class="cols">
+      <div class="main">
+        {concept.body.map((t) => <p><InlineCode text={t} /></p>)}
+
+        <h2 class="h3">Contoh kode</h2>
+        {
+          concept.examples.map((e) => (
+            <figure class="code">
+              <figcaption class="mono">{e.label}</figcaption>
+              <pre tabindex="0" aria-label={`Contoh kode ${e.label}`}><code>{e.code}</code></pre>
+            </figure>
+          ))
+        }
+
+        <h2 class="h3">Kesalahan yang sering terjadi</h2>
+        <ul class="pit">{concept.pitfalls.map((t) => <li><InlineCode text={t} /></li>)}</ul>
+      </div>
+
+      <aside class="side">
+        <h2 class="h3">Dipakai di proyek</h2>
+        <ul class="links">
+          {projects.map((p) => (
+            <li>
+              <a href={`/proyek/${p.slug}/`}>{p.meta.code} {p.meta.title}</a>
+              <span class="muted small">{getPart(p.meta.board).name}</span>
+            </li>
+          ))}
+        </ul>
+        {related.length > 0 && (
+          <>
+            <h2 class="h3 mt-lg">Konsep lain: {concept.category}</h2>
+            <ul class="links">{related.map((c) => <li><a href={`/konsep/${c.slug}/`}>{c.title}</a></li>)}</ul>
+          </>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .art { padding-top: 40px; padding-bottom: 56px; }
+  .crumb { margin: 0 0 14px; font-size: 14px; color: var(--c-muted); }
+  .crumb a { color: var(--c-muted); }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .small { font-size: 13px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; margin-top: 28px; align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .main p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; max-width: 70ch; }
+  .main :not(pre) > code, .pit code { font-family: var(--font-mono); font-size: 0.9em; padding: 1px 5px; border-radius: 4px; background: var(--c-surface); border: 1px solid var(--c-line); }
+  .h3 { margin: 28px 0 12px; font-size: 18px; font-weight: 600; }
+  .side .h3:first-child { margin-top: 0; }
+  .code { margin: 0 0 16px; border-radius: 10px; overflow: hidden; background: #16181B; }
+  .code figcaption { padding: 8px 14px; font-size: 12px; color: #C9CDD2; border-bottom: 1px solid #2A2E33; }
+  .code pre:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+  .code pre { margin: 0; padding: 14px; overflow-x: auto; color: #F1F2F4; font-size: 14px; line-height: 1.6; }
+  .pit { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.65; }
+  .pit li { margin-bottom: 10px; }
+  .links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .links li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
+  .mt-lg { margin-top: 28px; }
+</style>

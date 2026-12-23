@@ -3,6 +3,7 @@ import { CodeExplainer } from '../../components/CodeExplainer';
 import ConnectionTable from '../../components/ConnectionTable.astro';
 import StepNav from '../../components/StepNav.astro';
 import Base from '../../layouts/Base.astro';
+import { conceptFor } from '../../content/concepts';
 import { positionOf } from '../../lib/learningPath';
 import { listProjects, type Project } from '../../lib/loadProject';
 import { getPart } from '../../parts/registry';
@@ -72,12 +73,16 @@ const titleOf = (s: string) => {
     <div>
       <h2 class="h3">Konsep terkait</h2>
       <ul class="links">
-        {meta.concepts.map((c) => (
-          <li>
-            {c.href === '#' ? <span>{c.title}</span> : <a href={c.href}>{c.title}</a>}
-            <span class="muted mono">{c.href === '#' ? 'segera hadir' : `${c.minutes} mnt`}</span>
-          </li>
-        ))}
+        {meta.concepts.map((c) => {
+          const page = conceptFor(c.title);
+          const href = c.href !== '#' ? c.href : page ? `/konsep/${page.slug}/` : undefined;
+          return (
+            <li>
+              {href ? <a href={href}>{c.title}</a> : <span>{c.title}</span>}
+              <span class="muted mono">{href ? `${c.minutes} mnt` : 'segera hadir'}</span>
+            </li>
+          );
+        })}
       </ul>
     </div>
     <div>

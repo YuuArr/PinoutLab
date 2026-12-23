@@ -1,0 +1,8 @@
+---
+/** Menampilkan teks biasa; bagian di antara `backtick` tampil sebagai kode. */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('`');
+---
+{parts.map((p, i) => (i % 2 ? <code>{p}</code> : p))}
