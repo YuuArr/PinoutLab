@@ -1,0 +1,28 @@
+[
+  {
+    "line": 4,
+    "why": "PWMLED adalah LED yang kecerahannya bisa diatur, bukan hanya nyala/mati."
+  },
+  {
+    "line": 5,
+    "why": "Jumlah tingkat kecerahan dari gelap ke terang.",
+    "tryIt": "Ubah menjadi 10 dan lihat perubahannya jadi patah-patah."
+  },
+  {
+    "line": 6,
+    "why": "Jeda 20 ms tiap langkah. Satu napas = 2 × 51 × 0,02 ≈ 2 detik.",
+    "tryIt": "Ubah menjadi 0.05 agar napasnya lebih lambat."
+  },
+  {
+    "line": 9,
+    "why": "range(51) menghasilkan 0, 1, 2, ..., 50."
+  },
+  {
+    "line": 10,
+    "why": "value berupa pecahan 0.0 (padam) sampai 1.0 (terang penuh)."
+  },
+  {
+    "line": 12,
+    "why": "Menghitung mundur dari 50 ke 0, jadi LED meredup lagi."
+  }
+]

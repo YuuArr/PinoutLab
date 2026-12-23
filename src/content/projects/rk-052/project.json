@@ -1,0 +1,38 @@
+{
+  "code": "RK-052",
+  "title": "Lampu lalu lintas dengan gpiozero",
+  "summary": "Tiga LED bergantian merah, hijau, kuning. Mengenal objek LED dari gpiozero dan fungsi buatan sendiri di Python.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin fisik 12), kuning di GPIO23 (pin 16), hijau di GPIO25 (pin 22), masing-masing lewat resistor 220 Ω ke GND (pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "4 kabel jumper female-male"
+  ],
+  "notes": [
+    "Nomor di kode adalah nomor GPIO (BCM), bukan nomor pin fisik di header."
+  ],
+  "concepts": [
+    {
+      "title": "Objek dan method",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi def",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-014)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_lalu_lintas.py"
+}

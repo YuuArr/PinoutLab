@@ -1,0 +1,28 @@
+[
+  {
+    "line": 6,
+    "why": "Lama satu titik dalam detik. Semua jeda lain adalah kelipatannya.",
+    "tryIt": "Ubah menjadi 0.1 agar lebih cepat."
+  },
+  {
+    "line": 8,
+    "why": "Dictionary memasangkan huruf (kunci) dengan kodenya (nilai)."
+  },
+  {
+    "line": 17,
+    "why": "Menyalakan LED dan buzzer selama \"lama\" detik, lalu diam satu titik."
+  },
+  {
+    "line": 27,
+    "why": "Mengubah teks menjadi huruf besar karena kunci dictionary memakai huruf besar."
+  },
+  {
+    "line": 31,
+    "why": "get() memberi None bila huruf tidak ada di dictionary, bukan error."
+  },
+  {
+    "line": 41,
+    "why": "Mengirim kata SOS: · · · – – – · · ·",
+    "tryIt": "Ganti dengan namamu."
+  }
+]

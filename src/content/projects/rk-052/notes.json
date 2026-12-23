@@ -1,0 +1,28 @@
+[
+  {
+    "line": 1,
+    "why": "Mengambil kelas LED dari library gpiozero yang sudah terpasang di Raspberry Pi OS."
+  },
+  {
+    "line": 4,
+    "why": "Membuat objek LED untuk GPIO18. Pin langsung diatur sebagai output.",
+    "tryIt": "Pindahkan LED merah ke GPIO24 (pin fisik 18) dan ubah angkanya."
+  },
+  {
+    "line": 9,
+    "why": "Fungsi buatan sendiri: satu baris pemanggilan mengatur ketiga LED sekaligus."
+  },
+  {
+    "line": 10,
+    "why": "value = 1 menyalakan LED, value = 0 mematikannya."
+  },
+  {
+    "line": 15,
+    "why": "Perulangan tanpa akhir, sama seperti loop() di Arduino."
+  },
+  {
+    "line": 18,
+    "why": "Program diam 3 detik. Di Python satuan sleep adalah detik, bukan milidetik.",
+    "tryIt": "Ubah lama lampu hijau menjadi 5 detik."
+  }
+]

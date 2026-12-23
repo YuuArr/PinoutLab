@@ -1,0 +1,36 @@
+{
+  "code": "RK-059",
+  "title": "Servo dengan RPi.GPIO PWM",
+  "summary": "Servo berputar ke 0°, 45°, 90°, 135°, dan 180° bergantian. Mengenal PWM 50 Hz dan duty cycle.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, servo SG90 (oranye ke GPIO18 pin 12, merah ke 5V pin 4, cokelat ke GND pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Servo SG90",
+    "3 kabel jumper female-female"
+  ],
+  "notes": [
+    "Satu servo kecil boleh diberi daya dari pin 5V Raspberry Pi. Untuk servo besar atau lebih dari satu, pakai catu terpisah."
+  ],
+  "concepts": [
+    {
+      "title": "PWM dan duty cycle",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Format teks dengan %",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-019)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_sapu.py"
+}

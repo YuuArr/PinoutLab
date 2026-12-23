@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "List berisi lima nomor GPIO. LED[0] adalah 18, LED[4] adalah 12.",
+    "tryIt": "Tukar urutannya dan lihat arah larinya berubah."
+  },
+  {
+    "line": 7,
+    "why": "Memakai penomoran GPIO (BCM), bukan nomor pin fisik."
+  },
+  {
+    "line": 8,
+    "why": "Satu baris mengatur kelima pin sekaligus sebagai output yang mulai padam."
+  },
+  {
+    "line": 12,
+    "why": "LED[-2:0:-1] adalah [7, 25, 23]: list dibalik tanpa ujung-ujungnya, jadi cahaya memantul."
+  },
+  {
+    "line": 13,
+    "why": "Untuk setiap pin di urutan: nyalakan, tunggu, matikan."
+  },
+  {
+    "line": 17,
+    "why": "Blok finally selalu dijalankan, juga saat program dihentikan dengan Ctrl+C."
+  }
+]

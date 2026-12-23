@@ -1,0 +1,39 @@
+{
+  "code": "RK-058",
+  "title": "Sensor parkir",
+  "summary": "HC-SR04 mengukur jarak, buzzer berbunyi makin rapat saat benda mendekat. Termasuk pembagi tegangan untuk pin 3,3V.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, HC-SR04 (VCC ke 5V pin 4, TRIG ke GPIO23 pin 16, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO24 pin 18, GND ke pin 34), buzzer aktif di GPIO7 (pin 26) ke GND (pin 30)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Sensor ultrasonik HC-SR04",
+    "Buzzer aktif",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "Breadboard",
+    "8 kabel jumper female-male"
+  ],
+  "notes": [
+    "Wajib: ECHO mengeluarkan 5V, sedangkan GPIO Raspberry Pi hanya tahan 3,3V. Pembagi 1 kΩ/2 kΩ menurunkannya menjadi ±3,3V."
+  ],
+  "concepts": [
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Mengukur waktu dengan time.time()",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-018)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "sensor_parkir.py"
+}

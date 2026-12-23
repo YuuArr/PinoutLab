@@ -1,0 +1,38 @@
+{
+  "code": "RK-055",
+  "title": "Lampu berjalan dengan RPi.GPIO",
+  "summary": "Lima LED menyala bergantian maju-mundur. Mengenal list, slicing, dan library klasik RPi.GPIO.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, lima LED di GPIO18, 23, 25, 7, dan 12 (pin fisik 12, 16, 22, 26, 32), masing-masing lewat resistor 220 Ω ke GND (pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "5 LED 5 mm",
+    "5 resistor 220 Ω",
+    "Breadboard",
+    "6 kabel jumper female-male"
+  ],
+  "notes": [
+    "GPIO.cleanup() di blok finally mematikan semua LED saat program dihentikan."
+  ],
+  "concepts": [
+    {
+      "title": "List dan slicing",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "try / finally",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-015)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_berjalan.py"
+}

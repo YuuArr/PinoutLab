@@ -1,0 +1,39 @@
+{
+  "code": "RK-056",
+  "title": "Pengirim kode Morse",
+  "summary": "LED dan buzzer mengirim SOS dalam kode Morse. Mengenal dictionary Python.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO18 (pin fisik 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), keduanya ke GND (pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Buzzer aktif",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "4 kabel jumper female-male"
+  ],
+  "notes": [
+    "Satu strip sama panjang dengan tiga titik."
+  ],
+  "concepts": [
+    {
+      "title": "Dictionary",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan di dalam perulangan",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-017)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "morse.py"
+}

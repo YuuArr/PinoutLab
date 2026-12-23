@@ -1,0 +1,27 @@
+[
+  {
+    "line": 8,
+    "why": "Servo membaca pulsa 50 kali per detik (50 Hz), jadi satu periode 20 ms."
+  },
+  {
+    "line": 9,
+    "why": "PWM dimulai dengan duty 0%: belum ada pulsa, servo diam."
+  },
+  {
+    "line": 13,
+    "why": "Duty 2,5% = pulsa 0,5 ms (0°); 12% = 2,4 ms (180°). Di antaranya sebanding dengan sudut."
+  },
+  {
+    "line": 14,
+    "why": "Mengubah lebar pulsa; servo berputar ke sudut yang sesuai."
+  },
+  {
+    "line": 21,
+    "why": "Tuple berisi urutan sudut yang dituju.",
+    "tryIt": "Tambahkan sudut 30 dan 150."
+  },
+  {
+    "line": 24,
+    "why": "Menghentikan pulsa sebelum GPIO.cleanup() mengembalikan pin."
+  }
+]

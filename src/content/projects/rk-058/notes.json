@@ -1,0 +1,31 @@
+[
+  {
+    "line": 10,
+    "why": "ECHO adalah masukan: sensor yang memberi sinyal ke Raspberry Pi."
+  },
+  {
+    "line": 16,
+    "why": "TRIG dibuat HIGH selama 10 µs untuk memerintah sensor mengirim gelombang suara."
+  },
+  {
+    "line": 18,
+    "why": "Batas 40 ms supaya program tidak macet bila pantulan tidak pernah datang."
+  },
+  {
+    "line": 20,
+    "why": "Menunggu ECHO naik. Waktu terakhir sebelum naik dicatat sebagai mulai."
+  },
+  {
+    "line": 23,
+    "why": "Selama ECHO HIGH, suara sedang pergi dan kembali."
+  },
+  {
+    "line": 25,
+    "why": "Kecepatan suara 34300 cm/detik; dibagi 2 karena suara pergi lalu pulang."
+  },
+  {
+    "line": 39,
+    "why": "Di bawah 10 cm buzzer berbunyi terus; 10 sampai 30 cm berbunyi putus-putus.",
+    "tryIt": "Ubah batasnya menjadi 20 dan 50 cm."
+  }
+]

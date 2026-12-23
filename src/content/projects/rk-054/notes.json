@@ -1,0 +1,24 @@
+[
+  {
+    "line": 4,
+    "why": "Button memakai pull-up internal: pin HIGH saat dilepas, LOW saat ditekan."
+  },
+  {
+    "line": 10,
+    "why": "Kata global membuat fungsi boleh mengubah variabel tamu yang dibuat di luar fungsi.",
+    "tryIt": "Hapus baris ini dan lihat error yang muncul."
+  },
+  {
+    "line": 13,
+    "why": "Buzzer berbunyi 0,3 detik, diam 0,2 detik, sebanyak 2 kali, di latar belakang.",
+    "tryIt": "Ubah n=2 menjadi n=3."
+  },
+  {
+    "line": 16,
+    "why": "Fungsi ada_tamu didaftarkan (tanpa tanda kurung) untuk dipanggil saat tombol ditekan."
+  },
+  {
+    "line": 18,
+    "why": "Program menunggu selamanya supaya tetap bisa menanggapi tombol."
+  }
+]

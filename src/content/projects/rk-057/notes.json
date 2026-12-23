@@ -1,0 +1,23 @@
+[
+  {
+    "line": 4,
+    "why": "lampu[0] adalah bit 0 (LED paling kanan)."
+  },
+  {
+    "line": 11,
+    "why": "n >> i menggeser bit ke kanan; & 1 mengambil bit paling kecil. Hasilnya 0 atau 1."
+  },
+  {
+    "line": 12,
+    "why": "Menulis n sebagai biner 3 digit, misalnya 5 menjadi 101."
+  },
+  {
+    "line": 17,
+    "why": "Sisa bagi 8: setelah 7 kembali ke 0, karena 3 LED hanya bisa menampilkan 0 sampai 7.",
+    "tryIt": "Tambah satu LED lagi dan ubah 8 menjadi 16."
+  },
+  {
+    "line": 21,
+    "why": "Fungsi tambah dipanggil setiap kali tombol ditekan."
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "code": "RK-053",
+  "title": "LED bernapas dengan PWMLED",
+  "summary": "LED biru perlahan terang lalu redup seperti bernapas. Mengenal PWM dan perulangan range().",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED biru di GPIO18 (pin fisik 12) lewat resistor 220 Ω ke GND (pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "LED biru 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "2 kabel jumper female-male"
+  ],
+  "notes": [
+    "PWM menyalakan dan mematikan pin sangat cepat; mata melihatnya sebagai cahaya redup."
+  ],
+  "concepts": [
+    {
+      "title": "PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "range()",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 (RK-032)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "led_bernapas.py"
+}

@@ -1,0 +1,38 @@
+{
+  "code": "RK-054",
+  "title": "Bel pintu",
+  "summary": "Tekan tombol, buzzer berbunyi dua kali dan jumlah tamu dicatat. Mengenal callback when_pressed.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, buzzer aktif di GPIO18 (pin fisik 12), tombol dari GPIO25 (pin 22) ke GND (pin 6)",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Buzzer aktif",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "4 kabel jumper female-male"
+  ],
+  "notes": [
+    "Program tidak memeriksa tombol terus-menerus: fungsi dipanggil otomatis saat tombol ditekan."
+  ],
+  "concepts": [
+    {
+      "title": "Callback (fungsi panggilan balik)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Variabel global",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 + Telegram (RK-038)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "bel_pintu.py"
+}
