@@ -1,0 +1,27 @@
+[
+  {
+    "line": 8,
+    "why": "Jarak terjauh yang ditunjukkan jarum. Benda lebih jauh tetap menunjuk 180°.",
+    "tryIt": "Ubah menjadi 100 supaya jangkauan meteran dua kali lebih jauh."
+  },
+  {
+    "line": 14,
+    "why": "Servo membaca pulsa 50 kali per detik (50 Hz)."
+  },
+  {
+    "line": 29,
+    "why": "Kecepatan suara 34300 cm/detik. Dibagi 2 karena suara pergi lalu kembali."
+  },
+  {
+    "line": 33,
+    "why": "Jarak dibatasi ke 5–50 cm supaya sudut tidak keluar dari 0–180°."
+  },
+  {
+    "line": 34,
+    "why": "Rentang 5–50 cm dipetakan ke 0–180°, seperti map() di Arduino."
+  },
+  {
+    "line": 41,
+    "why": "Duty 2,5% = pulsa 0,5 ms (0°); 12% = 2,4 ms (180°)."
+  }
+]

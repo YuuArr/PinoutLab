@@ -1,0 +1,51 @@
+{
+  "code": "RK-074",
+  "title": "Meteran jarak Bluetooth",
+  "summary": "Kirim huruf j dari HP untuk menanyakan jarak HC-SR04, atau a untuk menyalakan kiriman otomatis tiap detik. LED menyala bila benda dekat.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 (TRIG ke GPIO23, ECHO lewat pembagi tegangan 1 kΩ/2 kΩ ke GPIO18, VCC ke VIN), LED hijau di GPIO4 lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "9 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "ECHO HC-SR04 mengeluarkan 5V, sedangkan pin ESP32 hanya tahan 3,3V. Pembagi tegangan 1 kΩ/2 kΩ menurunkannya."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perintah satu huruf",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: penghitung pengunjung (RK-039)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: indikator jarak tiga LED (RK-027)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "meteran_bluetooth.ino"
+}

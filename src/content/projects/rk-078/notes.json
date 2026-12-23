@@ -1,0 +1,28 @@
+[
+  {
+    "line": 7,
+    "why": "Lama yang ditambahkan setiap kali tombol ditekan, dalam detik.",
+    "tryIt": "Ubah menjadi 60 supaya setiap tekanan menambah satu menit."
+  },
+  {
+    "line": 15,
+    "why": "Fungsi tambah() mengubah variabel di luar fungsi, jadi perlu kata global."
+  },
+  {
+    "line": 21,
+    "why": "Tanpa tanda kurung: fungsi tambah diserahkan ke tombol untuk dipanggil setiap kali ditekan."
+  },
+  {
+    "line": 25,
+    "why": "Hitung mundur baru dimulai 3 detik setelah tekanan terakhir, jadi pengguna sempat menambah waktu."
+  },
+  {
+    "line": 32,
+    "why": "Satu putaran = 0,2 + 0,8 = 1 detik, jadi sisa waktu berkurang satu."
+  },
+  {
+    "line": 35,
+    "why": "Buzzer berbunyi tiga kali. Garis bawah dipakai karena nomor putarannya tidak diperlukan.",
+    "tryIt": "Ubah 3 menjadi 5 supaya bunyinya lebih lama."
+  }
+]

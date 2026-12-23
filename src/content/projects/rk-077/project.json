@@ -1,0 +1,51 @@
+{
+  "code": "RK-077",
+  "title": "Sirene polisi",
+  "summary": "Buzzer berbunyi naik-turun seperti sirene, LED merah dan biru menyala bergantian mengikuti nada. Nada dibuat sendiri dengan membalik pin.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15), LED biru di PB2 (pin 16), masing-masing lewat 220 Ω ke GND, buzzer pasif di PB3 (pin 17)",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah dan biru + 2 resistor 220 Ω",
+    "Buzzer pasif",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Pakai buzzer pasif. Buzzer aktif berbunyi dengan satu nada saja walau pinnya dibalik-balik."
+  ],
+  "concepts": [
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "static function",
+      "minutes": 4,
+      "href": "#"
+    },
+    {
+      "title": "Masker bit",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: metronom dengan register (RK-062)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: metronom (RK-025)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "sirene.c"
+}

@@ -1,0 +1,182 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "hc",
+      "type": "hc-sr04",
+      "x": 1025.8,
+      "y": -38.9,
+      "rotation": 90,
+      "scale": 0.85
+    },
+    {
+      "id": "btn",
+      "type": "button-6mm",
+      "x": 517.8,
+      "y": 120,
+      "scale": 0.6
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D3"
+      },
+      "to": {
+        "part": "hc",
+        "pin": "TRIG"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 624.2,
+          "y": 141.5
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "to": {
+        "part": "hc",
+        "pin": "ECHO"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 649.6,
+          "y": 163.1
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "hc",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 845,
+          "y": 119.9
+        },
+        {
+          "x": 845,
+          "y": -60
+        },
+        {
+          "x": 1060,
+          "y": -60
+        },
+        {
+          "x": 1060,
+          "y": 790
+        },
+        {
+          "x": 395.6,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "hc",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-1"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 845,
+          "y": 184.7
+        },
+        {
+          "x": 845,
+          "y": 775
+        },
+        {
+          "x": 421.0,
+          "y": 775
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D7"
+      },
+      "to": {
+        "part": "btn",
+        "pin": "2a"
+      },
+      "color": "green"
+    },
+    {
+      "from": {
+        "part": "btn",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 561.3,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

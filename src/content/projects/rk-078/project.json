@@ -1,0 +1,50 @@
+{
+  "code": "RK-078",
+  "title": "Timer dapur",
+  "summary": "Setiap tekanan tombol menambah 5 detik. Tiga detik setelah tekanan terakhir, timer menghitung mundur dengan LED berkedip, lalu buzzer berbunyi saat waktu habis.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED hijau di GPIO18 (pin 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), tombol dari GPIO12 (pin 32) ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Button(12) memakai pull-up internal, jadi tombol cukup dihubungkan ke GND tanpa resistor."
+  ],
+  "concepts": [
+    {
+      "title": "Callback (fungsi panggilan balik)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "time.monotonic(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Variabel global",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: stopwatch tombol (RK-026)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: metronom dengan register (RK-062)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "timer_dapur.py"
+}

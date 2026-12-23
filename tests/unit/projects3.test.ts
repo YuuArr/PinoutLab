@@ -5,9 +5,9 @@ import { validateWiring } from '../../src/sim/validate';
 import { checkSource } from '../../src/sim/interp';
 import { COMPILE_BOARD } from '../../src/sim/boards';
 
-const UNO = ['rk-025', 'rk-026', 'rk-027', 'rk-028', 'rk-029', 'rk-014', 'rk-015', 'rk-016', 'rk-017', 'rk-018', 'rk-019', 'rk-020', 'rk-021', 'rk-022', 'rk-023', 'rk-024'];
-const ESP32 = ['rk-066', 'rk-067', 'rk-068', 'rk-032', 'rk-033', 'rk-035', 'rk-036', 'rk-037', 'rk-038', 'rk-039'];
-const SERVO = new Set(['rk-019', 'rk-021', 'rk-029', 'rk-037']);
+const UNO = ['rk-025', 'rk-026', 'rk-027', 'rk-028', 'rk-029', 'rk-072', 'rk-073', 'rk-014', 'rk-015', 'rk-016', 'rk-017', 'rk-018', 'rk-019', 'rk-020', 'rk-021', 'rk-022', 'rk-023', 'rk-024'];
+const ESP32 = ['rk-066', 'rk-067', 'rk-068', 'rk-032', 'rk-033', 'rk-035', 'rk-036', 'rk-037', 'rk-038', 'rk-039', 'rk-074', 'rk-075'];
+const SERVO = new Set(['rk-019', 'rk-021', 'rk-029', 'rk-037', 'rk-075']);
 
 describe('proyek tambahan Uno dan ESP32', () => {
   test.each([...UNO, ...ESP32])('%s dimuat, rangkaiannya aman, dan kodenya bisa dijalankan penerjemah', async (slug) => {

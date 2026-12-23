@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Jumlah tingkat terang. 0 berarti padam, 5 berarti menyala penuh.",
+    "tryIt": "Ubah menjadi 10 supaya perubahan terangnya lebih halus."
+  },
+  {
+    "line": 11,
+    "why": "Tingkat 0–5 diubah menjadi nilai PWM 0–255. Perkalian dikerjakan dulu supaya hasil bagi tidak dibulatkan ke 0."
+  },
+  {
+    "line": 20,
+    "why": "Pull-up internal: pin HIGH saat dilepas, LOW saat ditekan."
+  },
+  {
+    "line": 29,
+    "why": "Tingkat naik hanya saat tombol baru ditekan dan belum mencapai batas atas."
+  },
+  {
+    "line": 33,
+    "why": "Syarat tingkat > 0 menjaga angka tidak turun di bawah nol."
+  },
+  {
+    "line": 39,
+    "why": "Jeda kecil supaya pantulan kontak tombol tidak terbaca sebagai beberapa tekanan."
+  }
+]

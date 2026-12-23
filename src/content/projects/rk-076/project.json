@@ -1,0 +1,50 @@
+{
+  "code": "RK-076",
+  "title": "Kedip dua kecepatan",
+  "summary": "LED berkedip pelan. Tekan tombol untuk berganti ke kedip cepat, tekan lagi untuk kembali pelan. Mengenal operator XOR untuk membalik bit.",
+  "board": "atmega328p-dip28",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) lewat 220 Ω ke GND, tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah + resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Register PINx",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi tombol",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Penghitung detak",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: tombol saklar (RK-016)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: tombol saklar dengan gpiozero (RK-051)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kedip_dua_kecepatan.c"
+}

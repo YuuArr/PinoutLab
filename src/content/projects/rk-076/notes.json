@@ -1,0 +1,27 @@
+[
+  {
+    "line": 9,
+    "why": "Dua pilihan lama setengah kedipan: 50 × 10 ms = 500 ms dan 10 × 10 ms = 100 ms.",
+    "tryIt": "Ubah 10 menjadi 25 supaya kedip cepatnya sedikit lebih pelan."
+  },
+  {
+    "line": 17,
+    "why": "Menulis 1 ke PORTB pada pin input menyalakan pull-up internal."
+  },
+  {
+    "line": 20,
+    "why": "Membaca bit PB5 dari register PINB: 1 dilepas, 0 ditekan."
+  },
+  {
+    "line": 22,
+    "why": "Membalik pilihan: 0 menjadi 1, 1 menjadi 0."
+  },
+  {
+    "line": 30,
+    "why": "XOR membalik satu bit saja: LED menyala jadi padam, padam jadi menyala."
+  },
+  {
+    "line": 32,
+    "why": "Satu detak 10 ms. Tombol tetap terbaca tiap detak walau LED berkedip pelan."
+  }
+]

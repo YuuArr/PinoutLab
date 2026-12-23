@@ -1,0 +1,49 @@
+{
+  "code": "RK-072",
+  "title": "Peredup lampu dua tombol",
+  "summary": "Satu tombol menaikkan terang LED, tombol lain menurunkannya, dalam lima tingkat. Tingkat terang tampil di Serial Monitor.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED kuning di pin 9 lewat resistor 220 Ω, tombol naik dari pin 2 ke GND, tombol turun dari pin 4 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED kuning 5 mm",
+    "Resistor 220 Ω",
+    "2 tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "LED harus di pin bertanda ~ (di sini pin 9) supaya analogWrite bisa meredupkannya."
+  ],
+  "concepts": [
+    {
+      "title": "PWM: meredupkan LED",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Membuat fungsi sendiri",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: lampu tidur otomatis (RK-028)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: LED bernapas dengan PWM buatan sendiri (RK-048)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "peredup_tombol.ino"
+}

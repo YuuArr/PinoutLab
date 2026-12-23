@@ -238,5 +238,35 @@
     "hash": "2729bbe700b6e99558666399166f8beac144d2f49d969a3902b80e1015d3d9c1",
     "format": "wasm",
     "board": "esp32"
+  },
+  "rk-072": {
+    "hash": "ddf13bdba491a0068b0e5cf3fa309616979f2e754c07b73bb058fae66969b5d9",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-073": {
+    "hash": "2d445cfb70f2506076e0b3f430f8b7b6e2fc4148f04efce50c853fab3cd715c1",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-074": {
+    "hash": "5b1f11fc0d63c30f3319c823c22e4c56de8d6fdb1ffd1b16a995f44ccce557ba",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-075": {
+    "hash": "ba09e02772723a80fe3c4ea58b4ed988d72b022feab0947f195b887eb68fa9b2",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-076": {
+    "hash": "32a6cd94f3cc02d9d3694e864b48982712958f37a5d996faeac6f15e056c7e86",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-077": {
+    "hash": "7bfb3a492879c9daf2f1267d7af1573e30f410d6c3cf00e92dcde00117ac0d2b",
+    "format": "hex",
+    "board": "atmega328p"
   }
 }

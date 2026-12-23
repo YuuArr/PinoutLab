@@ -1,0 +1,49 @@
+{
+  "code": "RK-073",
+  "title": "Pengukur tinggi badan",
+  "summary": "HC-SR04 dipasang di atas kepala menghadap ke bawah. Tekan tombol untuk kalibrasi lantai, lalu tinggi orang yang berdiri di bawahnya tampil di Serial Monitor.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 (TRIG ke pin 3, ECHO ke pin 2, VCC ke 5V, GND ke GND), tombol kalibrasi dari pin 7 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Pasang sensor di kusen pintu atau tongkat, kira-kira 2 meter dari lantai, menghadap tegak ke bawah.",
+    "Di simulator, geser jarak HC-SR04 ke 200 cm lalu tekan tombol untuk kalibrasi, kemudian kecilkan jaraknya."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Variabel global",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: indikator jarak tiga LED (RK-027)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: penghitung pengunjung (RK-039)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pengukur_tinggi.ino"
+}

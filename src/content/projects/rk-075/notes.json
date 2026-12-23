@@ -1,0 +1,27 @@
+[
+  {
+    "line": 2,
+    "why": "Servo.h milik Uno tidak jalan di ESP32. ESP32Servo menggantikannya dengan cara pakai yang sama."
+  },
+  {
+    "line": 12,
+    "why": "Lebar pulsa 500 µs berarti 0° dan 2400 µs berarti 180° untuk SG90."
+  },
+  {
+    "line": 19,
+    "why": "Membaca satu baris teks sampai tombol Kirim di HP (karakter baris baru)."
+  },
+  {
+    "line": 20,
+    "why": "Membuang spasi dan karakter \\r di ujung teks."
+  },
+  {
+    "line": 22,
+    "why": "toInt() mengubah teks \"90\" menjadi angka 90. constrain menjaga angka tetap di 0–180.",
+    "tryIt": "Ubah batasnya menjadi 30 dan 150 supaya servo tidak berputar penuh."
+  },
+  {
+    "line": 24,
+    "why": "Balasan ke HP sebagai tanda perintah sudah dijalankan."
+  }
+]

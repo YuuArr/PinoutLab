@@ -1,0 +1,48 @@
+{
+  "code": "RK-075",
+  "title": "Servo dikendalikan HP",
+  "summary": "Ketik sudut 0 sampai 180 di aplikasi HP, servo langsung berputar ke sudut itu. Dasar membuat kunci pintu atau lengan robot jarak jauh.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, servo SG90 (oranye ke GPIO13, merah ke VIN, cokelat ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Servo SG90",
+    "3 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Pasang library ESP32Servo lewat Library Manager.",
+    "Satu servo SG90 boleh diberi daya dari pin VIN saat ESP32 dicatu USB. Servo besar perlu catu 5V sendiri."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "String dan perintah teks",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: servo dan potensiometer (RK-037)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: servo dengan RPi.GPIO PWM (RK-059)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_bluetooth.ino"
+}

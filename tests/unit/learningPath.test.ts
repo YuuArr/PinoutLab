@@ -26,11 +26,11 @@ describe('jalur belajar', () => {
 
   test('posisi proyek: urutan, tahap, sebelum dan berikutnya', () => {
     const first = positionOf('rk-010')!;
-    expect(first).toMatchObject({ index: 1, total: 19, prev: undefined, next: 'rk-014' });
+    expect(first).toMatchObject({ index: 1, total: 21, prev: undefined, next: 'rk-014' });
     expect(first.path.slug).toBe('uno');
     expect(first.stage.title).toBe('LED & output');
     const last = positionOf('rk-021')!;
-    expect(last).toMatchObject({ index: 19, total: 19, prev: 'rk-029', next: undefined });
+    expect(last).toMatchObject({ index: 21, total: 21, prev: 'rk-029', next: undefined });
     expect(positionOf('rk-999')).toBeUndefined();
   });
 });

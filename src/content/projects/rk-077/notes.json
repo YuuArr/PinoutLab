@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "Setengah periode nada awal: 100 × 10 µs = 1 ms, jadi nadanya 500 Hz."
+  },
+  {
+    "line": 8,
+    "why": "Setengah periode terpendek: 250 µs, nada tertinggi 2000 Hz.",
+    "tryIt": "Ubah menjadi 40 supaya sirene tidak terlalu melengking."
+  },
+  {
+    "line": 11,
+    "why": "_delay_us hanya menerima angka tetap, jadi jeda yang berubah-ubah dibuat dari perulangan 10 µs."
+  },
+  {
+    "line": 19,
+    "why": "Pin buzzer dibalik setiap setengah periode. Dua kali balik = satu getaran."
+  },
+  {
+    "line": 28,
+    "why": "Biru dipadamkan dan merah dinyalakan dalam satu tulisan ke PORTB."
+  },
+  {
+    "line": 29,
+    "why": "Periode makin pendek, jadi nada naik. Perulangan berikutnya kebalikannya."
+  }
+]

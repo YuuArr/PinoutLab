@@ -1,0 +1,29 @@
+[
+  {
+    "line": 26,
+    "why": "%ld menampilkan angka bertipe long. \\n membuat baris baru di aplikasi HP."
+  },
+  {
+    "line": 34,
+    "why": "Nama perangkat yang muncul saat HP mencari Bluetooth.",
+    "tryIt": "Ganti dengan nama lain, misalnya Meteran-Kamar."
+  },
+  {
+    "line": 43,
+    "why": "Huruf j berarti HP meminta jarak saat ini.",
+    "tryIt": "Tambahkan perintah l untuk menyalakan LED dari HP."
+  },
+  {
+    "line": 44,
+    "why": "Huruf a menyalakan atau mematikan kiriman otomatis."
+  },
+  {
+    "line": 45,
+    "why": "Tanda ! membalik nilai bool: true jadi false dan sebaliknya."
+  },
+  {
+    "line": 49,
+    "why": "Mengirim tiap 1000 ms tanpa delay panjang, jadi perintah dari HP tetap cepat terbaca.",
+    "tryIt": "Ubah 1000 menjadi 250 supaya jarak dikirim empat kali per detik."
+  }
+]

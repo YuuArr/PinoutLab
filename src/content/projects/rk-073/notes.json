@@ -1,0 +1,31 @@
+[
+  {
+    "line": 5,
+    "why": "Jarak sensor ke lantai dalam cm. Nilai awal 200, lalu diganti hasil kalibrasi."
+  },
+  {
+    "line": 15,
+    "why": "Lama pantulan dalam mikrodetik. Bila tidak ada pantulan dalam 30 ms, hasilnya 0."
+  },
+  {
+    "line": 16,
+    "why": "Suara menempuh 1 cm pergi-pulang dalam ± 58 µs. Tambahan 29 membulatkan ke cm terdekat."
+  },
+  {
+    "line": 31,
+    "why": "Kalibrasi: jarak ke lantai saat area kosong disimpan sebagai tinggi sensor."
+  },
+  {
+    "line": 38,
+    "why": "Orang dianggap ada bila jaraknya 20 cm lebih pendek dari jarak ke lantai.",
+    "tryIt": "Ubah 20 menjadi 50 supaya benda pendek seperti kucing tidak terhitung."
+  },
+  {
+    "line": 41,
+    "why": "Tinggi badan = jarak sensor ke lantai dikurangi jarak sensor ke kepala."
+  },
+  {
+    "line": 44,
+    "why": "Tinggi hanya dicetak sekali saat orang baru datang, bukan berulang setiap 100 ms."
+  }
+]
