@@ -1,0 +1,40 @@
+{
+  "code": "RK-021",
+  "title": "Kunci pintu kombinasi",
+  "summary": "Masukkan sandi A-B-B-A dengan dua tombol untuk membuka kunci servo. Melatih array karakter dan logika.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: Arduino Uno, tombol A di pin 4 dan B di pin 2 ke GND, LED hijau di pin 13, servo dengan sinyal di A0",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "2 tombol taktil 6×6 mm",
+    "Servo SG90",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "10 kabel jumper"
+  ],
+  "notes": [
+    "Pin A0 juga bisa dipakai sebagai pin digital biasa (pin 14)."
+  ],
+  "concepts": [
+    {
+      "title": "Array karakter",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Menyimpan urutan masukan",
+      "minutes": 10,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan notifikasi Telegram",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kunci_kombinasi.ino"
+}

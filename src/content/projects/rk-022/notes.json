@@ -1,0 +1,23 @@
+[
+  {
+    "line": 2,
+    "why": "ENA menerima sinyal PWM: makin lebar pulsanya, makin cepat motor."
+  },
+  {
+    "line": 13,
+    "why": "IN1 HIGH dan IN2 LOW menentukan arah putar motor.",
+    "tryIt": "Tukar HIGH dan LOW agar motor berputar terbalik."
+  },
+  {
+    "line": 19,
+    "why": "analogWrite menerima 0–255, jadi bacaan 0–1023 diperkecil."
+  },
+  {
+    "line": 20,
+    "why": "Mengirim PWM ke ENA. 0 = berhenti, 255 = kecepatan penuh."
+  },
+  {
+    "line": 21,
+    "why": "Mengubah kecepatan menjadi persen agar mudah dibaca di Serial Monitor."
+  }
+]

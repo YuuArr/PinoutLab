@@ -1,0 +1,39 @@
+{
+  "code": "RK-035",
+  "title": "Lampu Bluetooth",
+  "summary": "Atur tiga LED dari HP lewat Bluetooth: kirim 1, 2, 3, atau 0. Dasar rumah pintar.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21, masing-masing lewat resistor 220 Ω",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "7 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Di simulator, tombol arah di panel HP juga mengirim huruf: L, F, R, S."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perintah satu huruf",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno lewat Serial Monitor",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_bluetooth.ino"
+}

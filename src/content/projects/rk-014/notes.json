@@ -1,0 +1,28 @@
+[
+  {
+    "line": 1,
+    "why": "Nomor pin diberi nama supaya kode mudah dibaca. Ganti angkanya bila LED dipindah ke pin lain."
+  },
+  {
+    "line": 5,
+    "why": "Fungsi buatan sendiri: satu baris pemanggilan mengatur ketiga LED sekaligus.",
+    "tryIt": "Tambahkan parameter keempat untuk lampu pejalan kaki."
+  },
+  {
+    "line": 13,
+    "why": "Pin dijadikan OUTPUT agar bisa memberi tegangan ke LED."
+  },
+  {
+    "line": 19,
+    "why": "Hanya merah yang menyala. HIGH = 5V, LOW = 0V."
+  },
+  {
+    "line": 21,
+    "why": "Program diam 3000 ms (3 detik) sebelum lanjut ke baris berikutnya.",
+    "tryIt": "Ubah lama lampu merah menjadi 5000."
+  },
+  {
+    "line": 25,
+    "why": "Kuning menyala sebentar sebagai tanda hati-hati."
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": 386.8,
+      "y": 214,
+      "scale": 0.6
+    },
+    {
+      "id": "btn",
+      "type": "button-6mm",
+      "x": 515.2,
+      "y": 222,
+      "scale": 0.6
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D19"
+      },
+      "to": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 400,
+          "y": 489.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 467.7,
+          "y": 250.0
+        },
+        {
+          "x": 467.7,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D18"
+      },
+      "to": {
+        "part": "btn",
+        "pin": "2a"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 520,
+          "y": 514.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "btn",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 558.7,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    }
+  ]
+}

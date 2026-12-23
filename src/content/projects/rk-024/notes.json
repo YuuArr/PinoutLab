@@ -1,0 +1,23 @@
+[
+  {
+    "line": 13,
+    "why": "Bacaan pin kosong yang acak dipakai sebagai benih, supaya urutan acaknya beda tiap kali."
+  },
+  {
+    "line": 18,
+    "why": "Menunggu 1 sampai 4 detik secara acak agar tidak bisa ditebak."
+  },
+  {
+    "line": 25,
+    "why": "millis() adalah jam sejak Arduino menyala. Waktu mulai dicatat saat LED menyala."
+  },
+  {
+    "line": 26,
+    "why": "Menunggu tombol ditekan, tapi menyerah setelah 3 detik."
+  },
+  {
+    "line": 28,
+    "why": "Selisih waktu sekarang dan waktu mulai adalah waktu reaksimu.",
+    "tryIt": "Catat waktu terbaik di variabel baru."
+  }
+]

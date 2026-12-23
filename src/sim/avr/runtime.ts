@@ -85,6 +85,8 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
   const pwmOwned = (port: Port, bit: number) =>
     PWM_PINS.some((p) => p.port === port && p.bit === bit && (cpu.data[p.tccr] >> p.com) & 1);
 
+  let pinWritten = false;
+
   // Keluaran port → bus.
   for (const port of ['B', 'C', 'D'] as Port[]) {
     ports[port].addListener((value) => {
@@ -101,6 +103,7 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
             if (cur?.mode !== 'output') bus.setMode(id, 'output', t);
             bus.write(id, level, t);
             out.dirty();
+            pinWritten = true;
           }
         } else {
           const mode = level ? 'pullup' : 'input';
@@ -167,9 +170,12 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
   };
   let warnedPower = false;
 
+  // Tulisan pin bisa memicu komponen (mis. TRIG → ECHO HC-SR04): langkah berhenti di situ
+  // supaya waktu tepi berikutnya dihitung ulang, bukan baru terlihat di penyegaran berikutnya.
   const step = (untilUs: number) => {
     const until = (untilUs / 1e6) * freq;
-    while (cpu.cycles < until) {
+    pinWritten = false;
+    while (cpu.cycles < until && !pinWritten) {
       avrInstruction(cpu);
       cpu.tick();
     }

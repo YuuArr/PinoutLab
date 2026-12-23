@@ -1,0 +1,38 @@
+{
+  "code": "RK-023",
+  "title": "LED lewat Serial Monitor",
+  "summary": "Ketik \"merah\", \"hijau\", \"semua\", atau \"mati\" di Serial Monitor untuk mengatur dua LED.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13 dan LED hijau di pin 11, masing-masing lewat resistor 220 Ω",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "LED merah dan hijau 5 mm",
+    "2 resistor 220 Ω",
+    "Breadboard",
+    "5 kabel jumper"
+  ],
+  "notes": [
+    "Huruf besar atau kecil sama saja karena perintah diubah ke huruf kecil."
+  ],
+  "concepts": [
+    {
+      "title": "String dan perintah teks",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Komunikasi Serial",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 lewat Bluetooth",
+      "href": "#"
+    }
+  ],
+  "sketchName": "serial_led.ino"
+}

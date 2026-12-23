@@ -1,0 +1,138 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 340.0,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 345.2,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "merah"
+      }
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": 466.6,
+      "y": 100,
+      "scale": 0.7
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D13"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 387.0,
+          "y": 85.0
+        },
+        {
+          "x": 387.0,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D8"
+      },
+      "to": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "color": "purple"
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 559.2,
+          "y": 142.0
+        },
+        {
+          "x": 559.2,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

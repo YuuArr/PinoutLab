@@ -1,0 +1,26 @@
+[
+  {
+    "line": 1,
+    "why": "Pustaka servo khusus ESP32."
+  },
+  {
+    "line": 3,
+    "why": "GPIO34 hanya bisa input, cocok untuk membaca potensiometer."
+  },
+  {
+    "line": 11,
+    "why": "Servo SG90 butuh pulsa 50 kali per detik."
+  },
+  {
+    "line": 12,
+    "why": "Pulsa 500 µs = 0°, 2400 µs = 180°."
+  },
+  {
+    "line": 17,
+    "why": "ADC ESP32 12-bit: nilainya 0–4095, bukan 0–1023 seperti Uno."
+  },
+  {
+    "line": 20,
+    "why": "printf mencetak teks dan angka sekaligus: %d diganti nilai angka."
+  }
+]

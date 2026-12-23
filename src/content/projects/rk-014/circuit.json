@@ -1,0 +1,237 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 340.0,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 345.2,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "merah"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "x": 390.8,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "led-5mm",
+      "x": 396.0,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "kuning"
+      }
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "x": 441.6,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led3",
+      "type": "led-5mm",
+      "x": 446.8,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "hijau"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D13"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 387.0,
+          "y": 85.0
+        },
+        {
+          "x": 387.0,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D11"
+      },
+      "to": {
+        "part": "r2",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r2",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led2",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led2",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 437.8,
+          "y": 85.0
+        },
+        {
+          "x": 437.8,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D9"
+      },
+      "to": {
+        "part": "r3",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r3",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led3",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led3",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 488.6,
+          "y": 85.0
+        },
+        {
+          "x": 488.6,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

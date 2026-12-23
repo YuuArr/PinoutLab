@@ -1,0 +1,27 @@
+[
+  {
+    "line": 2,
+    "why": "Frekuensi PWM 5000 Hz: kedipannya terlalu cepat untuk terlihat mata."
+  },
+  {
+    "line": 3,
+    "why": "Resolusi 8 bit berarti terang bisa diatur 0 sampai 255."
+  },
+  {
+    "line": 7,
+    "why": "Menyiapkan PWM di pin LED."
+  },
+  {
+    "line": 11,
+    "why": "Perulangan menaikkan terang sedikit demi sedikit."
+  },
+  {
+    "line": 12,
+    "why": "Mengatur lebar pulsa PWM: 0 mati, 255 paling terang."
+  },
+  {
+    "line": 13,
+    "why": "Jeda 4 ms per langkah: satu napas sekitar 2 detik.",
+    "tryIt": "Ubah JEDA menjadi 10."
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "code": "RK-022",
+  "title": "Pengatur kecepatan motor",
+  "summary": "Potensiometer mengatur kecepatan motor DC lewat driver L298N. Belajar PWM pada pin ENA.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Arduino Uno, L298N dengan ENA di pin 10, IN1 di pin 9, IN2 di pin 8, motor di OUT1–OUT2, baterai 2×18650, potensiometer ke A0",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Driver motor L298N",
+    "Motor DC TT + gearbox",
+    "Baterai 2×18650 + dudukan",
+    "Potensiometer 10 kΩ",
+    "11 kabel jumper"
+  ],
+  "notes": [
+    "Lepas jumper ENA pada L298N agar pin 10 bisa mengatur kecepatan.",
+    "GND baterai, L298N, dan Arduino wajib disatukan."
+  ],
+  "concepts": [
+    {
+      "title": "PWM untuk motor",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Driver H-bridge",
+      "minutes": 10,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan Bluetooth",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kecepatan_motor.ino"
+}

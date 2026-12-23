@@ -1,0 +1,32 @@
+[
+  {
+    "line": 5,
+    "why": "Tabel 26 kode Morse, dari A sampai Z. Titik = pendek, strip = panjang."
+  },
+  {
+    "line": 11,
+    "why": "Menyalakan LED dan buzzer selama \"lama\" milidetik, lalu diam satu titik."
+  },
+  {
+    "line": 21,
+    "why": "Huruf kecil diubah menjadi huruf besar dengan menggeser kode ASCII-nya."
+  },
+  {
+    "line": 27,
+    "why": "Huruf A dikurangi 'A' menjadi 0, B menjadi 1, dan seterusnya: itulah nomor baris di tabel."
+  },
+  {
+    "line": 32,
+    "why": "Titik berbunyi 1 satuan, strip 3 satuan, sesuai aturan Morse.",
+    "tryIt": "Ubah TITIK menjadi 80 agar lebih cepat."
+  },
+  {
+    "line": 47,
+    "why": "Mengirim SOS sekali saat Arduino menyala.",
+    "tryIt": "Ganti dengan namamu."
+  },
+  {
+    "line": 52,
+    "why": "Bernilai lebih dari 0 bila ada huruf yang kamu ketik di Serial Monitor."
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "code": "RK-038",
+  "title": "Bel rumah Telegram",
+  "summary": "Tamu menekan bel: buzzer berbunyi dan HP-mu menerima pesan Telegram. Proyek IoT pertama yang praktis.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, tombol bel di GPIO18 ke GND, buzzer aktif di GPIO19",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Tombol taktil 6×6 mm",
+    "Buzzer aktif",
+    "Breadboard",
+    "4 kabel jumper",
+    "Bot Telegram (dibuat lewat @BotFather)"
+  ],
+  "notes": [
+    "Ganti TOKEN_BOT_ANDA dan CHAT_ID dengan milikmu. Jangan bagikan token ke orang lain."
+  ],
+  "concepts": [
+    {
+      "title": "WiFi dan internet",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Bot Telegram",
+      "minutes": 10,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Tambah sensor HC-SR04",
+      "href": "#"
+    }
+  ],
+  "sketchName": "bel_telegram.ino"
+}

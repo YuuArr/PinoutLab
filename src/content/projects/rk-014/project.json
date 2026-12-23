@@ -1,0 +1,38 @@
+{
+  "code": "RK-014",
+  "title": "Lampu lalu lintas",
+  "summary": "Tiga LED bergantian merah, hijau, kuning seperti lampu di perempatan. Belajar membuat fungsi sendiri.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13, kuning di pin 11, hijau di pin 9, masing-masing lewat resistor 220 Ω ke GND",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Kaki LED yang panjang (anoda) menghadap resistor, kaki pendek ke GND."
+  ],
+  "concepts": [
+    {
+      "title": "Membuat fungsi sendiri",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "digitalWrite dan delay",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu penyeberangan",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_lalu_lintas.ino"
+}

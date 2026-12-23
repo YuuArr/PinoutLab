@@ -14,6 +14,61 @@
     "format": "hex",
     "board": "uno"
   },
+  "rk-014": {
+    "hash": "b2bd910fa9b063cab257ba66251ebc1e908a126bbcc57f9d47e4335f5c247956",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-015": {
+    "hash": "d75dedd04b012ef53a5cba2b6b16b3c64e4f58e697c50140d18cdaf19a9a328f",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-016": {
+    "hash": "610dc1b6c0f3c13f0a9998f982a1073ed7c1e79ac3b57ed2924ed787877f3a97",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-017": {
+    "hash": "a48783276b598c929d8f390ee3af003b927bd925eb8526824fc1a46c1c9fa4b3",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-018": {
+    "hash": "d739e6f11ad4cecc65c94335bee2e13ce9ead4825d819181173df6566bdf193f",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-019": {
+    "hash": "51729f32db225544ee20a322cf2f00fc575e16aaa291d2a2221de9df60a1e745",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-020": {
+    "hash": "a2d0383946a81c5c3a6838dcbcab3bc668fa70b2c02eed81bd836a9fb5feb832",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-021": {
+    "hash": "97464d0cf57130e60020ccae076d127632e006a73bf0ba9b2fcfef9ab436bdab",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-022": {
+    "hash": "92f6676c7f2774c47a46e7137ff96a5522a2c2fcec9ee18e1c32a18697857561",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-023": {
+    "hash": "142cab7fd1cd4fca6abeb7a19eba79b33f3b2c81f0f184cc345b3263b1b3c6cb",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-024": {
+    "hash": "a447f3290ca2f410a6ec251df20675eab44daa5ba5b978d1333d342badc24300",
+    "format": "hex",
+    "board": "uno"
+  },
   "rk-030": {
     "hash": "286430a583b3476ea5dfd1ff1bd8f9d1581d909faf6afbc73ade435c550172b5",
     "format": "wasm",
@@ -24,8 +79,43 @@
     "format": "wasm",
     "board": "esp32"
   },
+  "rk-032": {
+    "hash": "16609a0d6bd6cfdb1eb163e942cbf9f263d0bcc21d409116d3312b3a3ec182ca",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-033": {
+    "hash": "675d0eafe510715976da494156ede00ad6c74fa7dd9c033e08f132026b354f84",
+    "format": "wasm",
+    "board": "esp32"
+  },
   "rk-034": {
     "hash": "18d1c896215f5a2f6afd81d0b15a28c0e3f792a2e849090ffb4c559c3f385d55",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-035": {
+    "hash": "8bdcc9f8d412aa33f33f725a53c25cff6473607b1a5aac18fa9b470c60e4a06f",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-036": {
+    "hash": "55abd34b0e7b8e26eaef4a5d3c1be43c2777463193417c0e35d39d6f308af96d",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-037": {
+    "hash": "25561883c571dfdce3ddee90fe3703cb6de2bea0aeb0eb20460fd4a0f59a6049",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-038": {
+    "hash": "bdd6ca8d311ca6a270b1c65d4bc6c8123abcbea55e10cd200d1d8ebab48b45d9",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-039": {
+    "hash": "8f0a5a7c806f4bbf2be294385273f297c8feb0d1384dcd7bd2ec0d7f722d89ee",
     "format": "wasm",
     "board": "esp32"
   },

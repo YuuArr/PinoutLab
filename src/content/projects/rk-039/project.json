@@ -1,0 +1,39 @@
+{
+  "code": "RK-039",
+  "title": "Penghitung pengunjung",
+  "summary": "HC-SR04 di pintu menghitung setiap orang yang lewat. LED menyala saat ada orang di depan sensor.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 dengan TRIG di GPIO23 dan ECHO di GPIO18 lewat pembagi 1k/2k, LED hijau di GPIO4",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sensor ultrasonik HC-SR04",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω, 1 kΩ, dan 2 kΩ",
+    "Breadboard",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "ECHO HC-SR04 mengeluarkan 5V. Pembagi tegangan 1k/2k menurunkannya ke 3,3V yang aman untuk ESP32."
+  ],
+  "concepts": [
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Menghitung kejadian",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno tanpa pembagi",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penghitung_pengunjung.ino"
+}

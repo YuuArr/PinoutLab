@@ -1,0 +1,39 @@
+{
+  "code": "RK-017",
+  "title": "Pengirim kode Morse",
+  "summary": "Ketik kata di Serial Monitor, Arduino membunyikannya sebagai kode Morse lewat buzzer dan LED.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED di pin 13 lewat resistor 220 Ω, buzzer aktif di pin 8, keduanya ke GND",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Buzzer aktif 5V",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "5 kabel jumper"
+  ],
+  "notes": [
+    "Saat mulai, program mengirim SOS (· · · – – – · · ·)."
+  ],
+  "concepts": [
+    {
+      "title": "Tabel teks (array string)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Membaca Serial",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 lewat Bluetooth",
+      "href": "#"
+    }
+  ],
+  "sketchName": "morse.ino"
+}

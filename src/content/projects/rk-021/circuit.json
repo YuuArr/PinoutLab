@@ -1,0 +1,252 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 340.0,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 345.2,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "hijau"
+      }
+    },
+    {
+      "id": "btnA",
+      "type": "button-6mm",
+      "x": 594.0,
+      "y": 120,
+      "scale": 0.6
+    },
+    {
+      "id": "btnB",
+      "type": "button-6mm",
+      "x": 644.8,
+      "y": 120,
+      "scale": 0.6
+    },
+    {
+      "id": "servo",
+      "type": "sg90",
+      "x": 656.8,
+      "y": 786.4,
+      "rotation": 90,
+      "scale": 0.8
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D13"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 387.0,
+          "y": 85.0
+        },
+        {
+          "x": 387.0,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "to": {
+        "part": "btnA",
+        "pin": "2a"
+      },
+      "color": "green"
+    },
+    {
+      "from": {
+        "part": "btnA",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 637.5,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "to": {
+        "part": "btnB",
+        "pin": "2a"
+      },
+      "color": "blue"
+    },
+    {
+      "from": {
+        "part": "btnB",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 688.3,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "A0"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "SIG"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 548.0,
+          "y": 770
+        },
+        {
+          "x": 560.2,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 395.6,
+          "y": 755
+        },
+        {
+          "x": 580.5,
+          "y": 755
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "GND-2"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "GND"
+      },
+      "color": "brown",
+      "via": [
+        {
+          "x": 446.4,
+          "y": 745
+        },
+        {
+          "x": 600.8,
+          "y": 745
+        }
+      ]
+    }
+  ]
+}

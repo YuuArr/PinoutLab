@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "Satu fungsi untuk mengatur ketiga lampu kendaraan."
+  },
+  {
+    "line": 19,
+    "why": "Tombol terbaca LOW saat ditekan."
+  },
+  {
+    "line": 25,
+    "why": "Selama tombol tidak ditekan, lampu tetap hijau."
+  },
+  {
+    "line": 29,
+    "why": "Kuning 2 detik memberi waktu kendaraan mengerem."
+  },
+  {
+    "line": 33,
+    "why": "Buzzer berdetak 10 kali (5 detik) sebagai tanda aman menyeberang.",
+    "tryIt": "Perpanjang menjadi 20 detak."
+  },
+  {
+    "line": 39,
+    "why": "Kembali hijau untuk kendaraan."
+  }
+]

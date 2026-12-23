@@ -1,0 +1,31 @@
+[
+  {
+    "line": 7,
+    "why": "Sandi disimpan sebagai deretan huruf. Ganti untuk membuat sandi sendiri.",
+    "tryIt": "Ubah menjadi \"BABA\"."
+  },
+  {
+    "line": 11,
+    "why": "Tempat menampung empat tombol terakhir yang ditekan."
+  },
+  {
+    "line": 14,
+    "why": "Mengembalikan A atau B sesuai tombol yang ditekan, atau 0 bila tidak ada."
+  },
+  {
+    "line": 34,
+    "why": "Servo boleh dipasang di A0 karena pin analog juga pin digital."
+  },
+  {
+    "line": 45,
+    "why": "Menunggu tombol dilepas agar satu tekanan tidak terbaca berkali-kali."
+  },
+  {
+    "line": 52,
+    "why": "Membandingkan huruf satu per satu. Satu saja beda, sandi salah."
+  },
+  {
+    "line": 57,
+    "why": "Servo berputar 90° seolah membuka slot kunci, lalu kembali setelah 3 detik."
+  }
+]

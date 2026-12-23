@@ -1,0 +1,38 @@
+{
+  "code": "RK-015",
+  "title": "Lampu berjalan",
+  "summary": "Lima LED menyala bergantian maju-mundur seperti lampu Knight Rider. Mengenal array dan perulangan for.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Arduino Uno, lima LED di pin 13, 11, 9, 7, dan 5, masing-masing lewat resistor 220 Ω ke GND",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "5 LED 5 mm (merah, kuning, hijau)",
+    "5 resistor 220 Ω",
+    "Breadboard",
+    "11 kabel jumper"
+  ],
+  "notes": [
+    "Semua katoda LED bertemu di satu jalur GND."
+  ],
+  "concepts": [
+    {
+      "title": "Array: daftar nilai",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan lima pin GPIO",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_berjalan.ino"
+}

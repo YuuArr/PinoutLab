@@ -1,0 +1,38 @@
+{
+  "code": "RK-019",
+  "title": "Servo ikut potensiometer",
+  "summary": "Putar potensiometer, lengan servo ikut berputar ke sudut yang sama. Belajar fungsi map.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer ke A0, servo SG90 dengan sinyal di pin 9",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Servo SG90",
+    "Potensiometer 10 kΩ",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Kabel servo: cokelat = GND, merah = 5V, oranye = sinyal."
+  ],
+  "concepts": [
+    {
+      "title": "Fungsi map",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan ESP32Servo",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_potensio.ino"
+}

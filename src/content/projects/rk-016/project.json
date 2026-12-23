@@ -1,0 +1,39 @@
+{
+  "code": "RK-016",
+  "title": "Tombol saklar",
+  "summary": "Sekali tekan LED menyala, tekan lagi LED mati. Belajar mendeteksi saat tombol baru ditekan.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, tombol dari pin 2 ke GND, LED di pin 13 lewat resistor 220 Ω",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Tombol taktil 6×6 mm",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "5 kabel jumper"
+  ],
+  "notes": [
+    "Tombol tidak butuh resistor luar karena memakai pull-up internal."
+  ],
+  "concepts": [
+    {
+      "title": "INPUT_PULLUP",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: tombol dan LED",
+      "href": "#"
+    }
+  ],
+  "sketchName": "tombol_saklar.ino"
+}

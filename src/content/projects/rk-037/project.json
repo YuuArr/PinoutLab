@@ -1,0 +1,39 @@
+{
+  "code": "RK-037",
+  "title": "Servo dan potensiometer ESP32",
+  "summary": "Putar potensiometer untuk menggerakkan servo. Mengenal ADC 12-bit ESP32 dan pustaka ESP32Servo.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, potensiometer ke GPIO34 dan 3V3, servo SG90 dengan sinyal di GPIO13 dan daya dari VIN",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Servo SG90",
+    "Potensiometer 10 kΩ",
+    "Breadboard",
+    "6 kabel jumper"
+  ],
+  "notes": [
+    "Potensiometer memakai 3V3, bukan 5V: pin ESP32 hanya tahan 3,3 V.",
+    "Servo diberi daya dari VIN (5V dari USB)."
+  ],
+  "concepts": [
+    {
+      "title": "ADC 12-bit ESP32",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "printf",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno dengan Servo.h",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_potensio_esp32.ino"
+}

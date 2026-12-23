@@ -1,0 +1,40 @@
+{
+  "code": "RK-033",
+  "title": "Lampu penyeberangan",
+  "summary": "Tekan tombol untuk menyeberang: lampu berganti kuning lalu merah, dan buzzer berdetak selama pejalan kaki lewat.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21, buzzer di GPIO19, tombol di GPIO18",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Buzzer aktif",
+    "Tombol taktil 6×6 mm",
+    "Breadboard",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Hindari GPIO 0, 2, 5, 12, dan 15 untuk beban: pin itu ikut menentukan mode boot ESP32."
+  ],
+  "concepts": [
+    {
+      "title": "Urutan keadaan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Tombol dengan pull-up",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penyeberangan.ino"
+}

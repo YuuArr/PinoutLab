@@ -1,0 +1,19 @@
+[
+  {
+    "line": 2,
+    "why": "Nomor pin keempat LED, dari level terendah ke tertinggi."
+  },
+  {
+    "line": 16,
+    "why": "Membagi rentang 0–1023 menjadi 5 level: 0 (semua mati) sampai 4 (semua nyala)."
+  },
+  {
+    "line": 18,
+    "why": "Operator ? : memilih HIGH bila LED ke-i berada di bawah level, selain itu LOW.",
+    "tryIt": "Balik menjadi i >= level ? HIGH : LOW."
+  },
+  {
+    "line": 20,
+    "why": "Mencetak level hanya saat berubah."
+  }
+]

@@ -11,19 +11,27 @@ const noLabel = () => null;
 const below = (_pin: PinDef, x: number, y: number): LabelPos => ({ x, y: y + 16, anchor: 'middle' });
 const above = (_pin: PinDef, x: number, y: number): LabelPos => ({ x, y: y - 9, anchor: 'middle' });
 
-const LED_RED = '#E0322B';
+/** Warna LED dari props.value di circuit.json; bawaannya merah. */
+export const LED_COLORS: Record<string, { body: string; lit: string; edge: string }> = {
+  merah: { body: '#E0322B', lit: '#FF5A4E', edge: '#9E1C17' },
+  kuning: { body: '#E8B414', lit: '#FFD84A', edge: '#9C7608' },
+  hijau: { body: '#2E9E46', lit: '#5BDC72', edge: '#1B6A2C' },
+  biru: { body: '#2C6FD6', lit: '#5C9BFF', edge: '#1A4A96' },
+  putih: { body: '#D9DEE3', lit: '#FFFFFF', edge: '#9AA1A8' },
+};
 
 export const ledArt: PartArt = {
   draw: (state) => {
     const on = Boolean(state.on);
     const level = Math.max(0.15, Math.min(1, Number(state.brightness ?? 1)));
+    const c = LED_COLORS[String(state.value ?? '')] ?? LED_COLORS.merah;
     return (
       <>
-        {on && <circle data-led-glow cx={29} cy={30} r={34} fill={LED_RED} opacity={0.28 * level} />}
+        {on && <circle data-led-glow cx={29} cy={30} r={34} fill={c.lit} opacity={0.28 * level} />}
         <line x1={16.3} y1={70} x2={16.3} y2={150} stroke={LEG} strokeWidth={4} />
         <line x1={41.7} y1={70} x2={41.7} y2={136} stroke={LEG} strokeWidth={4} />
-        <path d="M4 70 V30 A25 25 0 0 1 54 30 V64 H50 V70 Z" fill={on ? '#FF5A4E' : LED_RED} opacity={on ? 0.75 + 0.25 * level : 0.55} stroke="#9E1C17" strokeWidth={1.5} />
-        <rect x={0} y={64} width={58} height={7} rx={1.5} fill={on ? '#FF5A4E' : LED_RED} opacity={0.8} stroke="#9E1C17" />
+        <path d="M4 70 V30 A25 25 0 0 1 54 30 V64 H50 V70 Z" fill={on ? c.lit : c.body} opacity={on ? 0.75 + 0.25 * level : 0.55} stroke={c.edge} strokeWidth={1.5} />
+        <rect x={0} y={64} width={58} height={7} rx={1.5} fill={on ? c.lit : c.body} opacity={0.8} stroke={c.edge} />
       </>
     );
   },

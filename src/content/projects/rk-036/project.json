@@ -1,0 +1,40 @@
+{
+  "code": "RK-036",
+  "title": "Kipas Bluetooth",
+  "summary": "Atur kecepatan motor kipas dari HP: kirim 0, 1, 2, atau 3. Menggabungkan Bluetooth, L298N, dan PWM.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, L298N dengan ENA di GPIO27, IN1 di GPIO26, IN2 di GPIO25, motor di OUT1–OUT2, baterai 2×18650",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Driver motor L298N",
+    "Motor DC TT + baling-baling",
+    "Baterai 2×18650 + dudukan",
+    "7 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Lepas jumper ENA pada L298N agar GPIO27 bisa mengatur kecepatan.",
+    "GND L298N wajib disambung ke GND ESP32."
+  ],
+  "concepts": [
+    {
+      "title": "PWM dengan ledc",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Driver H-bridge",
+      "minutes": 10,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno dengan potensiometer",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kipas_bluetooth.ino"
+}

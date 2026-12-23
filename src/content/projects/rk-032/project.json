@@ -1,0 +1,38 @@
+{
+  "code": "RK-032",
+  "title": "LED bernapas",
+  "summary": "LED meredup dan menerang perlahan seperti bernapas. Mengenal PWM ESP32 dengan ledcAttach dan ledcWrite.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED biru di GPIO4 lewat resistor 220 Ω ke GND",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "LED biru 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "3 kabel jumper"
+  ],
+  "notes": [
+    "ESP32 memakai ledc untuk PWM, bukan analogWrite seperti Uno."
+  ],
+  "concepts": [
+    {
+      "title": "PWM dan duty cycle",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Resolusi 8-bit",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno dengan analogWrite",
+      "href": "#"
+    }
+  ],
+  "sketchName": "led_napas.ino"
+}

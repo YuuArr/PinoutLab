@@ -1,0 +1,23 @@
+[
+  {
+    "line": 9,
+    "why": "Satu fungsi mengatur arah, kecepatan, dan membalas ke HP."
+  },
+  {
+    "line": 10,
+    "why": "IN1 hanya HIGH bila kecepatan di atas 0."
+  },
+  {
+    "line": 12,
+    "why": "Persen 0–100 diubah ke duty 0–255."
+  },
+  {
+    "line": 23,
+    "why": "PWM 1000 Hz, 8 bit di pin ENA."
+  },
+  {
+    "line": 32,
+    "why": "Tiap angka memilih kecepatan: 1 = 40%, 2 = 70%, 3 = 100%.",
+    "tryIt": "Tambahkan angka 4 untuk 25%."
+  }
+]

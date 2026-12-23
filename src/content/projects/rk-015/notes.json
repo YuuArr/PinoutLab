@@ -1,0 +1,24 @@
+[
+  {
+    "line": 1,
+    "why": "Array menyimpan lima nomor pin dalam satu nama. LED[0] adalah 13, LED[4] adalah 5.",
+    "tryIt": "Tukar urutan angkanya dan lihat arah larinya berubah."
+  },
+  {
+    "line": 3,
+    "why": "Lama setiap LED menyala, dalam milidetik.",
+    "tryIt": "Ubah menjadi 50 agar larinya lebih cepat."
+  },
+  {
+    "line": 6,
+    "why": "Perulangan for menjalankan isinya untuk i = 0, 1, 2, 3, 4 secara berurutan."
+  },
+  {
+    "line": 13,
+    "why": "LED ke-i dinyalakan, ditunggu sebentar, lalu dimatikan lagi."
+  },
+  {
+    "line": 17,
+    "why": "Perulangan kedua berjalan mundur (i--) dari LED ke-4 sampai ke-2, jadi cahaya memantul balik."
+  }
+]

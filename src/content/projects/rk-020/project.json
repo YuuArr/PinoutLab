@@ -1,0 +1,39 @@
+{
+  "code": "RK-020",
+  "title": "Meter level LED",
+  "summary": "Empat LED menyala bertingkat sesuai putaran potensiometer, seperti indikator volume.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Arduino Uno, empat LED di pin 13, 11, 9, 7 lewat resistor 220 Ω, potensiometer ke A0",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "4 LED 5 mm (hijau, kuning, merah)",
+    "4 resistor 220 Ω",
+    "Potensiometer 10 kΩ",
+    "Breadboard",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Urutan warna hijau–kuning–merah meniru meter volume."
+  ],
+  "concepts": [
+    {
+      "title": "ADC: membaca tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator ? :",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan ADC 12-bit",
+      "href": "#"
+    }
+  ],
+  "sketchName": "bar_led.ino"
+}

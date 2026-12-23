@@ -1,0 +1,31 @@
+[
+  {
+    "line": 5,
+    "why": "Nama dan sandi WiFi yang akan disambungi ESP32."
+  },
+  {
+    "line": 7,
+    "why": "Token rahasia dari @BotFather. Ini contoh, bukan token asli."
+  },
+  {
+    "line": 21,
+    "why": "Mulai menyambung ke WiFi, lalu tunggu sampai tersambung."
+  },
+  {
+    "line": 27,
+    "why": "Melewati pemeriksaan sertifikat agar contoh tetap sederhana."
+  },
+  {
+    "line": 33,
+    "why": "Menghitung berapa kali bel ditekan."
+  },
+  {
+    "line": 37,
+    "why": "Mengirim pesan ke chat Telegram-mu.",
+    "tryIt": "Ubah isi pesannya."
+  },
+  {
+    "line": 40,
+    "why": "Jeda 2 detik agar tamu yang menekan berkali-kali tidak membanjiri HP."
+  }
+]

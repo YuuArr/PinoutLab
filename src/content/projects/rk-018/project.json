@@ -1,0 +1,38 @@
+{
+  "code": "RK-018",
+  "title": "Sensor parkir",
+  "summary": "Buzzer berbunyi makin rapat saat benda mendekat, seperti sensor parkir mobil. Menggabungkan HC-SR04 dan buzzer.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 dengan TRIG di pin 11 dan ECHO di pin 10, buzzer aktif di pin 12",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Sensor ultrasonik HC-SR04",
+    "Buzzer aktif 5V",
+    "Breadboard",
+    "8 kabel jumper"
+  ],
+  "notes": [
+    "Uno bekerja di 5V, jadi ECHO boleh langsung ke pin tanpa pembagi tegangan."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "if, else if, else",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 dengan pembagi tegangan",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_parkir.ino"
+}

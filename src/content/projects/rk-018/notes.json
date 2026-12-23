@@ -1,0 +1,27 @@
+[
+  {
+    "line": 5,
+    "why": "Fungsi mengirim pulsa suara lalu menghitung lama pantulannya."
+  },
+  {
+    "line": 11,
+    "why": "Mengukur lama pin ECHO bernilai HIGH, dalam mikrodetik. Batas 30000 µs agar tidak menunggu selamanya."
+  },
+  {
+    "line": 12,
+    "why": "Suara menempuh 1 cm pergi-pulang dalam sekitar 58 µs. Ditambah 29 (setengah dari 58) supaya hasil bagi dibulatkan, bukan dipotong."
+  },
+  {
+    "line": 27,
+    "why": "Tidak ada benda dalam 1 meter: buzzer diam."
+  },
+  {
+    "line": 30,
+    "why": "Sangat dekat: buzzer berbunyi terus.",
+    "tryIt": "Ubah batasnya menjadi 20 cm."
+  },
+  {
+    "line": 37,
+    "why": "Jeda antarbunyi sebanding jarak: makin dekat, makin rapat bunyinya."
+  }
+]

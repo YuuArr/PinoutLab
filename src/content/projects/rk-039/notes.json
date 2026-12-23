@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Benda lebih dekat dari 50 cm dianggap orang lewat.",
+    "tryIt": "Ubah menjadi 30."
+  },
+  {
+    "line": 7,
+    "why": "Mengingat apakah tadi sudah ada orang, supaya satu orang tidak dihitung berkali-kali."
+  },
+  {
+    "line": 15,
+    "why": "Mengukur lama pantulan suara dalam mikrodetik."
+  },
+  {
+    "line": 30,
+    "why": "Hanya bertambah saat orang baru masuk area sensor."
+  },
+  {
+    "line": 32,
+    "why": "Mencetak nomor pengunjung dan jaraknya. %ld untuk angka long."
+  },
+  {
+    "line": 34,
+    "why": "Menyimpan keadaan sekarang untuk dibandingkan di putaran berikutnya."
+  }
+]

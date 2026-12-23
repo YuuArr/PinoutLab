@@ -1,0 +1,27 @@
+[
+  {
+    "line": 17,
+    "why": "Bila belum ada ketikan, loop selesai lebih awal dan diulang lagi."
+  },
+  {
+    "line": 18,
+    "why": "Membaca satu baris ketikan sampai tombol Enter."
+  },
+  {
+    "line": 19,
+    "why": "Membuang spasi dan karakter Enter di awal dan akhir teks."
+  },
+  {
+    "line": 20,
+    "why": "Mengubah ke huruf kecil, jadi MERAH dan merah dianggap sama."
+  },
+  {
+    "line": 22,
+    "why": "Membandingkan teks. Tiap perintah memanggil atur() dengan kombinasi berbeda.",
+    "tryIt": "Tambahkan perintah \"tukar\"."
+  },
+  {
+    "line": 27,
+    "why": "Memberi tahu pengguna bila ketikannya salah."
+  }
+]

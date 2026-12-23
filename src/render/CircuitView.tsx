@@ -46,7 +46,7 @@ export function CircuitView({ circuit, state = {}, label, className }: CircuitVi
   return (
     <svg role="img" aria-label={label} viewBox={circuitViewBox(circuit)} className={className} xmlns="http://www.w3.org/2000/svg">
       {circuit.parts.map((p) => (
-        <PartView key={p.id} partId={p.type} x={p.x} y={p.y} rotation={p.rotation} scale={p.scale} state={state[p.id]} />
+        <PartView key={p.id} partId={p.type} x={p.x} y={p.y} rotation={p.rotation} scale={p.scale} state={{ ...(p.props?.value ? { value: p.props.value } : {}), ...state[p.id] }} />
       ))}
       {circuit.wires.map((w, i) => {
         const points = [pinPosition(circuit, w.from), ...(w.via ?? []), pinPosition(circuit, w.to)];

@@ -19,22 +19,50 @@ interface Case {
   board: CompileBoard;
   ms: number;
   /** Masukan yang sama untuk kedua mesin. */
-  prepare?: (inputs: MemoryInputs) => void;
+  prepare?: (inputs: MemoryInputs, bus: SimBus) => void;
   /** false: jangan bandingkan urutan perubahan pin (hanya keadaan akhir). */
   pinTiming?: boolean;
 }
 
+/** Tombol "btn" ditekan sejak awal dan dilepas begitu pin buzzer pertama kali HIGH. */
+function releaseOnBuzzer(pin: string) {
+  return (inputs: MemoryInputs, bus: SimBus) => {
+    inputs.setPressed('btn', true);
+    const base = inputs.pressed.bind(inputs);
+    inputs.pressed = () => (bus.history.some((h) => h.pin === pin && h.level === 1) ? new Set<string>() : base());
+  };
+}
+
 const CASES: Case[] = [
   { slug: 'rk-010', file: 'blink.ino', board: 'uno', ms: 2900 },
-  { slug: 'rk-012', file: 'palang_pintu.ino', board: 'uno', ms: 2000, prepare: (i) => i.setValue('hc', 12),
-    // Di program asli (avr8js) pengukuran HC-SR04 pertama tidak mengenai benda, jadi ia mengukur lagi 61 ms kemudian.
-    // Sudut servo akhirnya sama; yang dibandingkan hanya keadaan akhir.
-    pinTiming: false },
+  { slug: 'rk-012', file: 'palang_pintu.ino', board: 'uno', ms: 2000, prepare: (i) => i.setValue('hc', 12) },
   { slug: 'rk-013', file: 'dimmer.ino', board: 'uno', ms: 1000, prepare: (i) => i.setValue('pot', 0.3) },
   { slug: 'rk-030', file: 'tombol_led.ino', board: 'esp32', ms: 1000, prepare: (i) => i.setPressed('btn', true) },
   { slug: 'rk-031', file: 'mobil_bluetooth.ino', board: 'esp32', ms: 1500, prepare: (i) => i.push('bt', 'FLRBS') },
   { slug: 'rk-034', file: 'alarm_telegram.ino', board: 'esp32', ms: 3000, prepare: (i) => i.setValue('hc', 10) },
   { slug: 'rk-040', file: 'kedip_register.c', board: 'atmega328p', ms: 2500 },
+  { slug: 'rk-014', file: 'lampu_lalu_lintas.ino', board: 'uno', ms: 7500 },
+  { slug: 'rk-015', file: 'lampu_berjalan.ino', board: 'uno', ms: 2000 },
+  { slug: 'rk-016', file: 'tombol_saklar.ino', board: 'uno', ms: 500, prepare: (i) => i.setPressed('btn', true) },
+  { slug: 'rk-017', file: 'morse.ino', board: 'uno', ms: 6000, prepare: (i) => i.push('serial', 'e') },
+  { slug: 'rk-018', file: 'alarm_parkir.ino', board: 'uno', ms: 1900, prepare: (i) => i.setValue('hc', 30) },
+  { slug: 'rk-019', file: 'servo_potensio.ino', board: 'uno', ms: 1000, prepare: (i) => i.setValue('pot', 0.5) },
+  { slug: 'rk-020', file: 'bar_led.ino', board: 'uno', ms: 500, prepare: (i) => i.setValue('pot', 0.6) },
+  { slug: 'rk-021', file: 'kunci_kombinasi.ino', board: 'uno', ms: 500 },
+  { slug: 'rk-022', file: 'kecepatan_motor.ino', board: 'uno', ms: 500, prepare: (i) => i.setValue('pot', 0.5) },
+  { slug: 'rk-023', file: 'serial_led.ino', board: 'uno', ms: 1500, prepare: (i) => i.push('serial', 'MERAH\nsemua\nxyz\n'),
+    // Di program asli tiap huruf tiba lewat UART 9600 baud (±1 ms per huruf), di penerjemah seketika.
+    pinTiming: false },
+  // Satu napas = 2 × 256 × 4 ms; berhenti tepat di akhir putaran loop().
+  { slug: 'rk-032', file: 'led_napas.ino', board: 'esp32', ms: 2048 },
+  // Satu putaran loop() RK-033 dan RK-038 lama; tombol dilepas begitu buzzer berbunyi, supaya hanya satu putaran
+  // yang berjalan (runFor ESP32 di tes menyelesaikan loop() yang sedang berjalan walau melewati batas waktu).
+  { slug: 'rk-033', file: 'penyeberangan.ino', board: 'esp32', ms: 9000, prepare: releaseOnBuzzer('R-D19') },
+  { slug: 'rk-035', file: 'lampu_bluetooth.ino', board: 'esp32', ms: 1000, prepare: (i) => i.push('bt', '1A0x3') },
+  { slug: 'rk-036', file: 'kipas_bluetooth.ino', board: 'esp32', ms: 500, prepare: (i) => i.push('bt', '2') },
+  { slug: 'rk-037', file: 'servo_potensio_esp32.ino', board: 'esp32', ms: 500, prepare: (i) => i.setValue('pot', 0.5) },
+  { slug: 'rk-038', file: 'bel_telegram.ino', board: 'esp32', ms: 3000, prepare: releaseOnBuzzer('R-D19') },
+  { slug: 'rk-039', file: 'penghitung_pengunjung.ino', board: 'esp32', ms: 1000, prepare: (i) => i.setValue('hc', 30) },
 ];
 
 const TOLERANCE_US = 3000;
@@ -50,8 +78,8 @@ function setup(c: Case) {
   const circuit = JSON.parse(readFileSync(`src/content/projects/${c.slug}/circuit.json`, 'utf8')) as Circuit;
   const boardId = circuit.parts.find((p) => ['esp32-devkit-v1', 'arduino-uno-r3', 'atmega328p-dip28'].includes(p.type))!.id;
   const inputs = new MemoryInputs();
-  c.prepare?.(inputs);
   const bus = new SimBus(circuit, boardId);
+  c.prepare?.(inputs, bus);
   const events: SimEvent[] = [];
   return { inputs, bus, events, emit: (e: SimEvent) => events.push(e) };
 }
@@ -84,7 +112,11 @@ const others = (events: SimEvent[]) => events.filter((e) => e.t === 'telegram' |
 
 /** Keadaan komponen (sudut servo, LED, motor) pada waktu t, dibulatkan agar beda kecil waktu tidak berpengaruh. */
 function partsAt(bus: SimBus, tUs: number): unknown {
-  return JSON.parse(JSON.stringify(bus.models.partStates(tUs), (_k, v: unknown) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v)));
+  return JSON.parse(JSON.stringify(bus.models.partStates(tUs), (k, v: unknown) => {
+    if (typeof v !== 'number') return v;
+    // Lebar pulsa servo dari kedua mesin bisa beda beberapa µs (≈ 0,1°).
+    return k === 'servoAngle' ? Math.round(v) : Math.round(v * 10) / 10;
+  }));
 }
 
 /** Perubahan pin sebelum `endUs - TOLERANCE`, dikelompokkan per pin. */

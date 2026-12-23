@@ -1,0 +1,27 @@
+[
+  {
+    "line": 1,
+    "why": "Pustaka Servo membuat pulsa kendali servo untuk kita."
+  },
+  {
+    "line": 11,
+    "why": "Menghubungkan objek servo ke pin 9."
+  },
+  {
+    "line": 15,
+    "why": "Membaca tegangan kaki tengah potensiometer: 0 sampai 1023."
+  },
+  {
+    "line": 16,
+    "why": "Mengubah rentang 0–1023 menjadi 0–180 derajat.",
+    "tryIt": "Ubah menjadi 180, 0 agar arahnya terbalik."
+  },
+  {
+    "line": 17,
+    "why": "Menggerakkan lengan servo ke sudut tersebut."
+  },
+  {
+    "line": 18,
+    "why": "Hanya mencetak ke Serial Monitor bila sudut berubah, supaya tidak banjir pesan."
+  }
+]

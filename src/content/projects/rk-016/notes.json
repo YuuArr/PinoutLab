@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Variabel bool hanya bernilai true atau false: menyimpan status LED."
+  },
+  {
+    "line": 5,
+    "why": "Menyimpan bacaan tombol sebelumnya untuk dibandingkan dengan bacaan sekarang."
+  },
+  {
+    "line": 10,
+    "why": "Pull-up internal membuat pin HIGH saat tombol dilepas dan LOW saat ditekan."
+  },
+  {
+    "line": 17,
+    "why": "Hanya benar tepat saat tombol berubah dari lepas ke tekan, jadi satu tekanan dihitung sekali.",
+    "tryIt": "Ganti kondisinya menjadi sekarang == LOW saja, lalu tahan tombol."
+  },
+  {
+    "line": 18,
+    "why": "Tanda ! membalik nilai: true menjadi false dan sebaliknya."
+  },
+  {
+    "line": 24,
+    "why": "Jeda singkat untuk meredam pantulan (bounce) kontak tombol."
+  }
+]

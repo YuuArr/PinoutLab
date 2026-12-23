@@ -53,6 +53,17 @@ describe('mesin AVR (avr8js)', () => {
     expect(s.bus.models.partStates(s.engine.nowUs()).servo.servoAngle).toBeCloseTo(90, -1);
   }, 180_000);
 
+  test('Uno: pulseIn mengukur ECHO HC-SR04 dengan tepat sejak pengukuran pertama', async () => {
+    const src = readFileSync('src/content/projects/rk-018/alarm_parkir.ino', 'utf8');
+    const circuit = JSON.parse(readFileSync('src/content/projects/rk-018/circuit.json', 'utf8')) as Circuit;
+    const s = await boot('uno', src, circuit, 'uno');
+    s.inputs.setValue('hc', 30);
+    s.engine.run(700);
+    // Sebelumnya tepi naik ECHO baru terlihat di penyegaran masukan berikutnya (±0,5 ms terlambat → 20 cm).
+    const cm = serialText(s.events).split('\r\n').slice(0, 2).map((l) => Number(l.match(/\d+/)?.[0]));
+    for (const v of cm) expect(Math.abs(v - 30)).toBeLessThanOrEqual(1);
+  }, 120_000);
+
   test('Uno: potensiometer 50% → analogWrite D9 duty ± 0.5', async () => {
     const c: Circuit = {
       parts: [P('uno', 'arduino-uno-r3'), P('pot', 'potentiometer')],

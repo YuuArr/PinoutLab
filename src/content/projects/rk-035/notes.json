@@ -1,0 +1,27 @@
+[
+  {
+    "line": 3,
+    "why": "Objek bt bekerja seperti Serial, tapi lewat Bluetooth."
+  },
+  {
+    "line": 17,
+    "why": "Nama perangkat yang muncul saat HP mencari Bluetooth.",
+    "tryIt": "Ganti dengan nama kamarmu."
+  },
+  {
+    "line": 26,
+    "why": "Membaca satu huruf yang dikirim HP."
+  },
+  {
+    "line": 27,
+    "why": "Tanda || berarti \"atau\": angka 1 maupun huruf L menyalakan merah."
+  },
+  {
+    "line": 32,
+    "why": "Huruf lain diabaikan tanpa balasan."
+  },
+  {
+    "line": 33,
+    "why": "ESP32 membalas ke HP sebagai konfirmasi."
+  }
+]
