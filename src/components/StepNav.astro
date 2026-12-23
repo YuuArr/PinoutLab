@@ -1,26 +1,64 @@
 ---
-interface Props {
-  active: number;
-}
-
-const STEPS = ['Komponen', 'Rangkaian', 'Kode', 'Jalankan', 'Otak-atik'];
-const { active } = Astro.props;
+/** Navigasi lima langkah halaman proyek: setiap langkah menuju bagiannya, dan langkah aktif mengikuti posisi gulir. */
+const STEPS = [
+  { id: 'komponen', label: 'Komponen' },
+  { id: 'rangkaian', label: 'Rangkaian' },
+  { id: 'kode', label: 'Kode' },
+  { id: 'jalankan', label: 'Jalankan' },
+  { id: 'otak-atik', label: 'Otak-atik' },
+] as const;
 ---
-<nav aria-label="Langkah" class="sn">
+<nav aria-label="Langkah" class="sn" data-step-nav>
   <ol class="wrap sn-list">
     {
       STEPS.map((s, i) => (
-        <li aria-current={i + 1 === active ? 'step' : undefined} class:list={{ 'sn-active': i + 1 === active }}>
-          {`${i + 1}. ${s}`}
+        <li>
+          <a href={`#${s.id}`} data-step={s.id} aria-current={i === 0 ? 'step' : undefined}>
+            <span class="sn-num">{i + 1}.</span> {s.label}
+          </a>
         </li>
       ))
     }
   </ol>
 </nav>
 
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-step-nav] [data-step]')];
+  const setActive = (id: string) => {
+    for (const a of links) {
+      if (a.dataset.step === id) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    }
+    links.find((a) => a.dataset.step === id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  const sections = links.map((a) => document.getElementById(a.dataset.step!)).filter((s): s is HTMLElement => s !== null);
+  // Bagian aktif = bagian terakhir yang bagian atasnya sudah melewati garis di bawah navigasi.
+  const update = () => {
+    const line = 140;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let current = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+    if (atBottom) current = sections[sections.length - 1];
+    if (current) setActive(current.id);
+  };
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; update(); });
+  }, { passive: true });
+  for (const a of links) a.addEventListener('click', () => setActive(a.dataset.step!));
+  update();
+</script>
+
 <style>
-  .sn { border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
-  .sn-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 auto; font-size: 15px; }
-  .sn-list li { padding: 14px 0; color: var(--c-muted); }
-  .sn-active { color: var(--c-text) !important; font-weight: 600; box-shadow: inset 0 -2px 0 var(--c-accent); }
+  .sn { position: sticky; top: 0; z-index: 5; background: var(--c-bg); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+  .sn-list { list-style: none; display: flex; gap: 0 28px; margin: 0 auto; font-size: 15px; overflow-x: auto; scrollbar-width: none; }
+  .sn-list::-webkit-scrollbar { display: none; }
+  .sn-list li { flex: none; }
+  .sn-list a { display: block; padding: 14px 0; color: var(--c-muted); text-decoration: none; white-space: nowrap; }
+  .sn-list a:hover { color: var(--c-text); }
+  .sn-list a:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+  .sn-list a[aria-current='step'] { color: var(--c-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--c-accent); }
+  @media (max-width: 640px) { .sn-list { gap: 0 20px; } }
 </style>

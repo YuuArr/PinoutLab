@@ -1,4 +1,5 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { PICK_LINE_EVENT } from '../lib/events';
 import type { LineNote } from '../lib/projectSchema';
 import './CodeExplainer.css';
 
@@ -28,6 +29,16 @@ export function CodeExplainer({ filename, source, notes, initialLine }: CodeExpl
     e.preventDefault();
     select(next, true);
   };
+
+  // Tombol "Lihat baris N" di bagian Otak-atik memilih baris lewat event ini.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const n = (e as CustomEvent<number>).detail;
+      if (byLine.has(n)) select(n, true);
+    };
+    window.addEventListener(PICK_LINE_EVENT, onPick);
+    return () => window.removeEventListener(PICK_LINE_EVENT, onPick);
+  });
 
   const note = byLine.get(selected);
 

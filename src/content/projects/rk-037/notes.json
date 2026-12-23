@@ -17,7 +17,8 @@
   },
   {
     "line": 17,
-    "why": "ADC ESP32 12-bit: nilainya 0–4095, bukan 0–1023 seperti Uno."
+    "why": "ADC ESP32 12-bit: nilainya 0–4095, bukan 0–1023 seperti Uno.",
+    "tryIt": "Tukar 0 dan 180 di map() supaya servo berputar berlawanan dengan arah putaran potensiometer."
   },
   {
     "line": 20,

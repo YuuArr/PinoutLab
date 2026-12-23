@@ -13,7 +13,8 @@
   },
   {
     "line": 16,
-    "why": "& 0x07 menyimpan 3 bit terbawah saja: setelah 7 kembali ke 0."
+    "why": "& 0x07 menyimpan 3 bit terbawah saja: setelah 7 kembali ke 0.",
+    "tryIt": "Ganti 0x07 menjadi 0x03. Hitungan hanya sampai 3 dan LED di PB3 tidak pernah menyala."
   },
   {
     "line": 17,
