@@ -7,6 +7,12 @@
       "y": 400
     },
     {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 30,
+      "y": 1065
+    },
+    {
       "id": "r1",
       "type": "resistor",
       "x": 248.4,
@@ -75,6 +81,17 @@
     }
   ],
   "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "pi",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
     {
       "from": {
         "part": "r1",

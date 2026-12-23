@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13, kuning di pin 11, hijau di pin 9, masing-masing lewat resistor 220 Ω ke GND",
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13, kuning di pin 11, hijau di pin 9, masing-masing lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED merah, kuning, dan hijau 5 mm",
     "3 resistor 220 Ω",
     "Breadboard",

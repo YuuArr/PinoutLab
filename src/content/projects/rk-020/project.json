@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 25,
-  "circuitLabel": "Rangkaian: Arduino Uno, empat LED di pin 13, 11, 9, 7 lewat resistor 220 Ω, potensiometer ke A0",
+  "circuitLabel": "Rangkaian: Arduino Uno, empat LED di pin 13, 11, 9, 7 lewat resistor 220 Ω, potensiometer ke A0, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "4 LED 5 mm (hijau, kuning, merah)",
     "4 resistor 220 Ω",
     "Potensiometer 10 kΩ",

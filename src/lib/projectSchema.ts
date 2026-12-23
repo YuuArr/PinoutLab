@@ -17,6 +17,7 @@ const partId = z.enum([
   'tt-motor',
   'battery-2x18650',
   'power-5v',
+  'usb-power',
 ]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });

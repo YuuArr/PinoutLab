@@ -79,4 +79,5 @@ export const COMPONENTS = [
   'Servo SG90 (500–2400 µs = 0–180°)',
   'Driver motor L298N + motor TT (butuh catu 12V dan ground bersama)',
   'Baterai 2×18650, modul catu 5V, jalur daya breadboard',
+  'Adaptor USB 5V + kabel: wajib dicolokkan ke soket USB board (atau beri 5V/Vin dari catu daya). Tanpa daya, program tidak berjalan — sama seperti board asli.',
 ];

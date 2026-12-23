@@ -7,6 +7,7 @@ import { MemoryInputs } from '../../src/sim/inputs';
 import { SimBus } from '../../src/sim/bus';
 import type { SimEvent } from '../../src/sim/protocol';
 import type { Circuit } from '../../src/circuit/types';
+import { withUsb } from './power';
 
 const ESP_ONLY: Circuit = { parts: [{ id: 'esp', type: 'esp32-devkit-v1', x: 0, y: 0 }], wires: [] };
 
@@ -15,7 +16,7 @@ async function boot(source: string, circuit: Circuit = ESP_ONLY) {
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
-  const bus = new SimBus(circuit, 'esp');
+  const bus = new SimBus(withUsb(circuit), 'esp');
   const events: SimEvent[] = [];
   const engine = await createEsp32(r.data, { clock, inputs, bus, emit: (e) => events.push(e) });
   return { engine, clock, inputs, bus, events };

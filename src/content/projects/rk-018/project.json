@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Menengah",
   "minutes": 30,
-  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 dengan TRIG di pin 11 dan ECHO di pin 10, buzzer aktif di pin 12",
+  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 dengan TRIG di pin 11 dan ECHO di pin 10, buzzer aktif di pin 12, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Sensor ultrasonik HC-SR04",
     "Buzzer aktif 5V",
     "Breadboard",

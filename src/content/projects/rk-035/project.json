@@ -5,9 +5,10 @@
   "board": "esp32-devkit-v1",
   "level": "Pemula",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21, masing-masing lewat resistor 220 Ω",
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21, masing-masing lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
   "components": [
     "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED merah, kuning, dan hijau 5 mm",
     "3 resistor 220 Ω",
     "Breadboard",

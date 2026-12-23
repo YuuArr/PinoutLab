@@ -5,9 +5,10 @@
   "board": "rpi4-b",
   "level": "Menengah",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: Raspberry Pi 4, servo SG90 (oranye ke GPIO18 pin 12, merah ke 5V pin 4, cokelat ke GND pin 6)",
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, servo SG90 (oranye ke GPIO18 pin 12, merah ke 5V pin 4, cokelat ke GND pin 6), board mendapat daya dari adaptor USB 5V",
   "components": [
     "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Servo SG90",
     "3 kabel jumper female-female"
   ],

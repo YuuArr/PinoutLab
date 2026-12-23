@@ -7,6 +7,12 @@
       "y": 200
     },
     {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
       "id": "pot",
       "type": "potentiometer",
       "x": 470,
@@ -21,6 +27,23 @@
     }
   ],
   "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
     {
       "from": {
         "part": "pot",

@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Menengah",
   "minutes": 35,
-  "circuitLabel": "Rangkaian: Arduino Uno, L298N dengan ENA di pin 10, IN1 di pin 9, IN2 di pin 8, motor di OUT1–OUT2, baterai 2×18650, potensiometer ke A0",
+  "circuitLabel": "Rangkaian: Arduino Uno, L298N dengan ENA di pin 10, IN1 di pin 9, IN2 di pin 8, motor di OUT1–OUT2, baterai 2×18650, potensiometer ke A0, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Driver motor L298N",
     "Motor DC TT + gearbox",
     "Baterai 2×18650 + dudukan",

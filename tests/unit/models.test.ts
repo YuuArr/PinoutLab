@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { SimBus } from '../../src/sim/bus';
 import { MemoryInputs } from '../../src/sim/inputs';
 import type { Circuit, PinRef, PlacedPart } from '../../src/circuit/types';
+import { withUsb } from './power';
 
 const r = (part: string, pin: string): PinRef => ({ part, pin });
 const w = (a: PinRef, b: PinRef) => ({ from: a, to: b, color: 'red' as const });
@@ -50,13 +51,13 @@ describe('model komponen', () => {
   };
 
   test('servo: sudut dari PWM 50 Hz (1500 µs → ± 90°)', () => {
-    const bus = new SimBus(servoCircuit, 'uno');
+    const bus = new SimBus(withUsb(servoCircuit), 'uno');
     bus.setPwm('D6', 50, 1950 / 20000, 0);
     expect(bus.models.partStates(0).s.servoAngle).toBeCloseTo(137, 0);
   });
 
   test('servo: sudut dari lebar pulsa yang diukur (500 µs → 0°, 2400 µs → 180°)', () => {
-    const bus = new SimBus(servoCircuit, 'uno');
+    const bus = new SimBus(withUsb(servoCircuit), 'uno');
     bus.setMode('D6', 'output', 0);
     bus.write('D6', 1, 1000);
     bus.write('D6', 0, 3400);

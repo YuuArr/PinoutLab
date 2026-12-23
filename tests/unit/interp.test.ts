@@ -9,6 +9,7 @@ import type { CompileBoard } from '../../src/sim/boards';
 import type { SimEvent } from '../../src/sim/protocol';
 import type { Circuit, PinRef, PlacedPart } from '../../src/circuit/types';
 import rk012 from '../../src/content/projects/rk-012/circuit.json';
+import { withUsb } from './power';
 
 const r = (part: string, pin: string): PinRef => ({ part, pin });
 const w = (a: PinRef, b: PinRef) => ({ from: a, to: b, color: 'red' as const });
@@ -22,7 +23,7 @@ function boot(board: CompileBoard, source: string, circuit?: Circuit, boardId?: 
   const [c, id] = circuit ? [circuit, boardId!] : DEFAULT[board];
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
-  const bus = new SimBus(c, id);
+  const bus = new SimBus(withUsb(c), id);
   const events: SimEvent[] = [];
   const engine = createInterpreter(source, board, { clock, inputs, bus, emit: (e) => events.push(e) });
   const run = (ms: number) => runFor(engine, ms, clock);

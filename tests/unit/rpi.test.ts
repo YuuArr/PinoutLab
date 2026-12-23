@@ -5,7 +5,7 @@ const pi = () => getPart('rpi4-b');
 
 describe('Raspberry Pi 4 header 40 pin', () => {
   test('40 pin dengan label ujung yang benar', () => {
-    expect(pi().pins).toHaveLength(40);
+    expect(pi().pins.filter((p) => p.kind !== 'usb')).toHaveLength(40);
     expect(findPin(pi(), 'P1').label).toBe('3V3');
     expect(findPin(pi(), 'P2').label).toBe('5V');
     expect(findPin(pi(), 'P40').label).toBe('GPIO21');

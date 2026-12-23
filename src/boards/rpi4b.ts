@@ -39,7 +39,11 @@ export const rpi4b: PartDef = {
   id: 'rpi4-b',
   name: 'Raspberry Pi 4 Model B',
   size: { w: 85, h: 56 },
-  pins,
+  pins: [
+    ...pins,
+    // Soket USB-C di tepi bawah: satu-satunya masukan daya yang dianjurkan (5V 3A).
+    { id: 'USB', label: 'USB-C', func: 'Soket USB-C: masukan daya 5V 3A', kind: 'usb', voltage: '5V', at: { x: 12, y: 57.5 } },
+  ],
   source:
     'Raspberry Pi 4 Model B mechanical drawing (raspberrypi.com, datasheet) — ukuran 85×56 mm, header 40 pin; urutan pin: dokumentasi resmi GPIO Raspberry Pi.',
 };

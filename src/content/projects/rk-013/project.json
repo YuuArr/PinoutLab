@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer dengan kaki tengah ke A0, LED di pin ~9 lewat resistor 220 Ω",
+  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer dengan kaki tengah ke A0, LED di pin ~9 lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Potensiometer 10 kΩ",
     "LED merah 5 mm",
     "Resistor 220 Ω",

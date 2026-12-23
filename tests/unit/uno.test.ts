@@ -4,8 +4,9 @@ import { findPin, getPart } from '../../src/parts/registry';
 const uno = () => getPart('arduino-uno-r3');
 
 describe('Arduino Uno R3', () => {
-  test('punya 32 pin header', () => {
-    expect(uno().pins).toHaveLength(32);
+  test('punya 32 pin header dan satu soket USB', () => {
+    expect(uno().pins.filter((p) => p.kind !== 'usb')).toHaveLength(32);
+    expect(uno().pins.filter((p) => p.kind === 'usb')).toHaveLength(1);
   });
 
   test('celah 160 mil antara pin 8 dan 7', () => {

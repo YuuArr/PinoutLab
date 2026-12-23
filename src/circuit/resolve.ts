@@ -20,6 +20,7 @@ const SHORT_NAME: Record<PartId, string> = {
   'tt-motor': 'Motor',
   'battery-2x18650': 'Baterai',
   'power-5v': 'Catu 5V',
+  'usb-power': 'Adaptor USB',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {
@@ -71,6 +72,8 @@ export function describePin(c: Circuit, ref: PinRef): string {
   const { part, pin } = resolvePin(c, ref);
   const name = SHORT_NAME[part.type];
   if (part.type === 'power-rail') return `${name} jalur ${pin.label}`;
+  if (part.type === 'usb-power') return `${name} 5V (kabel USB)`;
+  if (pin.kind === 'usb') return `${name} soket ${pin.label}`;
   if (part.type === 'sg90') return `${name} kabel ${pin.label.toLowerCase()}`;
   return `${name} ${pin.label || pin.id}`;
 }

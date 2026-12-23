@@ -5,9 +5,10 @@
   "board": "rpi4-b",
   "level": "Menengah",
   "minutes": 25,
-  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO18 (pin fisik 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), keduanya ke GND (pin 6)",
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO18 (pin fisik 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), keduanya ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
   "components": [
     "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Buzzer aktif",
     "LED merah 5 mm",
     "Resistor 220 Ω",

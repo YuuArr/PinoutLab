@@ -5,9 +5,10 @@
   "board": "esp32-devkit-v1",
   "level": "Pemula",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah lewat resistor 220 Ω ke D4, tombol tekan antara D18 dan GND",
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah lewat resistor 220 Ω ke D4, tombol tekan antara D18 dan GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED merah 5 mm",
     "Resistor 220 Ω",
     "Tombol tekan 6 mm",

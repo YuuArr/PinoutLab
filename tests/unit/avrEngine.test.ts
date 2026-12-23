@@ -8,6 +8,7 @@ import { SimBus } from '../../src/sim/bus';
 import type { SimEvent } from '../../src/sim/protocol';
 import type { Circuit, PinRef, PlacedPart } from '../../src/circuit/types';
 import rk012 from '../../src/content/projects/rk-012/circuit.json';
+import { withUsb } from './power';
 
 const r = (part: string, pin: string): PinRef => ({ part, pin });
 const w = (a: PinRef, b: PinRef) => ({ from: a, to: b, color: 'red' as const });
@@ -17,7 +18,7 @@ async function boot(board: 'uno' | 'atmega328p', source: string, circuit: Circui
   const res = await compile(board, source);
   if (!res.ok) throw new Error(JSON.stringify(res.errors));
   const inputs = new MemoryInputs();
-  const bus = new SimBus(circuit, boardId);
+  const bus = new SimBus(withUsb(circuit), boardId);
   const events: SimEvent[] = [];
   const engine = createAvr(new TextDecoder().decode(res.data), { inputs, bus, emit: (e) => events.push(e) }, board);
   return { engine, inputs, bus, events };

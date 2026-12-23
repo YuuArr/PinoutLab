@@ -11,14 +11,15 @@ test.describe('halaman proyek RK-012', () => {
     await expect(page.getByRole('navigation', { name: 'Langkah' }).locator('[aria-current="step"]')).toHaveText('2. Rangkaian');
   });
 
-  test('tabel sambungan berisi 9 baris', async ({ page }) => {
-    await expect(page.locator('[data-connections] tbody tr')).toHaveCount(9);
-    await expect(page.locator('[data-connections] tbody tr').nth(4)).toContainText('HC-SR04 Trig');
+  test('tabel sambungan berisi 10 baris, diawali kabel USB daya', async ({ page }) => {
+    await expect(page.locator('[data-connections] tbody tr')).toHaveCount(10);
+    await expect(page.locator('[data-connections] tbody tr').nth(0)).toContainText('Adaptor USB');
+    await expect(page.locator('[data-connections] tbody tr').nth(5)).toContainText('HC-SR04 Trig');
   });
 
-  test('gambar rangkaian punya 9 kabel dan label aksesibel', async ({ page }) => {
+  test('gambar rangkaian punya 10 kabel dan label aksesibel', async ({ page }) => {
     const svg = page.getByRole('img', { name: /Rangkaian: Arduino Uno/ });
-    await expect(svg.locator('[data-wire]')).toHaveCount(9);
+    await expect(svg.locator('[data-wire]')).toHaveCount(10);
   });
 
   test('klik baris kode 13 menampilkan penjelasannya', async ({ page }) => {

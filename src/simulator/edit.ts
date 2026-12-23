@@ -14,6 +14,7 @@ const ID_PREFIX: Partial<Record<PartId, string>> = {
   'tt-motor': 'motor',
   'battery-2x18650': 'bat',
   'power-5v': 'psu',
+  'usb-power': 'usb',
   'power-rail': 'rail',
 };
 

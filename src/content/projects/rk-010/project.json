@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 15,
-  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di D8 lewat resistor 220 Ω, katoda ke GND",
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di D8 lewat resistor 220 Ω, katoda ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED merah 5 mm",
     "Resistor 220 Ω",
     "Breadboard",

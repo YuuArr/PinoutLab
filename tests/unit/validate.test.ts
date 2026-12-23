@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'vitest';
-import { validateWiring } from '../../src/sim/validate';
+import { validateWiring as validateRaw } from '../../src/sim/validate';
 import type { Circuit, PinRef, PlacedPart } from '../../src/circuit/types';
+import { withUsb } from './power';
 
 const r = (part: string, pin: string): PinRef => ({ part, pin });
 const w = (a: PinRef, b: PinRef) => ({ from: a, to: b, color: 'red' as const });
 const P = (id: string, type: PlacedPart['type'], value?: string): PlacedPart => ({ id, type, x: 0, y: 0, ...(value ? { props: { value } } : {}) });
+// Semua rangkaian uji diberi adaptor USB; aturan no-power diuji terpisah.
+const validateWiring = (c: Circuit) => validateRaw(withUsb(c));
 const rules = (c: Circuit) => validateWiring(c).map((x) => x.rule);
 
 const ledOn = (gpio: string, withResistor = true): Circuit => ({

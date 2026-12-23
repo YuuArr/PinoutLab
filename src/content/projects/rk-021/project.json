@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Mahir",
   "minutes": 40,
-  "circuitLabel": "Rangkaian: Arduino Uno, tombol A di pin 4 dan B di pin 2 ke GND, LED hijau di pin 13, servo dengan sinyal di A0",
+  "circuitLabel": "Rangkaian: Arduino Uno, tombol A di pin 4 dan B di pin 2 ke GND, LED hijau di pin 13, servo dengan sinyal di A0, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "2 tombol taktil 6×6 mm",
     "Servo SG90",
     "LED hijau 5 mm",

@@ -2,7 +2,7 @@ import { arduinoUnoR3 } from '../boards/arduinoUnoR3';
 import { atmega328pDip28 } from '../boards/atmega328pDip';
 import { esp32DevkitV1 } from '../boards/esp32DevkitV1';
 import { rpi4b } from '../boards/rpi4b';
-import { battery2x18650, button6mm, buzzer, l298n, led5mm, potentiometer, power5v, resistor, ttMotor } from './basic';
+import { battery2x18650, button6mm, buzzer, l298n, led5mm, potentiometer, power5v, resistor, ttMotor, usbPower } from './basic';
 import { hcsr04 } from './hcsr04';
 import { powerRail } from './powerRail';
 import { sg90 } from './sg90';
@@ -35,6 +35,7 @@ const PARTS: Record<PartId, PartDef> = {
   'tt-motor': ttMotor,
   'battery-2x18650': battery2x18650,
   'power-5v': power5v,
+  'usb-power': usbPower,
 };
 
 export function getPart(id: PartId): PartDef {

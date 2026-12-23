@@ -12,9 +12,10 @@ function draw(partId: PartId, extra: Partial<Parameters<typeof PartView>[0]> = {
 }
 
 describe('PartView', () => {
-  test('menggambar satu elemen per pin dari data', () => {
-    expect(draw('arduino-uno-r3').querySelectorAll('[data-pin]')).toHaveLength(32);
-    expect(draw('esp32-devkit-v1').querySelectorAll('[data-pin]')).toHaveLength(30);
+  test('menggambar satu elemen per pin dari data (header + soket USB)', () => {
+    expect(draw('arduino-uno-r3').querySelectorAll('[data-pin]')).toHaveLength(33);
+    expect(draw('esp32-devkit-v1').querySelectorAll('[data-pin]')).toHaveLength(31);
+    expect(draw('esp32-devkit-v1').querySelectorAll('[data-usb]')).toHaveLength(1);
   });
 
   test('label pin tampil persis seperti silkscreen, tanpa escape', () => {

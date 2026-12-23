@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 25,
-  "circuitLabel": "Rangkaian: Arduino Uno, lima LED di pin 13, 11, 9, 7, dan 5, masing-masing lewat resistor 220 Ω ke GND",
+  "circuitLabel": "Rangkaian: Arduino Uno, lima LED di pin 13, 11, 9, 7, dan 5, masing-masing lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "5 LED 5 mm (merah, kuning, hijau)",
     "5 resistor 220 Ω",
     "Breadboard",

@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Pemula",
   "minutes": 20,
-  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer ke A0, servo SG90 dengan sinyal di pin 9",
+  "circuitLabel": "Rangkaian: Arduino Uno, potensiometer ke A0, servo SG90 dengan sinyal di pin 9, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Servo SG90",
     "Potensiometer 10 kΩ",
     "Breadboard",

@@ -69,7 +69,12 @@ export const arduinoUnoR3: PartDef = {
   id: 'arduino-uno-r3',
   name: 'Arduino Uno R3',
   size: { w: BOARD_W_MIL * MM_PER_MIL, h: BOARD_H_MIL * MM_PER_MIL },
-  pins: [...toPins(TOP, TOP_HEADER_Y_MIL), ...toPins(BOTTOM, BOTTOM_HEADER_Y_MIL)],
+  pins: [
+    ...toPins(TOP, TOP_HEADER_Y_MIL),
+    ...toPins(BOTTOM, BOTTOM_HEADER_Y_MIL),
+    // Soket USB-B di tepi kiri papan: daya 5V dan upload program.
+    { id: 'USB', label: 'USB', func: 'Soket USB-B: daya 5V dan upload program', kind: 'usb', voltage: '5V', at: { x: -2.6, y: 15.1 } },
+  ],
   source:
     'Koordinat header dalam mil dari gambar referensi Arduino Uno Rev3 (arduino.cc, file desain Eagle Rev3); fungsi pin: ATmega328P datasheet & skema Uno Rev3.',
 };

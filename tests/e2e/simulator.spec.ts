@@ -40,6 +40,18 @@ test.describe('simulator', () => {
     await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(0);
   });
 
+  test('RK-030: adaptor USB dicabut → board tidak menyala dan muncul petunjuk daya', async ({ page }) => {
+    await open(page, 'rk-030');
+    await part(page, 'usb').click();
+    await page.keyboard.press('Delete');
+    await expect(part(page, 'usb')).toHaveCount(0);
+    await page.locator('[data-run]').click();
+    await expect(page.getByText(/ESP32 belum mendapat daya/).first()).toBeVisible({ timeout: 15_000 });
+    const btn = page.locator('[data-press="btn"]');
+    await btn.dispatchEvent('pointerdown');
+    await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(0);
+  });
+
   test('RK-031: tombol ▲ di HP virtual membuat kedua motor maju', async ({ page }) => {
     await open(page, 'rk-031');
     await run(page);

@@ -1,5 +1,6 @@
 export type Voltage = '3V3' | '5V' | 'VIN' | 'none';
-export type PinKind = 'gpio' | 'power' | 'ground' | 'control' | 'nc';
+/** usb = soket/colokan USB: membawa 5V dan GND sekaligus lewat satu kabel. */
+export type PinKind = 'gpio' | 'power' | 'ground' | 'control' | 'nc' | 'usb';
 
 /** Koordinat dalam mm, dari pojok kiri atas part pada tampak atas. */
 export interface Point {
@@ -33,7 +34,8 @@ export type PartId =
   | 'l298n'
   | 'tt-motor'
   | 'battery-2x18650'
-  | 'power-5v';
+  | 'power-5v'
+  | 'usb-power';
 
 export interface PartDef {
   id: PartId;

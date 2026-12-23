@@ -5,9 +5,10 @@
   "board": "rpi4-b",
   "level": "Menengah",
   "minutes": 35,
-  "circuitLabel": "Rangkaian: Raspberry Pi 4, HC-SR04 (VCC ke 5V pin 4, TRIG ke GPIO23 pin 16, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO24 pin 18, GND ke pin 34), buzzer aktif di GPIO7 (pin 26) ke GND (pin 30)",
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, HC-SR04 (VCC ke 5V pin 4, TRIG ke GPIO23 pin 16, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO24 pin 18, GND ke pin 34), buzzer aktif di GPIO7 (pin 26) ke GND (pin 30), board mendapat daya dari adaptor USB 5V",
   "components": [
     "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Sensor ultrasonik HC-SR04",
     "Buzzer aktif",
     "Resistor 1 kΩ dan 2 kΩ",

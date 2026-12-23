@@ -5,9 +5,10 @@
   "board": "esp32-devkit-v1",
   "level": "Menengah",
   "minutes": 50,
-  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 dengan TRIG ke D23 dan ECHO ke D18 lewat pembagi tegangan 1k/2k, VCC ke VIN, LED ke D4 lewat 220 Ω, buzzer ke D19",
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 dengan TRIG ke D23 dan ECHO ke D18 lewat pembagi tegangan 1k/2k, VCC ke VIN, LED ke D4 lewat 220 Ω, buzzer ke D19, board mendapat daya dari adaptor USB 5V",
   "components": [
     "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Sensor ultrasonik HC-SR04",
     "Resistor 1 kΩ dan 2 kΩ",
     "LED merah + resistor 220 Ω",

@@ -16,12 +16,13 @@ describe('proyek RK-012', () => {
     expect(p.meta.level).toBe('Pemula');
   });
 
-  test('daftar sambungan berisi 9 baris; baris 5 TRIG ke D9 kabel kuning', async () => {
+  test('daftar sambungan berisi 10 baris: kabel USB dulu, lalu baris 6 TRIG ke D9 kabel kuning', async () => {
     const rows = connectionRows((await loadProject('rk-012')).circuit);
-    expect(rows).toHaveLength(9);
-    expect(rows[4]).toMatchObject({ from: 'HC-SR04 Trig', to: 'Arduino ~9', colorName: 'Kuning' });
-    expect(rows[5]).toMatchObject({ from: 'HC-SR04 Echo', to: 'Arduino ~10' });
-    expect(rows[8]).toMatchObject({ from: 'Servo kabel oranye', to: 'Arduino ~6' });
+    expect(rows).toHaveLength(10);
+    expect(rows[0]).toMatchObject({ from: 'Adaptor USB 5V (kabel USB)', to: 'Arduino soket USB', colorName: 'Putih' });
+    expect(rows[5]).toMatchObject({ from: 'HC-SR04 Trig', to: 'Arduino ~9', colorName: 'Kuning' });
+    expect(rows[6]).toMatchObject({ from: 'HC-SR04 Echo', to: 'Arduino ~10' });
+    expect(rows[9]).toMatchObject({ from: 'Servo kabel oranye', to: 'Arduino ~6' });
   });
 
   test('setiap catatan menunjuk baris kode yang tidak kosong', async () => {

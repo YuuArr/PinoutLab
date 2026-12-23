@@ -5,6 +5,7 @@ import type { InputChannel } from './inputs';
 import { MemoryInputs } from './inputs';
 import { Models } from './models';
 import { buildNetlist, resolveLevels, type Driver, type NetLevel, type Netlist } from './netlist';
+import { isBoardPowered } from './power';
 
 export type PinMode = 'input' | 'output' | 'pullup' | 'pulldown';
 
@@ -59,6 +60,14 @@ export class SimBus {
   ref(pin: string): PinRef {
     return { part: this.boardId, pin };
   }
+
+  /** Board mendapat daya dari adaptor USB atau sumber di pin masukan dayanya. */
+  boardPowered(): boolean {
+    const n = this.netlist();
+    if (this.powerCache?.n !== n) this.powerCache = { n, ok: isBoardPowered(this.circuit, this.boardId, n) };
+    return this.powerCache.ok;
+  }
+  private powerCache?: { n: Netlist; ok: boolean };
 
   netlist(): Netlist {
     const pressed = [...this.inputs.pressed()].sort();
@@ -149,8 +158,10 @@ export class SimBus {
     for (const part of this.circuit.parts) {
       const def = getPart(part.type);
       if (part.id === this.boardId && POWERED_BOARDS.includes(part.type)) {
+        // Pin 5V/3V3 board hanya menjadi sumber bila board sendiri mendapat daya.
+        const on = this.boardPowered();
         for (const pin of def.pins) {
-          if (pin.kind === 'power') ds.push({ net: n.netOf({ part: part.id, pin: pin.id }), level: 1, kind: 'rail', source: `${part.id}.${pin.id}` });
+          if (pin.kind === 'power' && on) ds.push({ net: n.netOf({ part: part.id, pin: pin.id }), level: 1, kind: 'rail', source: `${part.id}.${pin.id}` });
           if (pin.kind === 'ground') ds.push({ net: n.netOf({ part: part.id, pin: pin.id }), level: 0, kind: 'rail', source: `${part.id}.${pin.id}` });
         }
       }

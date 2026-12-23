@@ -6,9 +6,10 @@
   "level": "Pemula",
   "minutes": 30,
   "sketchName": "palang_pintu.ino",
-  "circuitLabel": "Rangkaian: Arduino Uno, sensor HC-SR04 dengan TRIG ke D9 dan ECHO ke D10, servo SG90 sinyal ke D6, daya lewat jalur breadboard",
+  "circuitLabel": "Rangkaian: Arduino Uno, sensor HC-SR04 dengan TRIG ke D9 dan ECHO ke D10, servo SG90 sinyal ke D6, daya lewat jalur breadboard, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Sensor ultrasonik HC-SR04",
     "Servo mikro SG90",
     "Breadboard",
@@ -18,13 +19,34 @@
     "Servo bisa menarik arus besar. Kalau Arduino sering reset, beri servo catu daya 5V terpisah dan satukan GND-nya."
   ],
   "concepts": [
-    { "title": "Servo dan sinyal PWM", "minutes": 5, "href": "#" },
-    { "title": "Cara kerja sensor ultrasonik", "minutes": 5, "href": "#" },
-    { "title": "if / else untuk pemula", "minutes": 3, "href": "#" }
+    {
+      "title": "Servo dan sinyal PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "if / else untuk pemula",
+      "minutes": 3,
+      "href": "#"
+    }
   ],
   "variants": [
-    { "title": "ESP32 + notifikasi Telegram", "href": "#" },
-    { "title": "ATmega328P (register)", "href": "#" },
-    { "title": "Raspberry Pi (Python)", "href": "#" }
+    {
+      "title": "ESP32 + notifikasi Telegram",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P (register)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi (Python)",
+      "href": "#"
+    }
   ]
 }

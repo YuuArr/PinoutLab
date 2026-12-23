@@ -1,6 +1,6 @@
 import type { PartId } from '../geometry/types';
 import { atmegaArt } from './AtmegaArt';
-import { batteryArt, buttonArt, buzzerArt, l298nArt, ledArt, potentiometerArt, power5vArt, resistorArt, ttMotorArt } from './BasicArt';
+import { batteryArt, buttonArt, buzzerArt, l298nArt, ledArt, potentiometerArt, power5vArt, resistorArt, ttMotorArt, usbPowerArt } from './BasicArt';
 import { esp32Art } from './Esp32Art';
 import { hcsr04Art } from './Hcsr04Art';
 import { powerRailArt } from './PowerRailArt';
@@ -26,4 +26,5 @@ export const ART: Record<PartId, PartArt> = {
   'tt-motor': ttMotorArt,
   'battery-2x18650': batteryArt,
   'power-5v': power5vArt,
+  'usb-power': usbPowerArt,
 };

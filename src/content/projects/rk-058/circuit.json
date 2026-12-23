@@ -7,6 +7,12 @@
       "y": 400
     },
     {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 30,
+      "y": 1065
+    },
+    {
       "id": "hc",
       "type": "hc-sr04",
       "x": 520,
@@ -40,6 +46,17 @@
     }
   ],
   "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "pi",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
     {
       "from": {
         "part": "hc",

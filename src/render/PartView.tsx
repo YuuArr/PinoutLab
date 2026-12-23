@@ -41,11 +41,13 @@ export function PartView({ partId, x, y, rotation = 0, scale = 1, state = {}, sh
       {part.pins.map((pin) => {
         const px = round1(pin.at.x * PX_PER_MM);
         const py = round1(pin.at.y * PX_PER_MM);
-        const label = showLabels && pin.label ? art.label(pin, px, py) : null;
+        // Soket USB sudah tergambar di art board; label dan pad header tidak cocok untuknya.
+        const isUsb = pin.kind === 'usb';
+        const label = showLabels && pin.label && !isUsb ? art.label(pin, px, py) : null;
         return (
           <g key={pin.id} data-pin={pin.id} data-x={px} data-y={py}>
             <title>{pinTooltip(pin)}</title>
-            {art.pad(pin, px, py)}
+            {isUsb ? <circle data-usb cx={px} cy={py} r={5} fill="#2B2E33" stroke="#C9CDD1" strokeWidth={2} /> : art.pad(pin, px, py)}
             <circle data-hit cx={px} cy={py} r={PIN_HIT_PX} fill="transparent" />
             {label && (
               <text

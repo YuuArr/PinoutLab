@@ -5,9 +5,10 @@
   "board": "esp32-devkit-v1",
   "level": "Menengah",
   "minutes": 30,
-  "circuitLabel": "Rangkaian: ESP32 DevKit V1, tombol bel di GPIO18 ke GND, buzzer aktif di GPIO19",
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, tombol bel di GPIO18 ke GND, buzzer aktif di GPIO19, board mendapat daya dari adaptor USB 5V",
   "components": [
     "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Tombol taktil 6×6 mm",
     "Buzzer aktif",
     "Breadboard",

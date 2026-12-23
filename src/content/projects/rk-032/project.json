@@ -5,9 +5,10 @@
   "board": "esp32-devkit-v1",
   "level": "Pemula",
   "minutes": 15,
-  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED biru di GPIO4 lewat resistor 220 Ω ke GND",
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED biru di GPIO4 lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED biru 5 mm",
     "Resistor 220 Ω",
     "Breadboard",

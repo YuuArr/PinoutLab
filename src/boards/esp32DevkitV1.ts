@@ -65,6 +65,8 @@ export const esp32DevkitV1: PartDef = {
   pins: [
     ...headerRow({ x: LEFT_X_MM, y: FIRST_PIN_Y_MM }, 'down', LEFT),
     ...headerRow({ x: LEFT_X_MM + ROW_SPACING_MM, y: FIRST_PIN_Y_MM }, 'down', RIGHT),
+    // Soket micro-USB di ujung bawah papan: daya 5V (ke VIN lewat dioda) dan upload program.
+    { id: 'USB', label: 'USB', func: 'Soket micro-USB: daya 5V dan upload program', kind: 'usb', voltage: '5V', at: { x: 14.1, y: 55.4 } },
   ],
   source:
     'Urutan dan label pin: silkscreen DOIT ESP32 DevKit V1 30 pin; fungsi GPIO: Espressif ESP32 Datasheet §2.2 & ESP32 Technical Reference Manual (IO_MUX). ' +

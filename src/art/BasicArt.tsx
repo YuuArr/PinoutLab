@@ -197,6 +197,26 @@ export const batteryArt: PartArt = {
   label: (_pin, x, y) => ({ x: x - 8, y: y + 4, anchor: 'end' }),
 };
 
+export const usbPowerArt: PartArt = {
+  draw: () => (
+    <>
+      <rect x={108} y={0} width={44} height={36} rx={5} fill="#3A3F45" stroke="#1A1C1F" />
+      <rect x={118} y={36} width={24} height={26} fill="#2B2E33" />
+      <rect x={0} y={60} width={260} height={150} rx={20} fill="#F2F3F4" stroke="#9AA0A6" strokeWidth={3} />
+      <text x={130} y={128} textAnchor="middle" fontFamily={MONO} fontSize={22} fontWeight={600} fill="#2B2E33">
+        USB 5V
+      </text>
+      <text x={130} y={158} textAnchor="middle" fontFamily={MONO} fontSize={14} fill="#5A6068">
+        adaptor 2A
+      </text>
+      <rect x={80} y={208} width={20} height={28} rx={3} fill="#B9BDC2" stroke="#80868C" />
+      <rect x={160} y={208} width={20} height={28} rx={3} fill="#B9BDC2" stroke="#80868C" />
+    </>
+  ),
+  pad: () => null,
+  label: () => null,
+};
+
 export const power5vArt: PartArt = {
   draw: () => (
     <>

@@ -137,6 +137,15 @@ export const battery2x18650: PartDef = {
   source: 'Holder baterai 2×18650 seri — 77×41 mm, 2 × 3.7V nominal.',
 };
 
+/** Adaptor/charger USB 5V dengan kabel; ujung kabel (pin USB) dicolok ke soket USB board. */
+export const usbPower: PartDef = {
+  id: 'usb-power',
+  name: 'Adaptor USB 5V + kabel',
+  size: { w: 26, h: 22 },
+  pins: [{ id: 'USB', label: 'USB', at: { x: 13, y: 0 }, func: 'Colokan kabel USB: 5V dan GND ke soket USB board', kind: 'usb', voltage: '5V' }],
+  source: 'Adaptor USB 5V 2A (charger ponsel) atau power bank — keluaran 5V lewat kabel USB.',
+};
+
 export const power5v: PartDef = {
   id: 'power-5v',
   name: 'Catu daya 5V (modul USB)',

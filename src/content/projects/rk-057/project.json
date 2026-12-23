@@ -5,9 +5,10 @@
   "board": "rpi4-b",
   "level": "Menengah",
   "minutes": 25,
-  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO18, 23, 25 (pin fisik 12, 16, 22) lewat resistor 220 Ω, tombol dari GPIO12 (pin 32) ke GND (pin 6)",
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO18, 23, 25 (pin fisik 12, 16, 22) lewat resistor 220 Ω, tombol dari GPIO12 (pin 32) ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
   "components": [
     "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "3 LED hijau 5 mm",
     "3 resistor 220 Ω",
     "Tombol tekan 6 mm",

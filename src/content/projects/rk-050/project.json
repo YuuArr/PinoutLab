@@ -5,9 +5,10 @@
   "board": "rpi4-b",
   "level": "Pemula",
   "minutes": 15,
-  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO17 (pin fisik 11) lewat resistor 220 Ω, katoda ke GND (pin fisik 9)",
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO17 (pin fisik 11) lewat resistor 220 Ω, katoda ke GND (pin fisik 9), board mendapat daya dari adaptor USB 5V",
   "components": [
     "Raspberry Pi 4 Model B",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "LED merah 5 mm",
     "Resistor 220 Ω",
     "Breadboard",

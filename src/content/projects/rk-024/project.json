@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Menengah",
   "minutes": 25,
-  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13 lewat resistor 220 Ω, tombol dari pin 2 ke GND",
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13 lewat resistor 220 Ω, tombol dari pin 2 ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Tombol taktil 6×6 mm",
     "LED merah 5 mm",
     "Resistor 220 Ω",

@@ -2,8 +2,9 @@ import type { Circuit, PinRef, PlacedPart } from '../circuit/types';
 import type { PartId, PinDef } from '../geometry/types';
 import { findPin, getPart } from '../parts/registry';
 import { buildNetlist, type Netlist } from './netlist';
+import { isBoardPowered, NEEDS_POWER, powerHint } from './power';
 
-export type RuleId = 'input-only-output' | '5v-into-3v3' | 'led-no-resistor' | 'strapping-load' | 'no-common-ground' | 'servo-from-board';
+export type RuleId = 'input-only-output' | '5v-into-3v3' | 'led-no-resistor' | 'strapping-load' | 'no-common-ground' | 'servo-from-board' | 'no-power';
 
 export interface Warning {
   rule: RuleId;
@@ -150,6 +151,13 @@ function powerFromBoard(ctx: Ctx): Warning[] {
   }));
 }
 
+/** Board tanpa sumber daya yang tersambung. */
+function noPower(ctx: Ctx): Warning[] {
+  return ctx.c.parts
+    .filter((p) => NEEDS_POWER.has(p.type) && !isBoardPowered(ctx.c, p.id, ctx.n))
+    .map((p) => ({ rule: 'no-power' as const, refs: [{ part: p.id, pin: getPart(p.type).pins.find((x) => x.kind === 'usb' || x.label === 'VCC')!.id }], message: powerHint(p.type) }));
+}
+
 export function validateWiring(c: Circuit): Warning[] {
   const n = buildNetlist(c);
   const part = (id: string) => {
@@ -158,5 +166,5 @@ export function validateWiring(c: Circuit): Warning[] {
     return p;
   };
   const ctx: Ctx = { c, n, part, pin: (ref) => findPin(getPart(part(ref.part).type), ref.pin) };
-  return [...inputOnly(ctx), ...fiveVolt(ctx), ...ledResistor(ctx), ...strapping(ctx), ...commonGround(ctx), ...powerFromBoard(ctx)];
+  return [...inputOnly(ctx), ...fiveVolt(ctx), ...ledResistor(ctx), ...strapping(ctx), ...commonGround(ctx), ...powerFromBoard(ctx), ...noPower(ctx)];
 }

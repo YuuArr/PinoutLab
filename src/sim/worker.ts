@@ -1,5 +1,6 @@
 // Worker simulasi: menjalankan satu program sampai dihentikan dengan terminate().
 import { SimBus } from './bus';
+import { NEEDS_POWER, powerHint } from './power';
 import { RealClock } from './clock';
 import type { SimEvent, StartMessage } from './protocol';
 import { SharedInputs } from './sharedInputs';
@@ -20,6 +21,13 @@ async function start(m: StartMessage): Promise<void> {
   const inputs = new SharedInputs(m.inputs, m.partIds);
   const bus = new SimBus(m.circuit, m.boardId);
   const clock = new RealClock(new Int32Array(new SharedArrayBuffer(4)));
+  // Seperti board asli: tanpa daya, program tidak berjalan sama sekali.
+  const boardType = m.circuit.parts.find((p) => p.id === m.boardId)?.type;
+  if (boardType && NEEDS_POWER.has(boardType) && !bus.boardPowered()) {
+    emit({ t: 'error', message: powerHint(boardType) });
+    emit({ t: 'stopped', reason: 'error' });
+    return;
+  }
   if (m.interpret && m.board !== 'pi') {
     const { createInterpreter } = await import('./interp');
     const engine = createInterpreter(m.program as string, m.board, { clock, inputs, bus, emit });

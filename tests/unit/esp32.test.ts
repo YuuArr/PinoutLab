@@ -7,7 +7,7 @@ const side = (prefix: string) => esp32DevkitV1.pins.filter((p) => p.id.startsWit
 
 describe('ESP32 DevKit V1 (30 pin)', () => {
   test('punya 30 pin', () => {
-    expect(esp32DevkitV1.pins).toHaveLength(30);
+    expect(esp32DevkitV1.pins.filter((p) => p.kind !== 'usb')).toHaveLength(30);
   });
 
   test('label sisi kiri dan kanan sesuai silkscreen, urut atas ke bawah', () => {

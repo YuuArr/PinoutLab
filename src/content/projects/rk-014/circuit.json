@@ -7,6 +7,12 @@
       "y": 200
     },
     {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
       "id": "r1",
       "type": "resistor",
       "x": 340.0,
@@ -68,6 +74,23 @@
     }
   ],
   "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
     {
       "from": {
         "part": "uno",

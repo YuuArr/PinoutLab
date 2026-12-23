@@ -5,9 +5,10 @@
   "board": "arduino-uno-r3",
   "level": "Menengah",
   "minutes": 30,
-  "circuitLabel": "Rangkaian: Arduino Uno, LED di pin 13 lewat resistor 220 Ω, buzzer aktif di pin 8, keduanya ke GND",
+  "circuitLabel": "Rangkaian: Arduino Uno, LED di pin 13 lewat resistor 220 Ω, buzzer aktif di pin 8, keduanya ke GND, board mendapat daya dari adaptor USB 5V",
   "components": [
     "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
     "Buzzer aktif 5V",
     "LED merah 5 mm",
     "Resistor 220 Ω",
