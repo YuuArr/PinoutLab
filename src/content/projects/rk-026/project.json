@@ -1,0 +1,40 @@
+{
+  "code": "RK-026",
+  "title": "Stopwatch satu tombol",
+  "summary": "Tekan sekali untuk mulai, tekan lagi untuk berhenti. Waktu tampil di Serial Monitor sampai seperseratus detik.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED hijau di pin 13 lewat resistor 220 Ω, tombol dari pin 2 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Tombol taktil 6×6 mm",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "5 kabel jumper"
+  ],
+  "notes": [
+    "LED hijau menyala selama stopwatch berjalan."
+  ],
+  "concepts": [
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Debounce tombol",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: uji refleks (RK-024)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "stopwatch.ino"
+}

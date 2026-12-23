@@ -1,0 +1,23 @@
+[
+  {
+    "line": 5,
+    "why": "lampu[0] adalah bit 0 (LED paling kanan, nilai 1)."
+  },
+  {
+    "line": 11,
+    "why": "Mengambil bit ke-i dari n: 1 berarti LED menyala, 0 berarti mati."
+  },
+  {
+    "line": 15,
+    "why": "Animasi \"dadu berputar\": 8 angka acak berganti cepat sebelum hasil akhir."
+  },
+  {
+    "line": 18,
+    "why": "randint(1, 6) memberi angka acak 1 sampai 6, termasuk 1 dan 6.",
+    "tryIt": "Ubah menjadi randint(0, 7) untuk dadu 8 sisi."
+  },
+  {
+    "line": 25,
+    "why": "Program berhenti di sini sampai tombol ditekan."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "code": "RK-025",
+  "title": "Metronom",
+  "summary": "LED dan buzzer berdetak mengikuti tempo 40–200 BPM yang diatur dengan potensiometer. Cocok untuk latihan musik.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13 lewat resistor 220 Ω, buzzer aktif di pin 8, potensiometer ke A0, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Potensiometer 10 kΩ",
+    "Buzzer aktif 5V",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Putar potensiometer perlahan dan perhatikan angka BPM di Serial Monitor."
+  ],
+  "concepts": [
+    {
+      "title": "map(): mengubah rentang angka",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "BPM dan milidetik",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: dimmer LED (RK-013)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "metronom.ino"
+}

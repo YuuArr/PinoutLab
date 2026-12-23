@@ -1,0 +1,27 @@
+[
+  {
+    "line": 6,
+    "why": "Batas jarak dalam cm. Di bawah 20 cm LED merah, 20–50 cm kuning, di atas 50 cm hijau.",
+    "tryIt": "Ubah batasnya sesuai garasi atau mejamu."
+  },
+  {
+    "line": 13,
+    "why": "TRIG diberi pulsa HIGH 10 µs agar sensor memancarkan gelombang ultrasonik."
+  },
+  {
+    "line": 15,
+    "why": "Mengukur lama pin ECHO HIGH, yaitu waktu pantulan pulang-pergi. Menyerah setelah 30 ms."
+  },
+  {
+    "line": 16,
+    "why": "Suara menempuh 1 cm pulang-pergi dalam ±58 µs, jadi durasi dibagi 58 menjadi cm."
+  },
+  {
+    "line": 30,
+    "why": "Hasil 0 berarti tidak ada pantulan, artinya benda sangat jauh."
+  },
+  {
+    "line": 32,
+    "why": "Operator ? : memilih HIGH bila syarat benar, LOW bila salah."
+  }
+]

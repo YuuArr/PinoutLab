@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Variabel penanda: apakah stopwatch sedang menghitung."
+  },
+  {
+    "line": 7,
+    "why": "Fungsi ini mengembalikan true sekali untuk setiap tekanan tombol."
+  },
+  {
+    "line": 9,
+    "why": "Debounce: tunggu 20 ms lalu baca lagi, karena kontak tombol bergetar sesaat saat ditekan."
+  },
+  {
+    "line": 11,
+    "why": "Menunggu tombol dilepas supaya satu tekanan tidak terhitung berkali-kali."
+  },
+  {
+    "line": 25,
+    "why": "Waktu mulai dicatat. millis() adalah jam dalam milidetik sejak Arduino menyala."
+  },
+  {
+    "line": 34,
+    "why": "Milidetik dibagi 1000.0 menjadi detik, dicetak dengan 2 angka di belakang koma.",
+    "tryIt": "Ganti 2 menjadi 3 untuk menampilkan milidetik."
+  }
+]

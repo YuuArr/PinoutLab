@@ -1,0 +1,23 @@
+[
+  {
+    "line": 4,
+    "why": "Angka di LED() dan Button() adalah nomor GPIO (BCM), bukan nomor pin fisik."
+  },
+  {
+    "line": 10,
+    "why": "Satu fungsi untuk kedua pemain: LED dan namanya dikirim sebagai parameter."
+  },
+  {
+    "line": 13,
+    "why": "LED pemenang menyala 3 detik sebelum kuis siap lagi.",
+    "tryIt": "Tambahkan buzzer yang berbunyi saat ada pemenang."
+  },
+  {
+    "line": 20,
+    "why": "is_pressed bernilai True selama tombol ditekan."
+  },
+  {
+    "line": 24,
+    "why": "Jeda 5 ms supaya CPU tidak bekerja 100% tanpa henti."
+  }
+]

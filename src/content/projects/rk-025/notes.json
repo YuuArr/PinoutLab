@@ -1,0 +1,23 @@
+[
+  {
+    "line": 4,
+    "why": "Lama bunyi setiap ketukan: 30 ms, cukup untuk terdengar \"tik\"."
+  },
+  {
+    "line": 15,
+    "why": "Bacaan 0–1023 diubah menjadi tempo 40 sampai 200 ketukan per menit (BPM).",
+    "tryIt": "Ubah 200 menjadi 240 untuk tempo lebih cepat."
+  },
+  {
+    "line": 16,
+    "why": "Tempo hanya dicetak saat berubah minimal 2 BPM, supaya Serial Monitor tidak banjir."
+  },
+  {
+    "line": 22,
+    "why": "1 menit = 60.000 ms. Dibagi BPM menghasilkan jarak antar-ketukan, misalnya 120 BPM = 500 ms."
+  },
+  {
+    "line": 28,
+    "why": "Sisa waktu setelah bunyi klik, supaya satu ketukan tepat jedaMs."
+  }
+]

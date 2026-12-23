@@ -1,0 +1,23 @@
+[
+  {
+    "line": 1,
+    "why": "Pemain A memakai tombol di GPIO18, pemain B di GPIO5."
+  },
+  {
+    "line": 7,
+    "why": "Satu fungsi dipakai kedua pemain: cukup beri LED dan nama yang berbeda."
+  },
+  {
+    "line": 15,
+    "why": "LED pemenang menyala 3 detik. Selama itu tombol lain diabaikan.",
+    "tryIt": "Ubah menjadi 5000 agar juri punya waktu lebih lama."
+  },
+  {
+    "line": 22,
+    "why": "Resistor pull-up di dalam chip membuat pin HIGH saat tombol tidak ditekan."
+  },
+  {
+    "line": 31,
+    "why": "loop() berputar ribuan kali per detik, jadi tombol yang ditekan duluan pasti terbaca duluan."
+  }
+]

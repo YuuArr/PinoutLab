@@ -1,0 +1,23 @@
+[
+  {
+    "line": 3,
+    "why": "Modul random menyediakan bilangan acak."
+  },
+  {
+    "line": 18,
+    "why": "Menunggu 1 sampai 3 detik secara acak agar tidak bisa ditebak."
+  },
+  {
+    "line": 24,
+    "why": "monotonic() adalah jam dalam detik yang selalu maju. Waktu mulai dicatat saat LED menyala."
+  },
+  {
+    "line": 25,
+    "why": "Menunggu tombol ditekan, tapi menyerah setelah 3 detik."
+  },
+  {
+    "line": 32,
+    "why": "Detik dikali 1000 menjadi milidetik; %d mencetaknya sebagai bilangan bulat.",
+    "tryIt": "Simpan waktu terbaik di variabel baru dan cetak juga."
+  }
+]

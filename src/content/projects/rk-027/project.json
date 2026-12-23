@@ -1,0 +1,44 @@
+{
+  "code": "RK-027",
+  "title": "Indikator jarak tiga LED",
+  "summary": "HC-SR04 mengukur jarak benda. LED hijau berarti aman, kuning mulai dekat, merah terlalu dekat.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 (TRIG ke pin 3, ECHO ke pin 2, VCC ke 5V), LED hijau di pin 13, kuning di pin 11, merah di pin 9, masing-masing lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "LED hijau, kuning, dan merah 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "11 kabel jumper"
+  ],
+  "notes": [
+    "Uno bekerja di 5V, jadi ECHO HC-SR04 boleh langsung ke pin Uno tanpa pembagi tegangan."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Operator ? : (if singkat)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: sensor parkir (RK-018)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: penghitung pengunjung (RK-039)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "jarak_led.ino"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "Token bot dari @BotFather. Ini contoh; ganti dengan token milikmu sendiri."
+  },
+  {
+    "line": 14,
+    "why": "Satu fungsi menangani semua perintah yang masuk dan membalas ke chat pengirim.",
+    "tryIt": "Tambahkan perintah /kedip yang membuat lampu berkedip 3 kali."
+  },
+  {
+    "line": 15,
+    "why": "String bisa dibandingkan langsung dengan ==."
+  },
+  {
+    "line": 22,
+    "why": "Pin OUTPUT juga bisa dibaca untuk mengetahui keadaan lampu saat ini."
+  },
+  {
+    "line": 34,
+    "why": "Cek pesan baru dua kali per detik. Terlalu sering membebani server Telegram."
+  },
+  {
+    "line": 42,
+    "why": "Meminta pesan baru saja, yaitu pesan setelah pesan terakhir yang sudah dibaca."
+  }
+]

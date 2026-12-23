@@ -1,0 +1,41 @@
+{
+  "code": "RK-067",
+  "title": "Tombol kuis dua pemain",
+  "summary": "Siapa menekan duluan? LED pemain yang tercepat menyala dan buzzer berbunyi, seperti cerdas cermat.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23 dan biru di GPIO22 lewat resistor 220 Ω, buzzer aktif di GPIO19, tombol A dari GPIO18 dan tombol B dari GPIO5 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "2 tombol taktil 6×6 mm",
+    "LED merah dan biru 5 mm",
+    "2 resistor 220 Ω",
+    "Buzzer aktif",
+    "Breadboard",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Tombol memakai INPUT_PULLUP: dilepas terbaca HIGH, ditekan terbaca LOW."
+  ],
+  "concepts": [
+    {
+      "title": "INPUT_PULLUP",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: kuis dua tombol (RK-070)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kuis_cepat.ino"
+}

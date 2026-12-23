@@ -1,0 +1,40 @@
+{
+  "code": "RK-071",
+  "title": "Dadu biner",
+  "summary": "Tekan tombol untuk melempar dadu. Angka 1–6 tampil sebagai bilangan biner di tiga LED.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED kuning di GPIO18, 23, 25 (pin fisik 12, 16, 22) lewat resistor 220 Ω, tombol dari GPIO12 (pin 32) ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "3 LED kuning 5 mm",
+    "3 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "5 kabel jumper female-male"
+  ],
+  "notes": [
+    "Baca LED dari kanan: nilai 1, 2, lalu 4. Contoh: kiri dan kanan menyala = 4 + 1 = 5."
+  ],
+  "concepts": [
+    {
+      "title": "Bilangan biner",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "random.randint",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: penghitung biner (RK-057)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "dadu_biner.py"
+}

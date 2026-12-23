@@ -1,0 +1,43 @@
+{
+  "code": "RK-068",
+  "title": "Dimmer lampu Bluetooth",
+  "summary": "Atur kecerahan LED dari HP: kirim angka 0–9, atau tombol + dan −. Menggabungkan Bluetooth dan PWM.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED putih di GPIO4 lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED putih 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "3 kabel jumper"
+  ],
+  "notes": [
+    "Di HP virtual, tombol ▲ menambah dan ▼ mengurangi kecerahan."
+  ],
+  "concepts": [
+    {
+      "title": "PWM dengan ledc",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Karakter angka ke bilangan",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: LED bernapas (RK-032)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: lampu Bluetooth (RK-035)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "dimmer_bluetooth.ino"
+}

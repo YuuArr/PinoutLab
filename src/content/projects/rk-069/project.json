@@ -1,0 +1,41 @@
+{
+  "code": "RK-069",
+  "title": "Uji refleks",
+  "summary": "LED menyala di waktu acak, tekan tombol secepatnya. Python mengukur waktu reaksimu dalam milidetik.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), tombol dari GPIO12 (pin 32) ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Tombol tekan 6 mm",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Buzzer aktif",
+    "Breadboard",
+    "7 kabel jumper female-male"
+  ],
+  "notes": [
+    "Menekan tombol sebelum LED menyala dihitung curang."
+  ],
+  "concepts": [
+    {
+      "title": "time.monotonic(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Modul random",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: uji refleks (RK-024)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "uji_refleks.py"
+}

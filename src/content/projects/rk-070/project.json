@@ -1,0 +1,40 @@
+{
+  "code": "RK-070",
+  "title": "Kuis dua tombol",
+  "summary": "Dua pemain berlomba menekan tombol. LED pemain tercepat menyala dan namanya dicetak.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin 12) dan biru di GPIO23 (pin 16) lewat resistor 220 Ω, tombol A dari GPIO25 (pin 22) dan tombol B dari GPIO12 (pin 32) ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "2 tombol tekan 6 mm",
+    "LED merah dan biru 5 mm",
+    "2 resistor 220 Ω",
+    "Breadboard",
+    "8 kabel jumper female-male"
+  ],
+  "notes": [
+    "gpiozero Button sudah memakai pull-up di dalam chip, jadi tombol cukup disambung ke GND."
+  ],
+  "concepts": [
+    {
+      "title": "gpiozero Button",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: tombol kuis dua pemain (RK-067)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kuis_dua_tombol.py"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "line": 9,
+    "why": "Kecerahan disimpan sebagai level 0 (mati) sampai 9 (paling terang)."
+  },
+  {
+    "line": 12,
+    "why": "Level 0–9 diubah menjadi duty PWM 0–255 (resolusi 8 bit)."
+  },
+  {
+    "line": 20,
+    "why": "Nama perangkat Bluetooth yang muncul di HP.",
+    "tryIt": "Ganti dengan namamu sendiri."
+  },
+  {
+    "line": 29,
+    "why": "Karakter '0' sampai '9' dikurangi '0' menjadi angka 0 sampai 9."
+  },
+  {
+    "line": 30,
+    "why": "min() menjaga level tidak melewati 9; max() menjaga tidak di bawah 0."
+  }
+]
