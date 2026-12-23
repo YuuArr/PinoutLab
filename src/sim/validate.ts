@@ -25,6 +25,17 @@ const LOAD_INPUTS: Partial<Record<PartId, string[]>> = {
   sg90: ['SIG'],
   buzzer: ['P'],
   'hc-sr04': ['TRIG'],
+  'rgb-led': ['R', 'G', 'B'],
+  'seven-seg': ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'],
+  relay: ['IN'],
+  stepper: ['IN1', 'IN2', 'IN3', 'IN4'],
+};
+
+/** Keluaran modul yang level tegangannya mengikuti pin catu modul. */
+const SUPPLY_LEVEL_OUTPUTS: Partial<Record<PartId, { pins: string[]; vcc: string }>> = {
+  dht22: { pins: ['DATA'], vcc: 'VCC' },
+  'ldr-module': { pins: ['DO', 'AO'], vcc: 'VCC' },
+  joystick: { pins: ['VRx', 'VRy'], vcc: '5V' },
 };
 
 interface Ctx {
@@ -75,34 +86,69 @@ function inputOnly(ctx: Ctx): Warning[] {
   });
 }
 
+/** Net ini mendapat catu 5V (pin 5V/VIN board, modul catu 5V, atau baterai). */
+function isFiveVoltNet(ctx: Ctx, net: number): boolean {
+  return ctx.n.nets[net].some((ref) => {
+    const p = ctx.part(ref.part);
+    if (p.type === 'power-5v') return ref.pin === '5V';
+    if (p.type === 'battery-2x18650') return ref.pin === 'P';
+    const pin = ctx.pin(ref);
+    return isBoard(p) && pin.kind === 'power' && (pin.voltage === '5V' || pin.voltage === 'VIN');
+  });
+}
+
 function fiveVolt(ctx: Ctx): Warning[] {
   const pins = boardPins(ctx, (b, pin) => LOGIC_3V3.includes(b.type) && pin.kind === 'gpio');
   return pins.flatMap((ref) => {
-    const echoes = partPinsIn(ctx, new Set([ctx.n.netOf(ref)]), { 'hc-sr04': ['ECHO'] });
-    if (!echoes.length) return [];
+    const here = new Set([ctx.n.netOf(ref)]);
     const board = getPart(ctx.part(ref.part).type).name.split(' ')[0];
+    const echoes = partPinsIn(ctx, here, { 'hc-sr04': ['ECHO'] });
+    if (echoes.length) {
+      return [{
+        rule: '5v-into-3v3' as const,
+        refs: [ref, ...echoes],
+        message: `ECHO HC-SR04 mengeluarkan 5V, padahal ${label(ctx, ref)} ${board} hanya tahan 3.3V. Pasang pembagi tegangan 1k/2k.`,
+      }];
+    }
+    const outs = ctx.c.parts.flatMap((p) => {
+      const spec = SUPPLY_LEVEL_OUTPUTS[p.type];
+      if (!spec || !isFiveVoltNet(ctx, ctx.n.netOf({ part: p.id, pin: spec.vcc }))) return [];
+      return spec.pins.map((pin) => ({ part: p.id, pin })).filter((r) => here.has(ctx.n.netOf(r)));
+    });
+    if (!outs.length) return [];
+    const name = getPart(ctx.part(outs[0].part).type).name;
     return [{
       rule: '5v-into-3v3' as const,
-      refs: [ref, ...echoes],
-      message: `ECHO HC-SR04 mengeluarkan 5V, padahal ${label(ctx, ref)} ${board} hanya tahan 3.3V. Pasang pembagi tegangan 1k/2k.`,
+      refs: [ref, ...outs],
+      message: `${name} diberi catu 5V sehingga sinyalnya juga 5V, padahal ${label(ctx, ref)} ${board} hanya tahan 3.3V. Ambil catu modul dari pin 3V3.`,
     }];
   });
 }
 
+/** Pasangan anoda–katoda tiap LED di dalam part. */
+const LED_PAIRS: Partial<Record<PartId, [string, string][]>> = {
+  'led-5mm': [['A', 'K']],
+  'rgb-led': [['R', 'K'], ['G', 'K'], ['B', 'K']],
+  'seven-seg': ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'].map((s): [string, string] => [s, 'COM1']),
+};
+
 function ledResistor(ctx: Ctx): Warning[] {
   const resistorNets = new Set(ctx.n.resistorEdges.flat());
   return ctx.c.parts
-    .filter((p) => p.type === 'led-5mm')
-    .flatMap((p) => {
-      const a = { part: p.id, pin: 'A' };
-      const k = { part: p.id, pin: 'K' };
+    .flatMap((p) => (LED_PAIRS[p.type] ?? []).map(([an, ka]) => ({ p, an, ka })))
+    .flatMap(({ p, an, ka }) => {
+      const a = { part: p.id, pin: an };
+      const k = { part: p.id, pin: ka };
       const connected = [a, k].every((ref) => ctx.n.nets[ctx.n.netOf(ref)].length > 1);
       const limited = [a, k].some((ref) => resistorNets.has(ctx.n.netOf(ref)));
       if (!connected || limited) return [];
       return [{
         rule: 'led-no-resistor' as const,
         refs: [a, k],
-        message: 'LED dipasang tanpa resistor. Arusnya tidak dibatasi sehingga LED atau pin board bisa rusak. Pasang resistor 220 Ω seri dengan LED.',
+        message:
+          p.type === 'led-5mm'
+            ? 'LED dipasang tanpa resistor. Arusnya tidak dibatasi sehingga LED atau pin board bisa rusak. Pasang resistor 220 Ω seri dengan LED.'
+            : `Kaki ${an} ${getPart(p.type).name} dipasang tanpa resistor. Pasang resistor 220 Ω seri di setiap kaki warna/ruas.`,
       }];
     });
 }
@@ -123,15 +169,16 @@ function strapping(ctx: Ctx): Warning[] {
 function commonGround(ctx: Ctx): Warning[] {
   const boardGnd = new Set(boardPins(ctx, (_b, pin) => pin.kind === 'ground').map((ref) => ctx.n.netOf(ref)));
   return ctx.c.parts
-    .filter((p) => p.type === 'l298n')
+    .filter((p) => p.type === 'l298n' || p.type === 'stepper')
     .flatMap((p) => {
       const gnd = { part: p.id, pin: 'GND' };
+      const name = p.type === 'l298n' ? 'L298N' : 'driver ULN2003';
       const controlled = ['IN1', 'IN2', 'IN3', 'IN4'].some((pin) => ctx.n.nets[ctx.n.netOf({ part: p.id, pin })].length > 1);
       if (!controlled || boardGnd.has(ctx.n.netOf(gnd))) return [];
       return [{
         rule: 'no-common-ground' as const,
         refs: [gnd],
-        message: 'GND L298N belum disatukan dengan GND board. Tanpa ground bersama, sinyal IN tidak punya acuan dan motor bergerak acak. Sambungkan GND L298N ke GND board.',
+        message: `GND ${name} belum disatukan dengan GND board. Tanpa ground bersama, sinyal IN tidak punya acuan dan motor bergerak acak. Sambungkan GND ${name} ke GND board.`,
       }];
     });
 }
@@ -140,14 +187,16 @@ function powerFromBoard(ctx: Ctx): Warning[] {
   const sources = new Set(
     boardPins(ctx, (b, pin) => POWER_SOURCE_BOARDS.includes(b.type) && pin.kind === 'power').map((ref) => ctx.n.netOf(ref)),
   );
-  const loads = partPinsIn(ctx, sources, { sg90: ['5V'], l298n: ['12V'] });
+  const loads = partPinsIn(ctx, sources, { sg90: ['5V'], l298n: ['12V'], stepper: ['VCC'] });
   return loads.map((ref) => ({
     rule: 'servo-from-board' as const,
     refs: [ref],
     message:
       ref.pin === '12V'
         ? 'Catu motor L298N diambil dari pin board. Arus motor (ratusan mA sampai 1 A lebih) melebihi kemampuan pin itu. Pakai baterai terpisah, mis. 2×18650.'
-        : 'Servo diberi daya langsung dari pin 5V board. Untuk satu servo kecil biasanya masih jalan, tetapi arus saat bergerak bisa > 500 mA dan membuat board reset. Untuk lebih dari satu servo, pakai catu terpisah.',
+        : ref.pin === 'VCC'
+          ? 'Motor stepper diberi daya dari pin 5V board. 28BYJ-48 menarik ± 240 mA terus-menerus; board bisa panas atau reset. Lebih aman pakai catu 5V terpisah dengan GND disatukan.'
+          : 'Servo diberi daya langsung dari pin 5V board. Untuk satu servo kecil biasanya masih jalan, tetapi arus saat bergerak bisa > 500 mA dan membuat board reset. Untuk lebih dari satu servo, pakai catu terpisah.',
   }));
 }
 

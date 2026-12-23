@@ -1,0 +1,27 @@
+[
+  {
+    "line": 10,
+    "why": "LCD lewat chip PCF8574 di alamat 0x27."
+  },
+  {
+    "line": 11,
+    "why": "Sensor di GPIO4. board.D4 adalah nama pin di library Adafruit."
+  },
+  {
+    "line": 20,
+    "why": "DHT22 kadang gagal dibaca. Programnya tidak berhenti, hanya mencoba lagi."
+  },
+  {
+    "line": 27,
+    "why": "Menyimpan suhu terendah dan tertinggi sejak program berjalan.",
+    "tryIt": "Tampilkan juga kelembapan tertinggi."
+  },
+  {
+    "line": 32,
+    "why": "Kursor ke baris 2, kolom 1 (dihitung dari 0)."
+  },
+  {
+    "line": 37,
+    "why": "Saat program dihentikan, layar dibersihkan."
+  }
+]

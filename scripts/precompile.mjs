@@ -13,18 +13,23 @@ const manifest = {};
 let failed = false;
 for (const slug of (await readdir(PROJECTS)).sort()) {
   const meta = JSON.parse(await readFile(join(PROJECTS, slug, 'project.json'), 'utf8'));
-  const board = BOARDS[meta.board];
-  if (!board) continue;
-  const source = await readFile(join(PROJECTS, slug, meta.sketchName), 'utf8');
-  const result = await compile(board, source);
-  if (!result.ok) {
-    failed = true;
-    console.error(`${slug}: gagal dikompilasi`, result.errors);
-    continue;
+  // Proyek dua board: kode board kedua disimpan dengan kunci `${slug}--b2`.
+  const programs = [[slug, meta.board, meta.sketchName]];
+  if (meta.second) programs.push([`${slug}--b2`, meta.second.board, meta.second.sketchName]);
+  for (const [key, type, sketchName] of programs) {
+    const board = BOARDS[type];
+    if (!board) continue;
+    const source = await readFile(join(PROJECTS, slug, sketchName), 'utf8');
+    const result = await compile(board, source);
+    if (!result.ok) {
+      failed = true;
+      console.error(`${key}: gagal dikompilasi`, result.errors);
+      continue;
+    }
+    await writeFile(join(OUT, `${key}.${result.format}`), result.data);
+    manifest[key] = { hash: sourceHash(board, source), format: result.format, board };
+    console.log(`${key}: ${result.format}, ${result.data.length} byte`);
   }
-  await writeFile(join(OUT, `${slug}.${result.format}`), result.data);
-  manifest[slug] = { hash: sourceHash(board, source), format: result.format, board };
-  console.log(`${slug}: ${result.format}, ${result.data.length} byte`);
 }
 await writeFile(join(OUT, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 if (failed) process.exit(1);

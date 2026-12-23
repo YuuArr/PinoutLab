@@ -4,6 +4,8 @@ import { circuitSchema } from '../lib/projectSchema';
 export interface SavedWork {
   circuit: Circuit;
   code: string;
+  /** Kode board kedua (proyek dua board). */
+  code2?: string;
 }
 
 const key = (slug: string) => `rangkai:proyek:${slug}`;
@@ -23,10 +25,10 @@ export function loadSaved(slug: string): SavedWork | undefined {
     if (!raw) return undefined;
     const data: unknown = JSON.parse(raw);
     if (typeof data !== 'object' || data === null) return undefined;
-    const { circuit, code } = data as { circuit?: unknown; code?: unknown };
+    const { circuit, code, code2 } = data as { circuit?: unknown; code?: unknown; code2?: unknown };
     const parsed = circuitSchema.safeParse(circuit);
     if (!parsed.success || typeof code !== 'string') return undefined;
-    return { circuit: parsed.data as Circuit, code };
+    return { circuit: parsed.data as Circuit, code, ...(typeof code2 === 'string' ? { code2 } : {}) };
   } catch {
     return undefined;
   }

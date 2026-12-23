@@ -1,0 +1,37 @@
+[
+  {
+    "line": 9,
+    "why": "Membuat objek LCD dengan alamat I2C 0x27, 16 kolom, 2 baris.",
+    "tryIt": "Ganti 0x27 menjadi 0x3F dan lihat pesan peringatan simulator."
+  },
+  {
+    "line": 10,
+    "why": "Objek sensor: kabel DATA di pin 2, jenis DHT22."
+  },
+  {
+    "line": 12,
+    "why": "Pola 5x8 titik untuk simbol °. Setiap angka adalah satu baris, bit 1 = titik menyala.",
+    "tryIt": "Gambar ikon hati dengan mengubah 8 angka ini."
+  },
+  {
+    "line": 22,
+    "why": "Menyimpan pola tadi sebagai karakter nomor 0 di memori LCD."
+  },
+  {
+    "line": 33,
+    "why": "Menampilkan karakter buatan nomor 0, yaitu simbol derajat."
+  },
+  {
+    "line": 46,
+    "why": "Membaca sensor setiap 2 detik tanpa delay, karena DHT22 memang lambat."
+  },
+  {
+    "line": 51,
+    "why": "Bacaan gagal bernilai NAN. Tanpa pemeriksaan ini layar akan menampilkan \"nan\".",
+    "tryIt": "Cabut kabel DATA di simulator dan lihat pesannya."
+  },
+  {
+    "line": 62,
+    "why": "Suhu yang terasa oleh tubuh: udara lembap terasa lebih panas."
+  }
+]

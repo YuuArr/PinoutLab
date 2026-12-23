@@ -1,0 +1,316 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "joy",
+      "type": "joystick",
+      "x": 470,
+      "y": 790
+    },
+    {
+      "id": "step",
+      "type": "stepper",
+      "x": 300,
+      "y": -560
+    },
+    {
+      "id": "psu",
+      "type": "power-5v",
+      "x": 820,
+      "y": -520
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "joy",
+        "pin": "VRx"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "A0"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 600.0,
+          "y": 1180
+        },
+        {
+          "x": 720,
+          "y": 1180
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 548.0,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "joy",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 574.6,
+          "y": 1200
+        },
+        {
+          "x": 400,
+          "y": 1200
+        },
+        {
+          "x": 400,
+          "y": 740
+        },
+        {
+          "x": 395.6,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "joy",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-1"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 549.2,
+          "y": 1220
+        },
+        {
+          "x": 430,
+          "y": 1220
+        },
+        {
+          "x": 430,
+          "y": 755
+        },
+        {
+          "x": 421.0,
+          "y": 755
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "joy",
+        "pin": "SW"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 650.8,
+          "y": 1240
+        },
+        {
+          "x": 760,
+          "y": 1240
+        },
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 649.6,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "step",
+        "pin": "IN1"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D8"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 335.0,
+          "y": 120
+        },
+        {
+          "x": 482.0,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "step",
+        "pin": "IN2"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D9"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 360.4,
+          "y": 106
+        },
+        {
+          "x": 456.6,
+          "y": 106
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "step",
+        "pin": "IN3"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D10"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 385.8,
+          "y": 92
+        },
+        {
+          "x": 431.2,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "step",
+        "pin": "IN4"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D11"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 411.2,
+          "y": 78
+        },
+        {
+          "x": 405.8,
+          "y": 78
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "psu",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "step",
+        "pin": "VCC"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 907.3,
+          "y": 20
+        },
+        {
+          "x": 590.4,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "psu",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "step",
+        "pin": "GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 932.7,
+          "y": 40
+        },
+        {
+          "x": 565.0,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "psu",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 932.7,
+          "y": 60
+        },
+        {
+          "x": 329.6,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

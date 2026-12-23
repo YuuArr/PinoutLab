@@ -3,13 +3,14 @@ import type { CompileBoard } from '../boards';
 import type { CE, ClassDef, Compiler, Frame, Lib } from './compile';
 import { RunError } from './errors';
 import { PIN_MODES, type AvrPort } from './hal';
-import { arity, botClass, btClass, ce, clientClass, serialClass, servoClass, stringClass, telegramMessageClass, wifiClass } from './libClasses';
-import { BOOL, F32, F64, I, STRING, VOID, isNum, isText, numText, usual, wrapper, type CType } from './types';
+import { arity, botClass, btClass, ce, clientClass, serial2Class, serialClass, servoClass, stringClass, telegramMessageClass, wifiClass } from './libClasses';
+import { dhtClass, keypadClass, lcdClass, wireClass } from './libModules';
+import { BOOL, CHAR, F32, F64, I, STRING, VOID, isNum, isText, numText, usual, wrapper, type CType } from './types';
 
 /** Header yang boleh di-include (sama dengan server kompilasi). */
 export const ALLOWED_INCLUDES: Record<CompileBoard, string[]> = {
-  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h'],
-  uno: ['Arduino.h', 'Servo.h'],
+  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h'],
+  uno: ['Arduino.h', 'Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h'],
   atmega328p: ['avr/io.h', 'util/delay.h', 'avr/interrupt.h', 'stdint.h', 'stdbool.h'],
 };
 
@@ -17,6 +18,7 @@ export const ALLOWED_INCLUDES: Record<CompileBoard, string[]> = {
 const NEEDS_INCLUDE: Record<string, string> = {
   WiFi: 'WiFi.h', WL_CONNECTED: 'WiFi.h', WL_DISCONNECTED: 'WiFi.h', WL_IDLE_STATUS: 'WiFi.h', WIFI_STA: 'WiFi.h',
   WiFiClientSecure: 'WiFiClientSecure.h', UniversalTelegramBot: 'UniversalTelegramBot.h', BluetoothSerial: 'BluetoothSerial.h',
+  Wire: 'Wire.h', LiquidCrystal_I2C: 'LiquidCrystal_I2C.h', DHT: 'DHT.h', DHT11: 'DHT.h', DHT22: 'DHT.h', Keypad: 'Keypad.h', makeKeymap: 'Keypad.h', NO_KEY: 'Keypad.h',
   Servo: 'Servo.h', DDRB: 'avr/io.h', PORTB: 'avr/io.h', PINB: 'avr/io.h', _delay_ms: 'util/delay.h', _delay_us: 'util/delay.h', _BV: 'avr/io.h',
 };
 
@@ -30,11 +32,10 @@ const UNSUPPORTED_FN: Record<string, [string, string]> = {
   sei: ['Interrupt (sei) belum didukung penerjemah di browser.', 'Gunakan polling register PINx di dalam perulangan.'],
   cli: ['Interrupt (cli) belum didukung penerjemah di browser.', ''],
   ISR: ['ISR (interrupt) belum didukung penerjemah di browser.', 'Gunakan polling register PINx di dalam perulangan.'],
-  Wire: ['Library Wire (I2C) belum didukung simulator.', ''],
   SPI: ['Library SPI belum didukung simulator.', ''],
   EEPROM: ['EEPROM belum didukung simulator.', ''],
   Serial1: ['Hanya Serial yang tersedia di simulator.', 'Gunakan Serial.'],
-  Serial2: ['Hanya Serial yang tersedia di simulator.', 'Gunakan Serial.'],
+  Serial2: ['Serial2 hanya ada di ESP32.', 'Di Uno gunakan Serial (pin D0 RX, D1 TX).'],
   xTaskCreate: ['FreeRTOS task belum didukung simulator.', 'Tulis semua pekerjaan di loop() dengan millis().'],
   xTaskCreatePinnedToCore: ['FreeRTOS task belum didukung simulator.', 'Tulis semua pekerjaan di loop() dengan millis().'],
   vTaskDelay: ['FreeRTOS belum didukung simulator.', 'Gunakan delay().'],
@@ -85,6 +86,7 @@ export function makeLib(board: CompileBoard, includes: ReadonlySet<string>): Lib
     const analog = board === 'esp32' ? { A0: 36, A3: 39, A4: 32, A5: 33, A6: 34, A7: 35 } : { A0: 14, A1: 15, A2: 16, A3: 17, A4: 18, A5: 19 };
     for (const [k, v] of Object.entries(analog)) konst(k, I(16), v);
     konst('PI', dbl, Math.PI);
+    konst('NAN', F32, Number.NaN);
     konst('HALF_PI', dbl, Math.PI / 2);
     konst('TWO_PI', dbl, Math.PI * 2);
     konst('DEG_TO_RAD', dbl, Math.PI / 180);
@@ -120,6 +122,30 @@ export function makeLib(board: CompileBoard, includes: ReadonlySet<string>): Lib
     }
   }
   if (board === 'uno' && has('Servo.h')) classes.set('Servo', servoClass('uno'));
+  if (board === 'esp32') {
+    classes.set('HardwareSerial2', serial2Class());
+    obj('Serial2', 'HardwareSerial2');
+    konst('SERIAL_8N1', I(32, true), 0x800001c);
+  }
+  if (board !== 'atmega328p') {
+    if (has('Wire.h') || has('LiquidCrystal_I2C.h')) {
+      classes.set('TwoWire', wireClass());
+      obj('Wire', 'TwoWire');
+    }
+    if (has('LiquidCrystal_I2C.h')) classes.set('LiquidCrystal_I2C', lcdClass());
+    if (has('DHT.h')) {
+      classes.set('DHT', dhtClass());
+      for (const [k, v] of Object.entries({ DHT11: 11, DHT21: 21, DHT22: 22, AM2301: 21, AM2302: 22 })) konst(k, I(16, true), v);
+    }
+    if (has('Keypad.h')) {
+      classes.set('Keypad', keypadClass(board));
+      konst('NO_KEY', CHAR, 0);
+      functions.set('makeKeymap', (args, line, c) => {
+        arity(c, 'makeKeymap', args, 1, 1, line);
+        return args[0];
+      });
+    }
+  }
 
   if (board === 'uno' || has('avr/io.h')) avrRegisters(ids, functions);
   if (board === 'atmega328p' && has('util/delay.h')) {
@@ -411,6 +437,13 @@ function mathFunctions(f: Map<string, Fn>, dbl: CType): void {
   for (const [k, fn] of Object.entries({ sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, exp: Math.exp, log: Math.log, log10: Math.log10, fabs: Math.abs, floor: Math.floor, ceil: Math.ceil, round: (x: number) => (x < 0 ? -Math.round(-x) : Math.round(x)), trunc: Math.trunc }))
     f.set(k, math1(k, fn));
   f.set('pow', math2('pow', Math.pow));
+  for (const [k, test] of Object.entries({ isnan: Number.isNaN, isinf: (x: number) => x === Infinity || x === -Infinity })) {
+    f.set(k, (args, line, c) => {
+      arity(c, k, args, 1, 1, line);
+      const x = n(c, args[0], F64);
+      return ce(I(16), (L) => (test(x(L)) ? 1 : 0), line);
+    });
+  }
   f.set('atan2', math2('atan2', Math.atan2));
   f.set('fmod', math2('fmod', (x, y) => x % y));
   f.set('hypot', math2('hypot', Math.hypot));

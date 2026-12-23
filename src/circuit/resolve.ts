@@ -21,6 +21,16 @@ const SHORT_NAME: Record<PartId, string> = {
   'battery-2x18650': 'Baterai',
   'power-5v': 'Catu 5V',
   'usb-power': 'Adaptor USB',
+  dht22: 'DHT22',
+  'ldr-module': 'Modul LDR',
+  pir: 'PIR',
+  'lcd-i2c': 'LCD',
+  'rgb-led': 'LED RGB',
+  'seven-seg': '7-segmen',
+  'keypad-4x4': 'Keypad',
+  joystick: 'Joystick',
+  relay: 'Relay',
+  stepper: 'Stepper',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {

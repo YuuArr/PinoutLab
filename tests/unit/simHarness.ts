@@ -22,7 +22,8 @@ export async function bootUno(slug: string) {
   const bus = new SimBus(p.circuit, 'uno');
   const events: SimEvent[] = [];
   const engine = createAvr(new TextDecoder().decode(r.data), { inputs, bus, emit: (e) => events.push(e) }, 'uno');
-  return { inputs, bus, events, run: (ms: number) => engine.run(ms) };
+  let elapsed = 0;
+  return { inputs, bus, events, now: () => elapsed, run: (ms: number) => { engine.run(ms); elapsed += ms; } };
 }
 
 /** Menjalankan hex ATmega328P hasil precompile di rangkaian aslinya. */
@@ -36,16 +37,19 @@ export function bootAtmega(slug: string) {
   return { inputs, bus, errors, run: (ms: number) => engine.run(ms) };
 }
 
-export async function bootEsp(slug: string) {
+/** `second`: jalankan program board kedua (ESP32) dari proyek dua board. */
+export async function bootEsp(slug: string, second = false) {
   const p = await loadProject(slug);
-  const r = await compile('esp32', p.sketch);
+  const src = second ? p.sketch2 : p.sketch;
+  if (src === undefined) throw new Error(`${slug} tidak punya program board kedua`);
+  const r = await compile('esp32', src);
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
   const bus = new SimBus(p.circuit, 'esp');
   const events: SimEvent[] = [];
   const engine = await createEsp32(r.data, { clock, inputs, bus, emit: (e) => events.push(e) });
-  return { clock, inputs, bus, events, run: (ms: number) => runFor(engine, ms, clock) };
+  return { clock, inputs, bus, events, now: () => clock.nowUs() / 1000, run: (ms: number) => runFor(engine, ms, clock) };
 }
 
 export async function runPi(slug: string, ms: number, prepare?: (inputs: MemoryInputs, clock: VirtualClock) => void) {

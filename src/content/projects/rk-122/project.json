@@ -1,0 +1,64 @@
+{
+  "code": "RK-122",
+  "title": "Gabungan: panel keypad mengendalikan ESP32",
+  "summary": "Uno menjadi panel kendali dengan keypad dan LCD. Setiap tombol mengirim perintah ke ESP32, yang mengatur relay dan LED RGB lalu membalas \"OK\".",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: Arduino Uno dengan keypad 4x4 (R1..R4 ke D9..D6, C1..C4 ke D5..D2) dan LCD 16x2 I2C (SDA A4, SCL A5); TX Uno (D1) lewat pembagi 1 kΩ/2 kΩ ke RX2 ESP32 (GPIO16), TX2 ESP32 (GPIO17) ke RX Uno (D0), GND disambung; ESP32 dengan relay (IN GPIO26) dan LED RGB (R GPIO25, G GPIO33, B GPIO32, lewat 220 Ω), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "2 adaptor USB 5V 2A (charger ponsel) atau power bank, satu untuk tiap board",
+    "Keypad membran 4x4",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "Modul relay 5V 1 kanal",
+    "LED RGB katoda bersama",
+    "3 resistor 220 Ω",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "Breadboard",
+    "28 kabel jumper"
+  ],
+  "notes": [
+    "Tombol A = relay nyala, B = relay mati, 1/2/3 = LED merah/hijau/biru, 0 = LED mati.",
+    "Balasan ESP32 muncul di baris kedua LCD Uno: tanda perintah sampai dan dijalankan."
+  ],
+  "concepts": [
+    {
+      "title": "UART: dua board saling bicara",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Keypad matriks 4x4",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Membandingkan String",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: kunci pintu keypad (RK-112)",
+      "href": "#"
+    },
+    {
+      "title": "Gabungan: Uno mengukur, ESP32 menyiarkan (RK-121)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "panel_keypad_uno.ino",
+  "second": {
+    "board": "esp32-devkit-v1",
+    "boardId": "esp",
+    "sketchName": "penerima_perintah_esp32.ino"
+  }
+}

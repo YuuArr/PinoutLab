@@ -1,4 +1,5 @@
-export type ByteStream = 'serial' | 'bt';
+/** serial = Serial/RX board (Serial Monitor atau board lain), serial2 = Serial2 ESP32 (RX2), bt = HP virtual. */
+export type ByteStream = 'serial' | 'serial2' | 'bt';
 
 export interface TelegramIn {
   text: string;
@@ -20,7 +21,7 @@ export interface InputChannel {
 
 /** Masukan di memori, untuk tes dan mesin yang berjalan di thread yang sama. */
 export class MemoryInputs implements InputChannel {
-  private readonly bytes: Record<ByteStream, number[]> = { serial: [], bt: [] };
+  private readonly bytes: Record<ByteStream, number[]> = { serial: [], serial2: [], bt: [] };
   private readonly tg: TelegramIn[] = [];
   private readonly down = new Set<string>();
   private readonly values = new Map<string, number>();

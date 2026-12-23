@@ -74,17 +74,29 @@ inline void randomSeed(unsigned long) {}
 #define bitClear(v, b) ((v) &= ~(1UL << (b)))
 #define bit(b) (1UL << (b))
 
+#define SERIAL_8N1 0x800001c
+
+/** port 0 = Serial (USB), 2 = Serial2 (GPIO16 RX2 / GPIO17 TX2). */
 class HardwareSerial : public Stream {
  public:
-  void begin(unsigned long) {}
+  explicit HardwareSerial(int port) : port_(port) {}
+  void begin(unsigned long, uint32_t = SERIAL_8N1, int = -1, int = -1) {}
   void end() {}
   using Print::write;
-  size_t write(const uint8_t* p, size_t n) override { rk_serial_write((const char*)p, n); return n; }
-  int available() override { return rk_serial_avail(); }
-  int read() override { return rk_serial_read(); }
+  size_t write(const uint8_t* p, size_t n) override {
+    if (port_ == 2) rk_uart2_write((const char*)p, n);
+    else rk_serial_write((const char*)p, n);
+    return n;
+  }
+  int available() override { return port_ == 2 ? rk_uart2_avail() : rk_serial_avail(); }
+  int read() override { return port_ == 2 ? rk_uart2_read() : rk_serial_read(); }
   operator bool() const { return true; }
+
+ private:
+  int port_;
 };
 extern HardwareSerial Serial;
+extern HardwareSerial Serial2;
 
 void setup();
 void loop();

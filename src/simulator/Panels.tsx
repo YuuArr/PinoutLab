@@ -1,17 +1,23 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { Circuit } from '../circuit/types';
+import { KEYPAD_KEYS } from '../parts/modules';
 import { getPart } from '../parts/registry';
+import { DEFAULTS } from '../sim/devices';
 import type { CompileError } from './compileClient';
 import type { ChatLine } from './useEngine';
 
 interface SerialMonitorProps {
+  /** Judul panel; rangkaian dua board punya satu Serial Monitor per board. */
+  title?: string;
+  /** Akhiran id unik bila ada lebih dari satu panel. */
+  idSuffix?: string;
   text: string;
   canSend: boolean;
   onSend: (text: string) => void;
   onClear: () => void;
 }
 
-export function SerialMonitor({ text, canSend, onSend, onClear }: SerialMonitorProps) {
+export function SerialMonitor({ title = 'Serial Monitor', idSuffix = '', text, canSend, onSend, onClear }: SerialMonitorProps) {
   const out = useRef<HTMLPreElement>(null);
   const [line, setLine] = useState('');
   useEffect(() => {
@@ -24,17 +30,17 @@ export function SerialMonitor({ text, canSend, onSend, onClear }: SerialMonitorP
     setLine('');
   };
   return (
-    <section className="sim-panel" aria-labelledby="sp-serial">
+    <section className="sim-panel" aria-labelledby={`sp-serial${idSuffix}`}>
       <header className="sim-panel-head">
-        <h2 id="sp-serial">Serial Monitor</h2>
+        <h2 id={`sp-serial${idSuffix}`}>{title}</h2>
         <button type="button" className="sim-link" onClick={onClear}>Bersihkan</button>
       </header>
-      <pre ref={out} className="sim-serial" role="log" aria-label="Keluaran Serial" tabIndex={0} data-serial>
+      <pre ref={out} className="sim-serial" role="log" aria-label={`Keluaran ${title}`} tabIndex={0} data-serial={idSuffix || ''}>
         {text || <span className="muted">Keluaran Serial.print() muncul di sini.</span>}
       </pre>
       <form className="sim-send" onSubmit={submit}>
-        <label className="visually-hidden" htmlFor="serial-in">Kirim ke Serial</label>
-        <input id="serial-in" value={line} onChange={(e) => setLine(e.target.value)} placeholder="Ketik lalu Enter" disabled={!canSend} autoComplete="off" />
+        <label className="visually-hidden" htmlFor={`serial-in${idSuffix}`}>Kirim ke {title}</label>
+        <input id={`serial-in${idSuffix}`} value={line} onChange={(e) => setLine(e.target.value)} placeholder="Ketik lalu Enter" disabled={!canSend} autoComplete="off" />
         <button type="submit" className="btn btn-line btn-sm" disabled={!canSend}>Kirim</button>
       </form>
     </section>
@@ -140,49 +146,134 @@ interface InputsPanelProps {
   onPress: (id: string, down: boolean) => void;
 }
 
-/** Slider jarak/potensiometer dan tombol tekan (alternatif keyboard untuk papan). */
+interface HoldButtonProps {
+  id: string;
+  pressed: boolean;
+  running: boolean;
+  onPress: (id: string, down: boolean) => void;
+  children: ReactNode;
+  data?: Record<string, string>;
+  onDown?: () => void;
+}
+
+/** Tombol yang aktif selama ditahan (mouse, sentuh, atau Spasi/Enter). */
+function HoldButton({ id, pressed, running, onPress, children, data, onDown }: HoldButtonProps) {
+  const down = () => {
+    onDown?.();
+    onPress(id, true);
+  };
+  return (
+    <button
+      type="button"
+      className="btn btn-line btn-sm"
+      aria-pressed={pressed}
+      disabled={!running}
+      onPointerDown={down}
+      onPointerUp={() => onPress(id, false)}
+      onPointerLeave={() => pressed && onPress(id, false)}
+      onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && (e.preventDefault(), down())}
+      onKeyUp={(e) => (e.key === ' ' || e.key === 'Enter') && onPress(id, false)}
+      {...data}
+    >
+      {children}
+    </button>
+  );
+}
+
+interface SliderProps {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit: string;
+  onChange: (v: number) => void;
+  data: Record<string, string>;
+}
+
+function Slider({ label, min, max, step, value, unit, onChange, data }: SliderProps) {
+  return (
+    <label className="sim-slider">
+      <span>{label}</span>
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} {...data} />
+      <output className="mono">
+        {value}
+        {unit}
+      </output>
+    </label>
+  );
+}
+
+const SLIDER_TYPES = ['hc-sr04', 'potentiometer', 'button-6mm', 'ldr-module', 'dht22', 'pir', 'keypad-4x4', 'joystick'];
+
+/** Slider sensor dan tombol tekan (alternatif keyboard untuk papan). */
 export function InputsPanel({ circuit, values, pressed, running, onValue, onPress }: InputsPanelProps) {
-  const sonars = circuit.parts.filter((p) => p.type === 'hc-sr04');
-  const pots = circuit.parts.filter((p) => p.type === 'potentiometer');
-  const buttons = circuit.parts.filter((p) => p.type === 'button-6mm');
-  if (!sonars.length && !pots.length && !buttons.length) return null;
+  const parts = circuit.parts.filter((p) => SLIDER_TYPES.includes(p.type));
+  if (!parts.length) return null;
+  const pct = (id: string, d: number) => Math.round((values[id] ?? d) * 100);
   return (
     <section className="sim-panel" aria-labelledby="sp-in">
       <header className="sim-panel-head">
         <h2 id="sp-in">Masukan</h2>
       </header>
       <div className="sim-inputs">
-        {sonars.map((p) => (
-          <label key={p.id} className="sim-slider">
-            <span>Jarak benda ke {getPart(p.type).name} ({p.id})</span>
-            <input type="range" min={2} max={400} step={1} value={values[p.id] ?? 100} onChange={(e) => onValue(p.id, Number(e.target.value))} data-distance={p.id} />
-            <output className="mono">{values[p.id] ?? 100} cm</output>
-          </label>
-        ))}
-        {pots.map((p) => (
-          <label key={p.id} className="sim-slider">
-            <span>Putaran potensiometer ({p.id})</span>
-            <input type="range" min={0} max={100} step={1} value={Math.round((values[p.id] ?? 0.5) * 100)} onChange={(e) => onValue(p.id, Number(e.target.value) / 100)} data-pot={p.id} />
-            <output className="mono">{Math.round((values[p.id] ?? 0.5) * 100)}%</output>
-          </label>
-        ))}
-        {buttons.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            className="btn btn-line btn-sm"
-            aria-pressed={Boolean(pressed[p.id])}
-            disabled={!running}
-            onPointerDown={() => onPress(p.id, true)}
-            onPointerUp={() => onPress(p.id, false)}
-            onPointerLeave={() => pressed[p.id] && onPress(p.id, false)}
-            onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && (e.preventDefault(), onPress(p.id, true))}
-            onKeyUp={(e) => (e.key === ' ' || e.key === 'Enter') && onPress(p.id, false)}
-            data-press={p.id}
-          >
-            Tahan untuk menekan tombol {p.id}
-          </button>
-        ))}
+        {parts.map((p) => {
+          switch (p.type) {
+            case 'hc-sr04':
+              return <Slider key={p.id} label={`Jarak benda ke ${getPart(p.type).name} (${p.id})`} min={2} max={400} step={1} value={values[p.id] ?? 100} unit=" cm" onChange={(v) => onValue(p.id, v)} data={{ 'data-distance': p.id }} />;
+            case 'potentiometer':
+              return <Slider key={p.id} label={`Putaran potensiometer (${p.id})`} min={0} max={100} step={1} value={pct(p.id, 0.5)} unit="%" onChange={(v) => onValue(p.id, v / 100)} data={{ 'data-pot': p.id }} />;
+            case 'ldr-module':
+              return <Slider key={p.id} label={`Cahaya di sekitar LDR (${p.id})`} min={0} max={100} step={1} value={pct(p.id, DEFAULTS.light)} unit="%" onChange={(v) => onValue(p.id, v / 100)} data={{ 'data-light': p.id }} />;
+            case 'dht22':
+              return (
+                <div key={p.id} className="sim-inputs">
+                  <Slider label={`Suhu udara di DHT22 (${p.id})`} min={-10} max={50} step={0.5} value={values[p.id] ?? DEFAULTS.tempC} unit=" °C" onChange={(v) => onValue(p.id, v)} data={{ 'data-temp': p.id }} />
+                  <Slider label={`Kelembapan udara (${p.id})`} min={0} max={100} step={1} value={values[`${p.id}.h`] ?? DEFAULTS.humidity} unit="%" onChange={(v) => onValue(`${p.id}.h`, v)} data={{ 'data-humidity': p.id }} />
+                </div>
+              );
+            case 'joystick':
+              return (
+                <div key={p.id} className="sim-inputs">
+                  <Slider label={`Joystick ${p.id} kiri–kanan (X)`} min={0} max={100} step={1} value={pct(`${p.id}.x`, DEFAULTS.joy)} unit="%" onChange={(v) => onValue(`${p.id}.x`, v / 100)} data={{ 'data-joy-x': p.id }} />
+                  <Slider label={`Joystick ${p.id} atas–bawah (Y)`} min={0} max={100} step={1} value={pct(`${p.id}.y`, DEFAULTS.joy)} unit="%" onChange={(v) => onValue(`${p.id}.y`, v / 100)} data={{ 'data-joy-y': p.id }} />
+                  <HoldButton id={p.id} pressed={Boolean(pressed[p.id])} running={running} onPress={onPress} data={{ 'data-press': p.id }}>
+                    Tahan untuk menekan tuas joystick {p.id}
+                  </HoldButton>
+                </div>
+              );
+            case 'pir':
+              return (
+                <HoldButton key={p.id} id={p.id} pressed={Boolean(pressed[p.id])} running={running} onPress={onPress} data={{ 'data-press': p.id }}>
+                  Tahan: ada orang bergerak di depan PIR {p.id}
+                </HoldButton>
+              );
+            case 'keypad-4x4':
+              return (
+                <div key={p.id} className="sim-keypad" role="group" aria-label={`Keypad ${p.id}`}>
+                  {KEYPAD_KEYS.map((k, i) => (
+                    <HoldButton
+                      key={k}
+                      id={p.id}
+                      pressed={Boolean(pressed[p.id]) && values[p.id] === i}
+                      running={running}
+                      onPress={onPress}
+                      onDown={() => onValue(p.id, i)}
+                      data={{ 'data-key': `${p.id}:${k}`, 'aria-label': `Tombol ${k} keypad ${p.id}` }}
+                    >
+                      {k}
+                    </HoldButton>
+                  ))}
+                </div>
+              );
+            default:
+              return (
+                <HoldButton key={p.id} id={p.id} pressed={Boolean(pressed[p.id])} running={running} onPress={onPress} data={{ 'data-press': p.id }}>
+                  Tahan untuk menekan tombol {p.id}
+                </HoldButton>
+              );
+          }
+        })}
       </div>
     </section>
   );

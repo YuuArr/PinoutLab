@@ -1,0 +1,27 @@
+[
+  {
+    "line": 8,
+    "why": "Histeresis: kipas menyala di atas target + 0,5 dan mati di bawah target - 0,5.",
+    "tryIt": "Ubah menjadi 0 dan lihat relay berkedip saat suhu di sekitar target."
+  },
+  {
+    "line": 35,
+    "why": "Mengubah teks yang diketik, misalnya \"27.5\", menjadi angka."
+  },
+  {
+    "line": 37,
+    "why": "Masukan diperiksa dulu: target di luar 15..40 ditolak."
+  },
+  {
+    "line": 47,
+    "why": "Keputusan kipas: menyala bila terlalu panas, mati bila sudah cukup dingin, tetap bila di antaranya."
+  },
+  {
+    "line": 60,
+    "why": "Bila sensor gagal, kipas dimatikan supaya aman."
+  },
+  {
+    "line": 75,
+    "why": "printf menyusun teks dengan format: %.1f = angka 1 desimal, %s = teks."
+  }
+]

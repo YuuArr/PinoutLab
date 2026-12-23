@@ -1,0 +1,27 @@
+[
+  {
+    "line": 9,
+    "why": "Delapan pola setengah langkah. Setiap bit menyalakan satu kumparan."
+  },
+  {
+    "line": 16,
+    "why": "Mengambil satu bit dari pola untuk setiap pin IN1..IN4."
+  },
+  {
+    "line": 22,
+    "why": "Fase selalu 0..7, juga saat posisi negatif (motor berputar mundur)."
+  },
+  {
+    "line": 49,
+    "why": "Zona mati: joystick yang sedikit miring tidak menggerakkan motor.",
+    "tryIt": "Ubah MATI menjadi 200."
+  },
+  {
+    "line": 53,
+    "why": "Makin jauh joystick didorong, makin pendek jeda, makin cepat putaran."
+  },
+  {
+    "line": 59,
+    "why": "4096 setengah langkah = satu putaran = 360°."
+  }
+]

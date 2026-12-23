@@ -302,3 +302,312 @@ zero.PWMLED = PWMLED
 zero.Button = Button
 zero.Buzzer = Buzzer
 sys.modules["gpiozero"] = zero
+
+
+class DigitalInputDevice:
+    def __init__(self, pin, pull_up=False, active_state=None, bounce_time=None):
+        self.pin = _pin(pin)
+        self._pull_up = pull_up
+        rk_host.setup(self.pin, "pullup" if pull_up else "input")
+        self._active_low = pull_up if active_state is None else not active_state
+        self.when_activated = None
+        self.when_deactivated = None
+        self._last = self.is_active
+        self._poll = _schedule(_now() + POLL_S, self._check)
+
+    def _check(self):
+        now = self.is_active
+        if now != self._last:
+            self._last = now
+            cb = self.when_activated if now else self.when_deactivated
+            if cb:
+                cb()
+        self._poll = _schedule(_now() + POLL_S, self._check)
+
+    @property
+    def is_active(self):
+        level = rk_host.read(self.pin)
+        return level == 0 if self._active_low else level == 1
+
+    @property
+    def value(self):
+        return 1 if self.is_active else 0
+
+    def wait_for_active(self, timeout=None):
+        end = None if timeout is None else _now() + timeout
+        while not self.is_active and (end is None or _now() < end):
+            _sleep(POLL_S)
+        return self.is_active
+
+    def wait_for_inactive(self, timeout=None):
+        end = None if timeout is None else _now() + timeout
+        while self.is_active and (end is None or _now() < end):
+            _sleep(POLL_S)
+        return not self.is_active
+
+    def close(self):
+        _cancel(self._poll)
+
+
+class MotionSensor(DigitalInputDevice):
+    """PIR HC-SR501: OUT HIGH = ada gerakan."""
+
+    def __init__(self, pin, pull_up=False, **kwargs):
+        super().__init__(pin, pull_up=pull_up)
+
+    motion_detected = DigitalInputDevice.is_active
+    wait_for_motion = DigitalInputDevice.wait_for_active
+    wait_for_no_motion = DigitalInputDevice.wait_for_inactive
+
+    @property
+    def when_motion(self):
+        return self.when_activated
+
+    @when_motion.setter
+    def when_motion(self, fn):
+        self.when_activated = fn
+
+    @property
+    def when_no_motion(self):
+        return self.when_deactivated
+
+    @when_no_motion.setter
+    def when_no_motion(self, fn):
+        self.when_deactivated = fn
+
+
+class OutputDevice(LED):
+    def __init__(self, pin, active_high=True, initial_value=False):
+        super().__init__(pin, active_high=active_high, initial_value=initial_value)
+
+    @property
+    def is_active(self):
+        return self._on
+
+
+class RGBLED:
+    """LED RGB katoda bersama, tiap kaki dengan PWM."""
+
+    def __init__(self, red, green, blue, active_high=True, initial_value=(0, 0, 0), pwm=True):
+        self._leds = [PWMLED(p, active_high=active_high) if pwm else LED(p, active_high=active_high) for p in (red, green, blue)]
+        self.color = initial_value
+
+    @property
+    def color(self):
+        return tuple(float(l.value) for l in self._leds)
+
+    @color.setter
+    def color(self, rgb):
+        for led, v in zip(self._leds, rgb):
+            led.value = v
+
+    @property
+    def value(self):
+        return self.color
+
+    @value.setter
+    def value(self, rgb):
+        self.color = rgb
+
+    red = property(lambda self: self._leds[0].value, lambda self, v: setattr(self._leds[0], "value", v))
+    green = property(lambda self: self._leds[1].value, lambda self, v: setattr(self._leds[1], "value", v))
+    blue = property(lambda self: self._leds[2].value, lambda self, v: setattr(self._leds[2], "value", v))
+
+    def on(self):
+        self.color = (1, 1, 1)
+
+    def off(self):
+        self.color = (0, 0, 0)
+
+    def toggle(self):
+        self.color = tuple(1 - v for v in self.color)
+
+    def close(self):
+        self.off()
+
+
+zero.DigitalInputDevice = DigitalInputDevice
+zero.MotionSensor = MotionSensor
+zero.OutputDevice = OutputDevice
+zero.DigitalOutputDevice = OutputDevice
+zero.RGBLED = RGBLED
+
+# ---------------------------------------------------------------- board + adafruit_dht
+board = types.ModuleType("board")
+for _n in range(28):
+    setattr(board, "D%d" % _n, _n)
+board.SDA = 2
+board.SCL = 3
+sys.modules["board"] = board
+
+dht_mod = types.ModuleType("adafruit_dht")
+
+
+class _DHTBase:
+    MIN_INTERVAL = 2.0
+
+    def __init__(self, pin, use_pulseio=True):
+        self.pin = _pin(pin)
+        self._last = None
+        self._t = None
+        self._h = None
+
+    def measure(self):
+        now = _now()
+        if self._last is not None and now - self._last < self.MIN_INTERVAL:
+            return
+        self._last = now
+        t = rk_host.dht_read(self.pin, 0)
+        if t != t:  # NaN: sensor tidak menjawab
+            raise RuntimeError("DHT sensor not found, check wiring")
+        self._t = float(t)
+        self._h = float(rk_host.dht_read(self.pin, 1))
+
+    @property
+    def temperature(self):
+        self.measure()
+        return self._t
+
+    @property
+    def humidity(self):
+        self.measure()
+        return self._h
+
+    def exit(self):
+        pass
+
+
+class DHT22(_DHTBase):
+    pass
+
+
+class DHT11(_DHTBase):
+    MIN_INTERVAL = 1.0
+
+    def measure(self):
+        super().measure()
+        self._t = float(round(self._t))
+        self._h = float(round(self._h))
+
+
+dht_mod.DHT22 = DHT22
+dht_mod.DHT11 = DHT11
+sys.modules["adafruit_dht"] = dht_mod
+
+# ---------------------------------------------------------------- RPLCD (LCD I2C PCF8574)
+rplcd = types.ModuleType("RPLCD")
+rplcd_i2c = types.ModuleType("RPLCD.i2c")
+_ROW_OFFSETS = (0x00, 0x40, 0x14, 0x54)
+
+
+class CharLCD:
+    """LCD HD44780 lewat PCF8574. API sama dengan RPLCD.i2c.CharLCD."""
+
+    def __init__(self, i2c_expander="PCF8574", address=0x27, expander_params=None, port=1, cols=16, rows=2,
+                 dotsize=8, charmap="A00", auto_linebreaks=True, backlight_enabled=True):
+        self._addr = address
+        self.cols = cols
+        self.rows = rows
+        self.auto_linebreaks = auto_linebreaks
+        self._bl = 0x08 if backlight_enabled else 0
+        self._row = 0
+        self._col = 0
+        self._expander(0)
+        _sleep(0.05)
+        for nib in (0x30, 0x30, 0x30, 0x20):
+            self._write4(nib, 0)
+            _sleep(0.0045)
+        self.command(0x20 | (0x08 if rows > 1 else 0))
+        self.command(0x0C)
+        self.clear()
+        self.command(0x06)
+
+    def _expander(self, value):
+        if not rk_host.i2c_begin(self._addr):
+            return
+        rk_host.i2c_byte((value | self._bl) & 0xFF)
+        rk_host.i2c_end()
+
+    def _write4(self, nibble, rs):
+        self._expander(nibble | rs)
+        self._expander(nibble | rs | 0x04)
+        self._expander(nibble | rs)
+
+    def _send(self, value, rs):
+        self._write4(value & 0xF0, rs)
+        self._write4((value << 4) & 0xF0, rs)
+
+    def command(self, value):
+        self._send(value, 0)
+
+    def write(self, value):
+        self._send(value, 1)
+
+    def clear(self):
+        self.command(0x01)
+        self._row = 0
+        self._col = 0
+        _sleep(0.002)
+
+    def home(self):
+        self.command(0x02)
+        self._row = 0
+        self._col = 0
+        _sleep(0.002)
+
+    @property
+    def cursor_pos(self):
+        return (self._row, self._col)
+
+    @cursor_pos.setter
+    def cursor_pos(self, pos):
+        row, col = pos
+        self._row = max(0, min(self.rows - 1, row))
+        self._col = max(0, min(self.cols - 1, col))
+        self.command(0x80 | (_ROW_OFFSETS[self._row] + self._col))
+
+    @property
+    def backlight_enabled(self):
+        return self._bl != 0
+
+    @backlight_enabled.setter
+    def backlight_enabled(self, on):
+        self._bl = 0x08 if on else 0
+        self._expander(0)
+
+    @property
+    def display_enabled(self):
+        return True
+
+    @display_enabled.setter
+    def display_enabled(self, on):
+        self.command(0x0C if on else 0x08)
+
+    def write_string(self, text):
+        for ch in str(text):
+            if ch == "\n":
+                self.cursor_pos = (min(self.rows - 1, self._row + 1), self._col)
+            elif ch == "\r":
+                self.cursor_pos = (self._row, 0)
+            else:
+                code = 0xDF if ch == "\u00b0" else ord(ch) if ord(ch) < 256 else ord("?")
+                self.write(code)
+                self._col += 1
+                if self._col >= self.cols and self.auto_linebreaks:
+                    self.cursor_pos = ((self._row + 1) % self.rows, 0)
+
+    def create_char(self, location, bitmap):
+        self.command(0x40 | ((location & 7) << 3))
+        for row in bitmap[:8]:
+            self.write(row & 0x1F)
+        self.cursor_pos = (self._row, self._col)
+
+    def close(self, clear=False):
+        if clear:
+            self.clear()
+
+
+rplcd_i2c.CharLCD = CharLCD
+rplcd.i2c = rplcd_i2c
+sys.modules["RPLCD"] = rplcd
+sys.modules["RPLCD.i2c"] = rplcd_i2c

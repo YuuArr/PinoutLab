@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "Pola setengah langkah. Bit 0 = IN1 sampai bit 3 = IN4."
+  },
+  {
+    "line": 10,
+    "why": "PC0..PC3 menjadi keluaran untuk IN1..IN4."
+  },
+  {
+    "line": 11,
+    "why": "Pull-up internal untuk kedua tombol."
+  },
+  {
+    "line": 19,
+    "why": "Maju satu fase; & 7 membuat 8 kembali menjadi 0."
+  },
+  {
+    "line": 21,
+    "why": "Mundur satu fase: menambah 7 sama dengan mengurangi 1 dalam hitungan 0..7."
+  },
+  {
+    "line": 28,
+    "why": "Jeda antarlangkah menentukan kecepatan.",
+    "tryIt": "Ubah menjadi 5 dan lihat motor melambat."
+  }
+]

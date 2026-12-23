@@ -1,0 +1,56 @@
+{
+  "code": "RK-114",
+  "title": "Termostat kipas ESP32",
+  "summary": "ESP32 menyalakan kipas lewat relay saat suhu melewati target, dengan selisih 0,5 °C supaya relay tidak bolak-balik. Target bisa diubah lewat Serial.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32, DHT22 (DATA ke GPIO4, VCC ke 3V3), LCD 16x2 I2C (SDA GPIO21, SCL GPIO22, VCC ke VIN), modul relay (IN ke GPIO26, VCC ke VIN), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor DHT22 (modul 3 pin)",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "Modul relay 5V 1 kanal",
+    "Kipas DC 5V (di sisi kontak relay)",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Ketik 25 lalu Enter di Serial Monitor untuk mengubah target.",
+    "LCD dan relay memakai 5V dari pin VIN; DHT22 memakai 3,3V supaya DATA aman untuk GPIO."
+  ],
+  "concepts": [
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Histeresis",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Sensor DHT22",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "I2C dan LCD 16x2",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Membaca Serial",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: stasiun cuaca LCD (RK-111)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "termostat_kipas.ino"
+}

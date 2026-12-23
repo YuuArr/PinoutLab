@@ -54,6 +54,7 @@ export class SimBus {
     if (!board) throw new Error(`Board "${boardId}" tidak ada di rangkaian.`);
     this.boardType = board.type;
     this.logicVolts = board.type === 'esp32-devkit-v1' || board.type === 'rpi4-b' ? 3.3 : 5;
+    this.keypads = circuit.parts.filter((p) => p.type === 'keypad-4x4').map((p) => p.id);
     this.models = new Models(circuit, this);
   }
 
@@ -69,10 +70,16 @@ export class SimBus {
   }
   private powerCache?: { n: Netlist; ok: boolean };
 
+  private readonly keypads: string[];
+
   netlist(): Netlist {
     const pressed = [...this.inputs.pressed()].sort();
-    const key = pressed.join(',');
-    if (this.cache?.key !== key) this.cache = { key, netlist: buildNetlist(this.circuit, new Set(pressed)) };
+    const keys = this.keypads.filter((id) => pressed.includes(id)).map((id) => `${id}=${this.inputs.value(id)}`);
+    const key = `${pressed.join(',')}|${keys.join(',')}`;
+    if (this.cache?.key !== key) {
+      const keyOf = (id: string) => (this.keypads.includes(id) ? this.inputs.value(id) : undefined);
+      this.cache = { key, netlist: buildNetlist(this.circuit, new Set(pressed), keyOf) };
+    }
     return this.cache.netlist;
   }
 
@@ -148,6 +155,14 @@ export class SimBus {
   /** Semua sumber level: keluaran board, pull-up, catu daya, dan keluaran komponen pada waktu t. */
   drivers(tUs: number): Driver[] {
     const n = this.netlist();
+    const base = this.baseDrivers(n);
+    let baseLevels: Map<number, NetLevel> | undefined;
+    const rails = () => (baseLevels ??= resolveLevels(n, base));
+    return [...base, ...this.models.drivers(tUs, n, rails)];
+  }
+
+  /** Keluaran board, pull-up, dan catu daya (tanpa keluaran komponen). */
+  private baseDrivers(n: Netlist): Driver[] {
     const ds: Driver[] = [];
     for (const [pin, p] of this.pins) {
       const net = n.netOf(this.ref(pin));
@@ -171,7 +186,7 @@ export class SimBus {
         for (const pin of supply.low) ds.push({ net: n.netOf({ part: part.id, pin }), level: 0, kind: 'rail', source: `${part.id}.${pin}` });
       }
     }
-    return [...ds, ...this.models.drivers(tUs, n)];
+    return ds;
   }
 
   levels(tUs: number): Map<number, NetLevel> {

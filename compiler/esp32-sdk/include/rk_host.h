@@ -32,4 +32,12 @@ RK_IMPORT(tg_poll) int rk_tg_poll(void);
 RK_IMPORT(tg_read) int rk_tg_read(int field, char* buf, size_t cap);
 RK_IMPORT(tg_pop) void rk_tg_pop(void);
 RK_IMPORT(unsupported) void rk_unsupported(const char* p, size_t n);
+/** Satu transaksi tulis I2C. 0 = berhasil, 2 = alamat tidak menjawab (NACK). */
+RK_IMPORT(i2c_write) int rk_i2c_write(int sda, int scl, int addr, const uint8_t* p, size_t n);
+/** DHT: field 0 = suhu °C, 1 = kelembapan %. NAN bila sensor tidak menjawab. */
+RK_IMPORT(dht_read) double rk_dht_read(int pin, int field);
+/** UART2 (Serial2, GPIO16 RX / GPIO17 TX). */
+RK_IMPORT(uart2_write) void rk_uart2_write(const char* p, size_t n);
+RK_IMPORT(uart2_avail) int rk_uart2_avail(void);
+RK_IMPORT(uart2_read) int rk_uart2_read(void);
 }

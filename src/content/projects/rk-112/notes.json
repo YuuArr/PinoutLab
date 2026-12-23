@@ -1,0 +1,31 @@
+[
+  {
+    "line": 8,
+    "why": "Peta karakter: posisi tombol di keypad sama dengan posisi di array dua dimensi ini."
+  },
+  {
+    "line": 14,
+    "why": "Pin untuk kabel baris R1..R4 dan kolom C1..C4. Urutannya harus sama dengan kabel."
+  },
+  {
+    "line": 17,
+    "why": "Objek keypad memindai 16 tombol hanya dengan 8 pin."
+  },
+  {
+    "line": 21,
+    "why": "Sandi yang benar.",
+    "tryIt": "Ganti sandinya menjadi 4 angka lain."
+  },
+  {
+    "line": 53,
+    "why": "Membandingkan 4 angka yang diketik dengan sandi, satu per satu."
+  },
+  {
+    "line": 73,
+    "why": "Setelah 3 kali salah, keypad dikunci 10 detik untuk mempersulit tebak-tebakan."
+  },
+  {
+    "line": 98,
+    "why": "Angka yang diketik ditampilkan sebagai * supaya orang di sebelah tidak bisa membaca sandi."
+  }
+]

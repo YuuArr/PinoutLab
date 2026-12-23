@@ -34,7 +34,12 @@ export interface PiEngine {
 
 const FILENAME = 'program.py';
 const STOP = 'RkStop';
-const SUPPORTED = 'RPi.GPIO, gpiozero, time, dan pustaka standar Python';
+const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, time, dan pustaka standar Python';
+/** Pin fisik I2C1: GPIO2 SDA (pin 3), GPIO3 SCL (pin 5). */
+const SDA_PIN = 'P3';
+const SCL_PIN = 'P5';
+const I2C_BYTE_US = 90;
+const DHT_READ_US = 5000;
 type Mode = 'input' | 'output' | 'pullup' | 'pulldown';
 
 class StopSignal extends Error {
@@ -121,6 +126,32 @@ export async function createPi(host: PiHost, opts: PiOptions = {}): Promise<PiEn
       for (const id of used) bus.setMode(id, 'input', clock.nowUs());
       used.clear();
       out.dirty();
+    },
+    i2c_begin(addr: number) {
+      checkStop();
+      out.sleep(I2C_BYTE_US);
+      if (bus.models.devices.i2cConnect(addr, SDA_PIN, SCL_PIN, clock.nowUs())) return true;
+      if (!warned.has(`i2c${addr}`)) {
+        warned.add(`i2c${addr}`);
+        out.event({ t: 'warn', message: `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)} (SDA GPIO2, SCL GPIO3). Periksa kabel SDA/SCL, catu modul, dan alamatnya.` });
+      }
+      return false;
+    },
+    i2c_byte(b: number) {
+      out.sleep(I2C_BYTE_US);
+      bus.models.devices.i2cWrite(b);
+      out.dirty();
+    },
+    i2c_end() {
+      bus.models.devices.i2cStop();
+    },
+    dht_read(bcm: number, field: number) {
+      checkStop();
+      out.sleep(DHT_READ_US);
+      const id = rpiPinId(bcm);
+      const r = id ? bus.models.devices.readDht(id, clock.nowUs()) : undefined;
+      if (!r) return Number.NaN;
+      return field === 0 ? r.tempC : r.humidity;
     },
     unsupported(name: string) {
       if (warned.has(name)) return;

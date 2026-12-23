@@ -15,13 +15,13 @@ test.describe('jalur belajar', () => {
     await page.goto('/belajar/uno/');
     await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('LED & output');
     const steps = page.locator('[data-done-slug]');
-    await expect(steps).toHaveCount(25);
+    await expect(steps).toHaveCount(30);
     await expect(steps.first()).toContainText('LED berkedip');
     await expect(page.locator('[data-next-link]')).toHaveText('Mulai: RK-010 LED berkedip');
 
     await page.locator('[data-next-link]').click();
     await expect(page).toHaveURL(/\/proyek\/rk-010\/$/);
-    await expect(page.getByRole('heading', { name: 'Proyek ke-1 dari 25' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Proyek ke-1 dari 30' })).toBeVisible();
     const mark = page.locator('[data-mark-done]');
     await mark.click();
     await expect(mark).toHaveAttribute('aria-pressed', 'true');
@@ -32,13 +32,13 @@ test.describe('jalur belajar', () => {
     await page.goto('/belajar/uno/');
     await expect(steps.first()).toHaveAttribute('data-done', '');
     await expect(steps.first()).toContainText('✓ selesai');
-    await expect(page.locator('[data-progress-text]')).toHaveText('1 dari 25 proyek selesai');
+    await expect(page.locator('[data-progress-text]')).toHaveText('1 dari 30 proyek selesai');
     await expect(page.locator('[data-next-link]')).toHaveText('Lanjutkan: RK-014 Lampu lalu lintas');
 
     await page.goto('/proyek/rk-010/');
     await page.locator('[data-mark-done]').click();
     await page.goto('/belajar/');
-    await expect(page.locator('[data-path-card="uno"] [data-progress-text]')).toHaveText('0 dari 25 proyek selesai');
+    await expect(page.locator('[data-path-card="uno"] [data-progress-text]')).toHaveText('0 dari 30 proyek selesai');
   });
 
   test('halaman jalur bersih dari pelanggaran aksesibilitas serius', async ({ page }) => {
@@ -76,7 +76,7 @@ test.describe('topik di beranda', () => {
   test('kotak topik bisa ditekan dan menampilkan proyek dari semua board', async ({ page }) => {
     await page.goto('/');
     const boxes = page.locator('#jalur ol a');
-    await expect(boxes).toHaveCount(6);
+    await expect(boxes).toHaveCount(7);
     await boxes.filter({ hasText: 'Sensor' }).click();
     await expect(page).toHaveURL(/\/belajar\/topik\/sensor\/$/);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Arduino Uno', 'ESP32', 'ATmega328P', 'Raspberry Pi 4']);

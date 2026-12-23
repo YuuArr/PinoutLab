@@ -4,9 +4,12 @@
 #include "Arduino.h"
 #include "UniversalTelegramBot.h"
 #include "WiFi.h"
+#include "Wire.h"
 
-HardwareSerial Serial;
+HardwareSerial Serial(0);
+HardwareSerial Serial2(2);
 WiFiClass WiFi;
+TwoWire Wire;
 
 // ---------- String ----------
 void String::set(const char* s, unsigned int n) {

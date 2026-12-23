@@ -3,6 +3,7 @@ import { atmegaArt } from './AtmegaArt';
 import { batteryArt, buttonArt, buzzerArt, l298nArt, ledArt, potentiometerArt, power5vArt, resistorArt, ttMotorArt, usbPowerArt } from './BasicArt';
 import { esp32Art } from './Esp32Art';
 import { hcsr04Art } from './Hcsr04Art';
+import { dht22Art, joystickArt, keypadArt, lcdArt, ldrArt, pirArt, relayArt, rgbLedArt, sevenSegArt, stepperArt } from './ModulesArt';
 import { powerRailArt } from './PowerRailArt';
 import { rpi4Art } from './Rpi4Art';
 import { sg90Art } from './Sg90Art';
@@ -27,4 +28,14 @@ export const ART: Record<PartId, PartArt> = {
   'battery-2x18650': batteryArt,
   'power-5v': power5vArt,
   'usb-power': usbPowerArt,
+  dht22: dht22Art,
+  'ldr-module': ldrArt,
+  pir: pirArt,
+  'lcd-i2c': lcdArt,
+  'rgb-led': rgbLedArt,
+  'seven-seg': sevenSegArt,
+  'keypad-4x4': keypadArt,
+  joystick: joystickArt,
+  relay: relayArt,
+  stepper: stepperArt,
 };

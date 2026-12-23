@@ -3,12 +3,13 @@ import { IO } from './io';
 import { KOMUNIKASI } from './komunikasi';
 import { PYTHON } from './python';
 import { REGISTER } from './register';
+import { MODUL } from './modul';
 import { SINYAL } from './sinyal';
 import type { Concept } from './types';
 
 export { CATEGORIES, type Concept, type ConceptCategory } from './types';
 
-export const CONCEPTS: Concept[] = [...DASAR, ...IO, ...SINYAL, ...KOMUNIKASI, ...REGISTER, ...PYTHON];
+export const CONCEPTS: Concept[] = [...DASAR, ...IO, ...SINYAL, ...KOMUNIKASI, ...MODUL, ...REGISTER, ...PYTHON];
 
 const BY_ALIAS = new Map(CONCEPTS.flatMap((c) => c.aliases.map((a) => [a, c] as const)));
 

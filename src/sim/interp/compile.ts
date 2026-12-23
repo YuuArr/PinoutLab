@@ -410,8 +410,13 @@ export class Compiler {
   private initializer(t: CType, d: Declarator): Ev {
     if (t.k === 'obj') {
       const cls = this.lib.classes.get(t.cls)!;
-      if (d.init) this.fail(`Objek ${t.cls} dibuat tanpa tanda =, mis. ${t.cls} ${d.name};`, d.line);
-      return cls.construct((d.ctorArgs ?? []).map((a) => this.expr(a)), d.line, this);
+      let args = d.ctorArgs ?? [];
+      // `Keypad kp = Keypad(...);` sama dengan `Keypad kp(...);`.
+      const init = d.init;
+      if (init?.k === 'ctor' && init.type.base === t.cls) args = init.args;
+      else if (init?.k === 'call' && init.fn.k === 'id' && init.fn.name === t.cls) args = init.args;
+      else if (init) this.fail(`Objek ${t.cls} dibuat tanpa tanda =, mis. ${t.cls} ${d.name};`, d.line);
+      return cls.construct(args.map((a) => this.expr(a)), d.line, this);
     }
     if (d.ctorArgs) {
       if (d.ctorArgs.length !== 1 || t.k === 'array') this.fail(`Nilai awal "${d.name}" tidak bisa dibaca.`, d.line);

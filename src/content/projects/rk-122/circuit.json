@@ -1,0 +1,754 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 640,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 651,
+      "y": 844
+    },
+    {
+      "id": "usb2",
+      "type": "usb-power",
+      "x": 1144,
+      "y": 461
+    },
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 1500,
+      "y": 200
+    },
+    {
+      "id": "rtx",
+      "type": "resistor",
+      "x": 990,
+      "y": 190,
+      "rotation": 90,
+      "props": {
+        "value": "1 kΩ"
+      }
+    },
+    {
+      "id": "rgnd",
+      "type": "resistor",
+      "x": 971,
+      "y": 625,
+      "props": {
+        "value": "2 kΩ"
+      }
+    },
+    {
+      "id": "lcd",
+      "type": "lcd-i2c",
+      "x": 1500,
+      "y": 860
+    },
+    {
+      "id": "kp",
+      "type": "keypad-4x4",
+      "x": 1500,
+      "y": -900,
+      "scale": 0.8
+    },
+    {
+      "id": "rgb",
+      "type": "rgb-led",
+      "x": 260,
+      "y": 240,
+      "scale": 0.8
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 282.9,
+      "y": 400,
+      "rotation": 90,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "x": 323.6,
+      "y": 400,
+      "rotation": 90,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "x": 343.9,
+      "y": 400,
+      "rotation": 90,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "relay",
+      "type": "relay",
+      "x": 60,
+      "y": 820
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "usb2",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": 1274,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-TX2"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D0"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 960,
+          "y": 565.2
+        },
+        {
+          "x": 960,
+          "y": 120
+        },
+        {
+          "x": 2160.4,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-RX2"
+      },
+      "to": {
+        "part": "rtx",
+        "pin": "2"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 975,
+          "y": 590.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rtx",
+        "pin": "1"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 975,
+          "y": 150
+        },
+        {
+          "x": 2135.0,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgnd",
+        "pin": "1"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-RX2"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 975,
+          "y": 640
+        },
+        {
+          "x": 975,
+          "y": 590.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgnd",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1090,
+          "y": 640
+        },
+        {
+          "x": 1090,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1789.6,
+          "y": 180
+        },
+        {
+          "x": 1090,
+          "y": 180
+        },
+        {
+          "x": 1090,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-2"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1450,
+          "y": 1002.0
+        },
+        {
+          "x": 1450,
+          "y": 795
+        },
+        {
+          "x": 1906.4,
+          "y": 795
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 1440,
+          "y": 1027.4
+        },
+        {
+          "x": 1440,
+          "y": 810
+        },
+        {
+          "x": 1855.6,
+          "y": 810
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "SDA"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "A4"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 1430,
+          "y": 1052.8
+        },
+        {
+          "x": 1430,
+          "y": 825
+        },
+        {
+          "x": 2109.6,
+          "y": 825
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "SCL"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "A5"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 1420,
+          "y": 1078.2
+        },
+        {
+          "x": 1420,
+          "y": 840
+        },
+        {
+          "x": 2135.0,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "R1"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D9"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 1704.9,
+          "y": -60
+        },
+        {
+          "x": 1916.6,
+          "y": -60
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "R2"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D8"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 1725.2,
+          "y": -48
+        },
+        {
+          "x": 1942.0,
+          "y": -48
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "R3"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D7"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 1745.5,
+          "y": -36
+        },
+        {
+          "x": 1982.6,
+          "y": -36
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "R4"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D6"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 1765.8,
+          "y": -24
+        },
+        {
+          "x": 2008.0,
+          "y": -24
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "C1"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D5"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 1786.2,
+          "y": -12
+        },
+        {
+          "x": 2033.4,
+          "y": -12
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "C2"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 1806.5,
+          "y": 0
+        },
+        {
+          "x": 2058.8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "C3"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D3"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 1826.8,
+          "y": 12
+        },
+        {
+          "x": 2084.2,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "kp",
+        "pin": "C4"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 1847.1,
+          "y": 24
+        },
+        {
+          "x": 2109.6,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgb",
+        "pin": "R"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "red"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D25"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 270.9,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 539.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgb",
+        "pin": "G"
+      },
+      "to": {
+        "part": "r2",
+        "pin": "1"
+      },
+      "color": "green"
+    },
+    {
+      "from": {
+        "part": "r2",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D33"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 311.6,
+          "y": 685
+        },
+        {
+          "x": 585,
+          "y": 685
+        },
+        {
+          "x": 585,
+          "y": 514.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgb",
+        "pin": "B"
+      },
+      "to": {
+        "part": "r3",
+        "pin": "1"
+      },
+      "color": "blue"
+    },
+    {
+      "from": {
+        "part": "r3",
+        "pin": "2"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D32"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 331.9,
+          "y": 670
+        },
+        {
+          "x": 570,
+          "y": 670
+        },
+        {
+          "x": 570,
+          "y": 489.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rgb",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 288.2,
+          "y": 760
+        },
+        {
+          "x": 630,
+          "y": 760
+        },
+        {
+          "x": 630,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D26"
+      },
+      "to": {
+        "part": "relay",
+        "pin": "IN"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 615,
+          "y": 565.2
+        },
+        {
+          "x": 615,
+          "y": 1110
+        },
+        {
+          "x": 30,
+          "y": 1110
+        },
+        {
+          "x": 30,
+          "y": 965.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-VIN"
+      },
+      "to": {
+        "part": "relay",
+        "pin": "VCC"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 645,
+          "y": 717.6
+        },
+        {
+          "x": 645,
+          "y": 1130
+        },
+        {
+          "x": 15,
+          "y": 1130
+        },
+        {
+          "x": 15,
+          "y": 914.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "to": {
+        "part": "relay",
+        "pin": "GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 630,
+          "y": 692.2
+        },
+        {
+          "x": 630,
+          "y": 1090
+        },
+        {
+          "x": 45,
+          "y": 1090
+        },
+        {
+          "x": 45,
+          "y": 940.0
+        }
+      ]
+    }
+  ]
+}

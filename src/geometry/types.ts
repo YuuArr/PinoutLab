@@ -35,7 +35,17 @@ export type PartId =
   | 'tt-motor'
   | 'battery-2x18650'
   | 'power-5v'
-  | 'usb-power';
+  | 'usb-power'
+  | 'dht22'
+  | 'ldr-module'
+  | 'pir'
+  | 'lcd-i2c'
+  | 'rgb-led'
+  | 'seven-seg'
+  | 'keypad-4x4'
+  | 'joystick'
+  | 'relay'
+  | 'stepper';
 
 export interface PartDef {
   id: PartId;

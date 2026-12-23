@@ -2,6 +2,7 @@ import type { PartState } from '../art/types';
 import type { Circuit, PlacedPart } from '../circuit/types';
 import type { SimBus } from './bus';
 import { getPart } from '../parts/registry';
+import { Devices } from './devices';
 import type { Driver, NetLevel, Netlist } from './netlist';
 
 /** Sensor menunggu ± 8 siklus 40 kHz sebelum ECHO naik. */
@@ -37,6 +38,7 @@ export class Models {
   lastT = 0;
   private readonly sonars: Sonar[];
   private readonly servos: Servo[];
+  readonly devices: Devices;
 
   constructor(
     private readonly circuit: Circuit,
@@ -44,6 +46,7 @@ export class Models {
   ) {
     this.sonars = circuit.parts.filter((p) => p.type === 'hc-sr04').map((part) => ({ part }));
     this.servos = circuit.parts.filter((p) => p.type === 'sg90').map((part) => ({ part, angle: 90 }));
+    this.devices = new Devices(circuit, bus);
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -56,9 +59,10 @@ export class Models {
 
   onChange(tUs: number): void {
     this.lastT = Math.max(this.lastT, tUs);
-    if (!this.sonars.length && !this.servos.length) return;
+    if (!this.sonars.length && !this.servos.length && !this.devices.active) return;
     const n = this.bus.netlist();
     const levels = this.bus.levels(tUs);
+    this.devices.onChange(tUs, n, levels);
     for (const sv of this.servos) {
       const sig = levels.get(this.net(n, sv.part.id, 'SIG'))?.level;
       if (sig === 1 && sv.highSince === undefined) sv.highSince = tUs;
@@ -91,17 +95,20 @@ export class Models {
     for (const s of this.sonars) {
       for (const at of [s.echoStart, s.echoEnd]) if (at !== undefined && at > tUs && (next === undefined || at < next)) next = at;
     }
+    const dev = this.devices.nextTransition(tUs);
+    if (dev !== undefined && (next === undefined || dev < next)) next = dev;
     return next;
   }
 
   /** Keluaran komponen sebagai driver: ECHO HC-SR04. */
-  drivers(tUs: number, n: Netlist): Driver[] {
-    return this.sonars.map((s) => ({
+  drivers(tUs: number, n: Netlist, rails: () => Map<number, NetLevel>): Driver[] {
+    const sonars: Driver[] = this.sonars.map((s) => ({
       net: this.net(n, s.part.id, 'ECHO'),
       level: s.echoStart !== undefined && s.echoEnd !== undefined && tUs >= s.echoStart && tUs < s.echoEnd ? 1 : 0,
       kind: 'signal' as const,
       source: `${s.part.id}.ECHO`,
     }));
+    return [...sonars, ...this.devices.drivers(tUs, n, rails)];
   }
 
   /** Net yang sama dengan, atau satu resistor dari, net tujuan. */
@@ -124,6 +131,8 @@ export class Models {
 
   /** Tegangan wiper potensiometer bila net tersambung ke wiper. */
   analogAt(net: number, tUs: number): number | undefined {
+    const fromDevice = this.devices.analogAt(net, tUs);
+    if (fromDevice !== undefined) return fromDevice;
     const n = this.bus.netlist();
     const pot = this.circuit.parts.find((p) => p.type === 'potentiometer' && this.net(n, p.id, 'W') === net);
     if (!pot) return undefined;
@@ -201,8 +210,11 @@ export class Models {
         case 'tt-motor':
           out[id] = { speed: motors.get(id) ?? 0 };
           break;
-        default:
+        default: {
+          const st = this.devices.state(part, tUs, n, levels, (x) => this.pwmOf(x)?.duty ?? 1);
+          if (st) out[id] = st;
           break;
+        }
       }
     }
     return out;

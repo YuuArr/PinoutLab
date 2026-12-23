@@ -1,0 +1,55 @@
+{
+  "code": "RK-117",
+  "title": "Dadu digital seven segment",
+  "summary": "Tekan tombol, angka di seven segment berputar melambat lalu berhenti di angka acak 1 sampai 6. Semua lewat register PORTC dan PORTB.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard dengan catu 5V, seven segment katoda bersama (segmen a..f dari PC0..PC5 pin 23..28, g dari PB1 pin 15, masing-masing lewat 220 Ω), COM ke GND, tombol di PB2 (pin 16) ke GND",
+  "components": [
+    "ATmega328P (DIP-28, clock internal 8 MHz) + programmer USBasp",
+    "Seven segment 1 digit katoda bersama",
+    "7 resistor 220 Ω",
+    "Tombol taktil 6×6 mm",
+    "Resistor 10 kΩ (RESET)",
+    "Modul catu daya 5V breadboard",
+    "Breadboard",
+    "20 kabel jumper"
+  ],
+  "notes": [
+    "Angka acak didapat dari lama tombol belum ditekan: penghitung berputar jutaan kali per detik."
+  ],
+  "concepts": [
+    {
+      "title": "Register DDR, PORT, PIN",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Masker bit",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Acak dari lama penekanan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Array konstanta",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: dadu elektronik biner (RK-063)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: dadu biner (RK-071)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "dadu_seven_segment.c"
+}

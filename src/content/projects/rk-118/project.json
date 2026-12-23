@@ -1,0 +1,45 @@
+{
+  "code": "RK-118",
+  "title": "Stepper dua tombol register",
+  "summary": "Tahan tombol kiri, motor stepper berputar searah jarum jam. Tahan tombol kanan, berlawanan. Urutan kumparan ditulis langsung ke PORTC.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard dengan catu 5V, driver ULN2003 (IN1..IN4 ke PC0..PC3 pin 23..26, VCC dan GND dari jalur daya), tombol searah di PB1 (pin 15), tombol berlawanan di PB2 (pin 16)",
+  "components": [
+    "ATmega328P (DIP-28, clock internal 8 MHz) + programmer USBasp",
+    "Motor stepper 28BYJ-48 + driver ULN2003",
+    "2 tombol taktil 6×6 mm",
+    "Resistor 10 kΩ (RESET)",
+    "Modul catu daya 5V breadboard",
+    "Breadboard",
+    "14 kabel jumper"
+  ],
+  "notes": [
+    "Saat kedua tombol dilepas, semua kumparan dimatikan supaya tidak panas."
+  ],
+  "concepts": [
+    {
+      "title": "Motor stepper",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Register PINx",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit: |=, ^=, <<",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: joystick pengendali stepper (RK-113)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "stepper_register.c"
+}

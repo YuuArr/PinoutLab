@@ -1,0 +1,23 @@
+[
+  {
+    "line": 12,
+    "why": "Kecepatan 9600 baud harus sama dengan Serial2.begin di ESP32.",
+    "tryIt": "Ubah menjadi 4800 di satu sisi saja dan lihat hasilnya kacau."
+  },
+  {
+    "line": 19,
+    "why": "Bacaan cahaya dibalik dan diubah ke persen."
+  },
+  {
+    "line": 22,
+    "why": "Paket kesalahan: ESP32 tahu sensornya gagal, bukan kabelnya putus."
+  },
+  {
+    "line": 25,
+    "why": "Paket data diawali D, lalu angka dipisah koma: D,suhu,kelembapan,cahaya."
+  },
+  {
+    "line": 30,
+    "why": "println menutup paket dengan baris baru, tanda paket selesai."
+  }
+]

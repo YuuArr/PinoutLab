@@ -18,6 +18,16 @@ const partId = z.enum([
   'battery-2x18650',
   'power-5v',
   'usb-power',
+  'dht22',
+  'ldr-module',
+  'pir',
+  'lcd-i2c',
+  'rgb-led',
+  'seven-seg',
+  'keypad-4x4',
+  'joystick',
+  'relay',
+  'stepper',
 ]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });
@@ -30,6 +40,10 @@ export const projectMetaSchema = z.object({
   level: z.enum(['Pemula', 'Menengah', 'Mahir']),
   minutes: z.number().int().positive(),
   sketchName: z.string().regex(/^[\w-]+\.(ino|py|c)$/),
+  /** Proyek dua board: board kedua (id part di circuit.json) dan file kodenya. */
+  second: z
+    .object({ board: partId, boardId: z.string().min(1), sketchName: z.string().regex(/^[\w-]+\.(ino|py|c)$/) })
+    .optional(),
   circuitLabel: z.string().min(1),
   components: z.array(z.string().min(1)).min(1),
   notes: z.array(z.string().min(1)),

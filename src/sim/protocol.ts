@@ -5,6 +5,8 @@ import type { Circuit } from '../circuit/types';
 export type SimEvent =
   | { t: 'state'; ms: number; parts: Record<string, PartState> }
   | { t: 'serial'; text: string }
+  /** Keluaran UART kedua (Serial2 ESP32 di TX2). */
+  | { t: 'uart2'; text: string }
   | { t: 'bt'; text: string }
   | { t: 'bt-begin'; name: string }
   | { t: 'wifi'; ssid: string; connected: boolean }

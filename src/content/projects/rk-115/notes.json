@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "AO modul LDR naik saat gelap. Di atas 2500 (dari 4095) dianggap malam.",
+    "tryIt": "Ubah batasnya dan cari titik yang pas."
+  },
+  {
+    "line": 19,
+    "why": "Menggeser nilai sedikit demi sedikit ke tujuan supaya lampu menyala dan padam halus."
+  },
+  {
+    "line": 27,
+    "why": "OUT PIR HIGH berarti ada gerakan."
+  },
+  {
+    "line": 31,
+    "why": "Lampu tetap menyala 10 detik setelah gerakan terakhir."
+  },
+  {
+    "line": 40,
+    "why": "Malam tanpa gerakan: biru redup sebagai lampu jaga."
+  },
+  {
+    "line": 45,
+    "why": "PWM 0..255 untuk setiap warna; campurannya menghasilkan putih."
+  }
+]

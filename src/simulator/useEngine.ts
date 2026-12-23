@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PartState } from '../art/types';
 import type { Circuit } from '../circuit/types';
+import type { SerialLink } from '../sim/dual';
+import type { ByteStream, TelegramIn } from '../sim/inputs';
 import type { EngineBoard, SimEvent, StartMessage } from '../sim/protocol';
+import { inputIds } from '../sim/inputIds';
 import { SharedInputs, createInputBuffer } from '../sim/sharedInputs';
 
 export type RunStatus = 'idle' | 'compiling' | 'running' | 'stopped';
@@ -16,6 +19,8 @@ export interface EngineView {
   statusText: string;
   parts: Record<string, PartState>;
   serial: string;
+  /** Serial Monitor per board (rangkaian dua board); kunci = id board. */
+  serialBy: Record<string, string>;
   bt: ChatLine[];
   btName?: string;
   telegram: ChatLine[];
@@ -27,7 +32,7 @@ export interface EngineView {
 /** Status saat kode dijalankan penerjemah di browser. */
 export const INTERPRET_STATUS = 'Berjalan (penerjemah di browser)';
 
-const EMPTY: EngineView = { status: 'idle', statusText: '', parts: {}, serial: '', bt: [], telegram: [], warnings: [] };
+const EMPTY: EngineView = { status: 'idle', statusText: '', parts: {}, serial: '', serialBy: {}, bt: [], telegram: [], warnings: [] };
 /** Serial Monitor menyimpan paling banyak 20 000 karakter terakhir. */
 const SERIAL_LIMIT = 20_000;
 /** Pesan worker digabung dan digambar paling sering sekali per frame. */
@@ -44,6 +49,29 @@ export function appendBoardText(lines: ChatLine[], text: string): ChatLine[] {
   }
   if (rest) out.push({ who: 'board', text: rest });
   return out.slice(-200);
+}
+
+/** Pesan worker beserta asalnya (board mana, board utama atau bukan, part yang dimilikinya). */
+interface Tagged {
+  e: SimEvent;
+  boardId: string;
+  primary: boolean;
+  owned?: ReadonlySet<string>;
+}
+
+function applyTagged(v: EngineView, { e, boardId, primary, owned }: Tagged): EngineView {
+  if (e.t === 'state' && owned) {
+    const mine = Object.fromEntries(Object.entries(e.parts).filter(([id]) => owned.has(id)));
+    return { ...v, parts: { ...v.parts, ...mine } };
+  }
+  if (e.t === 'serial') {
+    const text = ((v.serialBy[boardId] ?? '') + e.text).slice(-SERIAL_LIMIT);
+    const serialBy = { ...v.serialBy, [boardId]: text };
+    return primary ? { ...v, serial: text, serialBy } : { ...v, serialBy };
+  }
+  // Board kedua tidak mengubah status keseluruhan kecuali error.
+  if (!primary && (e.t === 'status' || e.t === 'stopped') && !(e.t === 'stopped' && e.reason === 'error')) return v;
+  return apply(v, e);
 }
 
 function apply(v: EngineView, e: SimEvent): EngineView {
@@ -82,55 +110,94 @@ export interface StartParams {
   boardId: string;
 }
 
-/** Mengelola worker simulasi dan masukan bersama (SharedArrayBuffer). */
+/** Rangkaian dua board: sambungan Serial dan pemilik tiap komponen. */
+export interface MultiOptions {
+  links: SerialLink[];
+  owners: Record<string, string>;
+}
+
+/** Masukan dari UI: slider dan tombol ke semua board, teks Serial/HP/Telegram ke board utama. */
+export class EngineInputs {
+  constructor(private readonly boards: SharedInputs[]) {}
+  setValue(id: string, v: number): void {
+    this.boards.forEach((b) => b.setValue(id, v));
+  }
+  setPressed(id: string, down: boolean): void {
+    this.boards.forEach((b) => b.setPressed(id, down));
+  }
+  push(stream: ByteStream, text: string, board = 0): boolean {
+    return this.boards[board]?.push(stream, text) ?? false;
+  }
+  pushTelegram(m: TelegramIn): boolean {
+    return this.boards[0].pushTelegram(m);
+  }
+}
+
+/** Mengelola worker simulasi (satu per board) dan masukan bersama (SharedArrayBuffer). */
 export function useEngine() {
   const [view, setView] = useState<EngineView>(EMPTY);
-  const worker = useRef<Worker | null>(null);
-  const inputs = useRef<SharedInputs | null>(null);
-  const queue = useRef<SimEvent[]>([]);
+  const workers = useRef<Worker[]>([]);
+  const inputs = useRef<EngineInputs | null>(null);
+  const queue = useRef<Tagged[]>([]);
   const timer = useRef<number | undefined>(undefined);
 
   const flush = useCallback(() => {
     timer.current = undefined;
     const events = queue.current;
     queue.current = [];
-    if (events.length) setView((v) => events.reduce(apply, v));
+    if (events.length) setView((v) => events.reduce(applyTagged, v));
   }, []);
 
-  const stop = useCallback((statusText = 'Dihentikan') => {
-    worker.current?.terminate();
-    worker.current = null;
+  const terminate = () => {
+    workers.current.forEach((w) => w.terminate());
+    workers.current = [];
     inputs.current = null;
+  };
+
+  const stop = useCallback((statusText = 'Dihentikan') => {
+    terminate();
     flush();
     setView((v) => (v.status === 'running' || v.status === 'compiling' ? { ...v, status: 'stopped', statusText } : v));
   }, [flush]);
 
-  const start = useCallback((p: StartParams) => {
-    worker.current?.terminate();
-    const sab = createInputBuffer();
-    const partIds = p.circuit.parts.map((x) => x.id);
-    inputs.current = new SharedInputs(sab, partIds);
-    const w = new Worker(new URL('../sim/worker.ts', import.meta.url), { type: 'module' });
-    w.onmessage = (e: MessageEvent<SimEvent>) => {
-      queue.current.push(e.data);
-      if (timer.current === undefined) timer.current = window.setTimeout(flush, FLUSH_MS);
-    };
-    w.onerror = (e) => {
-      setView((v) => ({ ...v, status: 'stopped', error: `Simulasi gagal dimuat: ${e.message || 'worker error'}` }));
-    };
-    worker.current = w;
-    setView({ ...EMPTY, status: 'running', statusText: p.interpret ? INTERPRET_STATUS : 'Berjalan' });
-    const msg: StartMessage = { t: 'start', ...p, inputs: sab, partIds };
-    w.postMessage(msg);
+  /** Jalankan satu board, atau beberapa board bersama (board pertama = utama). */
+  const start = useCallback((boards: StartParams | StartParams[], multi?: MultiOptions) => {
+    terminate();
+    const list = Array.isArray(boards) ? boards : [boards];
+    const partIds = inputIds(list[0].circuit);
+    const sabs = list.map(() => createInputBuffer());
+    const shared = sabs.map((sab) => new SharedInputs(sab, partIds));
+    inputs.current = new EngineInputs(shared);
+    const index = new Map(list.map((p, i) => [p.boardId, i]));
+    list.forEach((p, i) => {
+      const owned = multi ? new Set(Object.entries(multi.owners).filter(([, b]) => b === p.boardId).map(([id]) => id)) : undefined;
+      const relays = multi?.links.filter((l) => l.from === p.boardId) ?? [];
+      const w = new Worker(new URL('../sim/worker.ts', import.meta.url), { type: 'module' });
+      w.onmessage = (e: MessageEvent<SimEvent>) => {
+        const ev = e.data;
+        // Kabel TX → RX antar board: teruskan byte saat itu juga.
+        if (ev.t === 'serial' || ev.t === 'uart2') {
+          for (const l of relays) if (l.out === ev.t) shared[index.get(l.to)!]?.push(l.in, ev.text);
+        }
+        if (ev.t === 'uart2') return;
+        queue.current.push({ e: ev, boardId: p.boardId, primary: i === 0, owned });
+        if (timer.current === undefined) timer.current = window.setTimeout(flush, FLUSH_MS);
+      };
+      w.onerror = (e) => {
+        setView((v) => ({ ...v, status: 'stopped', error: `Simulasi gagal dimuat: ${e.message || 'worker error'}` }));
+      };
+      workers.current.push(w);
+      const msg: StartMessage = { t: 'start', ...p, inputs: sabs[i], partIds };
+      w.postMessage(msg);
+    });
+    setView({ ...EMPTY, status: 'running', statusText: list.some((p) => p.interpret) ? INTERPRET_STATUS : 'Berjalan' });
   }, [flush]);
 
-  useEffect(() => () => worker.current?.terminate(), []);
+  useEffect(() => () => workers.current.forEach((w) => w.terminate()), []);
 
   /** Hentikan dan kosongkan semua keluaran (Serial, HP, Telegram, peringatan, error). */
   const clear = useCallback(() => {
-    worker.current?.terminate();
-    worker.current = null;
-    inputs.current = null;
+    terminate();
     queue.current = [];
     setView(EMPTY);
   }, []);

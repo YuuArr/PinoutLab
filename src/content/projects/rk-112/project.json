@@ -1,0 +1,51 @@
+{
+  "code": "RK-112",
+  "title": "Kunci pintu keypad",
+  "summary": "Masukkan sandi lewat keypad 4x4 untuk membuka relay kunci pintu selama 5 detik. Tiga kali salah, keypad terkunci 10 detik.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 50,
+  "circuitLabel": "Rangkaian: Arduino Uno, keypad 4x4 (R1..R4 ke D9..D6, C1..C4 ke D5..D2), LCD 16x2 I2C (SDA A4, SCL A5), modul relay 5V (IN ke D10, VCC ke 5V, GND ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Keypad membran 4x4",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "Modul relay 5V 1 kanal",
+    "Solenoid kunci 12V + adaptor 12V (opsional, di sisi kontak relay)",
+    "15 kabel jumper"
+  ],
+  "notes": [
+    "Sandi bawaan 1234. Tekan # untuk memeriksa, * untuk mengulang.",
+    "Untuk pintu sungguhan, simpan sandi di EEPROM dan jangan bagikan kodenya."
+  ],
+  "concepts": [
+    {
+      "title": "Keypad matriks 4x4",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Urutan keadaan",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Karakter dan string",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Gabungan: panel keypad Uno mengendalikan ESP32 (RK-122)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kunci_pintu_keypad.ino"
+}

@@ -9,6 +9,7 @@ export interface ProjectFiles {
   circuit: unknown;
   notes: unknown;
   sketch: string;
+  sketch2?: string;
 }
 
 export interface Project {
@@ -16,6 +17,8 @@ export interface Project {
   meta: ProjectMeta;
   circuit: Circuit;
   sketch: string;
+  /** Kode board kedua (proyek dua board). */
+  sketch2?: string;
   notes: LineNote[];
 }
 
@@ -53,7 +56,12 @@ export function parseProject(files: ProjectFiles, dir: string, slug = dir.split(
     if (note.line > lineCount) throw new ProjectError(`${dir}/notes.json`, `baris ${note.line} di luar sketch (${lineCount} baris).`);
     if (!lines[note.line - 1].trim()) throw new ProjectError(`${dir}/notes.json`, `baris ${note.line} kosong.`);
   }
-  return { slug, meta, circuit, notes, sketch: files.sketch };
+  if (meta.second) {
+    const second = circuit.parts.find((p) => p.id === meta.second!.boardId);
+    if (second?.type !== meta.second.board) throw new ProjectError(`${dir}/project.json`, `board kedua "${meta.second.boardId}" (${meta.second.board}) tidak ada di circuit.json.`);
+    if (typeof files.sketch2 !== 'string') throw new ProjectError(dir, `file kode "${meta.second.sketchName}" tidak ditemukan.`);
+  }
+  return { slug, meta, circuit, notes, sketch: files.sketch, sketch2: files.sketch2 };
 }
 
 function filesFor(slug: string): ProjectFiles {
@@ -63,7 +71,9 @@ function filesFor(slug: string): ProjectFiles {
   const metaName = (meta as { sketchName?: string }).sketchName ?? '';
   const sketch = sketches[`${dir}/${metaName}`];
   if (typeof sketch !== 'string') throw new ProjectError(dir, `file kode "${metaName}" tidak ditemukan.`);
-  return { meta, circuit: circuits[`${dir}/circuit.json`], notes: notesFiles[`${dir}/notes.json`], sketch };
+  const secondName = (meta as { second?: { sketchName?: string } }).second?.sketchName;
+  const sketch2 = secondName ? sketches[`${dir}/${secondName}`] : undefined;
+  return { meta, circuit: circuits[`${dir}/circuit.json`], notes: notesFiles[`${dir}/notes.json`], sketch, sketch2: typeof sketch2 === 'string' ? sketch2 : undefined };
 }
 
 export async function loadProject(slug: string): Promise<Project> {

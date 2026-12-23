@@ -1,0 +1,46 @@
+{
+  "code": "RK-120",
+  "title": "Alarm gerak PIR dan RGB",
+  "summary": "Lampu biru tanda siaga. Saat PIR mendeteksi gerakan, LED merah berkedip dan buzzer berbunyi sampai gerakan berhenti, lalu hijau sebentar.",
+  "board": "rpi4-b",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, sensor PIR (OUT ke GPIO17 pin 11, VCC 5V pin 4, GND pin 14), LED RGB katoda bersama (R GPIO18 pin 12, G GPIO23 pin 16, B GPIO24 pin 18, lewat 220 Ω), buzzer aktif di GPIO25 (pin 22), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor gerak PIR HC-SR501",
+    "LED RGB katoda bersama",
+    "3 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Breadboard",
+    "10 kabel jumper"
+  ],
+  "notes": [
+    "OUT PIR hanya 3,3V, jadi aman langsung ke GPIO walau PIR diberi 5V."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor PIR",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Objek dan method",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Python: while True",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu teras otomatis (RK-115)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_gerak_rgb.py"
+}

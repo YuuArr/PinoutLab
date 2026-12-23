@@ -2,15 +2,20 @@ import type { ByteStream, InputChannel, TelegramIn } from './inputs';
 
 /** Jumlah part maksimum yang punya masukan (tombol/slider) per rangkaian. */
 const MAX_PARTS = 64;
-const RING = { serial: 4096, bt: 4096, tg: 16384 } as const;
+const RING = { serial: 4096, serial2: 4096, bt: 4096, tg: 16384 } as const;
 type Ring = keyof typeof RING;
-const HEAD: Record<Ring, number> = { serial: 0, bt: 2, tg: 4 };
-const PRESSED_AT = 6;
+const HEAD: Record<Ring, number> = { serial: 0, bt: 2, tg: 4, serial2: 6 };
+const PRESSED_AT = 8;
 const CTRL_INTS = PRESSED_AT + MAX_PARTS;
 const VALUES_AT = CTRL_INTS * 4;
 const DATA_AT = VALUES_AT + MAX_PARTS * 8;
-const OFFSET: Record<Ring, number> = { serial: DATA_AT, bt: DATA_AT + RING.serial, tg: DATA_AT + RING.serial + RING.bt };
-const TOTAL = OFFSET.tg + RING.tg;
+const OFFSET: Record<Ring, number> = {
+  serial: DATA_AT,
+  bt: DATA_AT + RING.serial,
+  tg: DATA_AT + RING.serial + RING.bt,
+  serial2: DATA_AT + RING.serial + RING.bt + RING.tg,
+};
+const TOTAL = OFFSET.serial2 + RING.serial2;
 const NEWLINE = 10;
 
 export function createInputBuffer(): SharedArrayBuffer {

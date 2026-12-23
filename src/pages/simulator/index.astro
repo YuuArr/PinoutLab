@@ -12,6 +12,7 @@ const projects: SimProject[] = (await listProjects()).map((p) => ({
   sketchName: p.meta.sketchName,
   circuit: p.circuit,
   sketch: p.sketch,
+  second: p.meta.second && p.sketch2 !== undefined ? { ...p.meta.second, sketch: p.sketch2 } : undefined,
 }));
 const compileUrl = import.meta.env.PUBLIC_COMPILE_URL ?? '';
 const programs = Object.fromEntries(Object.entries(manifest).map(([slug, m]) => [slug, { hash: m.hash, format: m.format as 'wasm' | 'hex' }]));

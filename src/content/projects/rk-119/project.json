@@ -1,0 +1,49 @@
+{
+  "code": "RK-119",
+  "title": "Stasiun cuaca LCD Raspberry Pi",
+  "summary": "Python membaca DHT22 setiap 2 detik dan menampilkannya di LCD 16x2 I2C dengan RPLCD, termasuk suhu terendah dan tertinggi.",
+  "board": "rpi4-b",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, DHT22 (DATA ke GPIO4 pin 7, VCC ke 3V3 pin 17, GND pin 25), LCD 16x2 I2C (SDA pin 3, SCL pin 5, VCC 5V pin 2, GND pin 14), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor DHT22 (modul 3 pin)",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "7 kabel jumper female-female"
+  ],
+  "notes": [
+    "Aktifkan I2C dulu: sudo raspi-config, Interface Options, I2C.",
+    "Pasang library: pip install adafruit-circuitpython-dht RPLCD smbus2."
+  ],
+  "concepts": [
+    {
+      "title": "I2C dan LCD 16x2",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Sensor DHT22",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "try / finally",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Python: while True",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: stasiun cuaca LCD (RK-111)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "cuaca_lcd_pi.py"
+}

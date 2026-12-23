@@ -1,0 +1,28 @@
+[
+  {
+    "line": 23,
+    "why": "Nama perangkat Bluetooth yang muncul di ponsel.",
+    "tryIt": "Ganti dengan namamu."
+  },
+  {
+    "line": 36,
+    "why": "Membalik dan mengubah bacaan 0..4095 menjadi persen terang 0..100."
+  },
+  {
+    "line": 41,
+    "why": "Perintah diubah ke huruf kecil, jadi \"SUHU\" dan \"suhu\" sama saja."
+  },
+  {
+    "line": 42,
+    "why": "Setiap perintah dijawab dengan data yang sesuai.",
+    "tryIt": "Tambahkan perintah \"lembap\"."
+  },
+  {
+    "line": 43,
+    "why": "Dua tanda %% di printf menghasilkan satu tanda % di teks."
+  },
+  {
+    "line": 60,
+    "why": "Perintah selesai saat bertemu baris baru."
+  }
+]

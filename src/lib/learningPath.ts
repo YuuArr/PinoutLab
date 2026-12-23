@@ -1,7 +1,7 @@
 import type { PartId } from '../geometry/types';
 
 /** Satu tahap jalur belajar: apa yang dipelajari dan proyeknya, berurutan dari yang termudah. */
-export type TopicId = 'led-output' | 'tombol-input' | 'sensor' | 'motor-servo' | 'bluetooth' | 'iot';
+export type TopicId = 'led-output' | 'tombol-input' | 'sensor' | 'motor-servo' | 'bluetooth' | 'iot' | 'mahir';
 
 export interface Topic {
   id: TopicId;
@@ -9,7 +9,7 @@ export interface Topic {
   intro: string;
 }
 
-/** Enam topik yang sama untuk semua board, ditampilkan di beranda. */
+/** Tujuh topik yang sama untuk semua board, ditampilkan di beranda. */
 export const TOPICS: Topic[] = [
   { id: 'led-output', title: 'LED & output', intro: 'Menyalakan LED, membuat pola waktu, bunyi, dan meredupkan dengan PWM.' },
   { id: 'tombol-input', title: 'Tombol & input', intro: 'Membaca tombol dengan pull-up, mendeteksi tekanan, dan mengukur waktu reaksi.' },
@@ -17,6 +17,7 @@ export const TOPICS: Topic[] = [
   { id: 'motor-servo', title: 'Motor & servo', intro: 'Mengatur sudut servo dan kecepatan motor DC lewat driver.' },
   { id: 'bluetooth', title: 'Bluetooth', intro: 'Mengendalikan alat dari HP Android lewat Bluetooth ESP32.' },
   { id: 'iot', title: 'IoT & notifikasi', intro: 'Menyambung ke Wi-Fi dan mengirim atau menerima pesan bot Telegram.' },
+  { id: 'mahir', title: 'Modul & proyek Mahir', intro: 'LCD I2C, DHT22, keypad, stepper, relay, PIR, dan dua board yang saling mengirim data.' },
 ];
 
 export interface Stage {
@@ -46,6 +47,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol dengan INPUT_PULLUP, debounce, dan mengukur waktu dengan millis().', projects: ['rk-016', 'rk-026', 'rk-028', 'rk-072', 'rk-080', 'rk-081', 'rk-082', 'rk-024'] },
       { topic: 'sensor', title: 'Sensor', goal: 'Membaca potensiometer lewat analogRead dan mengukur jarak dengan HC-SR04.', projects: ['rk-013', 'rk-020', 'rk-025', 'rk-027', 'rk-073', 'rk-018'] },
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Menggerakkan servo SG90 dan motor DC lewat driver L298N.', projects: ['rk-019', 'rk-012', 'rk-022', 'rk-083', 'rk-029', 'rk-021'] },
+      { topic: 'mahir', title: 'Modul & dua board', goal: 'Memakai LCD I2C, DHT22, keypad, stepper, relay, lalu menyambung Uno dengan ESP32 lewat Serial.', projects: ['rk-111', 'rk-113', 'rk-112', 'rk-121', 'rk-122'] },
     ],
   },
   {
@@ -60,6 +62,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dari potensiometer dan dari HP.', projects: ['rk-037', 'rk-075', 'rk-089'] },
       { topic: 'bluetooth', title: 'Bluetooth', goal: 'Menerima perintah dari HP lewat BluetoothSerial.', projects: ['rk-035', 'rk-088', 'rk-068', 'rk-074', 'rk-086', 'rk-087', 'rk-090', 'rk-036', 'rk-031'] },
       { topic: 'iot', title: 'IoT & notifikasi', goal: 'Tersambung ke Wi-Fi, mengirim dan menerima pesan bot Telegram.', projects: ['rk-038', 'rk-066', 'rk-034', 'rk-091'] },
+      { topic: 'mahir', title: 'Modul Mahir', goal: 'Menggabungkan sensor DHT22, PIR, dan LDR dengan LCD, relay, LED RGB, dan Bluetooth.', projects: ['rk-115', 'rk-114', 'rk-116'] },
     ],
   },
   {
@@ -73,6 +76,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'led-output', title: 'Waktu, suara & PWM', goal: 'Membuat pola waktu, bunyi, dan PWM buatan sendiri.', projects: ['rk-045', 'rk-062', 'rk-077', 'rk-097', 'rk-098', 'rk-048', 'rk-049'] },
       { topic: 'sensor', title: 'Sensor ultrasonik', goal: 'Mengukur lebar pulsa ECHO HC-SR04 dengan hitungan waktu sendiri.', projects: ['rk-046', 'rk-064', 'rk-099'] },
       { topic: 'motor-servo', title: 'Servo tanpa library', goal: 'Membuat pulsa servo 50 Hz sendiri dengan register dan jeda.', projects: ['rk-047', 'rk-065', 'rk-100'] },
+      { topic: 'mahir', title: 'Seven segment & stepper', goal: 'Menulis pola seven segment dan urutan kumparan stepper langsung ke register.', projects: ['rk-117', 'rk-118'] },
     ],
   },
   {
@@ -85,6 +89,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol, memakai when_pressed, dan bilangan acak.', projects: ['rk-051', 'rk-054', 'rk-069', 'rk-070', 'rk-078', 'rk-102', 'rk-103', 'rk-106', 'rk-057', 'rk-071', 'rk-104', 'rk-105'] },
       { topic: 'sensor', title: 'Sensor', goal: 'Mengukur jarak dengan HC-SR04 dan pembagi tegangan untuk GPIO 3,3V.', projects: ['rk-058', 'rk-079', 'rk-108', 'rk-110'] },
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dengan PWM RPi.GPIO.', projects: ['rk-059', 'rk-107'] },
+      { topic: 'mahir', title: 'Modul Mahir', goal: 'Membaca DHT22 dan PIR, menampilkan di LCD I2C dengan RPLCD, dan mengatur LED RGB.', projects: ['rk-120', 'rk-119'] },
     ],
   },
 ];

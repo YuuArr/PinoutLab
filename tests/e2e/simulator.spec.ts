@@ -28,6 +28,21 @@ const part = (page: Page, id: string) => page.locator(`[data-workbench] [data-pa
 test.describe('simulator', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name === 'mobile', 'alur simulasi diuji di desktop'));
 
+  test('RK-122: dua board, keypad di Uno mengirim perintah ke ESP32 lewat Serial', async ({ page }) => {
+    await open(page, 'rk-122');
+    await expect(page.locator('[data-tab]')).toHaveCount(2);
+    await page.locator('[data-tab="1"]').click();
+    await expect(page.locator('.cm-content')).toContainText('Serial2.begin');
+    await run(page);
+    await page.waitForTimeout(1500);
+    const key = page.locator('[data-key="kp:A"]');
+    await key.dispatchEvent('pointerdown');
+    await page.waitForTimeout(300);
+    await key.dispatchEvent('pointerup');
+    await expect(page.locator('[data-serial=""]')).toContainText('RELAY 1', { timeout: 10_000 });
+    await expect(page.locator('[data-serial="-2"]')).toContainText('Perintah: RELAY 1', { timeout: 10_000 });
+  });
+
   test('RK-030: tombol ditekan menyalakan LED dan mencetak ke Serial', async ({ page }) => {
     await open(page, 'rk-030');
     await run(page);

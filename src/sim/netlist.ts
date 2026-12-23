@@ -53,15 +53,28 @@ class UnionFind {
 }
 
 /** Pasangan pin yang tersambung di dalam part itu sendiri. */
-function internalLinks(type: string, pins: string[], pressed: boolean): string[][] {
-  if (type === 'power-rail') {
-    return [pins.filter((p) => p.startsWith('P+')), pins.filter((p) => p.startsWith('N-'))];
+function internalLinks(type: string, pins: string[], pressed: boolean, key: number | undefined): string[][] {
+  switch (type) {
+    case 'power-rail':
+      return [pins.filter((p) => p.startsWith('P+')), pins.filter((p) => p.startsWith('N-'))];
+    case 'button-6mm':
+      return pressed ? [['1a', '1b', '2a', '2b']] : BUTTON_INTERNAL;
+    // Pin SDA/SCL di dekat AREF adalah jalur yang sama dengan A4/A5.
+    case 'arduino-uno-r3':
+      return [['SDA', 'A4'], ['SCL', 'A5']];
+    case 'seven-seg':
+      return [['COM1', 'COM2']];
+    case 'joystick':
+      return pressed ? [['SW', 'GND']] : [];
+    case 'keypad-4x4':
+      return pressed && key !== undefined && key >= 0 && key < 16 ? [[`R${Math.floor(key / 4) + 1}`, `C${(key % 4) + 1}`]] : [];
+    default:
+      return [];
   }
-  if (type === 'button-6mm') return pressed ? [['1a', '1b', '2a', '2b']] : BUTTON_INTERNAL;
-  return [];
 }
 
-export function buildNetlist(c: Circuit, pressed: ReadonlySet<string> = new Set()): Netlist {
+/** `keyOf`: tombol keypad yang sedang ditekan (0–15) per id part. */
+export function buildNetlist(c: Circuit, pressed: ReadonlySet<string> = new Set(), keyOf: (partId: string) => number | undefined = () => undefined): Netlist {
   const uf = new UnionFind();
   const index = new Map<string, number>();
   const refs: PinRef[] = [];
@@ -79,7 +92,7 @@ export function buildNetlist(c: Circuit, pressed: ReadonlySet<string> = new Set(
   for (const part of c.parts) {
     const pins = getPart(part.type).pins.map((p) => p.id);
     for (const pin of pins) idx({ part: part.id, pin });
-    for (const group of internalLinks(part.type, pins, pressed.has(part.id))) {
+    for (const group of internalLinks(part.type, pins, pressed.has(part.id), keyOf(part.id))) {
       for (let i = 1; i < group.length; i++) uf.union(idx({ part: part.id, pin: group[0] }), idx({ part: part.id, pin: group[i] }));
     }
   }

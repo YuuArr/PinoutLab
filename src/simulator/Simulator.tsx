@@ -3,6 +3,7 @@ import type { Circuit, PinRef, WireColor } from '../circuit/types';
 import type { PartId } from '../geometry/types';
 import { getPart } from '../parts/registry';
 import { COMPILE_BOARD } from '../sim/boards';
+import { partOwners, serialLinks } from '../sim/dual';
 import type { EngineBoard } from '../sim/protocol';
 import { BOARD_TYPES, validateWiring } from '../sim/validate';
 import { CodeEditor } from './CodeEditor';
@@ -12,7 +13,7 @@ import { InputsPanel, PhonePanel, SerialMonitor, TelegramPanel, Warnings } from 
 import { clearSaved, loadSaved, saveWork } from './storage';
 import { resolveCompileUrl, type ServerSource } from './serverUrl';
 import { Palette, WireForm } from './Tools';
-import { useEngine } from './useEngine';
+import { useEngine, type StartParams } from './useEngine';
 import { Workbench, type Selection } from './Workbench';
 import './simulator.css';
 
@@ -24,6 +25,8 @@ export interface SimProject {
   sketchName: string;
   circuit: Circuit;
   sketch: string;
+  /** Proyek dua board: board kedua dan kodenya. */
+  second?: { board: PartId; boardId: string; sketchName: string; sketch: string };
 }
 
 export interface SimulatorProps {
@@ -84,29 +87,38 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const saved = useMemo(() => loadSaved(project.slug), [project.slug]);
   const [circuit, setCircuit] = useState<Circuit>(saved?.circuit ?? project.circuit);
   const [code, setCode] = useState(saved?.code ?? project.sketch);
+  const [code2, setCode2] = useState(saved?.code2 ?? project.second?.sketch ?? '');
+  const [tab, setTab] = useState<0 | 1>(0);
   const [selection, setSelection] = useState<Selection>(null);
   const [announce, setAnnounce] = useState('');
   const [compileErrors, setCompileErrors] = useState<CompileError[]>([]);
   const [values, setValues] = useState<Record<string, number>>({});
   const [pressed, setPressed] = useState<Record<string, boolean>>({});
-  const [serialCut, setSerialCut] = useState(0);
+  /** Posisi "Bersihkan" Serial Monitor per board. */
+  const [serialCut, setSerialCut] = useState<Record<string, number>>({});
   const engine = useEngine();
   const { view } = engine;
   const running = view.status === 'running' || view.status === 'compiling';
   const runId = useRef(0);
 
-  const board = circuit.parts.find((p) => BOARD_TYPES.includes(p.type));
+  const secondId = project.second?.boardId;
+  const board = circuit.parts.find((p) => BOARD_TYPES.includes(p.type) && p.id !== secondId);
+  const board2 = secondId ? circuit.parts.find((p) => p.id === secondId && BOARD_TYPES.includes(p.type)) : undefined;
   const engineBoard = board ? engineBoardOf(board.type) : undefined;
-  const language = engineBoard === 'pi' ? 'python' : 'cpp';
+  const engineBoard2 = board2 ? engineBoardOf(board2.type) : undefined;
+  const files = project.second ? [project.sketchName, project.second.sketchName] : [project.sketchName];
+  const tabBoard = tab === 1 ? engineBoard2 : engineBoard;
+  const language = tabBoard === 'pi' ? 'python' : 'cpp';
   const wiring = useMemo(() => validateWiring(circuit).map((w) => w.message), [circuit]);
-  const modified = circuit !== project.circuit || code !== project.sketch;
-  const usesBt = /BluetoothSerial/.test(code);
-  const usesTg = /UniversalTelegramBot/.test(code);
+  const modified = circuit !== project.circuit || code !== project.sketch || (!!project.second && code2 !== project.second.sketch);
+  const allCode = project.second ? `${code}\n${code2}` : code;
+  const usesBt = /BluetoothSerial/.test(allCode);
+  const usesTg = /UniversalTelegramBot/.test(allCode);
 
   useEffect(() => {
-    if (circuit === project.circuit && code === project.sketch) return;
-    saveWork(project.slug, { circuit, code });
-  }, [circuit, code, project]);
+    if (circuit === project.circuit && code === project.sketch && (!project.second || code2 === project.second.sketch)) return;
+    saveWork(project.slug, project.second ? { circuit, code, code2 } : { circuit, code });
+  }, [circuit, code, code2, project]);
 
   const changeCircuit = (c: Circuit) => {
     if (running) {
@@ -117,49 +129,74 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
     setCircuit(c);
   };
 
+  /** Program siap jalan untuk satu board: hasil precompile, cache, server, atau penerjemah. */
+  const prepare = async (
+    id: number,
+    eb: EngineBoard,
+    source: string,
+    key: string,
+    fileName: string,
+  ): Promise<{ program: Uint8Array | string; interpret?: boolean; note?: string } | { errors: CompileError[]; note?: string } | undefined> => {
+    if (eb === 'pi') return { program: source };
+    const builtin = manifest[key] ? { slug: key, ...manifest[key] } : undefined;
+    const r = await getProgram(
+      { board: eb, source, builtin },
+      { fetch: (...a) => fetch(...a), cache, url: compileUrl, onStatus: (st) => id === runId.current && engine.setCompiling(st) },
+    );
+    if (id !== runId.current) return undefined;
+    const label = (errs: CompileError[]) => (project.second ? errs.map((e) => ({ ...e, message: `${fileName}: ${e.message}` })) : errs);
+    if (!r.ok) return { errors: label(r.errors) };
+    if (!r.interpret) return { program: r.data };
+    // Tanpa server kompilasi: periksa kode di browser, lalu jalankan dengan penerjemah.
+    const { checkSource } = await import('../sim/interp');
+    if (id !== runId.current) return undefined;
+    const errors = checkSource(eb, source);
+    if (errors.length) return { errors: label(errors), note: r.note };
+    return { program: source, interpret: true, note: r.note };
+  };
+
   const run = async () => {
     const id = ++runId.current;
     setCompileErrors([]);
-    setSerialCut(0);
+    setSerialCut({});
     if (!board || !engineBoard) {
       engine.setError('Rangkaian belum punya board (ESP32, Arduino Uno, ATmega328P, atau Raspberry Pi).');
       return;
     }
-    engine.stop('');
-    let program: Uint8Array | string = code;
-    if (engineBoard !== 'pi') {
-      engine.setCompiling('Menyiapkan program…');
-      const builtin = manifest[project.slug] ? { slug: project.slug, ...manifest[project.slug] } : undefined;
-      const r = await getProgram(
-        { board: engineBoard, source: code, builtin },
-        { fetch: (...a) => fetch(...a), cache, url: compileUrl, onStatus: (s) => id === runId.current && engine.setCompiling(s) },
-      );
-      if (id !== runId.current) return;
-      if (!r.ok) {
-        setCompileErrors(r.errors);
-        engine.setError('');
-        return;
-      }
-      if (r.interpret) {
-        // Tanpa server kompilasi: periksa kode di browser, lalu jalankan dengan penerjemah.
-        const { checkSource } = await import('../sim/interp');
-        if (id !== runId.current) return;
-        const errors = checkSource(engineBoard, code);
-        if (errors.length) {
-          setCompileErrors(errors);
-          engine.setError(r.note);
-          return;
-        }
-        engine.start({ board: engineBoard, program: code, interpret: true, circuit, boardId: board.id });
-        applyInputs();
-        setAnnounce(r.note ? `${r.note} Simulasi berjalan.` : 'Simulasi berjalan dengan penerjemah di browser.');
-        return;
-      }
-      program = r.data;
+    if (project.second && (!board2 || !engineBoard2)) {
+      engine.setError(`Proyek ini butuh dua board. Board kedua (${project.second.boardId}) tidak ada di rangkaian.`);
+      return;
     }
-    engine.start({ board: engineBoard, program, circuit, boardId: board.id });
+    engine.stop('');
+    const targets: [string, EngineBoard, string, string, string][] = [[board.id, engineBoard, code, project.slug, project.sketchName]];
+    if (project.second && board2 && engineBoard2) targets.push([board2.id, engineBoard2, code2, `${project.slug}--b2`, project.second.sketchName]);
+    if (targets.some(([, eb]) => eb !== 'pi')) engine.setCompiling('Menyiapkan program…');
+    const params: StartParams[] = [];
+    const errors: CompileError[] = [];
+    let note = '';
+    for (const [boardId, eb, source, key, fileName] of targets) {
+      const r = await prepare(id, eb, source, key, fileName);
+      if (!r) return;
+      if ('errors' in r) {
+        errors.push(...r.errors);
+        note = r.note ?? note;
+        continue;
+      }
+      if (r.note) note = r.note;
+      params.push({ board: eb, program: r.program, interpret: r.interpret, circuit, boardId });
+    }
+    if (errors.length) {
+      setCompileErrors(errors);
+      engine.setError(note);
+      return;
+    }
+    if (params.length > 1) {
+      const boards = params.map((p) => ({ id: p.boardId, engine: p.board }));
+      engine.start(params, { links: serialLinks(circuit, boards), owners: partOwners(circuit, boards.map((b) => b.id)) });
+    } else engine.start(params[0]);
     applyInputs();
-    setAnnounce('Simulasi berjalan.');
+    const interpreted = params.some((p) => p.interpret);
+    setAnnounce(interpreted ? (note ? `${note} Simulasi berjalan.` : 'Simulasi berjalan dengan penerjemah di browser.') : 'Simulasi berjalan.');
   };
 
   const applyInputs = () => {
@@ -179,10 +216,11 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
     runId.current++;
     engine.clear();
     setCompileErrors([]);
-    setSerialCut(0);
+    setSerialCut({});
     clearSaved(project.slug);
     setCircuit(project.circuit);
     setCode(project.sketch);
+    setCode2(project.second?.sketch ?? '');
     setSelection(null);
   };
 
@@ -216,7 +254,9 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   };
 
   const parts = view.parts;
-  const serial = view.serial.slice(serialCut);
+  const monitors = (project.second && board2 ? [board, board2] : [board]).flatMap((b, i) =>
+    b ? [{ id: b.id, index: i, title: project.second ? `Serial Monitor · ${getPart(b.type).name}` : 'Serial Monitor', text: (view.serialBy[b.id] ?? '').slice(serialCut[b.id] ?? 0) }] : [],
+  );
   const statusText = view.statusText || (view.status === 'idle' ? 'Siap' : '');
 
   return (
@@ -282,15 +322,39 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
         </section>
 
         <section className="sim-code-col" aria-label="Kode">
-          <div className="sim-file mono">{project.sketchName}</div>
-          <CodeEditor value={code} language={language} label={`Kode ${project.sketchName}`} onChange={setCode} />
+          {files.length > 1 ? (
+            <div className="sim-file sim-tabs mono" role="tablist" aria-label="File kode per board">
+              {files.map((f, i) => (
+                <button key={f} type="button" role="tab" aria-selected={tab === i} className={tab === i ? 'on' : ''} onClick={() => setTab(i as 0 | 1)} data-tab={i}>
+                  {f}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="sim-file mono">{project.sketchName}</div>
+          )}
+          {tab === 1 ? (
+            <CodeEditor key="b2" value={code2} language={language} label={`Kode ${files[1]}`} onChange={setCode2} />
+          ) : (
+            <CodeEditor key="b1" value={code} language={language} label={`Kode ${project.sketchName}`} onChange={setCode} />
+          )}
         </section>
       </div>
 
       <div className="sim-panels">
         <Warnings wiring={wiring} runtime={view.warnings} errors={compileErrors} error={view.error || undefined} />
         <InputsPanel circuit={circuit} values={values} pressed={pressed} running={view.status === 'running'} onValue={setValue} onPress={press} />
-        <SerialMonitor text={serial} canSend={view.status === 'running'} onSend={(t) => engine.inputs.current?.push('serial', t)} onClear={() => setSerialCut(view.serial.length)} />
+        {monitors.map((m) => (
+          <SerialMonitor
+            key={m.id}
+            title={m.title}
+            idSuffix={m.index ? `-${m.index + 1}` : ''}
+            text={m.text}
+            canSend={view.status === 'running'}
+            onSend={(t) => engine.inputs.current?.push('serial', t, m.index)}
+            onClear={() => setSerialCut((c) => ({ ...c, [m.id]: (view.serialBy[m.id] ?? '').length }))}
+          />
+        ))}
         {usesBt && (
           <PhonePanel
             name={view.btName}

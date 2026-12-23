@@ -31,13 +31,15 @@ const WL_DISCONNECTED = 6;
 const WIFI_CONNECT_US = 1_500_000;
 const TELEGRAM_SEND_US = 150_000;
 const TELEGRAM_POLL_US = 50_000;
+const I2C_BYTE_US = 90;
+const DHT_READ_US = 5000;
 /** analogWrite Uno: pin PWM dan frekuensinya. */
 const UNO_PWM: Record<number, number> = { 3: 490.2, 5: 976.5, 6: 976.5, 9: 490.2, 10: 490.2, 11: 490.2 };
 
 export class Hal {
   readonly out: Emitter;
   private readonly warned = new Set<string>();
-  private readonly peeked: Record<ByteStream, number | undefined> = { serial: undefined, bt: undefined };
+  private readonly peeked: Record<ByteStream, number | undefined> = { serial: undefined, serial2: undefined, bt: undefined };
   private wifi?: { ssid: string; at: number; announced: boolean };
   private readonly toneStops = new Map<number, number>();
   /** Isi latch PORT per pin Arduino (AVR). */
@@ -235,6 +237,7 @@ export class Hal {
 
   write(stream: ByteStream, text: string): void {
     if (stream === 'serial') this.out.serial(text);
+    else if (stream === 'serial2') this.out.event({ t: 'uart2', text });
     else this.out.event({ t: 'bt', text });
   }
 
@@ -259,6 +262,37 @@ export class Hal {
       this.peeked[stream] = c;
     }
     return this.peeked[stream]!;
+  }
+
+  // ---------- I2C dan DHT ----------
+
+  /** Pin SDA/SCL bawaan board. */
+  private i2cPins(): [string, string] {
+    return this.board === 'esp32' ? ['R-D21', 'R-D22'] : ['A4', 'A5'];
+  }
+
+  /** Satu transaksi tulis I2C; false bila alamat tidak menjawab. */
+  i2cWrite(addr: number, bytes: readonly number[]): boolean {
+    this.sleepUs((bytes.length + 1) * I2C_BYTE_US);
+    const [sda, scl] = this.i2cPins();
+    const dev = this.bus.models.devices;
+    if (!dev.i2cConnect(addr, sda, scl, this.now())) {
+      this.warnOnce(`i2c${addr}`, `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)}. Periksa kabel SDA/SCL, catu modul, dan alamatnya.`);
+      return false;
+    }
+    for (const b of bytes) dev.i2cWrite(b & 0xff);
+    dev.i2cStop();
+    this.out.dirty();
+    return true;
+  }
+
+  /** DHT: field 0 = suhu °C, 1 = kelembapan %. NaN bila sensor tidak menjawab. */
+  dhtRead(pin: number, field: 0 | 1): number {
+    const id = this.pinId(pin);
+    this.sleepUs(DHT_READ_US);
+    const r = id ? this.bus.models.devices.readDht(id, this.now()) : undefined;
+    if (!r) return Number.NaN;
+    return field === 0 ? r.tempC : r.humidity;
   }
 
   btBegin(name: string): void {

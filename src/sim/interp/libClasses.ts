@@ -104,7 +104,7 @@ function streamMethods(stream: ByteStream, board: CompileBoard): ClassDef['metho
           return 1;
         }, line);
       }
-      arity(c, 'begin', args, 0, 3, line);
+      arity(c, 'begin', args, 0, 4, line);
       return ce(VOID, () => undefined, line);
     },
     end: (_s, _a, line) => ce(VOID, () => undefined, line),
@@ -194,6 +194,11 @@ const stateless = (): ClassDef['construct'] => () => () => ({});
 
 export function serialClass(board: CompileBoard): ClassDef {
   return { construct: stateless(), methods: streamMethods('serial', board) };
+}
+
+/** Serial2 ESP32 (RX2 GPIO16, TX2 GPIO17). */
+export function serial2Class(): ClassDef {
+  return { construct: stateless(), methods: streamMethods('serial2', 'esp32') };
 }
 
 export function btClass(): ClassDef {

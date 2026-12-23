@@ -1,0 +1,23 @@
+[
+  {
+    "line": 29,
+    "why": "Satu fungsi untuk mengirim perintah dan menampilkannya di LCD."
+  },
+  {
+    "line": 40,
+    "why": "Perintah dikirim sebagai teks biasa diakhiri baris baru.",
+    "tryIt": "Tambahkan tombol C untuk perintah \"LED 0\"."
+  },
+  {
+    "line": 44,
+    "why": "Mengganti angka di \"LED 0\" dengan tombol yang ditekan, misalnya \"LED 2\"."
+  },
+  {
+    "line": 48,
+    "why": "Menerima balasan ESP32 huruf demi huruf."
+  },
+  {
+    "line": 51,
+    "why": "Balasan lengkap: tampilkan di baris kedua LCD."
+  }
+]

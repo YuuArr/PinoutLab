@@ -4,6 +4,7 @@ import { esp32DevkitV1 } from '../boards/esp32DevkitV1';
 import { rpi4b } from '../boards/rpi4b';
 import { battery2x18650, button6mm, buzzer, l298n, led5mm, potentiometer, power5v, resistor, ttMotor, usbPower } from './basic';
 import { hcsr04 } from './hcsr04';
+import { dht22, joystick, keypad4x4, lcdI2c, ldrModule, pir, relay, rgbLed, sevenSeg, stepper } from './modules';
 import { powerRail } from './powerRail';
 import { sg90 } from './sg90';
 import type { PartDef, PartId, PinDef } from '../geometry/types';
@@ -36,6 +37,16 @@ const PARTS: Record<PartId, PartDef> = {
   'battery-2x18650': battery2x18650,
   'power-5v': power5v,
   'usb-power': usbPower,
+  dht22,
+  'ldr-module': ldrModule,
+  pir,
+  'lcd-i2c': lcdI2c,
+  'rgb-led': rgbLed,
+  'seven-seg': sevenSeg,
+  'keypad-4x4': keypad4x4,
+  joystick,
+  relay,
+  stepper,
 };
 
 export function getPart(id: PartId): PartDef {

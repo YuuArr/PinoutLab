@@ -1,0 +1,50 @@
+{
+  "code": "RK-116",
+  "title": "Stasiun cuaca Bluetooth",
+  "summary": "ESP32 mengukur suhu, kelembapan, dan cahaya, menampilkannya di LCD, dan menjawab pertanyaan dari ponsel lewat Bluetooth.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 50,
+  "circuitLabel": "Rangkaian: ESP32, DHT22 (DATA ke GPIO4, VCC ke 3V3), modul LDR (AO ke GPIO34), LCD 16x2 I2C (SDA GPIO21, SCL GPIO22, VCC ke VIN), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor DHT22 (modul 3 pin)",
+    "Modul sensor cahaya LDR",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "Ponsel Android + aplikasi Serial Bluetooth Terminal",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Di simulator, ketik \"suhu\", \"cahaya\", atau \"semua\" di panel Bluetooth."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Sensor DHT22",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "String dan perintah teks",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Format teks dengan %",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Gabungan: Uno mengukur, ESP32 menyiarkan (RK-121)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "cuaca_bluetooth.ino"
+}

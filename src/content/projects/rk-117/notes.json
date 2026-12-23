@@ -1,0 +1,27 @@
+[
+  {
+    "line": 8,
+    "why": "Pola segmen angka 0..6. Bit 0 = a sampai bit 6 = g.",
+    "tryIt": "Tambahkan pola angka 7, 8, 9."
+  },
+  {
+    "line": 11,
+    "why": "Enam bit bawah (segmen a..f) langsung ditulis ke PORTC."
+  },
+  {
+    "line": 12,
+    "why": "Bit 6 (segmen g) ada di port lain, PB1, jadi diatur terpisah."
+  },
+  {
+    "line": 33,
+    "why": "Berputar 1..6 terus menerus selama tombol belum ditekan."
+  },
+  {
+    "line": 38,
+    "why": "Jeda makin panjang, jadi putaran angka terlihat melambat seperti dadu."
+  },
+  {
+    "line": 42,
+    "why": "Menunggu tombol dilepas supaya satu tekanan = satu lemparan."
+  }
+]

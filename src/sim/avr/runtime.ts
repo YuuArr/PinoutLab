@@ -3,6 +3,7 @@ import {
   AVRADC,
   AVRIOPort,
   AVRTimer,
+  AVRTWI,
   AVRUSART,
   CPU,
   adcConfig,
@@ -13,7 +14,9 @@ import {
   timer0Config,
   timer1Config,
   timer2Config,
+  twiConfig,
   usart0Config,
+  type TWIEventHandler,
 } from 'avr8js';
 import type { SimBus } from '../bus';
 import type { Clock } from '../clock';
@@ -110,6 +113,8 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
           if (cur?.mode !== mode && (cur || mode === 'pullup')) {
             bus.setMode(id, mode, t);
             out.dirty();
+            // Melepas jalur bisa memicu komponen (mis. DHT22 mulai menjawab): hitung ulang tepi berikutnya.
+            pinWritten = true;
           }
         }
       }
@@ -156,6 +161,35 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
   };
 
   usart.onByteTransmit = (b) => out.serial(String.fromCharCode(b));
+
+  // I2C (TWI) diteruskan ke komponen virtual: LCD PCF8574.
+  const twi = new AVRTWI(cpu, twiConfig, freq);
+  const sda = mcu === 'uno' ? 'A4' : atmegaPinId('C', 4)!;
+  const scl = mcu === 'uno' ? 'A5' : atmegaPinId('C', 5)!;
+  const devices = bus.models.devices;
+  const warnedI2c = new Set<number>();
+  const i2c: TWIEventHandler = {
+    start: () => twi.completeStart(),
+    stop: () => {
+      devices.i2cStop();
+      twi.completeStop();
+    },
+    connectToSlave: (addr, write) => {
+      const ack = write && devices.i2cConnect(addr, sda, scl, nowUs());
+      if (!ack && !warnedI2c.has(addr)) {
+        warnedI2c.add(addr);
+        out.event({ t: 'warn', message: `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)}. Periksa kabel SDA/SCL, catu modul, dan alamatnya.` });
+      }
+      twi.completeConnect(ack);
+    },
+    writeByte: (value) => {
+      const ack = devices.i2cWrite(value);
+      out.dirty();
+      twi.completeWrite(ack);
+    },
+    readByte: () => twi.completeRead(0xff),
+  };
+  twi.eventHandler = i2c;
 
   const feedSerial = () => {
     if (inputs.available('serial') && !usart.rxBusy) usart.writeByte(inputs.read('serial'));

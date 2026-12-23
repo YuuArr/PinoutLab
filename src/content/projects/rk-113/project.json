@@ -1,0 +1,49 @@
+{
+  "code": "RK-113",
+  "title": "Joystick pengendali stepper",
+  "summary": "Dorong joystick ke kiri atau kanan untuk memutar motor stepper 28BYJ-48. Makin jauh didorong, makin cepat. Tekan tuas untuk kembali ke 0°.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: Arduino Uno, joystick (VRx ke A0, SW ke D2), driver ULN2003 (IN1..IN4 ke D8..D11) dengan catu 5V terpisah dan GND bersama, motor 28BYJ-48, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Modul joystick analog",
+    "Motor stepper 28BYJ-48 + driver ULN2003",
+    "Modul catu daya 5V breadboard",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Motor diberi catu 5V terpisah. GND catu wajib disambung ke GND Uno."
+  ],
+  "concepts": [
+    {
+      "title": "Motor stepper",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "ADC: membaca tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi map",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit >> dan &",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: stepper dua tombol (RK-118)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "joystick_stepper.ino"
+}

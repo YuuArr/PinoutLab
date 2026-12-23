@@ -1,0 +1,63 @@
+{
+  "code": "RK-121",
+  "title": "Gabungan: Uno mengukur, ESP32 menyiarkan",
+  "summary": "Dua board bekerja sama. Uno membaca DHT22 dan cahaya lalu mengirim paket lewat Serial. ESP32 menerimanya di Serial2, menampilkannya di LCD, dan menyiarkannya lewat Bluetooth.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: Arduino Uno dengan DHT22 (DATA ke A0) dan modul LDR (AO ke A1); TX Uno (D1) lewat pembagi 1 kΩ/2 kΩ ke RX2 ESP32 (GPIO16), TX2 ESP32 (GPIO17) ke RX Uno (D0), GND kedua board disambung; ESP32 dengan LCD 16x2 I2C (SDA GPIO21, SCL GPIO22), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "2 adaptor USB 5V 2A (charger ponsel) atau power bank, satu untuk tiap board",
+    "Sensor DHT22 (modul 3 pin)",
+    "Modul sensor cahaya LDR",
+    "Modul LCD 16x2 I2C (PCF8574, alamat 0x27)",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "Breadboard",
+    "18 kabel jumper"
+  ],
+  "notes": [
+    "Simulator menjalankan kedua kode bersamaan. Buka tab kode Uno dan ESP32 di atas editor.",
+    "Lepas kabel D0 sebelum mengunggah ke Uno sungguhan, lalu pasang lagi.",
+    "Pembagi tegangan menurunkan TX 5V Uno menjadi sekitar 3,3V supaya RX2 ESP32 aman."
+  ],
+  "concepts": [
+    {
+      "title": "UART: dua board saling bicara",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Paket data teks",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Level tegangan 5V ke 3,3V",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: stasiun cuaca Bluetooth (RK-116)",
+      "href": "#"
+    },
+    {
+      "title": "Gabungan: panel keypad Uno mengendalikan ESP32 (RK-122)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pengirim_cuaca_uno.ino",
+  "second": {
+    "board": "esp32-devkit-v1",
+    "boardId": "esp",
+    "sketchName": "penerima_cuaca_esp32.ino"
+  }
+}

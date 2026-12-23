@@ -14,6 +14,8 @@ import { sanitize } from './sanitize.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SDK = join(HERE, 'esp32-sdk');
 const SERVO = join(HERE, 'arduino-libs', 'Servo');
+/** LiquidCrystal_I2C, Keypad, DHT versi Rangkai (API sama dengan pustaka populer). */
+const RANGKAI_LIBS = join(HERE, 'arduino-libs', 'Rangkai');
 const ARDUINO_AVR = process.env.ARDUINO_AVR_DIR ?? '/usr/share/arduino/hardware/arduino/avr';
 const BUILD_ROOT = process.env.RANGKAI_BUILD_DIR ?? join(tmpdir(), 'rangkai-build');
 export const COMPILE_TIMEOUT_MS = 30_000;
@@ -23,13 +25,17 @@ export const ESP32_HOST_IMPORTS = [
   'pin_mode', 'pin_write', 'pin_read', 'adc_read', 'pwm_set', 'tone_set', 'clock_us', 'sleep_us', 'pulse_in', 'rand_u32',
   'serial_write', 'serial_avail', 'serial_read', 'bt_begin', 'bt_write', 'bt_avail', 'bt_read', 'wifi_begin', 'wifi_status',
   'tg_send', 'tg_poll', 'tg_read', 'tg_pop', 'unsupported', 'emscripten_notify_memory_growth',
+  'i2c_write', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read',
 ];
 
 const AVR_DEFS = ['-mmcu=atmega328p', '-DF_CPU=16000000L', '-DARDUINO=10806', '-DARDUINO_AVR_UNO', '-DARDUINO_ARCH_AVR'];
-const AVR_INC = () => ['-I', join(ARDUINO_AVR, 'cores', 'arduino'), '-I', join(ARDUINO_AVR, 'variants', 'standard'), '-I', SERVO];
+const WIRE = () => join(ARDUINO_AVR, 'libraries', 'Wire', 'src');
+const AVR_INC = () => ['-I', join(ARDUINO_AVR, 'cores', 'arduino'), '-I', join(ARDUINO_AVR, 'variants', 'standard'), '-I', SERVO, '-I', WIRE(), '-I', RANGKAI_LIBS];
 const AVR_C = ['-c', '-Os', '-w', '-std=gnu11', '-ffunction-sections', '-fdata-sections'];
 const AVR_CPP = ['-c', '-Os', '-std=gnu++11', '-fpermissive', '-fno-exceptions', '-fno-threadsafe-statics', '-Wno-error=narrowing', '-ffunction-sections', '-fdata-sections'];
-const EMCC_FLAGS = ['-O2', '-std=gnu++17', '-fno-exceptions', '-I', join(SDK, 'include')];
+const EMCC_FLAGS = ['-O2', '-std=gnu++17', '-fno-exceptions', '-I', join(SDK, 'include'), '-I', RANGKAI_LIBS];
+/** Pustaka Rangkai yang ikut dibangun ke SDK ESP32 (DHT punya versi host sendiri di esp32-sdk/include). */
+const ESP32_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp'];
 
 class CompileError extends Error {
   constructor(stderr) {
@@ -74,12 +80,13 @@ function cached(key, build) {
 
 function esp32Sdk() {
   return cached('esp32', async () => {
-    const dir = join(BUILD_ROOT, `esp32-${await hashFiles(SDK)}`);
-    const obj = join(dir, 'core.o');
-    if (existsSync(obj)) return obj;
+    const dir = join(BUILD_ROOT, `esp32-${await hashFiles(SDK)}-${await hashFiles(RANGKAI_LIBS)}`);
+    const sources = [join(SDK, 'src', 'core.cpp'), ...ESP32_LIB_SOURCES.map((f) => join(RANGKAI_LIBS, f))];
+    const objs = sources.map((src) => join(dir, `${src.replace(/[^\w.]/g, '_')}.o`));
+    if (objs.every((o) => existsSync(o))) return objs;
     await mkdir(dir, { recursive: true });
-    await run('emcc', [...EMCC_FLAGS, '-c', join(SDK, 'src', 'core.cpp'), '-o', obj], dir);
-    return obj;
+    for (let i = 0; i < sources.length; i++) await run('emcc', [...EMCC_FLAGS, '-c', sources[i], '-o', objs[i]], dir);
+    return objs;
   });
 }
 
@@ -102,11 +109,13 @@ async function buildArchive(dir, name, sources) {
 function unoLibs() {
   return cached('uno', async () => {
     const coreDir = join(ARDUINO_AVR, 'cores', 'arduino');
-    const dir = join(BUILD_ROOT, `uno-${await hashFiles(coreDir)}-${await hashFiles(SERVO)}`);
+    const dir = join(BUILD_ROOT, `uno-${await hashFiles(coreDir)}-${await hashFiles(SERVO)}-${await hashFiles(RANGKAI_LIBS)}`);
     const coreSrc = (await readdir(coreDir)).filter((f) => /\.(c|cpp|S)$/.test(f)).map((f) => join(coreDir, f));
     const core = await buildArchive(dir, 'core.a', coreSrc);
     const servo = await buildArchive(join(dir, 'servo'), 'servo.a', [join(SERVO, 'Servo.cpp')]);
-    return { core, servo };
+    const libSrc = [join(WIRE(), 'Wire.cpp'), join(WIRE(), 'utility', 'twi.c'), ...['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'DHT.cpp'].map((f) => join(RANGKAI_LIBS, f))];
+    const libs = await buildArchive(join(dir, 'libs'), 'libs.a', libSrc);
+    return { core, servo, libs };
   });
 }
 
@@ -142,7 +151,7 @@ async function compileEsp32(work, source) {
   await run('emcc', ['-O2', '-c', 'sketch.ll', '-o', 'sketch.o'], work);
   const out = join(work, 'sketch.wasm');
   await run('emcc', [
-    '-O2', 'sketch.o', sdk, '-o', out,
+    '-O2', 'sketch.o', ...sdk, '-o', out,
     '-sSTANDALONE_WASM', '--no-entry', '-sERROR_ON_UNDEFINED_SYMBOLS=0', '-sALLOW_MEMORY_GROWTH=1', '-Wno-undefined',
   ], work);
   const data = new Uint8Array(await readFile(out));
@@ -155,12 +164,12 @@ async function compileEsp32(work, source) {
 
 async function compileUno(work, source) {
   await writeFile(join(work, 'sketch.cpp'), addPrototypes(source));
-  const { core, servo } = await unoLibs();
+  const { core, servo, libs } = await unoLibs();
   const cppFlags = AVR_CPP.filter((f) => f !== '-c');
   await run('avr-g++', ['-S', ...cppFlags, ...AVR_DEFS, ...AVR_INC(), 'sketch.cpp', '-o', 'sketch.s'], work);
   await checkAssembly(join(work, 'sketch.s'));
   await run('avr-gcc', ['-mmcu=atmega328p', '-c', 'sketch.s', '-o', 'sketch.o'], work);
-  await run('avr-gcc', ['-Os', '-Wl,--gc-sections', '-mmcu=atmega328p', '-o', 'sketch.elf', 'sketch.o', servo, core, '-lm'], work);
+  await run('avr-gcc', ['-Os', '-Wl,--gc-sections', '-mmcu=atmega328p', '-o', 'sketch.elf', 'sketch.o', libs, servo, core, '-lm'], work);
   await run('avr-objcopy', ['-O', 'ihex', '-R', '.eeprom', 'sketch.elf', 'sketch.hex'], work);
   return { format: 'hex', data: new Uint8Array(await readFile(join(work, 'sketch.hex'))) };
 }

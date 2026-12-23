@@ -1,0 +1,631 @@
+{
+  "parts": [
+    {
+      "id": "mcu",
+      "type": "atmega328p-dip28",
+      "x": 380,
+      "y": 200,
+      "scale": 1.5
+    },
+    {
+      "id": "rail",
+      "type": "power-rail",
+      "x": 190,
+      "y": 645.9,
+      "rotation": 270,
+      "scale": 1.5
+    },
+    {
+      "id": "psu",
+      "type": "power-5v",
+      "x": 40,
+      "y": 687.4,
+      "rotation": 270
+    },
+    {
+      "id": "rst",
+      "type": "resistor",
+      "x": 302,
+      "y": 189.5,
+      "scale": 0.7,
+      "props": {
+        "value": "10 kΩ"
+      }
+    },
+    {
+      "id": "seg",
+      "type": "seven-seg",
+      "x": 980,
+      "y": 300,
+      "scale": 1.4
+    },
+    {
+      "id": "r_a",
+      "type": "resistor",
+      "x": 700,
+      "y": 394.5,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_b",
+      "type": "resistor",
+      "x": 700,
+      "y": 356.4,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_c",
+      "type": "resistor",
+      "x": 700,
+      "y": 318.4,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_d",
+      "type": "resistor",
+      "x": 700,
+      "y": 280.2,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_e",
+      "type": "resistor",
+      "x": 700,
+      "y": 242.1,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_f",
+      "type": "resistor",
+      "x": 700,
+      "y": 204.1,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "r_g",
+      "type": "resistor",
+      "x": 700,
+      "y": 699.4,
+      "scale": 0.8,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "btn",
+      "type": "button-6mm",
+      "x": 560,
+      "y": 780,
+      "scale": 0.6
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "psu",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "P+0"
+      },
+      "color": "red"
+    },
+    {
+      "from": {
+        "part": "psu",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 269.5,
+          "y": 574.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "P+4"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P7"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 230.5,
+          "y": 466.8
+        },
+        {
+          "x": 393,
+          "y": 466.7
+        },
+        {
+          "x": 393,
+          "y": 447.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "N-3"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P8"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 269.5,
+          "y": 504.9
+        },
+        {
+          "x": 393,
+          "y": 504.8
+        },
+        {
+          "x": 393,
+          "y": 485.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "P+10"
+      },
+      "to": {
+        "part": "rst",
+        "pin": "1"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 230.5,
+          "y": 200.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rst",
+        "pin": "2"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 393,
+          "y": 200.0
+        },
+        {
+          "x": 393,
+          "y": 219.1
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P20"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "P+11"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 522,
+          "y": 523.9
+        },
+        {
+          "x": 522,
+          "y": 504.8
+        },
+        {
+          "x": 645,
+          "y": 504.8
+        },
+        {
+          "x": 645,
+          "y": 150
+        },
+        {
+          "x": 230.5,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P22"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-11"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 522,
+          "y": 447.7
+        },
+        {
+          "x": 522,
+          "y": 428.6
+        },
+        {
+          "x": 630,
+          "y": 428.6
+        },
+        {
+          "x": 630,
+          "y": 165
+        },
+        {
+          "x": 269.5,
+          "y": 165
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P23"
+      },
+      "to": {
+        "part": "r_a",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_a",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "a"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 830,
+          "y": 406.5
+        },
+        {
+          "x": 830,
+          "y": 286.3
+        },
+        {
+          "x": 1104.5,
+          "y": 286.3
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P24"
+      },
+      "to": {
+        "part": "r_b",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_b",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "b"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 842,
+          "y": 368.4
+        },
+        {
+          "x": 842,
+          "y": 286.3
+        },
+        {
+          "x": 1140.0,
+          "y": 286.3
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P25"
+      },
+      "to": {
+        "part": "r_c",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_c",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "c"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 854,
+          "y": 330.4
+        },
+        {
+          "x": 854,
+          "y": 579.7
+        },
+        {
+          "x": 1104.5,
+          "y": 579.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P26"
+      },
+      "to": {
+        "part": "r_d",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_d",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "d"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 866,
+          "y": 292.2
+        },
+        {
+          "x": 866,
+          "y": 579.7
+        },
+        {
+          "x": 1033.3,
+          "y": 579.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P27"
+      },
+      "to": {
+        "part": "r_e",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_e",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "e"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 878,
+          "y": 254.1
+        },
+        {
+          "x": 878,
+          "y": 579.7
+        },
+        {
+          "x": 997.8,
+          "y": 579.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P28"
+      },
+      "to": {
+        "part": "r_f",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_f",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "f"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 890,
+          "y": 216.1
+        },
+        {
+          "x": 890,
+          "y": 286.3
+        },
+        {
+          "x": 1033.3,
+          "y": 286.3
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P15"
+      },
+      "to": {
+        "part": "r_g",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r_g",
+        "pin": "2"
+      },
+      "to": {
+        "part": "seg",
+        "pin": "g"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 902,
+          "y": 711.4
+        },
+        {
+          "x": 902,
+          "y": 286.3
+        },
+        {
+          "x": 997.8,
+          "y": 286.3
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "seg",
+        "pin": "COM2"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 1068.9,
+          "y": 599.7
+        },
+        {
+          "x": 1188.9,
+          "y": 599.7
+        },
+        {
+          "x": 1188.9,
+          "y": 990
+        },
+        {
+          "x": 269.5,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P16"
+      },
+      "to": {
+        "part": "btn",
+        "pin": "1a"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 522,
+          "y": 676.2
+        },
+        {
+          "x": 522,
+          "y": 695.3
+        },
+        {
+          "x": 564.5,
+          "y": 695.3
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "btn",
+        "pin": "2a"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 564.5,
+          "y": 990
+        },
+        {
+          "x": 269.5,
+          "y": 990
+        }
+      ]
+    }
+  ]
+}

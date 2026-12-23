@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "Objek sensor gerak di GPIO17."
+  },
+  {
+    "line": 7,
+    "why": "Satu objek untuk tiga kaki LED RGB."
+  },
+  {
+    "line": 10,
+    "why": "Warna ditulis sebagai (merah, hijau, biru) dengan nilai 0 sampai 1.",
+    "tryIt": "Buat warna kuning (1, 1, 0)."
+  },
+  {
+    "line": 20,
+    "why": "Program menunggu di sini sampai ada gerakan."
+  },
+  {
+    "line": 23,
+    "why": "Selama gerakan masih terdeteksi, alarm terus berkedip."
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "code": "RK-115",
+  "title": "Lampu teras otomatis",
+  "summary": "Saat gelap dan ada orang lewat, LED RGB menyala putih penuh secara halus selama 10 detik. Saat gelap tanpa gerakan, lampu redup biru.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ESP32, sensor PIR (OUT ke GPIO27, VCC ke VIN), modul LDR (AO ke GPIO34, VCC ke 3V3), LED RGB katoda bersama (R GPIO25, G GPIO26, B GPIO33, masing-masing lewat 220 Ω), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor gerak PIR HC-SR501",
+    "Modul sensor cahaya LDR",
+    "LED RGB katoda bersama",
+    "3 resistor 220 Ω",
+    "13 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider cahaya ke gelap, lalu tekan tombol PIR di panel Masukan.",
+    "PIR asli butuh 30 sampai 60 detik setelah dinyalakan sebelum bacaannya stabil."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor PIR",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "PWM",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "ADC 12-bit ESP32",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: alarm gerak PIR dan RGB (RK-120)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_teras_otomatis.ino"
+}

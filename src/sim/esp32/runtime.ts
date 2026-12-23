@@ -29,6 +29,9 @@ const WIFI_CONNECT_US = 1_500_000;
 const TELEGRAM_SEND_US = 150_000;
 const ADC_MAX = 4095;
 const ADC_VREF = 3.3;
+const I2C_BYTE_US = 90;
+const I2C_NACK_ADDR = 2;
+const DHT_READ_US = 5000;
 
 export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise<LoopEngine> {
   const { clock, inputs, bus } = host;
@@ -145,6 +148,35 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
     tg_pop: () => inputs.telegramPop(),
     unsupported: (p: number, n: number) => warnOnce(`u:${str(p, n)}`, `${str(p, n)} belum didukung simulator.`),
     emscripten_notify_memory_growth: () => {},
+    i2c_write(sda: number, scl: number, addr: number, p: number, n: number) {
+      const sdaPin = pinOf(sda);
+      const sclPin = pinOf(scl);
+      // 100 kHz: ± 90 µs per byte termasuk byte alamat.
+      out.sleep((n + 1) * I2C_BYTE_US);
+      if (!sdaPin || !sclPin || !bus.models.devices.i2cConnect(addr, sdaPin, sclPin, now())) {
+        warnOnce(`i2c${addr}`, `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)} (SDA GPIO${sda}, SCL GPIO${scl}). Periksa kabel SDA/SCL, catu modul, dan alamatnya.`);
+        return I2C_NACK_ADDR;
+      }
+      const bytes = new Uint8Array(memory!.buffer, p, n);
+      for (const b of bytes) bus.models.devices.i2cWrite(b);
+      bus.models.devices.i2cStop();
+      out.dirty();
+      return 0;
+    },
+    dht_read(gpio: number, field: number) {
+      const pin = pinOf(gpio);
+      // Pembacaan DHT22 butuh ± 5 ms (sinyal mulai + 40 bit).
+      out.sleep(DHT_READ_US);
+      const r = pin ? bus.models.devices.readDht(pin, now()) : undefined;
+      if (!r) {
+        warnOnce(`dht${gpio}`, `DHT tidak menjawab di GPIO${gpio}. Periksa kabel DATA dan catu sensor.`);
+        return Number.NaN;
+      }
+      return field === 0 ? r.tempC : r.humidity;
+    },
+    uart2_write: (p: number, n: number) => out.event({ t: 'uart2', text: str(p, n) }),
+    uart2_avail: () => inputs.available('serial2'),
+    uart2_read: () => inputs.read('serial2'),
   };
 
   const wasi = {
