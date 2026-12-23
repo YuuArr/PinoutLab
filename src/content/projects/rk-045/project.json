@@ -1,0 +1,41 @@
+{
+  "code": "RK-045",
+  "title": "Sinyal SOS Morse",
+  "summary": "LED dan buzzer mengirim SOS (· · · – – – · · ·) berulang. Mengenal fungsi dan string di C murni.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED di PB1 (pin 15) lewat 220 Ω, buzzer aktif di PB5 (pin 19), keduanya ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED + resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "String di C",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "static function",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-017)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "morse_sos.c"
+}

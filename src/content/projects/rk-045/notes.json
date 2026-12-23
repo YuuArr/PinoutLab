@@ -1,0 +1,28 @@
+[
+  {
+    "line": 6,
+    "why": "Lama satu titik dalam milidetik. Strip = 3 titik.",
+    "tryIt": "Ubah menjadi 100."
+  },
+  {
+    "line": 8,
+    "why": "static artinya fungsi hanya dipakai di file ini."
+  },
+  {
+    "line": 11,
+    "why": "3 * TITIK dihitung saat kompilasi, jadi tetap konstanta."
+  },
+  {
+    "line": 21,
+    "why": "String di C diakhiri karakter \\0; perulangan berhenti di sana."
+  },
+  {
+    "line": 22,
+    "why": "Strip (-) dikirim sebagai tanda panjang, titik (.) tanda pendek."
+  },
+  {
+    "line": 31,
+    "why": "Huruf O dalam Morse.",
+    "tryIt": "Ganti ketiga huruf menjadi namamu (lihat tabel Morse)."
+  }
+]

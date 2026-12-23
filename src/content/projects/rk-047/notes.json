@@ -1,0 +1,27 @@
+[
+  {
+    "line": 5,
+    "why": "50 pulsa × ±20 ms ≈ 1 detik di tiap sudut."
+  },
+  {
+    "line": 8,
+    "why": "Satu pulsa: pin HIGH selama lebar tertentu, lalu LOW."
+  },
+  {
+    "line": 11,
+    "why": "Pulsa 0,5 ms = sudut 0°."
+  },
+  {
+    "line": 13,
+    "why": "Pulsa 1,45 ms = sudut 90°.",
+    "tryIt": "Ubah menjadi 1000 dan lihat sudutnya."
+  },
+  {
+    "line": 15,
+    "why": "Pulsa 2,4 ms = sudut 180°."
+  },
+  {
+    "line": 18,
+    "why": "Jeda sampai pulsa berikutnya; servo butuh pulsa ±50 kali per detik."
+  }
+]

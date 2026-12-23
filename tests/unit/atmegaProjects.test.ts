@@ -1,0 +1,117 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { createAvr } from '../../src/sim/avr/runtime';
+import { MemoryInputs } from '../../src/sim/inputs';
+import { SimBus } from '../../src/sim/bus';
+import { listProjects, loadProject } from '../../src/lib/loadProject';
+import { validateWiring } from '../../src/sim/validate';
+import { checkSource } from '../../src/sim/interp';
+import type { Circuit } from '../../src/circuit/types';
+
+const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047'];
+
+/** Menjalankan hex hasil precompile proyek di rangkaian aslinya. */
+function boot(slug: string) {
+  const hex = readFileSync(`public/compiled/${slug}.hex`, 'utf8');
+  const circuit = JSON.parse(readFileSync(`src/content/projects/${slug}/circuit.json`, 'utf8')) as Circuit;
+  const inputs = new MemoryInputs();
+  const bus = new SimBus(circuit, 'mcu');
+  const errors: string[] = [];
+  const engine = createAvr(hex, { inputs, bus, emit: (e) => { if (e.t === 'error') errors.push(e.message); } }, 'atmega328p');
+  return { engine, inputs, bus, errors };
+}
+
+/** Level pin chip (P15 = PB1 … P19 = PB5) pada waktu tertentu (ms). */
+const lv = (s: ReturnType<typeof boot>, pin: string, ms: number) => s.bus.levelAt(pin, ms * 1000);
+
+describe('proyek ATmega328P', () => {
+  test.each(SLUGS)('%s dimuat, rangkaiannya aman, dan kodenya bisa dijalankan penerjemah', async (slug) => {
+    expect((await listProjects()).map((p) => p.slug)).toContain(slug);
+    const p = await loadProject(slug);
+    expect(p.meta.board).toBe('atmega328p-dip28');
+    // Servo RK-047 dicatu modul catu daya, bukan dari chip, jadi tidak ada catatan sama sekali.
+    expect(validateWiring(p.circuit).map((w) => w.rule)).toEqual([]);
+    expect(checkSource('atmega328p', p.sketch)).toEqual([]);
+    expect(p.notes.length).toBeGreaterThanOrEqual(4);
+  });
+
+  test('RK-041: merah 3 s, hijau 3 s, kuning 1 s', () => {
+    const s = boot('rk-041');
+    s.engine.run(7500);
+    expect(s.errors).toEqual([]);
+    const at = (ms: number) => [lv(s, 'P17', ms), lv(s, 'P15', ms), lv(s, 'P16', ms)];
+    expect(at(1500)).toEqual([1, 0, 0]);
+    expect(at(4500)).toEqual([0, 1, 0]);
+    expect(at(6500)).toEqual([0, 0, 1]);
+    expect(at(7200)).toEqual([1, 0, 0]);
+  }, 120_000);
+
+  test('RK-042: lampu berjalan maju lalu memantul', () => {
+    const s = boot('rk-042');
+    s.engine.run(900);
+    const lit = (ms: number) => ['P15', 'P16', 'P17', 'P18', 'P19'].filter((p) => lv(s, p, ms) === 1);
+    expect([50, 150, 250, 350, 450, 550, 650, 750, 850].map((ms) => lit(ms))).toEqual([
+      ['P15'], ['P16'], ['P17'], ['P18'], ['P19'], ['P18'], ['P17'], ['P16'], ['P15'],
+    ]);
+  }, 120_000);
+
+  test('RK-043: LED menyala hanya selama tombol ditekan', () => {
+    const s = boot('rk-043');
+    s.engine.run(100);
+    expect(lv(s, 'P15', 90)).toBe(0);
+    s.inputs.setPressed('btn', true);
+    s.engine.run(100);
+    expect(lv(s, 'P15', 190)).toBe(1);
+    s.inputs.setPressed('btn', false);
+    s.engine.run(100);
+    expect(lv(s, 'P15', 290)).toBe(0);
+  }, 120_000);
+
+  test('RK-044: tiga tekanan tombol → biner 011', () => {
+    const s = boot('rk-044');
+    s.engine.run(100);
+    for (let i = 0; i < 3; i++) {
+      s.inputs.setPressed('btn', true);
+      s.engine.run(100);
+      s.inputs.setPressed('btn', false);
+      s.engine.run(100);
+    }
+    const t = s.engine.nowUs() / 1000 - 10;
+    expect([lv(s, 'P15', t), lv(s, 'P16', t), lv(s, 'P17', t)]).toEqual([1, 1, 0]);
+  }, 120_000);
+
+  test('RK-045: huruf S = tiga titik 200 ms, O dimulai dengan strip 600 ms', () => {
+    const s = boot('rk-045');
+    s.engine.run(2200);
+    expect([100, 300, 500, 700, 900].map((ms) => lv(s, 'P19', ms))).toEqual([1, 0, 1, 0, 1]);
+    // S selesai di 1200 ms (3 × 400 ms) + jeda huruf 400 ms → strip pertama 1600–2200 ms.
+    expect(lv(s, 'P19', 1400)).toBe(0);
+    expect(lv(s, 'P19', 1700)).toBe(1);
+    expect(lv(s, 'P19', 2100)).toBe(1);
+    expect(lv(s, 'P15', 2100)).toBe(1);
+  }, 120_000);
+
+  test('RK-046: buzzer diam saat jauh, berbunyi terus saat sangat dekat', () => {
+    const s = boot('rk-046');
+    s.inputs.setValue('hc', 100);
+    s.engine.run(600);
+    const t1 = s.engine.nowUs() / 1000;
+    expect([t1 - 300, t1 - 150, t1 - 10].map((ms) => lv(s, 'P15', ms))).toEqual([0, 0, 0]);
+    s.inputs.setValue('hc', 5);
+    s.engine.run(600);
+    const t2 = s.engine.nowUs() / 1000;
+    expect([t2 - 300, t2 - 150, t2 - 10].map((ms) => lv(s, 'P15', ms))).toEqual([1, 1, 1]);
+  }, 120_000);
+
+  test('RK-047: servo berputar 0° → 90° → 180°', () => {
+    const s = boot('rk-047');
+    const angle = () => s.bus.models.partStates(s.engine.nowUs()).servo.servoAngle;
+    s.engine.run(800);
+    expect(angle()).toBeCloseTo(0, -1);
+    s.engine.run(1000);
+    expect(angle()).toBeCloseTo(90, -1);
+    s.engine.run(1000);
+    expect(angle()).toBeCloseTo(180, -1);
+  }, 180_000);
+});

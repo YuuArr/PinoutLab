@@ -1,0 +1,45 @@
+{
+  "code": "RK-047",
+  "title": "Servo dengan pulsa buatan sendiri",
+  "summary": "Membuat sinyal servo sendiri: pulsa 0,5–2,4 ms setiap ±20 ms, untuk memutar servo ke 0°, 90°, dan 180°.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; servo SG90 (oranye ke PB1 pin 15, merah ke 5V, cokelat ke GND)",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Servo SG90",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Kabel merah servo masuk ke baris breadboard yang sama dengan AVCC, yaitu jalur 5V dari modul catu. Arusnya dari modul catu, bukan dari chip."
+  ],
+  "concepts": [
+    {
+      "title": "Sinyal servo (PWM 50 Hz)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "if / else if",
+      "minutes": 3,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-019)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi (RK-059)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_pulsa.c"
+}

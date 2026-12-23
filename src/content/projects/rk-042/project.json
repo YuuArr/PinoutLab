@@ -1,0 +1,41 @@
+{
+  "code": "RK-042",
+  "title": "Lampu berjalan dengan geser bit",
+  "summary": "Lima LED di PB1–PB5 menyala bergantian maju-mundur memakai operator geser bit <<.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; lima LED di PB1–PB5 (pin 15–19), masing-masing lewat 220 Ω ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "5 LED + 5 resistor 220 Ω",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "PB3–PB5 juga dipakai programmer USBasp (MOSI, MISO, SCK). LED di pin itu boleh, tetapi akan berkedip saat program diunggah."
+  ],
+  "concepts": [
+    {
+      "title": "Operator geser <<",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Bilangan heksadesimal",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-015)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_berjalan.c"
+}

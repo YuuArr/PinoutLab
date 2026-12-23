@@ -1,0 +1,26 @@
+[
+  {
+    "line": 5,
+    "why": "0x0E = 0b00001110: bit PB1, PB2, dan PB3."
+  },
+  {
+    "line": 14,
+    "why": "Bit TOMBOL digeser ke posisi 0, lalu & 1 mengambil bit itu saja: hasilnya 0 atau 1."
+  },
+  {
+    "line": 15,
+    "why": "Benar hanya saat tombol baru saja ditekan, jadi satu tekanan dihitung sekali."
+  },
+  {
+    "line": 16,
+    "why": "& 0x07 menyimpan 3 bit terbawah saja: setelah 7 kembali ke 0."
+  },
+  {
+    "line": 17,
+    "why": "hitungan digeser 1 bit supaya bit 0 jatuh di PB1. Bit lain PORTB (pull-up tombol) tetap."
+  },
+  {
+    "line": 20,
+    "why": "Jeda 20 ms meredam pantulan kontak tombol."
+  }
+]

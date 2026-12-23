@@ -1,0 +1,46 @@
+{
+  "code": "RK-046",
+  "title": "Sensor parkir HC-SR04",
+  "summary": "Mengukur lebar pulsa ECHO dengan perulangan _delay_us, lalu buzzer berbunyi makin rapat saat benda mendekat.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; HC-SR04 (VCC ke 5V, TRIG ke PB4 pin 18, ECHO ke PB3 pin 17, GND ke GND), buzzer aktif di PB1 (pin 15) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Sensor ultrasonik HC-SR04",
+    "Buzzer aktif 5V",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "ATmega328P bekerja di 5V, jadi ECHO boleh langsung ke pin tanpa pembagi tegangan."
+  ],
+  "concepts": [
+    {
+      "title": "Mengukur lebar pulsa",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Timeout",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-018)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi (RK-058)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "sensor_parkir.c"
+}

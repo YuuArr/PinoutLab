@@ -1,0 +1,23 @@
+[
+  {
+    "line": 9,
+    "why": "Bit TOMBOL di DDRB dihapus: PB5 menjadi input."
+  },
+  {
+    "line": 10,
+    "why": "Pada pin input, menulis 1 ke PORTB menyalakan pull-up internal: pin HIGH saat tombol dilepas.",
+    "tryIt": "Hapus baris ini dan lihat LED tidak bisa dikendalikan."
+  },
+  {
+    "line": 13,
+    "why": "PINB berisi keadaan pin saat ini. Bit TOMBOL bernilai 0 berarti tombol ditekan (tersambung ke GND)."
+  },
+  {
+    "line": 14,
+    "why": "Menyalakan bit LED tanpa mengubah bit lain (termasuk pull-up tombol)."
+  },
+  {
+    "line": 16,
+    "why": "Memadamkan bit LED saja."
+  }
+]

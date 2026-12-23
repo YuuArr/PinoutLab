@@ -1,0 +1,27 @@
+[
+  {
+    "line": 12,
+    "why": "TRIG dibuat HIGH 10 µs untuk memerintah sensor mengirim suara."
+  },
+  {
+    "line": 14,
+    "why": "Menunggu ECHO naik."
+  },
+  {
+    "line": 16,
+    "why": "Batas ±30 ms: bila ECHO tidak pernah naik, fungsi berhenti dan memberi 0."
+  },
+  {
+    "line": 21,
+    "why": "Selama ECHO HIGH, n bertambah setiap ±10 µs. n × 10 µs ≈ lebar pulsa."
+  },
+  {
+    "line": 31,
+    "why": "1 cm pergi-pulang ≈ 58 µs ≈ 6 × 10 µs. Hasilnya perkiraan karena perulangan juga memakan waktu."
+  },
+  {
+    "line": 35,
+    "why": "Di bawah 10 cm buzzer berbunyi terus; 10–30 cm putus-putus; lebih jauh diam.",
+    "tryIt": "Ubah batasnya menjadi 20 dan 50 cm."
+  }
+]

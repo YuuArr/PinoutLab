@@ -1,0 +1,40 @@
+{
+  "code": "RK-041",
+  "title": "Lampu lalu lintas dengan register",
+  "summary": "Tiga LED di PORTB bergantian merah, hijau, kuning. Belajar mengatur beberapa bit PORTB sekaligus dengan masker.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED hijau di PB1 (pin 15), kuning di PB2 (pin 16), merah di PB3 (pin 17), masing-masing lewat 220 Ω ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah, kuning, hijau + 3 resistor 220 Ω",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Masker bit",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "#define",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-014)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_lalu_lintas.c"
+}

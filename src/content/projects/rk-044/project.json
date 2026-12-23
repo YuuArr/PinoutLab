@@ -1,0 +1,42 @@
+{
+  "code": "RK-044",
+  "title": "Penghitung biner 3 bit",
+  "summary": "Setiap tombol ditekan, angka bertambah dan ditampilkan sebagai bilangan biner di tiga LED PB1–PB3.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED di PB1, PB2, PB3 (pin 15, 16, 17) lewat 220 Ω, tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "3 LED + 3 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "LED paling kiri (PB1) adalah bit 0, LED kanan (PB3) bit 2."
+  ],
+  "concepts": [
+    {
+      "title": "Deteksi tepi tombol",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Geser dan masker bit",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi (RK-057)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penghitung_biner.c"
+}

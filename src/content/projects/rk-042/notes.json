@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Lama tiap LED menyala.",
+    "tryIt": "Ubah menjadi 50."
+  },
+  {
+    "line": 7,
+    "why": "uint8_t adalah bilangan 8 bit tanpa tanda (0–255), pas untuk register 8 bit."
+  },
+  {
+    "line": 8,
+    "why": "0x3E = 0b00111110: bit 1 sampai 5 menyala, jadi PB1–PB5 menjadi output."
+  },
+  {
+    "line": 10,
+    "why": "i berjalan 1, 2, 3, 4, 5: nomor bit PB1 sampai PB5."
+  },
+  {
+    "line": 11,
+    "why": "Hanya bit ke-i yang bernilai 1, jadi hanya satu LED menyala."
+  },
+  {
+    "line": 14,
+    "why": "Kembali dari PB4 ke PB2 supaya cahaya memantul."
+  }
+]
