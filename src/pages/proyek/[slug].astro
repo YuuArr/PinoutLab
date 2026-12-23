@@ -3,6 +3,7 @@ import { CodeExplainer } from '../../components/CodeExplainer';
 import ConnectionTable from '../../components/ConnectionTable.astro';
 import StepNav from '../../components/StepNav.astro';
 import Base from '../../layouts/Base.astro';
+import { positionOf } from '../../lib/learningPath';
 import { listProjects, type Project } from '../../lib/loadProject';
 import { getPart } from '../../parts/registry';
 import { CircuitView } from '../../render/CircuitView';
@@ -19,6 +20,13 @@ interface Props {
 const { meta, circuit, sketch, notes } = Astro.props.project;
 const board = getPart(meta.board);
 const firstTry = notes.find((n) => n.tryIt)?.line;
+const slug = Astro.props.project.slug;
+const pos = positionOf(slug);
+const all = await listProjects();
+const titleOf = (s: string) => {
+  const m = all.find((p) => p.slug === s)!.meta;
+  return `${m.code} ${m.title}`;
+};
 ---
 <Base title={`${meta.code} ${meta.title} — Rangkai`} description={meta.summary}>
   <section class="wrap head">
@@ -84,7 +92,32 @@ const firstTry = notes.find((n) => n.tryIt)?.line;
       </ul>
     </div>
   </section>
+
+  {
+    pos && (
+      <section class="wrap sec" aria-labelledby="jalur">
+        <div class="path panel">
+          <div>
+            <p class="eyebrow eyebrow-accent">Jalur belajar {pos.path.title} · tahap {pos.path.stages.indexOf(pos.stage) + 1}: {pos.stage.title}</p>
+            <h2 class="h3 mt" id="jalur">Proyek ke-{pos.index} dari {pos.total}</h2>
+            <p class="muted path-goal">{pos.stage.goal}</p>
+          </div>
+          <button type="button" class="btn btn-line" data-mark-done={slug} aria-pressed="false">Tandai proyek ini selesai</button>
+          <nav class="path-nav" aria-label="Proyek sebelum dan berikutnya">
+            {pos.prev ? <a href={`/proyek/${pos.prev}/`} rel="prev">← {titleOf(pos.prev)}</a> : <span />}
+            <a href={`/belajar/${pos.path.slug}/`}>Lihat seluruh jalur</a>
+            {pos.next ? <a href={`/proyek/${pos.next}/`} rel="next">{titleOf(pos.next)} →</a> : <span class="muted">Jalur selesai 🎉</span>}
+          </nav>
+        </div>
+      </section>
+    )
+  }
 </Base>
+
+<script>
+  import { initProgress } from '../../lib/progressDom';
+  initProgress();
+</script>
 
 <style>
   .head { padding-top: 40px; padding-bottom: 28px; }
@@ -108,4 +141,9 @@ const firstTry = notes.find((n) => n.tryIt)?.line;
   .links { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
   .links li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
   .links .mono { font-size: 12px; }
+  .path { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; margin-bottom: 40px; }
+  .path-goal { margin: 6px 0 0; font-size: 15px; }
+  .path [aria-pressed='true'] { border-color: #1E7A3C; color: #1E7A3C; font-weight: 600; }
+  .path-nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; border-top: 1px solid var(--c-line); font-size: 15px; }
+  @media (max-width: 640px) { .path { grid-template-columns: minmax(0, 1fr); } }
 </style>

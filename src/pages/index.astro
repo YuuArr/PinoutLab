@@ -2,6 +2,7 @@
 import BoardCard from '../components/BoardCard.astro';
 import { HeroBoard } from '../components/HeroBoard';
 import Base from '../layouts/Base.astro';
+import { PATHS, pathProjects } from '../lib/learningPath';
 import { listProjects } from '../lib/loadProject';
 import { getPart } from '../parts/registry';
 
@@ -24,7 +25,7 @@ const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Blue
       <p class="lead">Rangkai kabel ke pin yang benar, tulis kode, lalu jalankan. Setiap baris kode dijelaskan dalam bahasa Indonesia.</p>
       <div class="hero-cta">
         <a class="btn btn-dark" href="#proyek">Cari proyek untuk tugasku</a>
-        <a class="btn btn-line" href="#jalur">Belajar dari nol</a>
+        <a class="btn btn-line" href="/belajar/">Belajar dari nol</a>
       </div>
     </div>
     <figure class="figure hero-fig">
@@ -47,7 +48,10 @@ const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Blue
         <ol class="path">
           {path.map((p, i) => <li><span class="mono eyebrow-accent">{i + 1}</span>{p}</li>)}
         </ol>
-        <p class="muted small">Materi jalur belajar sedang disusun.</p>
+        <p class="small">Pilih board-mu:</p>
+        <ul class="boards">
+          {PATHS.map((p) => <li><a href={`/belajar/${p.slug}/`}>{p.title}</a> <span class="muted mono">{pathProjects(p).length} proyek</span></li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -114,6 +118,8 @@ const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Blue
   .search:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
   .path { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
   .path li { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 15px; }
+  .boards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+  .boards .mono { font-size: 12px; }
   .plist { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
   .plist li[hidden] { display: none; }
   .prow { display: grid; grid-template-columns: 90px minmax(0, 2fr) minmax(0, 1fr) 100px; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--c-line); text-decoration: none; font-size: 15px; }

@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PATHS, pathProjects, type BoardPath } from '../../lib/learningPath';
+import { loadProject } from '../../lib/loadProject';
+
+export function getStaticPaths() {
+  return PATHS.map((path) => ({ params: { jalur: path.slug }, props: { path } }));
+}
+
+interface Props {
+  path: BoardPath;
+}
+
+const { path } = Astro.props;
+const slugs = pathProjects(path);
+const metas = new Map(await Promise.all(slugs.map(async (s) => [s, (await loadProject(s)).meta] as const)));
+const titles = JSON.stringify(Object.fromEntries(slugs.map((s) => [s, `${metas.get(s)!.code} ${metas.get(s)!.title}`])));
+let n = 0;
+---
+<Base title={`Jalur belajar ${path.title} — Rangkai`} description={path.intro}>
+  <section class="wrap head">
+    <p class="crumb"><a href="/belajar/">Jalur belajar</a> / {path.title}</p>
+    <h1>Jalur belajar {path.title}</h1>
+    <p class="lead">{path.intro}</p>
+    <div class="row">
+      <div class="prog" data-progress data-slugs={slugs.join(' ')} role="progressbar" aria-label={`Progres jalur ${path.title}`} aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0">
+        <span class="bar"><span data-progress-bar></span></span>
+        <span class="small muted" data-progress-text>0 dari {slugs.length} proyek selesai</span>
+      </div>
+      <a class="btn btn-dark" href={`/proyek/${slugs[0]}/`} data-next-link data-slugs={slugs.join(' ')} data-titles={titles}>Mulai: {metas.get(slugs[0])!.code} {metas.get(slugs[0])!.title}</a>
+    </div>
+  </section>
+
+  <section class="wrap stages">
+    {
+      path.stages.map((stage, i) => (
+        <section class="stage" aria-labelledby={`tahap-${i + 1}`}>
+          <div class="stage-head">
+            <p class="eyebrow eyebrow-accent">Tahap {i + 1}</p>
+            <h2 class="h2" id={`tahap-${i + 1}`}>{stage.title}</h2>
+            <p class="muted">{stage.goal}</p>
+          </div>
+          <ol class="steps">
+            {stage.projects.map((s) => {
+              const m = metas.get(s)!;
+              n++;
+              return (
+                <li data-done-slug={s}>
+                  <a href={`/proyek/${s}/`} class="step">
+                    <span class="num mono" aria-hidden="true">{n}</span>
+                    <span class="step-text">
+                      <span class="step-title">{m.title}</span>
+                      <span class="muted small">{m.summary}</span>
+                    </span>
+                    <span class="step-meta mono small muted">{m.code} · {m.level} · ± {m.minutes} mnt</span>
+                    <span class="done mono small" data-done-mark></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import { initProgress } from '../../lib/progressDom';
+  initProgress();
+</script>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 24px; }
+  .crumb { margin: 0 0 14px; font-size: 14px; color: var(--c-muted); }
+  .crumb a { color: var(--c-muted); }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 24px; }
+  .prog { flex: 1 1 280px; max-width: 420px; display: grid; gap: 6px; }
+  .bar { display: block; height: 8px; border-radius: 4px; background: var(--c-line); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--c-accent); transition: width 0.3s; }
+  .small { font-size: 13px; }
+  .stages { padding-bottom: 56px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; padding: 32px 0; border-top: 1px solid var(--c-line); }
+  @media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  .stage-head p { margin: 8px 0 0; }
+  .stage-head .eyebrow { margin: 0 0 6px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .step { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 14px 16px; border: 1px solid var(--c-line); border-radius: 10px; text-decoration: none; color: inherit; }
+  .step:hover { border-color: var(--c-text); }
+  .step:hover .step-title { color: var(--c-accent-dark); text-decoration: underline; }
+  .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--c-line); font-size: 13px; }
+  .step-text { display: grid; gap: 2px; min-width: 0; }
+  .step-title { font-weight: 600; }
+  .step-meta { grid-column: 2; }
+  .done { grid-column: 3; grid-row: 1; color: #1E7A3C; font-weight: 600; white-space: nowrap; }
+  [data-done] .num { background: #1E7A3C; border-color: #1E7A3C; color: #fff; }
+  [data-done] .step { background: var(--c-surface); }
+</style>

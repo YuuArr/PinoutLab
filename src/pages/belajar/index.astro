@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PATHS, pathProjects } from '../../lib/learningPath';
+import { loadProject } from '../../lib/loadProject';
+
+const cards = await Promise.all(
+  PATHS.map(async (p) => {
+    const slugs = pathProjects(p);
+    const minutes = (await Promise.all(slugs.map(async (s) => (await loadProject(s)).meta.minutes))).reduce((a, b) => a + b, 0);
+    return { ...p, slugs, minutes };
+  }),
+);
+---
+<Base title="Jalur belajar — Rangkai" description="Belajar mikrokontroler dari nol, proyek demi proyek, untuk Arduino Uno, ESP32, ATmega328P, dan Raspberry Pi.">
+  <section class="wrap head">
+    <p class="eyebrow eyebrow-accent">Jalur belajar</p>
+    <h1>Belajar dari nol, satu proyek setiap kali.</h1>
+    <p class="lead">Pilih board yang kamu punya. Proyek diurutkan dari yang termudah, dikelompokkan per tahap. Tandai proyek yang sudah kamu kerjakan; progresnya tersimpan di browser ini saja.</p>
+  </section>
+
+  <section class="wrap cards">
+    {
+      cards.map((c) => (
+        <a class="panel card" href={`/belajar/${c.slug}/`} data-path-card={c.slug}>
+          <h2 class="h2">{c.title}</h2>
+          <p class="muted">{c.intro}</p>
+          <p class="mono small">{c.stages.length} tahap · {c.slugs.length} proyek · ± {Math.round(c.minutes / 60)} jam</p>
+          <div class="prog" data-progress data-slugs={c.slugs.join(' ')} role="progressbar" aria-label={`Progres jalur ${c.title}`} aria-valuemin="0" aria-valuemax={c.slugs.length} aria-valuenow="0">
+            <span class="bar"><span data-progress-bar></span></span>
+            <span class="small muted" data-progress-text>0 dari {c.slugs.length} proyek selesai</span>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import { initProgress } from '../../lib/progressDom';
+  initProgress();
+</script>
+
+<style>
+  .head { padding-top: 48px; padding-bottom: 24px; }
+  h1 { margin: 12px 0 0; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 56px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+  .card:hover { border-color: var(--c-text); }
+  .card:hover .h2 { color: var(--c-accent-dark); }
+  .card p { margin: 0; }
+  .small { font-size: 13px; }
+  .prog { margin-top: 8px; display: grid; gap: 6px; }
+  .bar { display: block; height: 6px; border-radius: 3px; background: var(--c-line); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--c-accent); }
+</style>
