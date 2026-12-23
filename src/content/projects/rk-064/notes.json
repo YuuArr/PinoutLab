@@ -1,0 +1,23 @@
+[
+  {
+    "line": 8,
+    "why": "Benda yang lebih dekat dari 50 cm dianggap penyusup.",
+    "tryIt": "Ubah menjadi 20 untuk penjaga laci meja."
+  },
+  {
+    "line": 23,
+    "why": "Selama ECHO HIGH, n bertambah setiap ±10 µs. n × 10 µs ≈ lebar pulsa."
+  },
+  {
+    "line": 30,
+    "why": "Lampu hijau dipadamkan, lalu lampu merah berkedip 5 kali (1 detik)."
+  },
+  {
+    "line": 44,
+    "why": "1 cm pergi-pulang ≈ 58 µs ≈ 6 × 10 µs. Hasilnya perkiraan karena perulangan juga memakan waktu."
+  },
+  {
+    "line": 45,
+    "why": "cm = 0 berarti tidak ada pantulan, jadi tidak dianggap bahaya."
+  }
+]

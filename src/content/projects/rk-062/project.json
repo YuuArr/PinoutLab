@@ -1,0 +1,37 @@
+{
+  "code": "RK-062",
+  "title": "Metronom",
+  "summary": "Ketukan berbunyi dan berkedip dalam birama 4/4: ketukan pertama lampu merah, ketukan lainnya lampu hijau. Tombol mengganti tempo 60, 90, atau 120 ketukan per menit.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) dan hijau di PB2 (pin 16) lewat 220 Ω ke GND; buzzer aktif di PB3 (pin 17); tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah dan hijau + 2 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Array konstanta",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Penghitung detak",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [],
+  "sketchName": "metronom.c"
+}

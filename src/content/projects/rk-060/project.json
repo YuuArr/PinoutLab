@@ -1,0 +1,42 @@
+{
+  "code": "RK-060",
+  "title": "Uji refleks",
+  "summary": "Lampu kuning menyala pada waktu acak. Tekan tombol secepatnya: di bawah 300 ms lampu hijau, lebih lambat lampu merah. Menekan terlalu cepat dihitung curang.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED hijau di PB1 (pin 15), merah di PB2 (pin 16), kuning di PB3 (pin 17), masing-masing lewat 220 Ω ke GND; buzzer aktif di PB4 (pin 18); tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED hijau, merah, kuning + 3 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Angka acak (LFSR)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Mengukur waktu dengan hitungan",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-024)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "uji_refleks.c"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "line": 11,
+    "why": "Kode rahasia disimpan sebagai string. KODE[0] adalah A, KODE[1] adalah B, dan seterusnya.",
+    "tryIt": "Ganti menjadi \"BABA\" atau kode lain sepanjang 4 huruf."
+  },
+  {
+    "line": 29,
+    "why": "Pull-up internal untuk kedua tombol dinyalakan sekaligus."
+  },
+  {
+    "line": 35,
+    "why": "Tombol A baru saja ditekan (dari HIGH ke LOW)."
+  },
+  {
+    "line": 45,
+    "why": "Huruf dibandingkan dengan huruf kode di posisi yang sama. Satu saja salah, cocok menjadi 0."
+  },
+  {
+    "line": 49,
+    "why": "Bunyi pendek 30 ms sebagai tanda tombol terbaca."
+  },
+  {
+    "line": 52,
+    "why": "Setelah 4 tekanan, hasil ditampilkan lalu semuanya diulang dari awal."
+  }
+]

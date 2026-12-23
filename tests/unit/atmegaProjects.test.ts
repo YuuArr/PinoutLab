@@ -9,7 +9,7 @@ import { validateWiring } from '../../src/sim/validate';
 import { checkSource } from '../../src/sim/interp';
 import type { Circuit } from '../../src/circuit/types';
 
-const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047', 'rk-048', 'rk-049'];
+const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047', 'rk-048', 'rk-049', 'rk-060', 'rk-061', 'rk-062', 'rk-063', 'rk-064', 'rk-065'];
 
 /** Menjalankan hex hasil precompile proyek di rangkaian aslinya. */
 function boot(slug: string) {
@@ -149,4 +149,120 @@ describe('proyek ATmega328P', () => {
     const t1 = s.engine.nowUs() / 1000 - 10;
     expect(['P15', 'P16', 'P17'].map((p) => lv(s, p, t1))).toEqual([0, 0, 0]);
   }, 120_000);
+
+  /** Menekan tombol selama `ms`, lalu melepasnya. */
+  const tekan = (s: ReturnType<typeof boot>, id: string, ms = 50) => {
+    s.inputs.setPressed(id, true);
+    s.engine.run(ms);
+    s.inputs.setPressed(id, false);
+  };
+  /** Menjalankan per 5 ms sampai pin bernilai 1; memberi waktunya (ms). */
+  const tunggu = (s: ReturnType<typeof boot>, pin: string, maks: number) => {
+    for (let t = 0; t < maks; t += 5) {
+      s.engine.run(5);
+      const now = s.engine.nowUs() / 1000;
+      if (lv(s, pin, now - 1) === 1) return now;
+    }
+    throw new Error(`${pin} tidak pernah menyala`);
+  };
+  const ms = (s: ReturnType<typeof boot>) => s.engine.nowUs() / 1000;
+
+  test('RK-060: reaksi cepat → hijau, reaksi lambat → merah', () => {
+    const s = boot('rk-060');
+    tunggu(s, 'P17', 4000);
+    s.engine.run(100);
+    tekan(s, 'btn');
+    s.engine.run(50);
+    expect([lv(s, 'P15', ms(s) - 1), lv(s, 'P16', ms(s) - 1), lv(s, 'P17', ms(s) - 1)]).toEqual([1, 0, 0]);
+    s.engine.run(1600);
+    tunggu(s, 'P17', 4000);
+    s.engine.run(500);
+    tekan(s, 'btn');
+    s.engine.run(50);
+    expect([lv(s, 'P15', ms(s) - 1), lv(s, 'P16', ms(s) - 1)]).toEqual([0, 1]);
+  }, 120_000);
+
+  test('RK-060: menekan sebelum lampu kuning dihitung curang', () => {
+    const s = boot('rk-060');
+    s.engine.run(300);
+    tekan(s, 'btn');
+    s.engine.run(50);
+    expect([lv(s, 'P16', ms(s) - 1), lv(s, 'P18', ms(s) - 1), lv(s, 'P17', ms(s) - 1)]).toEqual([1, 1, 0]);
+  }, 120_000);
+
+  test('RK-061: kode A-B-B-A membuka (hijau), kode salah → merah dan buzzer', () => {
+    const s = boot('rk-061');
+    s.engine.run(50);
+    for (const b of ['btnA', 'btnB', 'btnB', 'btnA']) {
+      tekan(s, b);
+      s.engine.run(100);
+    }
+    expect([lv(s, 'P15', ms(s) - 1), lv(s, 'P16', ms(s) - 1)]).toEqual([1, 0]);
+    s.engine.run(2100);
+    for (const b of ['btnA', 'btnA', 'btnB', 'btnA']) {
+      tekan(s, b);
+      s.engine.run(100);
+    }
+    expect([lv(s, 'P15', ms(s) - 1), lv(s, 'P16', ms(s) - 1), lv(s, 'P17', ms(s) - 1)]).toEqual([0, 1, 1]);
+  }, 120_000);
+
+  test('RK-062: 60 BPM merah lalu hijau tiap detik; tombol → 90 BPM', () => {
+    const s = boot('rk-062');
+    s.engine.run(4200);
+    expect([lv(s, 'P15', 20), lv(s, 'P16', 20), lv(s, 'P17', 20)]).toEqual([1, 0, 1]);
+    expect(lv(s, 'P15', 500)).toBe(0);
+    expect([lv(s, 'P15', 1020), lv(s, 'P16', 1020)]).toEqual([0, 1]);
+    expect(lv(s, 'P16', 3020)).toBe(1);
+    expect(lv(s, 'P15', 4020)).toBe(1);
+    tekan(s, 'btn', 20);
+    const t0 = tunggu(s, 'P15', 200);
+    s.engine.run(800);
+    expect(lv(s, 'P16', t0 + 670 + 20)).toBe(1);
+    expect(lv(s, 'P16', t0 + 400)).toBe(0);
+  }, 120_000);
+
+  test('RK-063: dadu menampilkan angka 1–6 dan lama tekan mengubah hasil', () => {
+    const s = boot('rk-063');
+    const angka = () => [15, 16, 17].reduce((n, p, i) => n + (lv(s, `P${p}`, ms(s) - 1) === 1 ? 1 << i : 0), 0);
+    s.engine.run(50);
+    expect(angka()).toBe(0);
+    tekan(s, 'btn', 45);
+    s.engine.run(100);
+    const a = angka();
+    tekan(s, 'btn', 25);
+    s.engine.run(100);
+    const b = angka();
+    for (const v of [a, b]) {
+      expect(v).toBeGreaterThanOrEqual(1);
+      expect(v).toBeLessThanOrEqual(6);
+    }
+    expect(b).not.toBe(a);
+  }, 120_000);
+
+  test('RK-064: hijau saat kosong, merah berkedip saat ada benda 20 cm', () => {
+    const s = boot('rk-064');
+    s.inputs.setValue('hc', 150);
+    s.engine.run(500);
+    expect([lv(s, 'P15', ms(s) - 1), lv(s, 'P16', ms(s) - 1)]).toEqual([1, 0]);
+    s.inputs.setValue('hc', 20);
+    s.engine.run(1200);
+    const t = ms(s);
+    const merah = Array.from({ length: 20 }, (_, i) => lv(s, 'P16', t - 1000 + i * 50));
+    expect(merah).toContain(1);
+    expect(merah).toContain(0);
+    expect(lv(s, 'P15', t - 500)).toBe(0);
+  }, 120_000);
+
+  test('RK-065: tombol membuka pintu ke 90°, tekan lagi menutup ke 0°', () => {
+    const s = boot('rk-065');
+    const sudut = () => s.bus.models.partStates(s.engine.nowUs()).servo.servoAngle;
+    s.engine.run(500);
+    expect(sudut()).toBeCloseTo(0, -1);
+    tekan(s, 'btn', 100);
+    s.engine.run(800);
+    expect(sudut()).toBeCloseTo(90, -1);
+    tekan(s, 'btn', 100);
+    s.engine.run(800);
+    expect(sudut()).toBeCloseTo(0, -1);
+  }, 180_000);
 });

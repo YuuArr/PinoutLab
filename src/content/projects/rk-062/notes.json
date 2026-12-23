@@ -1,0 +1,24 @@
+[
+  {
+    "line": 13,
+    "why": "60 BPM = satu ketukan tiap 1000 ms = 100 detak 10 ms. 90 BPM ≈ 67 detak, 120 BPM = 50 detak.",
+    "tryIt": "Tambahkan tempo keempat, misalnya 40 untuk 150 BPM (ubah juga % 3 menjadi % 4)."
+  },
+  {
+    "line": 27,
+    "why": "Setiap tekanan memilih tempo berikutnya; setelah yang ketiga kembali ke yang pertama."
+  },
+  {
+    "line": 34,
+    "why": "Ketukan pertama tiap birama ditandai lampu merah supaya mudah dihitung."
+  },
+  {
+    "line": 40,
+    "why": "Lampu dan buzzer hanya menyala 5 detak (50 ms) di awal ketukan."
+  },
+  {
+    "line": 47,
+    "why": "Birama 4/4: ketukan 0, 1, 2, 3 lalu kembali ke 0.",
+    "tryIt": "Ubah menjadi % 3 untuk birama 3/4 (irama waltz)."
+  }
+]

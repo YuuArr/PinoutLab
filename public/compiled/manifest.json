@@ -168,5 +168,35 @@
     "hash": "fa6df8bcfdcef1393e34c15bd592a99544be5c8ed83f73758facfbb08b3cb416",
     "format": "hex",
     "board": "atmega328p"
+  },
+  "rk-060": {
+    "hash": "2ce8a66a7893ab9614531c86ee35f847c803ae539f5d4f39609eb359a655154c",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-061": {
+    "hash": "a62ba49b037cc12f6e9d2b8936c9732846d0979f54d006309e8709e285318025",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-062": {
+    "hash": "ad28d974fe9bab5bd4d43b5df7a9ecbb5805a15957d939e29a1856b49c4e4f36",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-063": {
+    "hash": "d45f0f6eb0bcc6d01ef3c659897e43a6b915954409c8e0945069edec57a41e78",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-064": {
+    "hash": "d546d5fe3f8e3f51086c89f7554f367011475591fd42b44351b48271495fb29c",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-065": {
+    "hash": "4d0a32f62058750a636aec2436ada9df34acd49c0e25918e0d9c20c9a36c7e0b",
+    "format": "hex",
+    "board": "atmega328p"
   }
 }

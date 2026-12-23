@@ -1,0 +1,43 @@
+{
+  "code": "RK-061",
+  "title": "Kunci kombinasi dua tombol",
+  "summary": "Masukkan kode rahasia A-B-B-A dengan dua tombol. Benar: lampu hijau menyala 2 detik. Salah: lampu merah dan buzzer berbunyi.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED hijau di PB1 (pin 15) dan merah di PB2 (pin 16) lewat 220 Ω ke GND; buzzer aktif di PB3 (pin 17); tombol B dari PB4 (pin 18) dan tombol A dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "2 tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Tombol paling kanan adalah A (PB5), tombol di sebelah kirinya adalah B (PB4)."
+  ],
+  "concepts": [
+    {
+      "title": "Membandingkan urutan masukan",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Karakter dan string",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-021)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kunci_kombinasi.c"
+}

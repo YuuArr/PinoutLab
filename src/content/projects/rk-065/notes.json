@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "PB0 ada di sisi kiri chip (pin 14), jadi kabel tombol tidak bersilangan dengan kabel servo."
+  },
+  {
+    "line": 11,
+    "why": "Pulsa 1,45 ms = pintu terbuka (90°).",
+    "tryIt": "Ubah menjadi 2400 agar pintu terbuka penuh 180°."
+  },
+  {
+    "line": 13,
+    "why": "Pulsa 0,5 ms = pintu tertutup (0°)."
+  },
+  {
+    "line": 27,
+    "why": "Bit PB0 dibaca menjadi 1 (dilepas) atau 0 (ditekan)."
+  },
+  {
+    "line": 29,
+    "why": "Setiap tekanan baru membalik keadaan pintu."
+  },
+  {
+    "line": 32,
+    "why": "Setiap ±20 ms satu pulsa dikirim, jadi tombol juga dibaca sekitar 50 kali per detik."
+  }
+]

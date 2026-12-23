@@ -1,0 +1,46 @@
+{
+  "code": "RK-065",
+  "title": "Pintu servo dengan tombol",
+  "summary": "Sekali tekan, servo membuka pintu ke 90°. Tekan lagi, pintu menutup ke 0°. Servo terus diberi pulsa sambil tombol dibaca.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; servo SG90 (oranye ke PB1 pin 15, merah ke 5V, cokelat ke GND); tombol dari PB0 (pin 14) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Servo SG90",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Kabel merah servo masuk ke baris breadboard yang sama dengan AVCC, yaitu jalur 5V dari modul catu. Arusnya dari modul catu, bukan dari chip."
+  ],
+  "concepts": [
+    {
+      "title": "Sinyal servo (PWM 50 Hz)",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Mode on/off (toggle)",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P (RK-047)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno (RK-012)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pintu_servo.c"
+}

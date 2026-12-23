@@ -1,0 +1,27 @@
+[
+  {
+    "line": 10,
+    "why": "Batas reaksi cepat. Rata-rata orang bereaksi 200–300 ms.",
+    "tryIt": "Ubah menjadi 200 untuk tantangan yang lebih sulit."
+  },
+  {
+    "line": 15,
+    "why": "Chip tidak punya fungsi acak bawaan. LFSR menggeser bit dan memasukkan hasil XOR beberapa bit, sehingga deretnya tampak acak."
+  },
+  {
+    "line": 41,
+    "why": "Selama tombol masih ditahan, deret acak terus maju. Lama penekanan orang yang berbeda-beda membuat waktu tunggu berikutnya ikut berbeda."
+  },
+  {
+    "line": 45,
+    "why": "Waktu tunggu 100–299 kali 10 ms, yaitu 1 sampai 3 detik."
+  },
+  {
+    "line": 50,
+    "why": "Tombol ditekan sebelum lampu kuning menyala: dihitung curang, lampu merah dan buzzer menyala."
+  },
+  {
+    "line": 63,
+    "why": "Setiap putaran menunggu 1 ms, jadi ms menghitung waktu reaksi dalam milidetik."
+  }
+]

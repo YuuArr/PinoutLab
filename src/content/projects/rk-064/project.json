@@ -1,0 +1,46 @@
+{
+  "code": "RK-064",
+  "title": "Alarm penyusup HC-SR04",
+  "summary": "Lampu hijau menyala saat area kosong. Bila ada benda lebih dekat dari 50 cm, lampu merah berkedip sebagai tanda bahaya.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; HC-SR04 (VCC ke 5V, TRIG ke PB4 pin 18, ECHO ke PB3 pin 17, GND ke GND); LED hijau di PB1 (pin 15) dan merah di PB2 (pin 16) lewat 220 Ω ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Sensor ultrasonik HC-SR04",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "ATmega328P bekerja di 5V, jadi ECHO boleh langsung ke pin tanpa pembagi tegangan."
+  ],
+  "concepts": [
+    {
+      "title": "Mengukur lebar pulsa",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Ambang batas",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P (RK-046)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32 (RK-034)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_penyusup.c"
+}

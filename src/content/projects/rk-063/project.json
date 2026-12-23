@@ -1,0 +1,42 @@
+{
+  "code": "RK-063",
+  "title": "Dadu elektronik biner",
+  "summary": "Tahan tombol untuk mengocok, lepaskan untuk berhenti. Angka 1–6 tampil sebagai bilangan biner di tiga LED.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; tiga LED di PB1, PB2, PB3 (pin 15, 16, 17) lewat 220 Ω ke GND; tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "3 LED + 3 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "LED paling kiri (PB1) bernilai 1, tengah 2, kanan 4. Jumlahkan LED yang menyala untuk membaca angkanya."
+  ],
+  "concepts": [
+    {
+      "title": "Bilangan biner",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Acak dari lama penekanan",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P (RK-044)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "dadu_biner.c"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "line": 8,
+    "why": "Angka digeser 1 bit supaya bit 0 jatuh di PB1."
+  },
+  {
+    "line": 17,
+    "why": "Mengocok hanya selama tombol ditekan; setelah dilepas angka terakhir tetap tampil."
+  },
+  {
+    "line": 18,
+    "why": "Angka berputar 1, 2, 3, 4, 5, 6, 1, ... setiap 10 ms selama tombol ditahan. Terlalu cepat untuk ditebak, jadi hasilnya terasa acak."
+  },
+  {
+    "line": 21,
+    "why": "Kecepatan kocokan.",
+    "tryIt": "Ubah menjadi 200 agar perputaran angkanya terlihat."
+  }
+]
