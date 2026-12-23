@@ -84,6 +84,16 @@
     "format": "hex",
     "board": "uno"
   },
+  "rk-028": {
+    "hash": "9953a87455e38b24617f0e59dc05b114e06081a41612d8315a09c6effbc1674a",
+    "format": "hex",
+    "board": "uno"
+  },
+  "rk-029": {
+    "hash": "48619e34d4b68c00f5bfe36d205e8469020fd62c4cdf1b60a30b829c9b9b20ed",
+    "format": "hex",
+    "board": "uno"
+  },
   "rk-030": {
     "hash": "286430a583b3476ea5dfd1ff1bd8f9d1581d909faf6afbc73ade435c550172b5",
     "format": "wasm",

@@ -187,3 +187,38 @@ describe('proyek Raspberry Pi tambahan (bagian 2)', () => {
     expect(shown).toBe(n);
   }, 120_000);
 });
+
+describe('proyek Uno RK-028 dan RK-029', () => {
+  /** Terang pin saat ini: duty PWM bila ada, selain itu 0 atau 1 dari level digital. */
+  const terang = (bus: SimBus, pin: string) => bus.pins.get(pin)?.pwm?.duty ?? (bus.pins.get(pin)?.level === 1 ? 1 : 0);
+
+  test('RK-028: lampu menyala 10 detik setelah tombol ditekan, meredup, lalu padam', async () => {
+    const s = await bootUno('rk-028');
+    s.run(500);
+    expect(terang(s.bus, 'D9')).toBe(0);
+    s.inputs.setPressed('btn', true);
+    s.run(100);
+    s.inputs.setPressed('btn', false);
+    s.run(4_400); // ± 5 detik
+    expect(terang(s.bus, 'D9')).toBe(1);
+    s.run(7_100); // ± 12,1 detik: separuh masa redup
+    const redup = terang(s.bus, 'D9');
+    expect(redup).toBeGreaterThan(0.2);
+    expect(redup).toBeLessThan(0.8);
+    s.run(1_900); // ± 14 detik
+    expect(terang(s.bus, 'D9')).toBe(0);
+  }, 60_000);
+
+  test('RK-029: servo menyapu sudut, jarak dicetak, LED menyala bila benda dekat', async () => {
+    const s = await bootUno('rk-029');
+    s.inputs.setValue('hc', 20);
+    s.run(1_400);
+    expect(serialOf(s.events)).toMatch(/Sudut 0: (19|20) cm/);
+    expect(serialOf(s.events)).toMatch(/Sudut 15: (19|20) cm/);
+    expect(s.bus.level('D13')).toBe(1);
+    expect(s.bus.models.partStates(s.engine.nowUs()).servo.servoAngle).toBeGreaterThan(20);
+    s.inputs.setValue('hc', 100);
+    s.run(700);
+    expect(s.bus.level('D13')).toBe(0);
+  }, 60_000);
+});

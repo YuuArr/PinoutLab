@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, test } from 'vitest';
 import { listProjects, loadProject } from '../../src/lib/loadProject';
-import { PATHS, pathProjects, positionOf } from '../../src/lib/learningPath';
+import { PATHS, TOPICS, pathProjects, positionOf, stagesOfTopic } from '../../src/lib/learningPath';
 import { PROGRESS_KEY, loadDone, setDone } from '../../src/lib/progress';
 
 describe('jalur belajar', () => {
@@ -26,11 +26,11 @@ describe('jalur belajar', () => {
 
   test('posisi proyek: urutan, tahap, sebelum dan berikutnya', () => {
     const first = positionOf('rk-010')!;
-    expect(first).toMatchObject({ index: 1, total: 17, prev: undefined, next: 'rk-014' });
+    expect(first).toMatchObject({ index: 1, total: 19, prev: undefined, next: 'rk-014' });
     expect(first.path.slug).toBe('uno');
     expect(first.stage.title).toBe('LED & output');
     const last = positionOf('rk-021')!;
-    expect(last).toMatchObject({ index: 17, total: 17, prev: 'rk-022', next: undefined });
+    expect(last).toMatchObject({ index: 19, total: 19, prev: 'rk-029', next: undefined });
     expect(positionOf('rk-999')).toBeUndefined();
   });
 });
@@ -61,5 +61,18 @@ describe('progres belajar di browser', () => {
     expect(loadDone(blocked).size).toBe(0);
     expect([...setDone(blocked, 'rk-010', true)]).toEqual(['rk-010']);
     expect(loadDone(undefined).size).toBe(0);
+  });
+});
+
+describe('topik di beranda', () => {
+  test('setiap topik punya proyek dan setiap tahap masuk satu topik yang dikenal', () => {
+    const ids = TOPICS.map((t) => t.id);
+    for (const path of PATHS) for (const st of path.stages) expect(ids, `${path.slug} / ${st.title}`).toContain(st.topic);
+    for (const t of TOPICS) expect(stagesOfTopic(t.id).length, t.id).toBeGreaterThan(0);
+  });
+
+  test('Bluetooth hanya ESP32, Sensor mencakup keempat board', () => {
+    expect(stagesOfTopic('bluetooth').map((g) => g.path.slug)).toEqual(['esp32']);
+    expect(stagesOfTopic('sensor').map((g) => g.path.slug)).toEqual(['uno', 'esp32', 'atmega328p', 'rpi']);
   });
 });

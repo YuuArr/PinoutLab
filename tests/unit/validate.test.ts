@@ -103,7 +103,7 @@ describe('validateWiring', () => {
 describe('rangkaian bawaan proyek', () => {
   test('semua proyek bebas peringatan, kecuali satu servo kecil yang diberi daya dari board (disengaja)', async () => {
     const { listProjects } = await import('../../src/lib/loadProject');
-    const servoFromBoard = new Set(['RK-012', 'RK-019', 'RK-021', 'RK-037', 'RK-059']);
+    const servoFromBoard = new Set(['RK-012', 'RK-019', 'RK-021', 'RK-029', 'RK-037', 'RK-059']);
     for (const p of await listProjects()) {
       const expected = servoFromBoard.has(p.meta.code) ? ['servo-from-board'] : [];
       expect(rules(p.circuit), p.meta.code).toEqual(expected);

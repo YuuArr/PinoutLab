@@ -1,0 +1,97 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TOPICS, stagesOfTopic, type Topic } from '../../../lib/learningPath';
+import { loadProject } from '../../../lib/loadProject';
+
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({ params: { topik: topic.id }, props: { topic } }));
+}
+
+interface Props {
+  topic: Topic;
+}
+
+const { topic } = Astro.props;
+const n = TOPICS.indexOf(topic) + 1;
+const groups = await Promise.all(
+  stagesOfTopic(topic.id).map(async ({ path, stages }) => ({
+    path,
+    stages: await Promise.all(stages.map(async (st) => ({ ...st, metas: await Promise.all(st.projects.map(async (s) => ({ slug: s, ...(await loadProject(s)).meta }))) }))),
+  })),
+);
+const total = groups.reduce((a, g) => a + g.stages.reduce((b, st) => b + st.projects.length, 0), 0);
+const prev = TOPICS[n - 2];
+const next = TOPICS[n];
+---
+<Base title={`Topik ${topic.title} — Rangkai`} description={topic.intro}>
+  <section class="wrap head">
+    <p class="crumb"><a href="/belajar/">Jalur belajar</a> / Topik {n}</p>
+    <h1><span class="mono eyebrow-accent num">{n}</span> {topic.title}</h1>
+    <p class="lead">{topic.intro}</p>
+    <p class="muted small">{total} proyek di {groups.length} board, diurutkan dari yang termudah.</p>
+  </section>
+
+  <section class="wrap boards">
+    {
+      groups.map((g) => (
+        <section class="board" aria-labelledby={`b-${g.path.slug}`}>
+          <div class="board-head">
+            <h2 class="h3" id={`b-${g.path.slug}`}>{g.path.title}</h2>
+            <a class="small" href={`/belajar/${g.path.slug}/`}>Jalur lengkap {g.path.title}</a>
+          </div>
+          {g.stages.map((st) => (
+            <>
+              {g.stages.length > 1 && <p class="muted small sub">{st.title}: {st.goal}</p>}
+              {g.stages.length === 1 && <p class="muted small sub">{st.goal}</p>}
+              <ul class="cards">
+                {st.metas.map((m) => (
+                  <li>
+                    <a href={`/proyek/${m.slug}/`} class="card" data-done-slug={m.slug}>
+                      <span class="mono small muted">{m.code} · {m.level} · ± {m.minutes} mnt</span>
+                      <span class="title">{m.title}</span>
+                      <span class="muted small">{m.summary}</span>
+                      <span class="done mono small" data-done-mark></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      ))
+    }
+    <nav class="pn" aria-label="Topik sebelum dan berikutnya">
+      {prev ? <a href={`/belajar/topik/${prev.id}/`}>← {prev.title}</a> : <span />}
+      {next ? <a href={`/belajar/topik/${next.id}/`}>{next.title} →</a> : <span />}
+    </nav>
+  </section>
+</Base>
+
+<script>
+  import { initProgress } from '../../../lib/progressDom';
+  initProgress();
+</script>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 16px; }
+  .crumb { margin: 0 0 14px; font-size: 14px; color: var(--c-muted); }
+  .crumb a { color: var(--c-muted); }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .num { margin-right: 6px; }
+  .small { font-size: 13px; }
+  .boards { padding-bottom: 56px; }
+  .board { padding: 28px 0; border-top: 1px solid var(--c-line); }
+  .board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+  .h3 { margin: 0; font-size: 20px; font-weight: 600; }
+  .sub { margin: 6px 0 0; }
+  .cards { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .card { height: 100%; box-sizing: border-box; display: grid; align-content: start; gap: 4px; padding: 14px 16px; border: 1px solid var(--c-line); border-radius: 10px; text-decoration: none; color: inherit; }
+  .card:hover { border-color: var(--c-text); }
+  .card:hover .title { color: var(--c-accent-dark); text-decoration: underline; }
+  .title { font-weight: 600; }
+  .done { color: #1E7A3C; font-weight: 600; }
+  [data-done] { background: var(--c-surface); }
+  .pn { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--c-line); font-size: 15px; }
+</style>

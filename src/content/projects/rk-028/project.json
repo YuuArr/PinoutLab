@@ -1,0 +1,49 @@
+{
+  "code": "RK-028",
+  "title": "Lampu tidur otomatis",
+  "summary": "Tekan tombol, lampu menyala 10 detik lalu meredup perlahan sampai padam. Tekan lagi untuk mengulang waktunya.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED kuning di pin 9 lewat resistor 220 Ω, tombol dari pin 2 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED kuning 5 mm",
+    "Resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "5 kabel jumper"
+  ],
+  "notes": [
+    "Pin 9 bertanda ~ di board, artinya bisa PWM. LED harus di pin ~ supaya bisa meredup perlahan."
+  ],
+  "concepts": [
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "PWM: meredupkan LED",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: LED bernapas dengan PWM buatan sendiri (RK-048)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: LED bernapas dengan PWMLED (RK-053)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_tidur.ino"
+}

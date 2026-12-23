@@ -2,7 +2,7 @@
 import BoardCard from '../components/BoardCard.astro';
 import { HeroBoard } from '../components/HeroBoard';
 import Base from '../layouts/Base.astro';
-import { PATHS, pathProjects } from '../lib/learningPath';
+import { PATHS, TOPICS, pathProjects } from '../lib/learningPath';
 import { listProjects } from '../lib/loadProject';
 import { getPart } from '../parts/registry';
 
@@ -15,7 +15,6 @@ const boards = [
   { partId: 'rpi4-b', spec: 'Header GPIO 40 pin · Python', viewBox: '-10 -10 900 600', stage: 'Simulator: tahap 3' },
 ] as const;
 
-const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Bluetooth', 'IoT & notifikasi'];
 ---
 <Base title="Rangkai — belajar mikrokontroler">
   <section class="wrap hero">
@@ -46,7 +45,7 @@ const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Blue
         <p class="eyebrow">02 — Mulai dari nol?</p>
         <h2 class="h2 mt">Jalur belajar bertahap</h2>
         <ol class="path">
-          {path.map((p, i) => <li><span class="mono eyebrow-accent">{i + 1}</span>{p}</li>)}
+          {TOPICS.map((t, i) => <li><a href={`/belajar/topik/${t.id}/`}><span class="mono eyebrow-accent">{i + 1}</span>{t.title}</a></li>)}
         </ol>
         <p class="small">Pilih board-mu:</p>
         <ul class="boards">
@@ -117,7 +116,8 @@ const path = ['LED & output', 'Tombol & input', 'Sensor', 'Motor & servo', 'Blue
   .search { margin-top: 8px; width: 100%; padding: 12px 14px; font: inherit; border: 1px solid #8A9097; border-radius: 8px; }
   .search:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
   .path { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
-  .path li { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 15px; }
+  .path a { display: flex; gap: 10px; height: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 15px; color: inherit; text-decoration: none; }
+  .path a:hover { border-color: var(--c-text); color: var(--c-accent-dark); }
   .boards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
   .boards .mono { font-size: 12px; }
   .plist { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--c-line); }

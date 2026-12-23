@@ -1,0 +1,32 @@
+[
+  {
+    "line": 3,
+    "why": "Lama lampu menyala penuh: 10000 ms = 10 detik. unsigned long dipakai karena millis() juga unsigned long.",
+    "tryIt": "Ubah menjadi 30000 supaya lampu menyala 30 detik."
+  },
+  {
+    "line": 11,
+    "why": "Pull-up internal: pin HIGH saat dilepas, LOW saat ditekan."
+  },
+  {
+    "line": 17,
+    "why": "Hanya benar tepat saat tombol baru ditekan, jadi menahan tombol tidak dihitung berkali-kali."
+  },
+  {
+    "line": 19,
+    "why": "Waktu tombol ditekan dicatat. Tekan lagi saat lampu menyala dan hitungan mulai dari awal."
+  },
+  {
+    "line": 23,
+    "why": "Berapa milidetik sudah lewat sejak tombol terakhir ditekan."
+  },
+  {
+    "line": 28,
+    "why": "Selama 3 detik peredupan, waktu 0–3000 ms dipetakan terbalik menjadi terang 255–0.",
+    "tryIt": "Ubah LAMA_REDUP menjadi 10000 supaya meredup lebih pelan."
+  },
+  {
+    "line": 32,
+    "why": "PWM: 255 menyala penuh, 0 padam, angka di antaranya redup."
+  }
+]

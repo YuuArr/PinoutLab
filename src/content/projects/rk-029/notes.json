@@ -1,0 +1,32 @@
+[
+  {
+    "line": 1,
+    "why": "Library Servo bawaan Arduino IDE; tidak perlu dipasang."
+  },
+  {
+    "line": 7,
+    "why": "Benda lebih dekat dari 30 cm membuat LED menyala.",
+    "tryIt": "Ubah menjadi 50 supaya radar lebih peka."
+  },
+  {
+    "line": 11,
+    "why": "Setiap putaran loop, sudut bertambah 15°. Variabel global, jadi nilainya tetap ada di putaran berikutnya.",
+    "tryIt": "Ubah menjadi 5 supaya pindaian lebih rapat, tetapi lebih lambat."
+  },
+  {
+    "line": 28,
+    "why": "Servo bisa memakai pin mana pun, termasuk A0 yang dipakai sebagai pin digital."
+  },
+  {
+    "line": 33,
+    "why": "Memberi waktu servo sampai di sudut barunya sebelum jarak diukur."
+  },
+  {
+    "line": 35,
+    "why": "Hasil 0 berarti tidak ada pantulan, jadi tidak dianggap benda dekat."
+  },
+  {
+    "line": 47,
+    "why": "Di ujung 180° atau 0°, arah langkah dibalik supaya servo kembali."
+  }
+]

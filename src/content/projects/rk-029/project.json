@@ -1,0 +1,51 @@
+{
+  "code": "RK-029",
+  "title": "Radar ultrasonik",
+  "summary": "Servo memutar sensor HC-SR04 dari 0° ke 180° dan kembali. Jarak di setiap sudut tampil di Serial Monitor, LED menyala bila ada benda dekat.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Arduino Uno, HC-SR04 (TRIG ke pin 3, ECHO ke pin 2, VCC ke 5V), LED merah di pin 13 lewat resistor 220 Ω, servo SG90 dengan sinyal di A0, 5V, dan GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Servo SG90",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "10 kabel jumper"
+  ],
+  "notes": [
+    "Tempelkan HC-SR04 di lengan servo dengan selotip atau lem tembak supaya sensor ikut berputar.",
+    "Servo kecil SG90 boleh mengambil daya dari pin 5V Uno. Untuk servo yang lebih besar, pakai sumber 5V terpisah."
+  ],
+  "concepts": [
+    {
+      "title": "Servo dan PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Variabel global",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: indikator jarak tiga LED (RK-027)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: alarm penyusup HC-SR04 (RK-064)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "radar.ino"
+}
