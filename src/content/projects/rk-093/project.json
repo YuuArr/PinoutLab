@@ -1,0 +1,49 @@
+{
+  "code": "RK-093",
+  "title": "Tombol tekan singkat dan tekan lama",
+  "summary": "Tekan singkat menyalakan atau memadamkan lampu. Tahan tombol 1 detik untuk berganti ke mode kedip. Satu tombol, dua fungsi.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED di GPIO4 lewat resistor 220 Ω, tombol dari GPIO18 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED 5 mm",
+    "Resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "4 kabel jumper"
+  ],
+  "notes": [
+    "Cara yang sama dipakai banyak alat: tekan lama tombol daya untuk mematikan, tekan singkat untuk layar."
+  ],
+  "concepts": [
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Mode on/off (toggle)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: LED dan tombol (RK-030)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: tombol saklar (RK-016)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "tekan_lama.ino"
+}

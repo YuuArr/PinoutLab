@@ -1,0 +1,49 @@
+{
+  "code": "RK-103",
+  "title": "Lempar koin gpiozero",
+  "summary": "Tekan tombol, LED merah dan biru berkedip bergantian lalu berhenti di satu sisi. Hasilnya dicatat dalam dictionary.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin 12) dan LED biru di GPIO23 (pin 16) lewat 220 Ω, tombol dari GPIO25 (pin 22) ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah dan biru 5 mm",
+    "2 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "6 kabel jumper female-male"
+  ],
+  "notes": [
+    "LED merah berarti angka, LED biru berarti gambar."
+  ],
+  "concepts": [
+    {
+      "title": "Modul random",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Dictionary",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "gpiozero Button",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: lempar koin (RK-080)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: dadu biner (RK-071)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lempar_koin.py"
+}

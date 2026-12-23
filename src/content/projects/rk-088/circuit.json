@@ -1,0 +1,110 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 400,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 411,
+      "y": 844
+    },
+    {
+      "id": "pot",
+      "type": "potentiometer",
+      "x": 460,
+      "y": -20
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "1"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 490.0,
+          "y": 175
+        },
+        {
+          "x": 395,
+          "y": 175
+        },
+        {
+          "x": 395,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "W"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D34"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 540.0,
+          "y": 188
+        },
+        {
+          "x": 408,
+          "y": 188
+        },
+        {
+          "x": 408,
+          "y": 438.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pot",
+        "pin": "3"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 590.0,
+          "y": 175
+        },
+        {
+          "x": 690,
+          "y": 175
+        },
+        {
+          "x": 690,
+          "y": 717.6
+        }
+      ]
+    }
+  ]
+}

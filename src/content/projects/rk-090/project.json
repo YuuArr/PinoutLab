@@ -1,0 +1,52 @@
+{
+  "code": "RK-090",
+  "title": "Alarm jarak Bluetooth",
+  "summary": "Bila benda masuk lebih dekat dari 30 cm, buzzer berbunyi dan HP menerima peringatan. Kirim 0 untuk mematikan alarm, 1 untuk menyiagakannya lagi.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 (TRIG ke GPIO23, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO18, VCC ke VIN), LED di GPIO4 lewat 220 Ω, buzzer aktif di GPIO19, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "LED 5 mm",
+    "Resistor 220 Ω",
+    "Buzzer aktif",
+    "Breadboard",
+    "11 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "LED menyala selama alarm siaga, jadi kelihatan apakah alarm sedang aktif."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: alarm jarak ke Telegram (RK-034)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: alarm penyusup HC-SR04 (RK-064)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_jarak_bluetooth.ino"
+}

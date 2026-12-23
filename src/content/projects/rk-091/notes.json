@@ -1,0 +1,27 @@
+[
+  {
+    "line": 7,
+    "why": "Token adalah kunci bot. Siapa pun yang memegangnya bisa mengendalikan bot."
+  },
+  {
+    "line": 27,
+    "why": "Jarak diukur saat pesan datang, lalu dibalas ke chat yang sama."
+  },
+  {
+    "line": 33,
+    "why": "String(cm) mengubah angka menjadi teks supaya bisa disambung dengan +."
+  },
+  {
+    "line": 35,
+    "why": "Perintah kedua memakai jarak yang sama untuk jawaban ya atau tidak.",
+    "tryIt": "Tambahkan perintah /lampu yang menyalakan LED dari Telegram."
+  },
+  {
+    "line": 50,
+    "why": "Server Telegram diperiksa dua kali per detik, cukup cepat tanpa membebani Wi-Fi."
+  },
+  {
+    "line": 60,
+    "why": "Meminta pesan yang belum pernah dibaca ke server Telegram."
+  }
+]

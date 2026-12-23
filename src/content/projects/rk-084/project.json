@@ -1,0 +1,48 @@
+{
+  "code": "RK-084",
+  "title": "Sinyal SOS ESP32",
+  "summary": "LED biru berkedip SOS dalam kode Morse: tiga pendek, tiga panjang, tiga pendek. Mengenal fungsi dengan parameter.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED biru di GPIO4 lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED biru 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "2 kabel jumper"
+  ],
+  "notes": [
+    "ESP32 bekerja di 3,3V. LED biru tetap cukup terang dengan resistor 220 Ω."
+  ],
+  "concepts": [
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator ? : (if singkat)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: pengirim kode Morse (RK-017)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: sinyal SOS gpiozero (RK-101)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "sos_esp32.ino"
+}

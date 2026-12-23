@@ -1,0 +1,23 @@
+[
+  {
+    "line": 8,
+    "why": "Tabel kode Morse huruf A sampai Z. KODE[0] untuk A, KODE[25] untuk Z."
+  },
+  {
+    "line": 14,
+    "why": "Huruf kecil diubah menjadi huruf besar. Dalam kode ASCII, jarak a ke A selalu sama."
+  },
+  {
+    "line": 20,
+    "why": "c - 'A' mengubah huruf menjadi nomor urut: A jadi 0, B jadi 1."
+  },
+  {
+    "line": 23,
+    "why": "Titik menyala satu satuan, garis tiga satuan.",
+    "tryIt": "Ubah TITIK menjadi 300 supaya kedipannya mudah dibaca mata."
+  },
+  {
+    "line": 37,
+    "why": "Membaca satu baris kata dari HP."
+  }
+]

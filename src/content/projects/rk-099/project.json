@@ -1,0 +1,51 @@
+{
+  "code": "RK-099",
+  "title": "Penjaga jarak tiga tingkat",
+  "summary": "Hijau menyala bila jalan bebas, merah berkedip bila benda mendekat di bawah 50 cm, dan merah menyala terus bila benda lebih dekat dari 20 cm.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED hijau di PB1 (pin 15), LED merah di PB2 (pin 16) lewat 220 Ω, HC-SR04 dengan ECHO di PB3 (pin 17) dan TRIG di PB4 (pin 18)",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Sensor ultrasonik HC-SR04",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "ATmega328P bekerja di 5V, jadi ECHO HC-SR04 boleh langsung disambung tanpa pembagi tegangan."
+  ],
+  "concepts": [
+    {
+      "title": "Mengukur lebar pulsa",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "if, else if, else",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Penghitung detak",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: sensor parkir HC-SR04 (RK-046)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: indikator jarak tiga LED (RK-027)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penjaga_jarak.c"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "line": 10,
+    "why": "Memadamkan ketiga lampu lalu menyalakan satu yang dipilih."
+  },
+  {
+    "line": 11,
+    "why": "Perulangan bisa berjalan di atas objek LED, bukan hanya angka."
+  },
+  {
+    "line": 19,
+    "why": "Lampu tetap hijau sampai ada penyeberang yang menekan tombol."
+  },
+  {
+    "line": 23,
+    "why": "Kuning menyala 2 detik sebagai peringatan bagi kendaraan.",
+    "tryIt": "Ubah menjadi 3 untuk jalan yang lebih cepat."
+  },
+  {
+    "line": 26,
+    "why": "Waktu menyeberang 5 detik selama lampu kendaraan merah."
+  }
+]

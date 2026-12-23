@@ -1,0 +1,23 @@
+[
+  {
+    "line": 12,
+    "why": "Menghitung berapa kali 10 µs selama ECHO HIGH. Itu lebar pulsa pantulan."
+  },
+  {
+    "line": 19,
+    "why": "Bila ECHO tidak naik dalam ± 30 ms, anggap tidak ada pantulan."
+  },
+  {
+    "line": 36,
+    "why": "Seharusnya dibagi 5,8. Dibagi 6 karena setiap putaran perulangan sedikit lebih lama dari 10 µs."
+  },
+  {
+    "line": 39,
+    "why": "Tingkat tengah: antara 20 dan 50 cm.",
+    "tryIt": "Ubah DEKAT menjadi 10 supaya tingkat bahaya baru menyala di 10 cm."
+  },
+  {
+    "line": 41,
+    "why": "Merah berganti tiap 3 pengukuran, jadi berkedip pelan."
+  }
+]

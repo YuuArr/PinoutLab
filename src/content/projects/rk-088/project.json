@@ -1,0 +1,48 @@
+{
+  "code": "RK-088",
+  "title": "Pembaca potensiometer Bluetooth",
+  "summary": "Kirim huruf p dari HP, ESP32 membalas posisi potensiometer dalam persen dan nilai mentahnya.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, potensiometer 10 kΩ (kaki kiri ke GND, tengah ke GPIO34, kanan ke 3V3), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Potensiometer 10 kΩ",
+    "Breadboard",
+    "3 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Hubungkan potensiometer ke 3V3, bukan VIN. Pin ADC ESP32 tidak boleh menerima lebih dari 3,3V."
+  ],
+  "concepts": [
+    {
+      "title": "ADC 12-bit ESP32",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi map",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: dimmer LED dengan potensiometer (RK-013)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: servo dan potensiometer ESP32 (RK-037)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "potensio_bluetooth.ino"
+}

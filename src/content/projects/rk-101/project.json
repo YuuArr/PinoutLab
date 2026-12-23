@@ -1,0 +1,48 @@
+{
+  "code": "RK-101",
+  "title": "Sinyal SOS gpiozero",
+  "summary": "LED berkedip SOS dalam kode Morse. Titik dan garis disimpan sebagai teks \"...\" dan \"---\", lalu dibaca satu per satu.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 15,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO17 (pin 11) lewat resistor 220 Ω ke GND (pin 9), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED 5 mm",
+    "Resistor 220 Ω",
+    "2 kabel jumper female-male",
+    "Breadboard"
+  ],
+  "notes": [
+    "Jalankan dengan python3 sos_gpiozero.py dan hentikan dengan Ctrl+C."
+  ],
+  "concepts": [
+    {
+      "title": "Fungsi def",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator ? : (if singkat)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: pengirim kode Morse (RK-056)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: sinyal SOS ESP32 (RK-084)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "sos_gpiozero.py"
+}

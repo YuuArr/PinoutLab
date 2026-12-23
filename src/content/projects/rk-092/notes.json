@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "Skor untuk menang.",
+    "tryIt": "Ubah menjadi 3 supaya permainan lebih singkat."
+  },
+  {
+    "line": 8,
+    "why": "Skor kembali ke nol untuk permainan baru."
+  },
+  {
+    "line": 23,
+    "why": "printf menyisipkan dua angka skor ke dalam satu baris teks."
+  },
+  {
+    "line": 24,
+    "why": "LED merah hanya menyala bila tim merah unggul. Bila seri, keduanya padam."
+  },
+  {
+    "line": 29,
+    "why": "Tanda || berarti \"atau\": cukup salah satu tim mencapai 5."
+  }
+]

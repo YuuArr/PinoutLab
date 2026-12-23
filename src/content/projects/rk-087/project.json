@@ -1,0 +1,49 @@
+{
+  "code": "RK-087",
+  "title": "Kode Morse dari HP",
+  "summary": "Ketik kata di HP, ESP32 mengubahnya menjadi kedipan kode Morse di LED. Huruf besar dan kecil dianggap sama.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED putih di GPIO4 lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED putih 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "2 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Coba kirim SOS, lalu kirim namamu sendiri."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Tabel teks (array string)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Karakter dan string",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: pengirim kode Morse (RK-017)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: sinyal SOS ESP32 (RK-084)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "morse_bluetooth.ino"
+}

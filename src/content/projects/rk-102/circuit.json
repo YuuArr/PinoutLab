@@ -1,0 +1,159 @@
+{
+  "parts": [
+    {
+      "id": "pi",
+      "type": "rpi4-b",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 30,
+      "y": 705
+    },
+    {
+      "id": "r",
+      "type": "resistor",
+      "x": 300,
+      "y": 180,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led-5mm",
+      "x": 440,
+      "y": 60
+    },
+    {
+      "id": "btn",
+      "type": "button-6mm",
+      "x": 300,
+      "y": 260
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "pi",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "pi",
+        "pin": "P11"
+      },
+      "to": {
+        "part": "r",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 251,
+          "y": 195
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led",
+        "pin": "A"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 456,
+          "y": 195
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "led",
+        "pin": "K"
+      },
+      "to": {
+        "part": "pi",
+        "pin": "P9"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 482,
+          "y": 240
+        },
+        {
+          "x": 225,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "pi",
+        "pin": "P13"
+      },
+      "to": {
+        "part": "btn",
+        "pin": "1a"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 276,
+          "y": 120
+        },
+        {
+          "x": 290,
+          "y": 120
+        },
+        {
+          "x": 290,
+          "y": 278
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "btn",
+        "pin": "2b"
+      },
+      "to": {
+        "part": "pi",
+        "pin": "P14"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 373,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 10
+        },
+        {
+          "x": 276,
+          "y": 10
+        }
+      ]
+    }
+  ]
+}

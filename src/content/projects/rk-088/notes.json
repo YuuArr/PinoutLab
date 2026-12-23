@@ -1,0 +1,23 @@
+[
+  {
+    "line": 3,
+    "why": "GPIO34 hanya bisa menjadi input, cocok untuk membaca tegangan."
+  },
+  {
+    "line": 14,
+    "why": "Nilai hanya dikirim saat HP memintanya.",
+    "tryIt": "Tambahkan perintah v untuk mengirim tegangan dalam volt."
+  },
+  {
+    "line": 15,
+    "why": "ADC ESP32 12-bit: nilainya 0 sampai 4095."
+  },
+  {
+    "line": 16,
+    "why": "Mengubah rentang 0–4095 menjadi 0–100 persen."
+  },
+  {
+    "line": 17,
+    "why": "Di printf, %% menulis tanda persen dan %d menulis angka bulat."
+  }
+]

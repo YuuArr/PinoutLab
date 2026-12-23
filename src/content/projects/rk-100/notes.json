@@ -1,0 +1,23 @@
+[
+  {
+    "line": 8,
+    "why": "Lebar pulsa dalam satuan 10 µs: 0,5 ms untuk 0° sampai 2,4 ms untuk 180°.",
+    "tryIt": "Tambahkan posisi 22,5° dengan menyisipkan angka 74 setelah 50 dan mengubah 5 menjadi 6."
+  },
+  {
+    "line": 12,
+    "why": "Pin servo tetap HIGH selama lebar × 10 µs."
+  },
+  {
+    "line": 16,
+    "why": "Pulsa diulang ± 50 kali per detik, sesuai yang dibutuhkan servo."
+  },
+  {
+    "line": 29,
+    "why": "Setelah posisi ke-5, sisa bagi 5 mengembalikannya ke 0°."
+  },
+  {
+    "line": 32,
+    "why": "Pulsa dikirim terus. Tanpa pulsa, servo tidak menahan posisinya."
+  }
+]

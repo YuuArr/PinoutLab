@@ -1,0 +1,23 @@
+[
+  {
+    "line": 12,
+    "why": "Menyalakan satu lampu yang dipilih dan memadamkan dua lainnya."
+  },
+  {
+    "line": 30,
+    "why": "Pesan ini muncul di aplikasi HP yang tersambung.",
+    "tryIt": "Ubah teksnya menjadi pesan untuk rumahmu."
+  },
+  {
+    "line": 31,
+    "why": "Tidak ada pin bernomor -1, jadi ketiga lampu padam sambil menunggu jawaban."
+  },
+  {
+    "line": 32,
+    "why": "Buzzer berbunyi dua kali: ting-tong."
+  },
+  {
+    "line": 43,
+    "why": "Huruf dari HP menentukan lampu mana yang menyala."
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "code": "RK-083",
+  "title": "Lengan servo dua tombol",
+  "summary": "Tahan tombol kiri, servo berputar ke kiri. Tahan tombol kanan, servo berputar ke kanan. Sudutnya tampil di Serial Monitor.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Arduino Uno, tombol kanan dari pin 2 ke GND, tombol kiri dari pin 4 ke GND, servo SG90 dengan sinyal di A0, 5V, dan GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Servo SG90",
+    "2 tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Servo kecil SG90 boleh mengambil daya dari pin 5V Uno. Untuk servo yang lebih besar, pakai sumber 5V terpisah."
+  ],
+  "concepts": [
+    {
+      "title": "Servo dan PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi map",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "INPUT_PULLUP",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: servo ikut potensiometer (RK-019)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: servo dikendalikan HP (RK-075)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lengan_servo.ino"
+}

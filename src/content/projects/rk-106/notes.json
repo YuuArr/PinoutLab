@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Selang pengingat dalam detik.",
+    "tryIt": "Ubah menjadi 1800 untuk pengingat setiap 30 menit."
+  },
+  {
+    "line": 10,
+    "why": "Waktu pengingat berikutnya dicatat sebagai angka detik."
+  },
+  {
+    "line": 15,
+    "why": "Pengingat terus berbunyi sampai tombol ditekan, jadi tidak terlewat."
+  },
+  {
+    "line": 23,
+    "why": "Setiap kali tombol ditekan, satu gelas tercatat."
+  },
+  {
+    "line": 26,
+    "why": "Di luar waktu pengingat, Pi hanya memeriksa jam 10 kali per detik."
+  }
+]

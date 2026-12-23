@@ -1,0 +1,260 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 71,
+      "y": 844
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 365,
+      "y": 309,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 370.2,
+      "y": 94,
+      "scale": 0.6,
+      "props": {
+        "value": "merah"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "x": 425,
+      "y": 309,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "led-5mm",
+      "x": 430.2,
+      "y": 94,
+      "scale": 0.6,
+      "props": {
+        "value": "kuning"
+      }
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "x": 485,
+      "y": 309,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led3",
+      "type": "led-5mm",
+      "x": 490.2,
+      "y": 94,
+      "scale": 0.6,
+      "props": {
+        "value": "hijau"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D23"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 380,
+          "y": 362.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 412,
+          "y": 184.0
+        },
+        {
+          "x": 412,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D22"
+      },
+      "to": {
+        "part": "r2",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 440,
+          "y": 387.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r2",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led2",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led2",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 472,
+          "y": 184.0
+        },
+        {
+          "x": 472,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D21"
+      },
+      "to": {
+        "part": "r3",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 500,
+          "y": 463.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r3",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led3",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led3",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 532,
+          "y": 184.0
+        },
+        {
+          "x": 532,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "code": "RK-109",
+  "title": "Lampu ombak PWMLED",
+  "summary": "Tiga LED meredup dan menerang bergantian mengikuti gelombang sinus, seperti ombak yang bergerak dari kiri ke kanan.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin 12), kuning di GPIO23 (pin 16), hijau di GPIO25 (pin 22) masing-masing lewat resistor 220 Ω ke GND (pin 6), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "7 kabel jumper female-male"
+  ],
+  "notes": [
+    "PWMLED meredupkan LED dengan PWM buatan perangkat lunak, jadi bisa dipakai di GPIO mana pun."
+  ],
+  "concepts": [
+    {
+      "title": "PWM (modulasi lebar pulsa)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Objek dan method",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "List dan slicing",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: LED bernapas dengan PWMLED (RK-053)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: tiga LED tiga irama (RK-085)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_ombak.py"
+}

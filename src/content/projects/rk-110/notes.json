@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Orang yang lewat lebih dekat dari 50 cm dihitung.",
+    "tryIt": "Ubah menjadi 80 untuk pintu yang lebih lebar."
+  },
+  {
+    "line": 19,
+    "why": "Batas tunggu 40 ms supaya program tidak macet bila pantulan tidak datang."
+  },
+  {
+    "line": 34,
+    "why": "Python boleh menulis dua perbandingan sekaligus: jarak lebih dari 0 dan kurang dari BATAS."
+  },
+  {
+    "line": 35,
+    "why": "Hanya dihitung saat orang baru datang. Selama orang masih di depan sensor, hitungan tidak bertambah."
+  },
+  {
+    "line": 41,
+    "why": "Keadaan sekarang diingat untuk dibandingkan pada pengukuran berikutnya."
+  }
+]

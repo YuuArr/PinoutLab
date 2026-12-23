@@ -1,0 +1,23 @@
+[
+  {
+    "line": 5,
+    "why": "Lama hitung mundur dalam detik.",
+    "tryIt": "Ubah menjadi 60 untuk jam pasir satu menit."
+  },
+  {
+    "line": 6,
+    "why": "Jarum bergerak 18 kali, masing-masing 10°."
+  },
+  {
+    "line": 15,
+    "why": "Duty 2,5% = pulsa 0,5 ms (0°); 12% = 2,4 ms (180°)."
+  },
+  {
+    "line": 20,
+    "why": "range(19) menghasilkan 0 sampai 18, jadi jarum sampai tepat di 180°."
+  },
+  {
+    "line": 23,
+    "why": "Setiap langkah menunggu 10/18 detik, jadi seluruhnya 10 detik."
+  }
+]

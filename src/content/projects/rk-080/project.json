@@ -1,0 +1,49 @@
+{
+  "code": "RK-080",
+  "title": "Lempar koin",
+  "summary": "Tekan tombol, dua LED berkedip bergantian lalu berhenti di satu sisi: merah berarti angka, hijau berarti gambar. Jumlah setiap sisi dihitung.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Arduino Uno, LED merah di pin 13 dan LED hijau di pin 11 masing-masing lewat resistor 220 Ω, tombol dari pin 2 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah dan hijau 5 mm",
+    "2 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Lempar koin ratusan kali. Jumlah angka dan gambar akan mendekati sama banyak."
+  ],
+  "concepts": [
+    {
+      "title": "Bilangan acak",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator ? : (if singkat)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: lempar koin (RK-103)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: lempar koin (RK-096)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lempar_koin.ino"
+}

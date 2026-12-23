@@ -43,9 +43,9 @@ export const PATHS: BoardPath[] = [
     intro: 'Board paling ramah pemula: logika 5V, kode C++ Arduino, dan banyak contoh di internet.',
     stages: [
       { topic: 'led-output', title: 'LED & output', goal: 'Menyalakan LED, mengatur waktu dengan delay, dan mengirim teks ke Serial Monitor.', projects: ['rk-010', 'rk-014', 'rk-015', 'rk-023', 'rk-017'] },
-      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol dengan INPUT_PULLUP, debounce, dan mengukur waktu dengan millis().', projects: ['rk-016', 'rk-026', 'rk-028', 'rk-072', 'rk-024'] },
+      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol dengan INPUT_PULLUP, debounce, dan mengukur waktu dengan millis().', projects: ['rk-016', 'rk-026', 'rk-028', 'rk-072', 'rk-080', 'rk-081', 'rk-082', 'rk-024'] },
       { topic: 'sensor', title: 'Sensor', goal: 'Membaca potensiometer lewat analogRead dan mengukur jarak dengan HC-SR04.', projects: ['rk-013', 'rk-020', 'rk-025', 'rk-027', 'rk-073', 'rk-018'] },
-      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Menggerakkan servo SG90 dan motor DC lewat driver L298N.', projects: ['rk-019', 'rk-012', 'rk-022', 'rk-029', 'rk-021'] },
+      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Menggerakkan servo SG90 dan motor DC lewat driver L298N.', projects: ['rk-019', 'rk-012', 'rk-022', 'rk-083', 'rk-029', 'rk-021'] },
     ],
   },
   {
@@ -54,12 +54,12 @@ export const PATHS: BoardPath[] = [
     title: 'ESP32',
     intro: 'Board 3,3V dengan Wi-Fi dan Bluetooth bawaan: cocok untuk proyek IoT dan kendali dari HP.',
     stages: [
-      { topic: 'led-output', title: 'LED & output', goal: 'Mengatur LED dan PWM dengan ledcAttach dan ledcWrite.', projects: ['rk-032', 'rk-033'] },
-      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol dan memakai fungsi dengan parameter.', projects: ['rk-030', 'rk-067'] },
+      { topic: 'led-output', title: 'LED & output', goal: 'Mengatur LED dan PWM dengan ledcAttach dan ledcWrite.', projects: ['rk-032', 'rk-084', 'rk-033', 'rk-085'] },
+      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol, menghitung skor, dan membedakan tekan singkat dari tekan lama.', projects: ['rk-030', 'rk-067', 'rk-092', 'rk-093'] },
       { topic: 'sensor', title: 'Sensor', goal: 'Mengukur jarak dengan HC-SR04 dan pembagi tegangan untuk pin 3,3V.', projects: ['rk-039'] },
-      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dari potensiometer dan dari HP.', projects: ['rk-037', 'rk-075'] },
-      { topic: 'bluetooth', title: 'Bluetooth', goal: 'Menerima perintah dari HP lewat BluetoothSerial.', projects: ['rk-035', 'rk-068', 'rk-074', 'rk-036', 'rk-031'] },
-      { topic: 'iot', title: 'IoT & notifikasi', goal: 'Tersambung ke Wi-Fi, mengirim dan menerima pesan bot Telegram.', projects: ['rk-038', 'rk-066', 'rk-034'] },
+      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dari potensiometer dan dari HP.', projects: ['rk-037', 'rk-075', 'rk-089'] },
+      { topic: 'bluetooth', title: 'Bluetooth', goal: 'Menerima perintah dari HP lewat BluetoothSerial.', projects: ['rk-035', 'rk-088', 'rk-068', 'rk-074', 'rk-086', 'rk-087', 'rk-090', 'rk-036', 'rk-031'] },
+      { topic: 'iot', title: 'IoT & notifikasi', goal: 'Tersambung ke Wi-Fi, mengirim dan menerima pesan bot Telegram.', projects: ['rk-038', 'rk-066', 'rk-034', 'rk-091'] },
     ],
   },
   {
@@ -69,10 +69,10 @@ export const PATHS: BoardPath[] = [
     intro: 'Chip di dalam Arduino Uno, diprogram langsung lewat register. Untuk yang ingin tahu cara kerja di balik digitalWrite.',
     stages: [
       { topic: 'led-output', title: 'Register & output', goal: 'Mengatur pin dengan DDRx dan PORTx, serta menggeser bit.', projects: ['rk-040', 'rk-041', 'rk-042'] },
-      { topic: 'tombol-input', title: 'Membaca tombol (PINx)', goal: 'Membaca masukan lewat register PINx dan menghitung dalam biner.', projects: ['rk-076', 'rk-043', 'rk-044', 'rk-063', 'rk-060', 'rk-061'] },
-      { topic: 'led-output', title: 'Waktu, suara & PWM', goal: 'Membuat pola waktu, bunyi, dan PWM buatan sendiri.', projects: ['rk-045', 'rk-062', 'rk-077', 'rk-048', 'rk-049'] },
-      { topic: 'sensor', title: 'Sensor ultrasonik', goal: 'Mengukur lebar pulsa ECHO HC-SR04 dengan hitungan waktu sendiri.', projects: ['rk-046', 'rk-064'] },
-      { topic: 'motor-servo', title: 'Servo tanpa library', goal: 'Membuat pulsa servo 50 Hz sendiri dengan register dan jeda.', projects: ['rk-047', 'rk-065'] },
+      { topic: 'tombol-input', title: 'Membaca tombol (PINx)', goal: 'Membaca masukan lewat register PINx dan menghitung dalam biner.', projects: ['rk-076', 'rk-094', 'rk-095', 'rk-043', 'rk-044', 'rk-063', 'rk-096', 'rk-060', 'rk-061'] },
+      { topic: 'led-output', title: 'Waktu, suara & PWM', goal: 'Membuat pola waktu, bunyi, dan PWM buatan sendiri.', projects: ['rk-045', 'rk-062', 'rk-077', 'rk-097', 'rk-098', 'rk-048', 'rk-049'] },
+      { topic: 'sensor', title: 'Sensor ultrasonik', goal: 'Mengukur lebar pulsa ECHO HC-SR04 dengan hitungan waktu sendiri.', projects: ['rk-046', 'rk-064', 'rk-099'] },
+      { topic: 'motor-servo', title: 'Servo tanpa library', goal: 'Membuat pulsa servo 50 Hz sendiri dengan register dan jeda.', projects: ['rk-047', 'rk-065', 'rk-100'] },
     ],
   },
   {
@@ -81,10 +81,10 @@ export const PATHS: BoardPath[] = [
     title: 'Raspberry Pi 4',
     intro: 'Komputer mini dengan header GPIO 40 pin, diprogram dengan Python (gpiozero dan RPi.GPIO).',
     stages: [
-      { topic: 'led-output', title: 'LED & output', goal: 'Menyalakan LED, PWMLED, dan mengatur urutan dengan sleep().', projects: ['rk-050', 'rk-052', 'rk-053', 'rk-055', 'rk-056'] },
-      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol, memakai when_pressed, dan bilangan acak.', projects: ['rk-051', 'rk-054', 'rk-069', 'rk-070', 'rk-078', 'rk-057', 'rk-071'] },
-      { topic: 'sensor', title: 'Sensor', goal: 'Mengukur jarak dengan HC-SR04 dan pembagi tegangan untuk GPIO 3,3V.', projects: ['rk-058', 'rk-079'] },
-      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dengan PWM RPi.GPIO.', projects: ['rk-059'] },
+      { topic: 'led-output', title: 'LED & output', goal: 'Menyalakan LED, PWMLED, dan mengatur urutan dengan sleep().', projects: ['rk-050', 'rk-052', 'rk-053', 'rk-055', 'rk-101', 'rk-056', 'rk-109'] },
+      { topic: 'tombol-input', title: 'Tombol & input', goal: 'Membaca tombol, memakai when_pressed, dan bilangan acak.', projects: ['rk-051', 'rk-054', 'rk-069', 'rk-070', 'rk-078', 'rk-102', 'rk-103', 'rk-106', 'rk-057', 'rk-071', 'rk-104', 'rk-105'] },
+      { topic: 'sensor', title: 'Sensor', goal: 'Mengukur jarak dengan HC-SR04 dan pembagi tegangan untuk GPIO 3,3V.', projects: ['rk-058', 'rk-079', 'rk-108', 'rk-110'] },
+      { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dengan PWM RPi.GPIO.', projects: ['rk-059', 'rk-107'] },
     ],
   },
 ];

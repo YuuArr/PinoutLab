@@ -1,0 +1,23 @@
+[
+  {
+    "line": 5,
+    "why": "Tiga objek LED disimpan dalam satu list."
+  },
+  {
+    "line": 6,
+    "why": "Satu gelombang penuh berlangsung 2 detik.",
+    "tryIt": "Ubah menjadi 0.5 supaya ombaknya bergerak cepat."
+  },
+  {
+    "line": 11,
+    "why": "enumerate memberi nomor urut i sekaligus objek LED-nya."
+  },
+  {
+    "line": 12,
+    "why": "sin bernilai -1 sampai 1. Ditambah 1 lalu dibagi 2 menjadi 0 sampai 1. Setiap LED tertinggal sepertiga gelombang."
+  },
+  {
+    "line": 13,
+    "why": "Kecerahan diperbarui 20 kali per detik, cukup halus untuk mata."
+  }
+]

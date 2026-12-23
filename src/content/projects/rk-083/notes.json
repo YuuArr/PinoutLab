@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "Sudut berubah 2° setiap 20 ms selama tombol ditahan, jadi ± 100° per detik.",
+    "tryIt": "Ubah menjadi 1 supaya lengan bergerak lebih pelan dan halus."
+  },
+  {
+    "line": 15,
+    "why": "Servo bisa memakai pin mana pun, termasuk A0 yang dipakai sebagai pin digital."
+  },
+  {
+    "line": 21,
+    "why": "Tombol tidak perlu deteksi tepi: selama ditahan, sudut terus bertambah."
+  },
+  {
+    "line": 23,
+    "why": "constrain menjaga sudut tetap di 0–180 walau tombol terus ditahan."
+  },
+  {
+    "line": 24,
+    "why": "Servo dan Serial Monitor hanya diperbarui bila sudutnya berubah."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "line": 8,
+    "why": "Setengah periode setiap nada dalam satuan 10 µs. Do 523 Hz punya periode 1,91 ms, setengahnya ± 96 × 10 µs.",
+    "tryIt": "Tukar urutan angkanya supaya nadanya turun dari do tinggi."
+  },
+  {
+    "line": 10,
+    "why": "_delay_us hanya menerima angka tetap, jadi jeda yang berubah dibuat dari perulangan 10 µs."
+  },
+  {
+    "line": 18,
+    "why": "Jumlah balikan supaya setiap nada berbunyi ± 250 ms, berapa pun tinggi nadanya."
+  },
+  {
+    "line": 32,
+    "why": "Nada ke-i diambil dari array."
+  },
+  {
+    "line": 36,
+    "why": "Jeda satu detik sebelum tangga nada diulang."
+  }
+]

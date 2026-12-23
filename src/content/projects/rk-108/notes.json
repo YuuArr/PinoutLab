@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Jarak harus memendek lebih dari 15 cm dari acuan supaya alarm berbunyi.",
+    "tryIt": "Ubah menjadi 5 supaya alarm lebih peka."
+  },
+  {
+    "line": 40,
+    "why": "Lima pengukuran dijumlahkan lalu dirata-rata supaya acuannya tidak terpengaruh satu pengukuran meleset."
+  },
+  {
+    "line": 43,
+    "why": "Jarak rata-rata ke dinding seberang menjadi patokan."
+  },
+  {
+    "line": 47,
+    "why": "Ada orang di antara sensor dan dinding, jadi pantulannya lebih dekat."
+  },
+  {
+    "line": 52,
+    "why": "Mengembalikan semua pin saat program dihentikan dengan Ctrl+C."
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 60
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 71,
+      "y": 704
+    },
+    {
+      "id": "r",
+      "type": "resistor",
+      "x": 420,
+      "y": 461,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led-5mm",
+      "x": 560,
+      "y": 330
+    },
+    {
+      "id": "btn",
+      "type": "button-6mm",
+      "x": 430,
+      "y": 330
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D4"
+      },
+      "to": {
+        "part": "r",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led",
+        "pin": "A"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 576,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "led",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 602,
+          "y": 552
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "R-D18"
+      },
+      "to": {
+        "part": "btn",
+        "pin": "1a"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 400,
+          "y": 374
+        },
+        {
+          "x": 400,
+          "y": 348
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "btn",
+        "pin": "2b"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 503,
+          "y": 640
+        },
+        {
+          "x": 40,
+          "y": 640
+        },
+        {
+          "x": 40,
+          "y": 552
+        }
+      ]
+    }
+  ]
+}

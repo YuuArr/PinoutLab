@@ -1,0 +1,27 @@
+[
+  {
+    "line": 8,
+    "why": "Dictionary menyimpan jumlah tiap sisi dengan nama sisinya sebagai kunci."
+  },
+  {
+    "line": 12,
+    "why": "Program berhenti di sini sampai tombol ditekan."
+  },
+  {
+    "line": 22,
+    "why": "choice memilih satu isi list secara acak.",
+    "tryIt": "Tambahkan \"Berdiri\" ke list. Sesekali koin akan berdiri!"
+  },
+  {
+    "line": 23,
+    "why": "Menambah hitungan sisi yang keluar."
+  },
+  {
+    "line": 24,
+    "why": "If singkat memilih LED mana yang dinyalakan."
+  },
+  {
+    "line": 26,
+    "why": "Menunggu tombol dilepas supaya satu tekanan hanya melempar sekali."
+  }
+]

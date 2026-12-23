@@ -1,0 +1,50 @@
+{
+  "code": "RK-108",
+  "title": "Alarm pencuri ultrasonik",
+  "summary": "Saat mulai, Pi mengukur jarak ke dinding seberang sebagai acuan. Bila ada yang lewat dan jaraknya memendek, buzzer berbunyi tiga kali.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, HC-SR04 (VCC ke 5V pin 4, TRIG ke GPIO23 pin 16, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO24 pin 18, GND ke pin 34), buzzer aktif di GPIO7 (pin 26), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "Buzzer aktif 5V",
+    "Breadboard",
+    "8 kabel jumper"
+  ],
+  "notes": [
+    "ECHO HC-SR04 mengeluarkan 5V. Pembagi tegangan 1 kΩ/2 kΩ menurunkannya ke ± 3,3V supaya GPIO Raspberry Pi aman.",
+    "Arahkan sensor ke dinding di seberang pintu atau lorong."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Pembagi tegangan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "try / finally",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: sensor parkir (RK-058)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: alarm penyusup HC-SR04 (RK-064)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_pencuri.py"
+}

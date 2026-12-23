@@ -1,0 +1,52 @@
+{
+  "code": "RK-098",
+  "title": "Lampu penyeberangan register",
+  "summary": "Lampu pejalan kaki merah. Tekan tombol, dua detik kemudian lampu hijau menyala lima detik diiringi bunyi tik-tik, lalu berkedip dan kembali merah.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) dan hijau di PB2 (pin 16) lewat 220 Ω, buzzer aktif di PB3 (pin 17), tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah dan hijau + 2 resistor 220 Ω",
+    "Buzzer aktif",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Bunyi tik-tik membantu penyeberang yang tidak bisa melihat lampu."
+  ],
+  "concepts": [
+    {
+      "title": "Masker bit",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Urutan keadaan",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "static function",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu penyeberangan (RK-033)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: lampu lalu lintas tombol penyeberang (RK-105)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penyeberangan.c"
+}

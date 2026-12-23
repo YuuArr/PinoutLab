@@ -1,0 +1,355 @@
+{
+  "parts": [
+    {
+      "id": "mcu",
+      "type": "atmega328p-dip28",
+      "x": 380,
+      "y": 200,
+      "scale": 1.5
+    },
+    {
+      "id": "rail",
+      "type": "power-rail",
+      "x": 190,
+      "y": 645.9,
+      "rotation": 270,
+      "scale": 1.5
+    },
+    {
+      "id": "psu",
+      "type": "power-5v",
+      "x": 40,
+      "y": 687.4,
+      "rotation": 270
+    },
+    {
+      "id": "rst",
+      "type": "resistor",
+      "x": 302,
+      "y": 189.5,
+      "scale": 0.7,
+      "props": {
+        "value": "10 kΩ"
+      }
+    },
+    {
+      "id": "r_pb1",
+      "type": "resistor",
+      "x": 615,
+      "y": 750.8,
+      "rotation": 90,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led_pb1",
+      "type": "led-5mm",
+      "x": 609.8,
+      "y": 965.6,
+      "rotation": 180,
+      "scale": 0.6,
+      "props": {
+        "value": "merah"
+      }
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": 643.7,
+      "y": 770,
+      "scale": 0.7
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "psu",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "P+0"
+      },
+      "color": "red"
+    },
+    {
+      "from": {
+        "part": "psu",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 269.5,
+          "y": 574.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "P+4"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P7"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 230.5,
+          "y": 466.8
+        },
+        {
+          "x": 393,
+          "y": 466.7
+        },
+        {
+          "x": 393,
+          "y": 447.7
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "N-3"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P8"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 269.5,
+          "y": 504.9
+        },
+        {
+          "x": 393,
+          "y": 504.8
+        },
+        {
+          "x": 393,
+          "y": 485.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rail",
+        "pin": "P+10"
+      },
+      "to": {
+        "part": "rst",
+        "pin": "1"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 230.5,
+          "y": 200.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rst",
+        "pin": "2"
+      },
+      "to": {
+        "part": "mcu",
+        "pin": "P1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 393,
+          "y": 200.0
+        },
+        {
+          "x": 393,
+          "y": 219.1
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P20"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "P+11"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 522,
+          "y": 523.9
+        },
+        {
+          "x": 522,
+          "y": 504.8
+        },
+        {
+          "x": 645,
+          "y": 504.8
+        },
+        {
+          "x": 645,
+          "y": 150
+        },
+        {
+          "x": 230.5,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P22"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-11"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 522,
+          "y": 447.7
+        },
+        {
+          "x": 522,
+          "y": 428.6
+        },
+        {
+          "x": 630,
+          "y": 428.6
+        },
+        {
+          "x": 630,
+          "y": 165
+        },
+        {
+          "x": 269.5,
+          "y": 165
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P15"
+      },
+      "to": {
+        "part": "r_pb1",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 522,
+          "y": 714.4
+        },
+        {
+          "x": 522,
+          "y": 733.4
+        },
+        {
+          "x": 600,
+          "y": 733.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r_pb1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led_pb1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led_pb1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 568,
+          "y": 875.6
+        },
+        {
+          "x": 568,
+          "y": 990
+        },
+        {
+          "x": 269.5,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "mcu",
+        "pin": "P19"
+      },
+      "to": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 522,
+          "y": 562.0
+        },
+        {
+          "x": 522,
+          "y": 581.0
+        },
+        {
+          "x": 659,
+          "y": 581.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "rail",
+        "pin": "N-0"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 712.3,
+          "y": 990
+        },
+        {
+          "x": 269.5,
+          "y": 990
+        }
+      ]
+    }
+  ]
+}

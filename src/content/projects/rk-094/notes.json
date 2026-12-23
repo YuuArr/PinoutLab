@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Lama menyala dalam detak 10 ms: 500 × 10 ms = 5 detik.",
+    "tryIt": "Ubah menjadi 1000 supaya lampu menyala 10 detik."
+  },
+  {
+    "line": 10,
+    "why": "Sisa detak sebelum lampu padam. uint16_t dipakai karena 500 tidak muat di uint8_t (maksimal 255)."
+  },
+  {
+    "line": 19,
+    "why": "Setiap tekanan mengisi ulang hitungan, jadi lampu menyala 5 detik sejak tekanan terakhir."
+  },
+  {
+    "line": 25,
+    "why": "Berkurang satu setiap 10 ms sampai habis."
+  },
+  {
+    "line": 27,
+    "why": "Saat hitungan habis, bit PB1 dibuat 0 dan lampu padam."
+  }
+]

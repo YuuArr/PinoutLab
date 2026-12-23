@@ -1,0 +1,23 @@
+[
+  {
+    "line": 3,
+    "why": "Tombol yang ditahan 1000 ms atau lebih dianggap tekan lama.",
+    "tryIt": "Ubah menjadi 2000 supaya tekan lama perlu 2 detik."
+  },
+  {
+    "line": 19,
+    "why": "Tombol baru ditekan: waktu mulainya dicatat."
+  },
+  {
+    "line": 23,
+    "why": "Tekan lama dikenali selagi tombol masih ditahan, tidak perlu menunggu dilepas."
+  },
+  {
+    "line": 28,
+    "why": "Tekan singkat baru dikenali saat tombol dilepas, karena sebelumnya belum tahu akan lama atau tidak."
+  },
+  {
+    "line": 35,
+    "why": "Kedipan 300 ms tanpa delay, jadi tombol tetap terbaca."
+  }
+]

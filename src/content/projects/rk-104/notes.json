@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Jumlah tekanan yang benar.",
+    "tryIt": "Ubah menjadi 5 supaya kodenya lebih sulit ditebak."
+  },
+  {
+    "line": 10,
+    "why": "Hitungan dikosongkan untuk percobaan berikutnya."
+  },
+  {
+    "line": 16,
+    "why": "Tekanan pertama memulai jendela waktu 2 detik."
+  },
+  {
+    "line": 18,
+    "why": "Setiap tekanan menambah hitungan, dicatat oleh callback."
+  },
+  {
+    "line": 24,
+    "why": "Setelah 2 detik sejak tekanan pertama, kode diperiksa."
+  }
+]

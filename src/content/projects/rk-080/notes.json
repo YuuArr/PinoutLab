@@ -1,0 +1,23 @@
+[
+  {
+    "line": 14,
+    "why": "Pin A5 yang tidak tersambung membaca angka acak dari gangguan listrik. Angka itu menjadi benih supaya urutan acaknya berbeda setiap kali board dinyalakan."
+  },
+  {
+    "line": 21,
+    "why": "Animasi koin berputar: merah dan hijau bergantian enam kali.",
+    "tryIt": "Ubah 6 menjadi 12 supaya koin berputar lebih lama."
+  },
+  {
+    "line": 22,
+    "why": "i % 2 adalah sisa bagi 2: 0 untuk i genap, 1 untuk i ganjil."
+  },
+  {
+    "line": 26,
+    "why": "random(2) menghasilkan 0 atau 1 dengan peluang sama."
+  },
+  {
+    "line": 30,
+    "why": "Menghitung berapa kali angka keluar sejak board dinyalakan."
+  }
+]

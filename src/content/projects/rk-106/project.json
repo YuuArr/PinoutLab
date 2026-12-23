@@ -1,0 +1,50 @@
+{
+  "code": "RK-106",
+  "title": "Pengingat minum air",
+  "summary": "Setiap selang waktu, LED berkedip dan buzzer berbunyi sampai tombol ditekan. Jumlah gelas hari ini dihitung.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED hijau di GPIO18 (pin 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), tombol dari GPIO12 (pin 32) ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Untuk mencoba, jedanya 10 detik. Ubah JEDA menjadi 1800 untuk pengingat setiap 30 menit."
+  ],
+  "concepts": [
+    {
+      "title": "time.monotonic(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "gpiozero Button",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Menghitung kejadian",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: timer dapur (RK-078)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: metronom (RK-025)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pengingat_minum.py"
+}

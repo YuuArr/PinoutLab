@@ -1,0 +1,23 @@
+[
+  {
+    "line": 9,
+    "why": "Jeda dengan lama berubah-ubah, dibuat dari perulangan 1 ms."
+  },
+  {
+    "line": 23,
+    "why": "Sekaligus menyalakan pull-up tombol dan lampu merah awal."
+  },
+  {
+    "line": 27,
+    "why": "Penyeberang menunggu 2 detik setelah menekan tombol, memberi waktu kendaraan berhenti.",
+    "tryIt": "Ubah menjadi 5000 untuk jalan yang lebih ramai."
+  },
+  {
+    "line": 29,
+    "why": "Sepuluh tik, tiap 0,5 detik, selama lampu hijau 5 detik."
+  },
+  {
+    "line": 34,
+    "why": "Hijau berkedip tanda waktu menyeberang hampir habis."
+  }
+]

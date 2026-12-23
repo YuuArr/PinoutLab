@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "Lama lampu menyala dalam detik.",
+    "tryIt": "Ubah menjadi 30 untuk lampu tangga sungguhan."
+  },
+  {
+    "line": 13,
+    "why": "Waktu lampu harus padam dicatat, bukan ditunggu dengan sleep."
+  },
+  {
+    "line": 18,
+    "why": "Fungsi tekan dipanggil otomatis setiap tombol ditekan, walau program sedang di dalam perulangan."
+  },
+  {
+    "line": 21,
+    "why": "Lampu dipadamkan hanya bila sedang menyala dan waktunya sudah lewat."
+  },
+  {
+    "line": 24,
+    "why": "Waktu diperiksa 10 kali per detik."
+  }
+]

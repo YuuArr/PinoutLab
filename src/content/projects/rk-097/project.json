@@ -1,0 +1,51 @@
+{
+  "code": "RK-097",
+  "title": "Tangga nada do-re-mi",
+  "summary": "Buzzer memainkan do, re, mi, fa, sol, la, si, do. LED menyala di setiap nada. Frekuensi tiap nada disimpan dalam array.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) lewat 220 Ω, buzzer pasif di PB5 (pin 19)",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah + resistor 220 Ω",
+    "Buzzer pasif",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Pakai buzzer pasif supaya setiap nada terdengar berbeda."
+  ],
+  "concepts": [
+    {
+      "title": "Array konstanta",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "static function",
+      "minutes": 4,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: sirene polisi (RK-077)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: bel pintu dua nada (RK-095)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "tangga_nada.c"
+}

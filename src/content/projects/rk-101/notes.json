@@ -1,0 +1,23 @@
+[
+  {
+    "line": 5,
+    "why": "Lama satu titik dalam detik. Garis tiga kali lebih lama.",
+    "tryIt": "Ubah menjadi 0.1 supaya sinyal dua kali lebih cepat."
+  },
+  {
+    "line": 8,
+    "why": "Fungsi dengan parameter lama: menyalakan LED selama itu, lalu jeda satu titik."
+  },
+  {
+    "line": 16,
+    "why": "Perulangan for membaca teks huruf demi huruf: setiap tanda titik atau garis."
+  },
+  {
+    "line": 17,
+    "why": "Bentuk if singkat Python: nilai pertama bila benar, nilai setelah else bila salah."
+  },
+  {
+    "line": 22,
+    "why": "Tuple berisi kode S, O, S."
+  }
+]

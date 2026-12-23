@@ -1,0 +1,23 @@
+[
+  {
+    "line": 2,
+    "why": "Lama satu titik Morse dalam milidetik. Garis tiga kali lebih lama.",
+    "tryIt": "Ubah menjadi 100 supaya sinyal dua kali lebih cepat."
+  },
+  {
+    "line": 4,
+    "why": "Fungsi dengan parameter: lama menyala ditentukan oleh yang memanggil."
+  },
+  {
+    "line": 13,
+    "why": "Huruf S tiga titik, huruf O tiga garis."
+  },
+  {
+    "line": 15,
+    "why": "Jeda antarhuruf, ditambah jeda satu titik setelah kedipan terakhir, jadi totalnya tiga titik."
+  },
+  {
+    "line": 28,
+    "why": "Jeda sebelum SOS berikutnya lebih panjang supaya kata berikutnya mudah dikenali."
+  }
+]

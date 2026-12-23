@@ -1,0 +1,49 @@
+{
+  "code": "RK-082",
+  "title": "Penghitung biner empat LED",
+  "summary": "Setiap tekanan tombol menambah hitungan, dan empat LED menampilkannya dalam bilangan biner dari 0 sampai 15.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Arduino Uno, empat LED hijau di pin 13, 11, 9, dan 7 masing-masing lewat resistor 220 Ω, tombol dari pin 2 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "4 LED hijau 5 mm",
+    "4 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "11 kabel jumper"
+  ],
+  "notes": [
+    "LED di pin 7 adalah bit terkecil (nilai 1), pin 9 bernilai 2, pin 11 bernilai 4, pin 13 bernilai 8."
+  ],
+  "concepts": [
+    {
+      "title": "Bilangan biner",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit >> dan &",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Array: daftar nilai",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: penghitung biner (RK-057)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: penghitung biner 3 bit (RK-044)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penghitung_biner.ino"
+}

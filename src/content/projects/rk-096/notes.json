@@ -1,0 +1,23 @@
+[
+  {
+    "line": 10,
+    "why": "Penghitung yang naik terus setiap 1 ms. Saat tombol ditekan, nilainya tidak bisa ditebak."
+  },
+  {
+    "line": 17,
+    "why": "Setelah 255, uint8_t kembali ke 0 dengan sendirinya."
+  },
+  {
+    "line": 21,
+    "why": "Kedua LED dipadamkan dengan masker, lalu salah satunya dinyalakan, dalam satu tulisan."
+  },
+  {
+    "line": 25,
+    "why": "Bit terkecil penghitung menentukan sisi: ganjil merah, genap hijau.",
+    "tryIt": "Ganti (acak & 1) dengan (acak & 3) == 0 supaya merah hanya keluar seperempat kali."
+  },
+  {
+    "line": 28,
+    "why": "Penghitung naik 1000 kali per detik, jauh lebih cepat dari kemampuan jari menekan dengan tepat."
+  }
+]

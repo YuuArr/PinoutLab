@@ -1,0 +1,48 @@
+{
+  "code": "RK-089",
+  "title": "Kunci pintu sandi Bluetooth",
+  "summary": "Kirim sandi 1234 dari HP untuk membuka atau mengunci pintu dengan servo. Tiga kali salah, kunci menolak semua sandi sampai ESP32 direset.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, servo SG90 (oranye ke GPIO13, merah ke VIN, cokelat ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Servo SG90",
+    "3 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Pasang library ESP32Servo lewat Library Manager.",
+    "Ini latihan, bukan kunci sungguhan: sandi Bluetooth biasa bisa disadap dari dekat."
+  ],
+  "concepts": [
+    {
+      "title": "Membandingkan String",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Menghitung kejadian",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: kunci pintu kombinasi (RK-021)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: servo dikendalikan HP (RK-075)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kunci_bluetooth.ino"
+}

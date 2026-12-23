@@ -1,0 +1,23 @@
+[
+  {
+    "line": 2,
+    "why": "Lama setiap LED menyala atau padam, dalam milidetik.",
+    "tryIt": "Ubah 250 menjadi 100 supaya LED hijau berkedip sangat cepat."
+  },
+  {
+    "line": 4,
+    "why": "Setiap LED punya catatan waktu sendiri kapan terakhir berganti."
+  },
+  {
+    "line": 16,
+    "why": "Sudah waktunya LED ke-i berganti? Cara ini tetap benar walau millis() melimpah kembali ke 0."
+  },
+  {
+    "line": 18,
+    "why": "Membalik keadaan LED: menyala jadi padam, padam jadi menyala."
+  },
+  {
+    "line": 22,
+    "why": "Jeda kecil saja, jadi ketiga LED tetap diperiksa 200 kali per detik."
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "line": 5,
+    "why": "Sandi yang benar. Simpan sebagai teks supaya bisa dibandingkan dengan pesan dari HP.",
+    "tryIt": "Ganti sandinya dengan empat angka pilihanmu."
+  },
+  {
+    "line": 6,
+    "why": "Setelah tiga kali salah, kunci berhenti menerima sandi."
+  },
+  {
+    "line": 24,
+    "why": "Mencegah orang menebak sandi berkali-kali."
+  },
+  {
+    "line": 28,
+    "why": "Dua String bisa dibandingkan langsung dengan ==."
+  },
+  {
+    "line": 31,
+    "why": "Servo di 90° berarti grendel terbuka, 0° berarti terkunci."
+  },
+  {
+    "line": 34,
+    "why": "Hitungan salah naik dan baru kembali ke 0 setelah sandi benar."
+  }
+]

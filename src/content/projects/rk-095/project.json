@@ -1,0 +1,52 @@
+{
+  "code": "RK-095",
+  "title": "Bel pintu dua nada",
+  "summary": "Tekan tombol, buzzer berbunyi \"ting-tong\" dengan dua nada buatan sendiri dan LED menyala selama bel berbunyi.",
+  "board": "atmega328p-dip28",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) lewat 220 Ω, buzzer pasif di PB3 (pin 17), tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah + resistor 220 Ω",
+    "Buzzer pasif",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Pakai buzzer pasif. Buzzer aktif hanya punya satu nada."
+  ],
+  "concepts": [
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Register PINx",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Perulangan for",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: bel pintu (RK-054)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: bel pintu Bluetooth (RK-086)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "bel_dua_nada.c"
+}

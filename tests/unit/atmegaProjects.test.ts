@@ -9,7 +9,7 @@ import { validateWiring } from '../../src/sim/validate';
 import { checkSource } from '../../src/sim/interp';
 import type { Circuit } from '../../src/circuit/types';
 
-const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047', 'rk-048', 'rk-049', 'rk-060', 'rk-061', 'rk-062', 'rk-063', 'rk-064', 'rk-065', 'rk-076', 'rk-077'];
+const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047', 'rk-048', 'rk-049', 'rk-060', 'rk-061', 'rk-062', 'rk-063', 'rk-064', 'rk-065', 'rk-076', 'rk-077', 'rk-094', 'rk-095', 'rk-096', 'rk-097', 'rk-098', 'rk-099', 'rk-100'];
 
 /** Menjalankan hex hasil precompile proyek di rangkaian aslinya. */
 function boot(slug: string) {

@@ -1,0 +1,23 @@
+[
+  {
+    "line": 7,
+    "why": "Benda lebih dekat dari 30 cm membunyikan alarm.",
+    "tryIt": "Ubah menjadi 80 untuk menjaga lorong yang lebar."
+  },
+  {
+    "line": 34,
+    "why": "Perintah dari HP mematikan alarm tanpa menyentuh alat."
+  },
+  {
+    "line": 44,
+    "why": "Tiga syarat harus benar semua: alarm siaga, ada pantulan, dan jaraknya dekat."
+  },
+  {
+    "line": 45,
+    "why": "Pesan hanya dikirim sekali saat benda baru masuk, bukan setiap 100 ms."
+  },
+  {
+    "line": 50,
+    "why": "Buzzer berbunyi selama benda masih dekat."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "code": "RK-094",
+  "title": "Lampu tangga otomatis",
+  "summary": "Tekan tombol, lampu menyala 5 detik lalu padam sendiri. Tekan lagi saat lampu menyala untuk mengulang hitungan dari awal.",
+  "board": "atmega328p-dip28",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) lewat 220 Ω ke GND, tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah + resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Register PINx",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Penghitung detak",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "#define",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: lampu tangga gpiozero (RK-102)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: lampu tidur otomatis (RK-028)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_tangga.c"
+}

@@ -1,0 +1,50 @@
+{
+  "code": "RK-096",
+  "title": "Lempar koin register",
+  "summary": "Tekan tombol, LED merah dan hijau berkedip bergantian lalu berhenti di satu sisi. Hasil acak diambil dari penghitung yang terus berputar.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) dan hijau di PB2 (pin 16) lewat 220 Ω, tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah dan hijau + 2 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Acak dari lama penekanan",
+      "minutes": 4,
+      "href": "#"
+    },
+    {
+      "title": "Masker bit",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Register PINx",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: lempar koin (RK-080)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: dadu elektronik biner (RK-063)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lempar_koin.c"
+}

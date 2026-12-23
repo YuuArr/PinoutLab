@@ -1,0 +1,200 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "servo",
+      "type": "sg90",
+      "x": 656.8,
+      "y": 846.4,
+      "rotation": 90,
+      "scale": 0.8
+    },
+    {
+      "id": "kanan",
+      "type": "button-6mm",
+      "x": 644.8,
+      "y": 120,
+      "scale": 0.6
+    },
+    {
+      "id": "kiri",
+      "type": "button-6mm",
+      "x": 594.0,
+      "y": 120,
+      "scale": 0.6
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "A0"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "SIG"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 548.0,
+          "y": 770
+        },
+        {
+          "x": 560.2,
+          "y": 770
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 395.6,
+          "y": 755
+        },
+        {
+          "x": 580.5,
+          "y": 755
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "GND-2"
+      },
+      "to": {
+        "part": "servo",
+        "pin": "GND"
+      },
+      "color": "brown",
+      "via": [
+        {
+          "x": 446.4,
+          "y": 745
+        },
+        {
+          "x": 600.8,
+          "y": 745
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "to": {
+        "part": "kanan",
+        "pin": "2a"
+      },
+      "color": "green"
+    },
+    {
+      "from": {
+        "part": "kanan",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 688.3,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "to": {
+        "part": "kiri",
+        "pin": "2a"
+      },
+      "color": "blue"
+    },
+    {
+      "from": {
+        "part": "kiri",
+        "pin": "1b"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 637.5,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

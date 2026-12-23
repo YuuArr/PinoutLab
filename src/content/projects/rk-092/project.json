@@ -1,0 +1,50 @@
+{
+  "code": "RK-092",
+  "title": "Papan skor dua tim",
+  "summary": "Tombol merah menambah skor tim merah, tombol biru menambah skor tim biru. LED tim yang unggul menyala. Tim pertama yang mencapai 5 menang.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, LED biru di GPIO22 lewat resistor 220 Ω, buzzer aktif di GPIO19, tombol A dari GPIO18 dan tombol B dari GPIO5 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah dan biru 5 mm",
+    "2 resistor 220 Ω",
+    "Buzzer aktif",
+    "2 tombol tekan 6 mm",
+    "Breadboard",
+    "11 kabel jumper"
+  ],
+  "notes": [
+    "Skor tampil di Serial Monitor dengan kecepatan 115200."
+  ],
+  "concepts": [
+    {
+      "title": "Membuat fungsi sendiri",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "printf",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi (edge)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: tombol kuis dua pemain (RK-067)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: kuis dua tombol (RK-070)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "skor_dua_tim.ino"
+}

@@ -1,0 +1,51 @@
+{
+  "code": "RK-086",
+  "title": "Bel pintu Bluetooth",
+  "summary": "Tamu menekan bel, buzzer berbunyi dan HP menerima pesan. Balas dari HP dengan m, t, atau p, maka lampu hijau, kuning, atau merah menyala di depan pintu.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21 lewat resistor 220 Ω, buzzer aktif di GPIO19, tombol bel dari GPIO18 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Buzzer aktif",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "10 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Hijau berarti silakan masuk, kuning berarti tunggu sebentar, merah berarti sedang tidak bisa menerima tamu."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Perintah satu huruf",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: bel rumah Telegram (RK-038)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: bel pintu (RK-054)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "bel_bluetooth.ino"
+}

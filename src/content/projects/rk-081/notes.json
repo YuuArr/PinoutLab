@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "Variabel ini mengingat alarm sedang berbunyi atau tidak, terlepas dari keadaan pintu."
+  },
+  {
+    "line": 18,
+    "why": "Alarm menyala saat pintu terbuka. Setelah itu alarm tidak bergantung lagi pada pintu."
+  },
+  {
+    "line": 22,
+    "why": "Hanya tombol matikan yang bisa menghentikan alarm."
+  },
+  {
+    "line": 29,
+    "why": "millis() / 250 naik satu setiap 250 ms. Ganjil-genapnya membuat kedipan tanpa delay.",
+    "tryIt": "Ganti 250 dengan 100 supaya alarm berkedip lebih cepat."
+  },
+  {
+    "line": 33,
+    "why": "Jeda singkat supaya tombol dibaca 100 kali per detik."
+  }
+]

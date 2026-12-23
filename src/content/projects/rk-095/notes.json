@@ -1,0 +1,23 @@
+[
+  {
+    "line": 9,
+    "why": "Satu fungsi untuk semua nada: tinggi nada dari setengah periode, lamanya dari jumlah balikan."
+  },
+  {
+    "line": 11,
+    "why": "Membalik pin buzzer. Dua balikan membuat satu getaran."
+  },
+  {
+    "line": 26,
+    "why": "50 × 10 µs = 0,5 ms setengah periode, jadi 1000 Hz. 600 balikan × 0,5 ms = 0,3 detik.",
+    "tryIt": "Ubah 50 menjadi 40 supaya \"ting\" lebih tinggi."
+  },
+  {
+    "line": 27,
+    "why": "Setengah periode 0,8 ms memberi 625 Hz, nada lebih rendah untuk \"tong\"."
+  },
+  {
+    "line": 29,
+    "why": "Menunggu tombol dilepas supaya menahan tombol tidak membunyikan bel berulang-ulang."
+  }
+]

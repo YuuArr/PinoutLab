@@ -1,0 +1,23 @@
+[
+  {
+    "line": 2,
+    "why": "LED[0] adalah bit 0, LED[3] adalah bit 3."
+  },
+  {
+    "line": 9,
+    "why": "Geser hitungan ke kanan i kali, lalu ambil bit terakhir: hasilnya 0 atau 1 untuk LED ke-i."
+  },
+  {
+    "line": 14,
+    "why": "Bit dicetak dari yang terbesar supaya urutannya sama seperti cara menulis biner."
+  },
+  {
+    "line": 31,
+    "why": "Hanya tepat saat tombol baru ditekan yang dihitung."
+  },
+  {
+    "line": 32,
+    "why": "Empat bit hanya muat 0–15. Setelah 15, sisa bagi 16 membuatnya kembali ke 0.",
+    "tryIt": "Ganti 16 dengan 10 supaya hitungan hanya sampai 9."
+  }
+]

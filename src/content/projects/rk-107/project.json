@@ -1,0 +1,46 @@
+{
+  "code": "RK-107",
+  "title": "Jam pasir servo",
+  "summary": "Servo menjadi jarum hitung mundur 10 detik: bergerak dari 0° ke 180° sedikit demi sedikit, lalu kembali ke awal saat waktu habis.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, servo SG90 (oranye ke GPIO18 pin 12, merah ke 5V pin 4, cokelat ke GND pin 6), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Servo SG90",
+    "3 kabel jumper female-female"
+  ],
+  "notes": [
+    "Satu servo kecil boleh diberi daya dari pin 5V Raspberry Pi. Untuk servo besar, pakai catu terpisah."
+  ],
+  "concepts": [
+    {
+      "title": "PWM dan duty cycle",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "range()",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Format teks dengan %",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: servo dengan RPi.GPIO PWM (RK-059)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: meteran jarak berjarum (RK-079)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "jam_pasir_servo.py"
+}

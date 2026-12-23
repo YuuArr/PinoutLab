@@ -1,0 +1,49 @@
+{
+  "code": "RK-102",
+  "title": "Lampu tangga gpiozero",
+  "summary": "Tekan tombol, lampu menyala 5 detik lalu padam sendiri. Tekanan berikutnya selama lampu menyala menambah waktunya dari awal.",
+  "board": "rpi4-b",
+  "level": "Pemula",
+  "minutes": 20,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED di GPIO17 (pin 11) lewat resistor 220 Ω ke GND (pin 9), tombol dari GPIO27 (pin 13) ke GND (pin 14), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED 5 mm",
+    "Resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "4 kabel jumper female-male"
+  ],
+  "notes": [
+    "Button(27) memakai pull-up internal, jadi tombol cukup dihubungkan ke GND."
+  ],
+  "concepts": [
+    {
+      "title": "Callback (fungsi panggilan balik)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "time.monotonic(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Variabel global",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: lampu tangga otomatis (RK-094)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: tombol dan LED dengan RPi.GPIO (RK-051)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_tangga.py"
+}

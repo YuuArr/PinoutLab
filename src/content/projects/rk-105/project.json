@@ -1,0 +1,49 @@
+{
+  "code": "RK-105",
+  "title": "Lampu lalu lintas tombol penyeberang",
+  "summary": "Lampu kendaraan hijau. Saat tombol penyeberang ditekan, lampu berganti kuning lalu merah selama 5 detik, kemudian kembali hijau.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED merah di GPIO18 (pin 12), kuning di GPIO23 (pin 16), hijau di GPIO25 (pin 22) masing-masing lewat 220 Ω, tombol dari GPIO12 (pin 32) ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Semua katoda LED dan kaki tombol bertemu di GND pin 6."
+  ],
+  "concepts": [
+    {
+      "title": "Fungsi def",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "gpiozero Button",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Urutan keadaan",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: lampu lalu lintas dengan gpiozero (RK-052)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: lampu penyeberangan register (RK-098)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_penyeberang.py"
+}

@@ -1,0 +1,52 @@
+{
+  "code": "RK-091",
+  "title": "Tanya jarak lewat Telegram",
+  "summary": "Kirim /jarak ke bot Telegram, ESP32 membalas jarak HC-SR04 saat itu. Kirim /ada untuk menanyakan apakah ada benda di depan sensor.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 (TRIG ke GPIO23, ECHO lewat pembagi 1 kΩ/2 kΩ ke GPIO18, VCC ke VIN), LED hijau di GPIO4 lewat 220 Ω, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor ultrasonik HC-SR04",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "9 kabel jumper",
+    "Akun Telegram"
+  ],
+  "notes": [
+    "Buat bot lewat @BotFather, lalu ganti TOKEN_BOT_ANDA dengan token bot milikmu. Jangan bagikan token itu.",
+    "Pasang library UniversalTelegramBot dan ArduinoJson lewat Library Manager."
+  ],
+  "concepts": [
+    {
+      "title": "Bot Telegram dan token",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "WiFi dan internet",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Membandingkan String",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu kamar lewat Telegram (RK-066)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: meteran jarak Bluetooth (RK-074)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "telegram_jarak.ino"
+}

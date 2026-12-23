@@ -1,0 +1,51 @@
+{
+  "code": "RK-100",
+  "title": "Servo lima posisi",
+  "summary": "Setiap tekanan tombol memutar servo 45° lebih jauh: 0°, 45°, 90°, 135°, 180°, lalu kembali ke 0°. Pulsa servo dibuat sendiri tanpa library.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; servo SG90 dengan sinyal di PB1 (pin 15), 5V dari modul catu daya, tombol dari PB0 (pin 14) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "Servo SG90",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Servo mengambil daya dari modul catu daya breadboard, bukan dari pin chip."
+  ],
+  "concepts": [
+    {
+      "title": "Sinyal servo (PWM 50 Hz)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Array konstanta",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Deteksi tepi tombol",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: pintu servo dengan tombol (RK-065)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: lengan servo dua tombol (RK-083)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_bertahap.c"
+}

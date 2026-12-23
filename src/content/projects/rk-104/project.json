@@ -1,0 +1,50 @@
+{
+  "code": "RK-104",
+  "title": "Kode rahasia tiga tekanan",
+  "summary": "Tekan tombol tepat tiga kali dalam 2 detik untuk membuka pintu: LED hijau menyala 3 detik. Jumlah tekanan lain membunyikan buzzer.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, LED hijau di GPIO18 (pin 12) lewat resistor 220 Ω, buzzer aktif di GPIO25 (pin 22), tombol dari GPIO12 (pin 32) ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED hijau 5 mm",
+    "Resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Hitungan dimulai sejak tekanan pertama. Setelah 2 detik, jumlah tekanan diperiksa."
+  ],
+  "concepts": [
+    {
+      "title": "Callback (fungsi panggilan balik)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Menghitung kejadian",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "time.monotonic(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: kunci kombinasi dua tombol (RK-061)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: kunci pintu sandi Bluetooth (RK-089)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kode_rahasia.py"
+}

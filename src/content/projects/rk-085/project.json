@@ -1,0 +1,48 @@
+{
+  "code": "RK-085",
+  "title": "Tiga LED tiga irama",
+  "summary": "Merah berkedip tiap 1 detik, kuning tiap 0,5 detik, hijau tiap 0,25 detik, semuanya bersamaan. Belajar menjalankan beberapa tugas tanpa delay.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED merah di GPIO23, kuning di GPIO22, hijau di GPIO21, masing-masing lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "LED merah, kuning, dan hijau 5 mm",
+    "3 resistor 220 Ω",
+    "Breadboard",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Dengan delay(), tiga irama berbeda tidak bisa berjalan bersamaan. millis() membuatnya mungkin."
+  ],
+  "concepts": [
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Array: daftar nilai",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "Detak waktu tanpa delay panjang",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: LED berkedip (RK-010)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: lampu ombak PWMLED (RK-109)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "tiga_irama.ino"
+}

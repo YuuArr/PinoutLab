@@ -1,0 +1,50 @@
+{
+  "code": "RK-081",
+  "title": "Alarm pintu",
+  "summary": "Saat pintu dibuka, buzzer dan LED berkedip terus walau pintu ditutup lagi. Alarm baru berhenti setelah tombol matikan ditekan.",
+  "board": "arduino-uno-r3",
+  "level": "Pemula",
+  "minutes": 25,
+  "circuitLabel": "Rangkaian: Arduino Uno, tombol \"pintu\" dari pin 2 ke GND, tombol \"matikan\" dari pin 4 ke GND, buzzer aktif di pin 8, LED merah di pin 13 lewat resistor 220 Ω, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "2 tombol tekan 6 mm",
+    "Buzzer aktif 5V",
+    "LED merah 5 mm",
+    "Resistor 220 Ω",
+    "Breadboard",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Di pintu sungguhan, ganti tombol \"pintu\" dengan saklar magnet (reed switch). Cara membacanya sama."
+  ],
+  "concepts": [
+    {
+      "title": "Mode on/off (toggle)",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "INPUT_PULLUP",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: alarm pencuri ultrasonik (RK-108)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: alarm jarak Bluetooth (RK-090)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_pintu.ino"
+}
