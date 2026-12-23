@@ -1,0 +1,42 @@
+{
+  "code": "RK-049",
+  "title": "Lampu darurat merah-biru",
+  "summary": "Tombol menyalakan dan mematikan mode darurat: LED merah dan biru bergantian disertai bunyi buzzer. Tombol tetap terbaca karena program tidak pernah menunggu lama.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED merah di PB1 (pin 15) dan biru di PB2 (pin 16) lewat 220 Ω, buzzer aktif di PB3 (pin 17), tombol dari PB5 (pin 19) ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED merah dan biru + 2 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "Tombol tekan 6 mm",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040."
+  ],
+  "concepts": [
+    {
+      "title": "Detak waktu tanpa delay panjang",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Mode on/off (toggle)",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno (RK-016)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_darurat.c"
+}

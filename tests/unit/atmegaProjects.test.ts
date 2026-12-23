@@ -9,7 +9,7 @@ import { validateWiring } from '../../src/sim/validate';
 import { checkSource } from '../../src/sim/interp';
 import type { Circuit } from '../../src/circuit/types';
 
-const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047'];
+const SLUGS = ['rk-041', 'rk-042', 'rk-043', 'rk-044', 'rk-045', 'rk-046', 'rk-047', 'rk-048', 'rk-049'];
 
 /** Menjalankan hex hasil precompile proyek di rangkaian aslinya. */
 function boot(slug: string) {
@@ -114,4 +114,39 @@ describe('proyek ATmega328P', () => {
     s.engine.run(1000);
     expect(angle()).toBeCloseTo(180, -1);
   }, 180_000);
+
+  test('RK-048: LED nyaris padam di awal, terang di puncak, setengah di tengah', () => {
+    const s = boot('rk-048');
+    s.engine.run(1100);
+    // Bagian waktu menyala dalam satu periode 2 ms, dicuplik tiap 20 µs.
+    const duty = (ms: number) => {
+      let on = 0;
+      for (let i = 0; i < 100; i++) on += lv(s, 'P15', ms + i * 0.02) === 1 ? 1 : 0;
+      return on / 100;
+    };
+    expect(duty(20)).toBeLessThan(0.1);
+    expect(Math.abs(duty(500) - 0.5)).toBeLessThan(0.15);
+    expect(duty(980)).toBeGreaterThan(0.85);
+  }, 120_000);
+
+  test('RK-049: tombol menyalakan mode darurat, tekan lagi mematikannya', () => {
+    const s = boot('rk-049');
+    const press = () => {
+      s.inputs.setPressed('btn', true);
+      s.engine.run(50);
+      s.inputs.setPressed('btn', false);
+    };
+    s.engine.run(100);
+    expect(['P15', 'P16', 'P17'].map((p) => lv(s, p, 90))).toEqual([0, 0, 0]);
+    press();
+    const t0 = s.engine.nowUs() / 1000 - 50;
+    s.engine.run(600);
+    expect([lv(s, 'P15', t0 + 50), lv(s, 'P16', t0 + 50), lv(s, 'P17', t0 + 50)]).toEqual([1, 0, 1]);
+    expect([lv(s, 'P15', t0 + 200), lv(s, 'P16', t0 + 200), lv(s, 'P17', t0 + 200)]).toEqual([1, 0, 0]);
+    expect([lv(s, 'P15', t0 + 300), lv(s, 'P16', t0 + 300), lv(s, 'P17', t0 + 300)]).toEqual([0, 1, 1]);
+    press();
+    s.engine.run(200);
+    const t1 = s.engine.nowUs() / 1000 - 10;
+    expect(['P15', 'P16', 'P17'].map((p) => lv(s, p, t1))).toEqual([0, 0, 0]);
+  }, 120_000);
 });

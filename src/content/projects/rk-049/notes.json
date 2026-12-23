@@ -1,0 +1,27 @@
+[
+  {
+    "line": 9,
+    "why": "Program berputar setiap 10 ms. Di tiap putaran tombol dibaca dan pola diperbarui."
+  },
+  {
+    "line": 10,
+    "why": "50 detak × 10 ms = 500 ms untuk satu putaran merah lalu biru.",
+    "tryIt": "Ubah menjadi 20 agar lampunya berkedip lebih cepat."
+  },
+  {
+    "line": 20,
+    "why": "Buzzer berbunyi 100 ms di awal tiap warna."
+  },
+  {
+    "line": 23,
+    "why": "Ketiga keluaran diganti sekaligus; pull-up tombol di PB5 tidak tersentuh."
+  },
+  {
+    "line": 36,
+    "why": "Setiap tekanan baru membalik mode: mati menjadi aktif, aktif menjadi mati."
+  },
+  {
+    "line": 43,
+    "why": "Detak kembali ke 0 setelah 49, jadi polanya berulang."
+  }
+]

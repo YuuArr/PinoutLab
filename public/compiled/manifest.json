@@ -158,5 +158,15 @@
     "hash": "b12cb7e2191a1d7d5f551c059a91b4ed6bdd836e43c69d5408cc52e43696041b",
     "format": "hex",
     "board": "atmega328p"
+  },
+  "rk-048": {
+    "hash": "5439eaeff2a2764e52d3a24ae20cd37d041d4ff6d5435491c9e2acab5135c800",
+    "format": "hex",
+    "board": "atmega328p"
+  },
+  "rk-049": {
+    "hash": "fa6df8bcfdcef1393e34c15bd592a99544be5c8ed83f73758facfbb08b3cb416",
+    "format": "hex",
+    "board": "atmega328p"
   }
 }

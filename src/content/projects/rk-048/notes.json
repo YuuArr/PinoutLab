@@ -1,0 +1,27 @@
+[
+  {
+    "line": 6,
+    "why": "Tiap tingkat terang ditahan 5 periode (10 ms). 100 tingkat naik + 100 turun ≈ 2 detik per napas.",
+    "tryIt": "Ubah menjadi 2 agar napasnya lebih cepat."
+  },
+  {
+    "line": 9,
+    "why": "_delay_us hanya menerima angka tetap. Untuk jeda yang berubah, jeda 20 µs diulang n kali."
+  },
+  {
+    "line": 19,
+    "why": "Awal periode: LED menyala (kecuali terang = 0)."
+  },
+  {
+    "line": 23,
+    "why": "Sisa periode LED padam. Total selalu 100 × 20 µs = 2 ms, jadi frekuensinya tetap 500 Hz."
+  },
+  {
+    "line": 37,
+    "why": "Duty cycle naik dari 0% ke 99%: LED makin terang."
+  },
+  {
+    "line": 40,
+    "why": "Lalu turun lagi: LED meredup."
+  }
+]

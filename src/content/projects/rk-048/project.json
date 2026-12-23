@@ -1,0 +1,45 @@
+{
+  "code": "RK-048",
+  "title": "LED bernapas dengan PWM buatan sendiri",
+  "summary": "Tanpa timer: LED dinyalakan dan dipadamkan sangat cepat (500 kali per detik). Makin lama menyala dalam tiap periode, makin terang.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ATmega328P di breadboard, catu 5V ke VCC (pin 7) dan AVCC (pin 20), GND ke pin 8 dan 22, resistor 10 kΩ dari RESET (pin 1) ke 5V; LED putih di PB1 (pin 15) lewat 220 Ω ke GND",
+  "components": [
+    "ATmega328P-PU (DIP-28)",
+    "Modul catu daya breadboard 5V",
+    "Resistor 10 kΩ untuk RESET",
+    "Programmer USBasp",
+    "Breadboard",
+    "LED putih + resistor 220 Ω",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Chip memakai osilator internal 8 MHz (lfuse 0xE2), sama seperti RK-040.",
+    "Chip ini punya PWM perangkat keras (Timer1 di PB1). Proyek ini membuatnya dengan kode supaya cara kerjanya terlihat."
+  ],
+  "concepts": [
+    {
+      "title": "PWM (modulasi lebar pulsa)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Duty cycle",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32 (RK-032)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi (RK-053)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "led_bernapas.c"
+}
