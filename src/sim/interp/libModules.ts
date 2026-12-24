@@ -13,12 +13,14 @@ const I2C_BUFFER = 32;
 interface WireState {
   addr: number;
   buf: number[];
+  rx: number[];
 }
 
 export function wireClass(): ClassDef {
   const st = (e: CE) => (L: Frame) => {
     const o = e.ev(L) as Partial<WireState>;
     o.buf ??= [];
+    o.rx ??= [];
     o.addr ??= 0;
     return o as WireState;
   };
@@ -27,7 +29,7 @@ export function wireClass(): ClassDef {
     return ce(VOID, () => undefined, line);
   };
   return {
-    construct: () => () => ({ addr: 0, buf: [] }) satisfies WireState,
+    construct: () => () => ({ addr: 0, buf: [], rx: [] }) satisfies WireState,
     methods: {
       begin: noop('begin', 3),
       setClock: noop('setClock', 1),
@@ -61,9 +63,27 @@ export function wireClass(): ClassDef {
           return rt.hal!.i2cWrite(w.addr, w.buf) ? 0 : I2C_NACK_ADDR;
         }, line);
       },
-      requestFrom: (_e, _a, line) => ce(I(8, true), () => 0, line),
-      available: (_e, _a, line) => ce(I(32), () => 0, line),
-      read: (_e, _a, line) => ce(I(32), () => -1, line),
+      requestFrom: (e, args, line, c) => {
+        arity(c, 'requestFrom', args, 2, 3, line);
+        const g = st(e);
+        const [a, n] = args.slice(0, 2).map((x) => num(c, x));
+        const rt = c.rt;
+        return ce(I(8, true), (L) => {
+          const w = g(L);
+          w.rx = rt.hal!.i2cRead(a(L) & 0x7f, Math.max(0, Math.min(I2C_BUFFER, n(L)))) ?? [];
+          return w.rx.length;
+        }, line);
+      },
+      available: (e, args, line, c) => {
+        arity(c, 'available', args, 0, 0, line);
+        const g = st(e);
+        return ce(I(32), (L) => g(L).rx.length, line);
+      },
+      read: (e, args, line, c) => {
+        arity(c, 'read', args, 0, 0, line);
+        const g = st(e);
+        return ce(I(32), (L) => g(L).rx.shift() ?? -1, line);
+      },
     },
   };
 }

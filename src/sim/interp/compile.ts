@@ -43,6 +43,8 @@ export interface Rt {
 
 export interface ClassDef {
   fields?: Record<string, CType>;
+  /** Objek bernilai (mis. DateTime): boleh dibuat sebagai nilai, disalin, dan dikembalikan fungsi. */
+  value?: boolean;
   /** Membuat objek saat program dimulai. */
   construct(args: CE[], line: number, c: Compiler): (L: Frame) => object;
   methods: Record<string, (self: CE, args: CE[], line: number, c: Compiler) => CE>;
@@ -415,7 +417,11 @@ export class Compiler {
       const init = d.init;
       if (init?.k === 'ctor' && init.type.base === t.cls) args = init.args;
       else if (init?.k === 'call' && init.fn.k === 'id' && init.fn.name === t.cls) args = init.args;
-      else if (init) this.fail(`Objek ${t.cls} dibuat tanpa tanda =, mis. ${t.cls} ${d.name};`, d.line);
+      else if (init && cls.value) {
+        const v = this.expr(init);
+        if (v.t.k !== 'obj' || v.t.cls !== t.cls) this.fail(`Nilai awal "${d.name}" harus bertipe ${t.cls}.`, d.line);
+        return v.ev;
+      } else if (init) this.fail(`Objek ${t.cls} dibuat tanpa tanda =, mis. ${t.cls} ${d.name};`, d.line);
       return cls.construct(args.map((a) => this.expr(a)), d.line, this);
     }
     if (d.ctorArgs) {
@@ -621,6 +627,12 @@ export class Compiler {
       case 'bin':
         return this.binExpr(e);
       case 'un':
+        if (e.op === '&') {
+          const a = this.expr(e.a);
+          if (a.t.k !== 'obj') this.fail('Operator pointer "&" hanya didukung untuk objek, mis. &Wire.', line);
+          return a;
+        }
+        return unary(this, e.op, this.expr(e.a), false, line);
       case 'post':
         return unary(this, e.op, this.expr(e.a), e.k === 'post', line);
       case 'assign':
@@ -735,7 +747,11 @@ export class Compiler {
     const t = this.type(spec);
     const as = args.map((x) => this.expr(x));
     if (t.k === 'String') return this.lib.functions.get('String')!(as, line, this);
-    if (t.k === 'obj') this.fail(`Objek ${t.cls} harus dibuat sebagai variabel, mis. ${t.cls} nama;`, line);
+    if (t.k === 'obj') {
+      const cls = this.lib.classes.get(t.cls)!;
+      if (cls.value) return { t, ev: cls.construct(as, line, this), line };
+      this.fail(`Objek ${t.cls} harus dibuat sebagai variabel, mis. ${t.cls} nama;`, line);
+    }
     if (as.length !== 1) this.fail(`${spec.base}(...) butuh tepat satu nilai.`, line);
     return this.castTo(t, as[0], line);
   }
@@ -786,13 +802,14 @@ export class Compiler {
 
   private method(self: CE, name: string, args: CE[], line: number): CE {
     if (self.t.k === 'String' || self.t.k === 'cstr') {
-      const m = this.lib.classes.get('String')!.methods[name];
+      const sm = this.lib.classes.get('String')!.methods;
+      const m = Object.hasOwn(sm, name) ? sm[name] : undefined;
       if (!m || (self.t.k === 'cstr' && name !== 'length')) this.fail(`String tidak punya fungsi ${name}().`, line, self.t.k === 'cstr' ? 'Bungkus teks dengan String(...) agar bisa memakai fungsi String.' : '');
       return m(self, args, line, this);
     }
     if (self.t.k !== 'obj') this.fail(`Nilai bertipe ${typeName(self.t)} tidak punya fungsi ${name}().`, line);
     const cls = this.lib.classes.get(self.t.cls)!;
-    const m = cls.methods[name];
+    const m = Object.hasOwn(cls.methods, name) ? cls.methods[name] : undefined;
     if (!m) this.fail(`${self.t.cls} tidak punya fungsi ${name}() di simulator.`, line, `Lihat daftar yang didukung di halaman dukungan simulator.`);
     return m(self, args, line, this);
   }
@@ -802,7 +819,8 @@ export class Compiler {
     if (self.t.k !== 'obj') this.fail(`Nilai bertipe ${typeName(self.t)} tidak punya anggota ${e.name}.`, e.line, `Bila ${e.name} adalah fungsi, tulis ${e.name}().`);
     const ft = this.lib.classes.get(self.t.cls)?.fields?.[e.name];
     if (!ft) {
-      if (this.lib.classes.get(self.t.cls)?.methods[e.name]) this.fail(`${e.name} adalah fungsi; tulis ${e.name}().`, e.line);
+      const ms = this.lib.classes.get(self.t.cls)?.methods;
+      if (ms && Object.hasOwn(ms, e.name)) this.fail(`${e.name} adalah fungsi; tulis ${e.name}().`, e.line);
       this.fail(`${self.t.cls} tidak punya anggota ${e.name}.`, e.line);
     }
     const get = self.ev;

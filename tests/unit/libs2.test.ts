@@ -80,3 +80,13 @@ describe('DS18B20 di Raspberry Pi', () => {
     expect(JSON.stringify(r.errors)).toContain('NoSensorFound');
   }, 60_000);
 });
+
+describe('TM1637 di Raspberry Pi', () => {
+  test('tm1637.numbers() menampilkan 12:34', async () => {
+    const c = circuit('pi', [['d', 'tm1637']], [['d', 'VCC', 'pi', 'P1'], ['d', 'GND', 'pi', 'P9'], ['d', 'CLK', 'pi', 'P11'], ['d', 'DIO', 'pi', 'P13']]);
+    const src = 'import tm1637\ntm = tm1637.TM1637(clk=17, dio=27)\ntm.brightness(4)\ntm.numbers(12, 34)\n';
+    const r = await runPiSource(src, c, 1000);
+    expect(r.errors).toEqual([]);
+    expect(r.bus.models.partStates(0).d).toMatchObject({ on: true, brightness: 4, digits: '06,db,4f,66' });
+  }, 60_000);
+});

@@ -3,6 +3,11 @@ import { describe, expect, test } from 'vitest';
 import type { Circuit, PlacedPart } from '../../src/circuit/types';
 import type { PartId } from '../../src/geometry/types';
 import { OLED_W } from '../../src/sim/ssd1306';
+import { SimBus } from '../../src/sim/bus';
+import { VirtualClock } from '../../src/sim/clock';
+import { MemoryInputs } from '../../src/sim/inputs';
+import { createInterpreter, runFor as runInterp } from '../../src/sim/interp';
+import type { SimEvent } from '../../src/sim/protocol';
 import { withUsb } from './power';
 import { bootEspSource, bootUnoSource, serialOf } from './simHarness';
 
@@ -96,5 +101,64 @@ for (const board of ['uno', 'esp'] as Board[]) {
       s.run(500);
       expect(s.bus.models.partStates(0).m).toMatchObject({ on: true, brightness: 5, digits: '06,db,4f,66' });
     }, 60_000);
+  });
+}
+
+/** Penerjemah browser (dipakai saat kode diubah tanpa server kompilasi). */
+function interp(board: Board, src: string, c: Circuit) {
+  const clock = new VirtualClock();
+  const inputs = new MemoryInputs();
+  const bus = new SimBus(c, board);
+  const events: SimEvent[] = [];
+  const engine = createInterpreter(src, board === 'uno' ? 'uno' : 'esp32', { clock, inputs, bus, emit: (e) => events.push(e) });
+  return { inputs, bus, events, run: (ms: number) => runInterp(engine, ms, clock) };
+}
+
+const fbPixel = (fb: string) => {
+  const ram = Uint8Array.from({ length: fb.length / 2 }, (_, i) => parseInt(fb.slice(i * 2, i * 2 + 2), 16));
+  return (x: number, y: number) => (ram[(y >> 3) * OLED_W + x] >> (y & 7)) & 1;
+};
+
+for (const board of ['uno', 'esp'] as Board[]) {
+  describe(`penerjemah ${board}`, () => {
+    test('OLED: teks dan kotak sama dengan hasil kompilasi', () => {
+      const s = interp(board, OLED_SKETCH, circuit(board, 'oled', [['VCC', 'V'], ['GND', 'G'], ['SDA', 'SDA'], ['SCL', 'SCL']]));
+      s.run(1500);
+      expect(serialOf(s.events)).toContain('ok');
+      const st = s.bus.models.partStates(0).m as { on: boolean; fb: string };
+      expect(st.on).toBe(true);
+      const px = fbPixel(st.fb);
+      expect([0, 1, 2, 3, 4, 5, 6].map((y) => px(0, y))).toEqual([1, 1, 1, 1, 1, 1, 1]);
+      expect([px(100, 40), px(119, 49), px(110, 45)]).toEqual([1, 1, 0]);
+    });
+
+    test('RTClib: adjust, now(), toString()', () => {
+      const s = interp(board, RTC_SKETCH, circuit(board, 'rtc', [['VCC', 'V'], ['GND', 'G'], ['SDA', 'SDA'], ['SCL', 'SCL']]));
+      s.run(3500);
+      expect(serialOf(s.events)).toMatch(/25\/12\/2026 00:00:01\r\n5\r\n0/);
+    });
+
+    test('TM1637Display: 12:34', () => {
+      const [clk, dio] = board === 'uno' ? ['2', '3'] : ['18', '19'];
+      const s = interp(board, TM_SKETCH.replace('tm(2, 3)', `tm(${clk}, ${dio})`), circuit(board, 'tm1637', [['VCC', 'V'], ['GND', 'G'], ['CLK', clk], ['DIO', dio]]));
+      s.run(500);
+      expect(s.bus.models.partStates(0).m).toMatchObject({ on: true, brightness: 5, digits: '06,db,4f,66' });
+    });
+
+    test('DallasTemperature membaca suhu slider', () => {
+      const pin = board === 'uno' ? '2' : '4';
+      const src = `#include <OneWire.h>
+#include <DallasTemperature.h>
+OneWire oneWire(${pin});
+DallasTemperature sensors(&oneWire);
+void setup() { Serial.begin(9600); sensors.begin(); Serial.print("n="); Serial.println(sensors.getDeviceCount()); }
+void loop() { sensors.requestTemperatures(); Serial.println(sensors.getTempCByIndex(0), 2); delay(1000); }`;
+      const s = interp(board, src, circuit(board, 'ds18b20', [['VCC', 'V'], ['GND', 'G'], ['DAT', pin]]));
+      s.inputs.setValue('m', 31.3);
+      s.run(1500);
+      const out = serialOf(s.events);
+      expect(out).toContain('n=1');
+      expect(out).toContain('31.31');
+    });
   });
 }

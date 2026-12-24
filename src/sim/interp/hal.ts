@@ -33,6 +33,8 @@ const TELEGRAM_SEND_US = 150_000;
 const TELEGRAM_POLL_US = 50_000;
 const I2C_BYTE_US = 90;
 const DHT_READ_US = 5000;
+/** Pencarian ROM 1-Wire (64 × 3 slot ± 70 µs). */
+const DS_SEARCH_US = 13_000;
 /** analogWrite Uno: pin PWM dan frekuensinya. */
 const UNO_PWM: Record<number, number> = { 3: 490.2, 5: 976.5, 6: 976.5, 9: 490.2, 10: 490.2, 11: 490.2 };
 
@@ -284,6 +286,31 @@ export class Hal {
     dev.i2cStop();
     this.out.dirty();
     return true;
+  }
+
+  /** Satu transaksi baca I2C; undefined bila alamat tidak menjawab. */
+  i2cRead(addr: number, n: number): number[] | undefined {
+    this.sleepUs((n + 1) * I2C_BYTE_US);
+    const [sda, scl] = this.i2cPins();
+    const dev = this.bus.models.devices;
+    if (!dev.i2cConnect(addr, sda, scl, this.now(), true)) {
+      this.warnOnce(`i2c${addr}`, `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)}. Periksa kabel SDA/SCL, catu modul, dan alamatnya.`);
+      return undefined;
+    }
+    const out = Array.from({ length: n }, () => dev.i2cRead());
+    dev.i2cStop();
+    return out;
+  }
+
+  /** DS18B20: field 0 = jumlah probe di pin, 1 = suhu °C (NaN bila tidak menjawab). */
+  ds18b20(pin: number, field: 0 | 1): number {
+    const id = this.pinId(pin);
+    if (!id) return field === 0 ? 0 : Number.NaN;
+    if (field === 0) {
+      this.sleepUs(DS_SEARCH_US);
+      return this.bus.models.devices.countDs18b20(id, this.now());
+    }
+    return this.bus.models.devices.readDs18b20(id, this.now()) ?? Number.NaN;
   }
 
   /** DHT: field 0 = suhu °C, 1 = kelembapan %. NaN bila sensor tidak menjawab. */

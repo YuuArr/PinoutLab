@@ -34,7 +34,7 @@ export interface PiEngine {
 
 const FILENAME = 'program.py';
 const STOP = 'RkStop';
-const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, w1thermsensor, time, dan pustaka standar Python';
+const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, w1thermsensor, tm1637, time, dan pustaka standar Python';
 /** Pembacaan suhu DS18B20 lewat kernel w1-therm (resolusi 12 bit). */
 const DS_CONVERT_US = 750_000;
 /** Pin fisik I2C1: GPIO2 SDA (pin 3), GPIO3 SCL (pin 5). */

@@ -673,3 +673,122 @@ w1.Sensor = Sensor
 w1.NoSensorFoundError = NoSensorFoundError
 w1.SensorNotReadyError = SensorNotReadyError
 sys.modules["w1thermsensor"] = w1
+
+# ---------------------------------------------------------------- tm1637 (modul 4 digit 7-segmen)
+tm1637_mod = types.ModuleType("tm1637")
+_TM_DIGITS = (0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F, 0x77, 0x7C, 0x39, 0x5E, 0x79, 0x71)
+_TM_CHARS = {
+    " ": 0x00, "-": 0x40, "_": 0x08, "*": 0x63, "a": 0x77, "b": 0x7C, "c": 0x39, "d": 0x5E, "e": 0x79, "f": 0x71,
+    "g": 0x3D, "h": 0x76, "i": 0x06, "j": 0x1E, "l": 0x38, "n": 0x54, "o": 0x3F, "p": 0x73, "q": 0x67, "r": 0x50,
+    "s": 0x6D, "t": 0x78, "u": 0x3E, "y": 0x6E,
+}
+
+
+class TM1637:
+    """API sama dengan raspberrypi-tm1637 (pustaka tm1637). CLK dan DIO dikendalikan bit demi bit."""
+
+    def __init__(self, clk, dio, brightness=7):
+        self.clk = _pin(clk)
+        self.dio = _pin(dio)
+        self._bright = brightness & 7
+        rk_host.setup(self.clk, "output")
+        rk_host.setup(self.dio, "output")
+        rk_host.write(self.clk, 1)
+        rk_host.write(self.dio, 1)
+
+    def _delay(self):
+        rk_host.sleep_us(10)
+
+    def _start(self):
+        rk_host.write(self.dio, 0)
+        self._delay()
+
+    def _stop(self):
+        rk_host.write(self.dio, 0)
+        self._delay()
+        rk_host.write(self.clk, 1)
+        self._delay()
+        rk_host.write(self.dio, 1)
+        self._delay()
+
+    def _byte(self, b):
+        for i in range(8):
+            rk_host.write(self.clk, 0)
+            rk_host.write(self.dio, (b >> i) & 1)
+            self._delay()
+            rk_host.write(self.clk, 1)
+            self._delay()
+        rk_host.write(self.clk, 0)
+        rk_host.setup(self.dio, "input")
+        self._delay()
+        rk_host.write(self.clk, 1)
+        self._delay()
+        rk_host.write(self.clk, 0)
+        rk_host.setup(self.dio, "output")
+        rk_host.write(self.dio, 0)
+
+    def _command(self, *data):
+        self._start()
+        for b in data:
+            self._byte(b & 0xFF)
+        self._stop()
+
+    def brightness(self, val=None):
+        if val is None:
+            return self._bright
+        if not 0 <= val <= 7:
+            raise ValueError("Brightness out of range")
+        self._bright = val
+        self._command(0x88 | self._bright)
+
+    def write(self, segments, pos=0):
+        if not 0 <= pos <= 5:
+            raise ValueError("Position out of range")
+        self._command(0x40)
+        self._command(0xC0 | pos, *segments)
+        self._command(0x88 | self._bright)
+
+    @staticmethod
+    def encode_digit(digit):
+        return _TM_DIGITS[digit & 0x0F]
+
+    def encode_char(self, char):
+        if char.isdigit():
+            return _TM_DIGITS[int(char)]
+        return _TM_CHARS.get(char.lower(), 0x00)
+
+    def encode_string(self, string):
+        return [self.encode_char(c) for c in string]
+
+    def hex(self, val):
+        self.write([self.encode_digit(int(c, 16)) for c in "{:04x}".format(val & 0xFFFF)])
+
+    def number(self, num):
+        num = max(-999, min(num, 9999))
+        self.write(self.encode_string("{0: >4d}".format(num)))
+
+    def numbers(self, num1, num2, colon=True):
+        num1 = max(-9, min(num1, 99))
+        num2 = max(-9, min(num2, 99))
+        segments = self.encode_string("{0:0>2d}{1:0>2d}".format(num1, num2))
+        if colon:
+            segments[1] |= 0x80
+        self.write(segments)
+
+    def temperature(self, num):
+        if num < -9:
+            self.show("lo")
+        elif num > 99:
+            self.show("hi")
+        else:
+            self.write(self.encode_string("{0: >2d}".format(num)) + [0x63, 0x39])
+
+    def show(self, string, colon=False):
+        segments = self.encode_string(str(string)[:4].ljust(4))
+        if colon and len(segments) > 1:
+            segments[1] |= 0x80
+        self.write(segments)
+
+
+tm1637_mod.TM1637 = TM1637
+sys.modules["tm1637"] = tm1637_mod

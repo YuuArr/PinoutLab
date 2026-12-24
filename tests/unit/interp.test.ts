@@ -119,9 +119,9 @@ describe('interpreter: pesan kesalahan', () => {
   });
 
   test('library di luar daftar ditolak', () => {
-    const errs = checkSource('uno', '#include <SPI.h>\nvoid setup(){}\nvoid loop(){}\n');
+    const errs = checkSource('uno', '#include <SD.h>\nvoid setup(){}\nvoid loop(){}\n');
     expect(errs[0].line).toBe(1);
-    expect(errs[0].message).toMatch(/SPI\.h/);
+    expect(errs[0].message).toMatch(/SD\.h/);
   });
 
   test('loop() wajib ada', () => {

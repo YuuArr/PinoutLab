@@ -78,7 +78,7 @@ export class Parser {
     return this.next();
   }
   private checkKeyword(t: Tok): void {
-    const u = UNSUPPORTED[t.v];
+    const u = Object.hasOwn(UNSUPPORTED, t.v) ? UNSUPPORTED[t.v] : undefined;
     if (t.k === 'id' && u) this.fail(u[0], t.line, u[1]);
   }
 
@@ -443,6 +443,11 @@ export class Parser {
     if (t.k === 'op' && ['-', '+', '!', '~', '++', '--'].includes(t.v)) {
       this.next();
       return { k: 'un', op: t.v, a: this.parseUnary(), line: t.line };
+    }
+    // &objek (mis. &Wire) diterima: penerjemah memperlakukan alamat objek sama dengan objeknya.
+    if (t.k === 'op' && t.v === '&' && this.toks[this.i + 1]?.k === 'id') {
+      this.next();
+      return { k: 'un', op: '&', a: this.parseUnary(), line: t.line };
     }
     if (t.k === 'op' && (t.v === '*' || t.v === '&')) this.fail(`Operator pointer "${t.v}" belum didukung oleh penerjemah di browser.`, t.line);
     // (tipe) ekspresi
