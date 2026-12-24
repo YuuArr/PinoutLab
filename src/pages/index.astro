@@ -4,9 +4,18 @@ import { HeroBoard } from '../components/HeroBoard';
 import Base from '../layouts/Base.astro';
 import { PATHS, TOPICS, pathProjects } from '../lib/learningPath';
 import { listProjects } from '../lib/loadProject';
+import { PROJECT_GROUPS, groupProjects, projectTags } from '../lib/projectGroups';
 import { getPart } from '../parts/registry';
 
 const projects = await listProjects();
+const groups = groupProjects(projects);
+const BOARD_FILTERS = [
+  { id: 'arduino-uno-r3', label: 'Arduino Uno' },
+  { id: 'esp32-devkit-v1', label: 'ESP32' },
+  { id: 'atmega328p-dip28', label: 'ATmega328P' },
+  { id: 'rpi4-b', label: 'Raspberry Pi 4' },
+] as const;
+const usedGroups = PROJECT_GROUPS.filter((g) => groups.some((x) => x.group.id === g.id) || projects.some((p) => projectTags(p).includes(g.id)));
 
 const boards = [
   { partId: 'esp32-devkit-v1', spec: '30 pin · Wi-Fi + Bluetooth · 3.3V logic', viewBox: '-10 -10 302 575', stage: 'Simulator: tahap 1' },
@@ -68,20 +77,44 @@ const boards = [
   <section class="section" id="proyek">
     <div class="wrap">
       <h2 class="h2">Proyek</h2>
-      <ul class="plist">
+      <p class="muted">{projects.length} proyek, dikelompokkan menurut modul atau sensor utamanya. Pilih board atau modul untuk menyaring.</p>
+      <div class="filters">
+        <div class="frow" role="group" aria-label="Saring menurut board">
+          <span class="flabel">Board</span>
+          <button type="button" class="chip" aria-pressed="true" data-filter-board="">Semua</button>
+          {BOARD_FILTERS.map((b) => <button type="button" class="chip" aria-pressed="false" data-filter-board={b.id}>{b.label}</button>)}
+        </div>
+        <div class="frow" role="group" aria-label="Saring menurut modul atau sensor">
+          <span class="flabel">Modul</span>
+          <button type="button" class="chip" aria-pressed="true" data-filter-tag="">Semua</button>
+          {usedGroups.map((g) => <button type="button" class="chip" aria-pressed="false" data-filter-tag={g.id}>{g.title}</button>)}
+        </div>
+      </div>
+      <div class="groups">
         {
-          projects.map((p) => (
-            <li data-project data-search={`${p.meta.code} ${p.meta.title} ${p.meta.summary} ${getPart(p.meta.board).name}`.toLowerCase()}>
-              <a href={`/proyek/${p.slug}/`} class="prow">
-                <span class="mono muted">{p.meta.code}</span>
-                <span class="prow-title">{p.meta.title}</span>
-                <span class="muted">{getPart(p.meta.board).name}</span>
-                <span class="muted">{p.meta.level}</span>
-              </a>
-            </li>
+          groups.map(({ group, projects: list }) => (
+            <details class="pgroup" data-group={group.id}>
+              <summary>
+                <span class="gtitle">{group.title}</span>
+                <span class="muted ghint">{group.hint}</span>
+                <span class="mono gcount" data-group-count>{list.length} proyek</span>
+              </summary>
+              <ul class="plist">
+                {list.map((p) => (
+                  <li data-project data-board={p.meta.board} data-tags={projectTags(p).join(' ')} data-search={`${p.meta.code} ${p.meta.title} ${p.meta.summary} ${getPart(p.meta.board).name} ${p.meta.components.join(' ')}`.toLowerCase()}>
+                    <a href={`/proyek/${p.slug}/`} class="prow">
+                      <span class="mono muted">{p.meta.code}</span>
+                      <span class="prow-title">{p.meta.title}</span>
+                      <span class="muted">{getPart(p.meta.board).name}</span>
+                      <span class={`muted lvl lvl-${p.meta.level.toLowerCase()}`}>{p.meta.level}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))
         }
-      </ul>
+      </div>
       <p class="muted" data-project-empty hidden>Belum ada proyek yang cocok. Coba kata lain, misalnya nama sensor atau aktuatornya.</p>
     </div>
   </section>
@@ -90,16 +123,50 @@ const boards = [
 <script>
   const input = document.querySelector<HTMLInputElement>('[data-project-search]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('[data-group]')];
   const empty = document.querySelector<HTMLElement>('[data-project-empty]');
-  input?.addEventListener('input', () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const state = { board: '', tag: '' };
+
+  function apply() {
+    const words = (input?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = words.length > 0 || state.board !== '' || state.tag !== '';
     let shown = 0;
     for (const item of items) {
-      const hit = words.every((w) => (item.dataset.search ?? '').includes(w));
+      const hit =
+        words.every((w) => (item.dataset.search ?? '').includes(w)) &&
+        (!state.board || item.dataset.board === state.board) &&
+        (!state.tag || (item.dataset.tags ?? '').split(' ').includes(state.tag));
       item.hidden = !hit;
       if (hit) shown++;
     }
+    for (const g of groups) {
+      const n = g.querySelectorAll('[data-project]:not([hidden])').length;
+      g.hidden = n === 0;
+      const count = g.querySelector('[data-group-count]');
+      if (count) count.textContent = `${n} proyek`;
+      // Saat menyaring, kelompok yang berisi hasil langsung dibuka.
+      if (filtering) g.open = n > 0;
+    }
     if (empty) empty.hidden = shown > 0;
+  }
+
+  function bindChips(attr: 'data-filter-board' | 'data-filter-tag', key: 'board' | 'tag') {
+    const chips = [...document.querySelectorAll<HTMLButtonElement>(`[${attr}]`)];
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        state[key] = chip.getAttribute(attr) ?? '';
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        if (!state.board && !state.tag && !input?.value) for (const g of groups) g.open = false;
+        apply();
+      });
+    }
+  }
+
+  bindChips('data-filter-board', 'board');
+  bindChips('data-filter-tag', 'tag');
+  input?.addEventListener('input', () => {
+    if (!input.value && !state.board && !state.tag) for (const g of groups) g.open = false;
+    apply();
   });
 </script>
 
@@ -120,8 +187,27 @@ const boards = [
   .path a:hover { border-color: var(--c-text); color: var(--c-accent-dark); }
   .boards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
   .boards .mono { font-size: 12px; }
-  .plist { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+  .filters { margin-top: 20px; display: grid; gap: 10px; }
+  .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .flabel { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; min-width: 64px; }
+  .chip { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--c-line); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  .chip:hover { border-color: var(--c-text); }
+  .chip:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+  .chip[aria-pressed='true'] { background: var(--c-text); border-color: var(--c-text); color: #fff; }
+  .groups { margin-top: 24px; border-top: 1px solid var(--c-line); }
+  .pgroup[hidden] { display: none; }
+  .pgroup > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 18px 4px; border-bottom: 1px solid var(--c-line); cursor: pointer; list-style: none; }
+  .pgroup > summary::-webkit-details-marker { display: none; }
+  .pgroup > summary::before { content: '+'; font-family: var(--font-mono, monospace); width: 14px; color: var(--c-accent-dark); }
+  .pgroup[open] > summary::before { content: '−'; }
+  .pgroup > summary:hover .gtitle { color: var(--c-accent-dark); }
+  .pgroup > summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+  .gtitle { font-size: 18px; font-weight: 600; }
+  .ghint { font-size: 14px; flex: 1 1 200px; }
+  .gcount { font-size: 13px; }
+  .plist { list-style: none; margin: 0 0 8px 18px; padding: 0; }
   .plist li[hidden] { display: none; }
+  .lvl-mahir { color: var(--c-accent-dark); font-weight: 600; }
   .prow { display: grid; grid-template-columns: 90px minmax(0, 2fr) minmax(0, 1fr) 100px; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--c-line); text-decoration: none; font-size: 15px; }
   .prow:hover .prow-title { color: var(--c-accent-dark); text-decoration: underline; }
   .prow-title { font-weight: 500; }

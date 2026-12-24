@@ -16,7 +16,9 @@ test.describe('beranda', () => {
     await expect(title).toContainText('LED biru onboard');
   });
 
-  test('daftar proyek memuat RK-012 dan menuju halaman proyek', async ({ page }) => {
+  test('daftar proyek berkelompok: buka kelompok Sensor jarak lalu menuju RK-012', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /Palang pintu otomatis/ })).toBeHidden();
+    await page.locator('[data-group="jarak"] > summary').click();
     await page.getByRole('link', { name: /Palang pintu otomatis/ }).click();
     await expect(page).toHaveURL(/\/proyek\/rk-012\/?$/);
   });
@@ -28,6 +30,20 @@ test.describe('beranda', () => {
     await search.fill('zzz tidak ada');
     await expect(page.locator('[data-project]:visible')).toHaveCount(0);
     await expect(page.getByText('Belum ada proyek yang cocok')).toBeVisible();
+  });
+
+  test('filter board dan modul menyaring proyek dan membuka kelompoknya', async ({ page }) => {
+    await page.locator('[data-filter-board="rpi4-b"]').click();
+    await expect(page.locator('[data-filter-board="rpi4-b"]')).toHaveAttribute('aria-pressed', 'true');
+    const visible = page.locator('[data-project]:visible');
+    expect(await visible.count()).toBeGreaterThan(5);
+    for (const b of await visible.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.board))) expect(b).toBe('rpi4-b');
+    await page.locator('[data-filter-tag="jarak"]').click();
+    expect(await visible.count()).toBeGreaterThan(0);
+    for (const t of await visible.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.tags))) expect(t).toContain('jarak');
+    await page.locator('[data-filter-board=""]').click();
+    await page.locator('[data-filter-tag=""]').click();
+    await expect(page.locator('[data-project]:visible')).toHaveCount(0);
   });
 
   test('tidak ada pelanggaran aksesibilitas serius', async ({ page }) => {
