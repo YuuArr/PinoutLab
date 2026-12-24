@@ -3,6 +3,8 @@ import type { Circuit } from '../circuit/types';
 import { KEYPAD_KEYS } from '../parts/modules';
 import { getPart } from '../parts/registry';
 import { DEFAULTS } from '../sim/devices';
+import { ENV_SENSORS } from '../sim/envSensors';
+import { DS18B20_DEFAULT_C } from '../sim/onewire';
 import type { CompileError } from './compileClient';
 import type { ChatLine } from './useEngine';
 
@@ -204,7 +206,15 @@ function Slider({ label, min, max, step, value, unit, onChange, data }: SliderPr
   );
 }
 
-const SLIDER_TYPES = ['hc-sr04', 'potentiometer', 'button-6mm', 'ldr-module', 'dht22', 'pir', 'keypad-4x4', 'joystick'];
+const SLIDER_TYPES = ['hc-sr04', 'potentiometer', 'button-6mm', 'ldr-module', 'dht22', 'pir', 'keypad-4x4', 'joystick', 'ds18b20', ...Object.keys(ENV_SENSORS)];
+/** Judul slider sensor lingkungan. */
+const ENV_LABEL: Record<string, string> = {
+  'soil-moisture': 'Kebasahan tanah',
+  mq2: 'Kadar gas atau asap di MQ-2',
+  flame: 'Kedekatan nyala api',
+  rain: 'Air hujan di pelat',
+  'water-level': 'Tinggi air di sensor',
+};
 
 /** Slider sensor dan tombol tekan (alternatif keyboard untuk papan). */
 export function InputsPanel({ circuit, values, pressed, running, onValue, onPress }: InputsPanelProps) {
@@ -225,6 +235,14 @@ export function InputsPanel({ circuit, values, pressed, running, onValue, onPres
               return <Slider key={p.id} label={`Putaran potensiometer (${p.id})`} min={0} max={100} step={1} value={pct(p.id, 0.5)} unit="%" onChange={(v) => onValue(p.id, v / 100)} data={{ 'data-pot': p.id }} />;
             case 'ldr-module':
               return <Slider key={p.id} label={`Cahaya di sekitar LDR (${p.id})`} min={0} max={100} step={1} value={pct(p.id, DEFAULTS.light)} unit="%" onChange={(v) => onValue(p.id, v / 100)} data={{ 'data-light': p.id }} />;
+            case 'soil-moisture':
+            case 'mq2':
+            case 'flame':
+            case 'rain':
+            case 'water-level':
+              return <Slider key={p.id} label={`${ENV_LABEL[p.type]} (${p.id})`} min={0} max={100} step={1} value={pct(p.id, ENV_SENSORS[p.type].initial)} unit="%" onChange={(v) => onValue(p.id, v / 100)} data={{ 'data-env': p.id }} />;
+            case 'ds18b20':
+              return <Slider key={p.id} label={`Suhu di probe DS18B20 (${p.id})`} min={-10} max={100} step={0.5} value={values[p.id] ?? DS18B20_DEFAULT_C} unit=" °C" onChange={(v) => onValue(p.id, v)} data={{ 'data-temp': p.id }} />;
             case 'dht22':
               return (
                 <div key={p.id} className="sim-inputs">

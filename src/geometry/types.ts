@@ -45,7 +45,16 @@ export type PartId =
   | 'keypad-4x4'
   | 'joystick'
   | 'relay'
-  | 'stepper';
+  | 'stepper'
+  | 'soil-moisture'
+  | 'mq2'
+  | 'flame'
+  | 'rain'
+  | 'water-level'
+  | 'ds18b20'
+  | 'oled'
+  | 'rtc'
+  | 'tm1637';
 
 export interface PartDef {
   id: PartId;

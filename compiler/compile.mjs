@@ -25,7 +25,7 @@ export const ESP32_HOST_IMPORTS = [
   'pin_mode', 'pin_write', 'pin_read', 'adc_read', 'pwm_set', 'tone_set', 'clock_us', 'sleep_us', 'pulse_in', 'rand_u32',
   'serial_write', 'serial_avail', 'serial_read', 'bt_begin', 'bt_write', 'bt_avail', 'bt_read', 'wifi_begin', 'wifi_status',
   'tg_send', 'tg_poll', 'tg_read', 'tg_pop', 'unsupported', 'emscripten_notify_memory_growth',
-  'i2c_write', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read',
+  'i2c_write', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read', 'ds18b20',
 ];
 
 const AVR_DEFS = ['-mmcu=atmega328p', '-DF_CPU=16000000L', '-DARDUINO=10806', '-DARDUINO_AVR_UNO', '-DARDUINO_ARCH_AVR'];
@@ -36,6 +36,8 @@ const AVR_CPP = ['-c', '-Os', '-std=gnu++11', '-fpermissive', '-fno-exceptions',
 const EMCC_FLAGS = ['-O2', '-std=gnu++17', '-fno-exceptions', '-I', join(SDK, 'include'), '-I', RANGKAI_LIBS];
 /** Pustaka Rangkai yang ikut dibangun ke SDK ESP32 (DHT punya versi host sendiri di esp32-sdk/include). */
 const ESP32_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp'];
+/** Pustaka Rangkai yang ikut dibangun untuk Uno/ATmega. */
+const UNO_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'DHT.cpp', 'OneWire.cpp', 'DallasTemperature.cpp'];
 
 class CompileError extends Error {
   constructor(stderr) {
@@ -113,7 +115,7 @@ function unoLibs() {
     const coreSrc = (await readdir(coreDir)).filter((f) => /\.(c|cpp|S)$/.test(f)).map((f) => join(coreDir, f));
     const core = await buildArchive(dir, 'core.a', coreSrc);
     const servo = await buildArchive(join(dir, 'servo'), 'servo.a', [join(SERVO, 'Servo.cpp')]);
-    const libSrc = [join(WIRE(), 'Wire.cpp'), join(WIRE(), 'utility', 'twi.c'), ...['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'DHT.cpp'].map((f) => join(RANGKAI_LIBS, f))];
+    const libSrc = [join(WIRE(), 'Wire.cpp'), join(WIRE(), 'utility', 'twi.c'), ...UNO_LIB_SOURCES.map((f) => join(RANGKAI_LIBS, f))];
     const libs = await buildArchive(join(dir, 'libs'), 'libs.a', libSrc);
     return { core, servo, libs };
   });

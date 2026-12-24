@@ -4,6 +4,7 @@ import { esp32DevkitV1 } from '../boards/esp32DevkitV1';
 import { rpi4b } from '../boards/rpi4b';
 import { battery2x18650, button6mm, buzzer, l298n, led5mm, potentiometer, power5v, resistor, ttMotor, usbPower } from './basic';
 import { hcsr04 } from './hcsr04';
+import { ds18b20, flame, mq2, oled, rain, rtc, soilMoisture, tm1637, waterLevel } from './modules2';
 import { dht22, joystick, keypad4x4, lcdI2c, ldrModule, pir, relay, rgbLed, sevenSeg, stepper } from './modules';
 import { powerRail } from './powerRail';
 import { sg90 } from './sg90';
@@ -47,6 +48,15 @@ const PARTS: Record<PartId, PartDef> = {
   joystick,
   relay,
   stepper,
+  'soil-moisture': soilMoisture,
+  mq2,
+  flame,
+  rain,
+  'water-level': waterLevel,
+  ds18b20,
+  oled,
+  rtc,
+  tm1637,
 };
 
 export function getPart(id: PartId): PartDef {

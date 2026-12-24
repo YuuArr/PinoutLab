@@ -34,7 +34,9 @@ export interface PiEngine {
 
 const FILENAME = 'program.py';
 const STOP = 'RkStop';
-const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, time, dan pustaka standar Python';
+const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, w1thermsensor, time, dan pustaka standar Python';
+/** Pembacaan suhu DS18B20 lewat kernel w1-therm (resolusi 12 bit). */
+const DS_CONVERT_US = 750_000;
 /** Pin fisik I2C1: GPIO2 SDA (pin 3), GPIO3 SCL (pin 5). */
 const SDA_PIN = 'P3';
 const SCL_PIN = 'P5';
@@ -152,6 +154,15 @@ export async function createPi(host: PiHost, opts: PiOptions = {}): Promise<PiEn
       const r = id ? bus.models.devices.readDht(id, clock.nowUs()) : undefined;
       if (!r) return Number.NaN;
       return field === 0 ? r.tempC : r.humidity;
+    },
+    ds18b20(bcm: number, field: number) {
+      checkStop();
+      const id = rpiPinId(bcm);
+      if (!id) return field === 0 ? 0 : Number.NaN;
+      if (field === 0) return bus.models.devices.countDs18b20(id, clock.nowUs());
+      // Kernel w1-therm: konversi 12 bit ± 750 ms per pembacaan.
+      out.sleep(DS_CONVERT_US);
+      return bus.models.devices.readDs18b20(id, clock.nowUs()) ?? Number.NaN;
     },
     unsupported(name: string) {
       if (warned.has(name)) return;

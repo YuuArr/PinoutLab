@@ -226,6 +226,8 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
         }
         return;
       }
+      // Level awal pin masukan (pull-up modul, tombol) sudah terlihat sejak instruksi pertama.
+      refreshInputs();
       while (nowUs() < end) {
         const next = Math.min(end, nowUs() + INPUT_REFRESH_US, bus.models.nextTransition(nowUs()) ?? Number.POSITIVE_INFINITY);
         step(Math.max(next, nowUs() + 1));

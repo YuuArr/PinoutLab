@@ -28,6 +28,15 @@ const partId = z.enum([
   'joystick',
   'relay',
   'stepper',
+  'soil-moisture',
+  'mq2',
+  'flame',
+  'rain',
+  'water-level',
+  'ds18b20',
+  'oled',
+  'rtc',
+  'tm1637',
 ]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });

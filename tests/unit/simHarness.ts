@@ -16,10 +16,15 @@ export const btOf = (events: SimEvent[]) => events.flatMap((e) => (e.t === 'bt' 
 
 export async function bootUno(slug: string) {
   const p = await loadProject(slug);
-  const r = await compile('uno', p.sketch);
+  return bootUnoSource(p.sketch, p.circuit);
+}
+
+/** Menjalankan kode Uno sembarang di rangkaian tertentu (board id "uno"). */
+export async function bootUnoSource(sketch: string, circuit: Circuit) {
+  const r = await compile('uno', sketch);
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const inputs = new MemoryInputs();
-  const bus = new SimBus(p.circuit, 'uno');
+  const bus = new SimBus(circuit, 'uno');
   const events: SimEvent[] = [];
   const engine = createAvr(new TextDecoder().decode(r.data), { inputs, bus, emit: (e) => events.push(e) }, 'uno');
   let elapsed = 0;
@@ -42,11 +47,16 @@ export async function bootEsp(slug: string, second = false) {
   const p = await loadProject(slug);
   const src = second ? p.sketch2 : p.sketch;
   if (src === undefined) throw new Error(`${slug} tidak punya program board kedua`);
+  return bootEspSource(src, p.circuit);
+}
+
+/** Menjalankan kode ESP32 sembarang di rangkaian tertentu (board id "esp"). */
+export async function bootEspSource(src: string, circuit: Circuit) {
   const r = await compile('esp32', src);
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
-  const bus = new SimBus(p.circuit, 'esp');
+  const bus = new SimBus(circuit, 'esp');
   const events: SimEvent[] = [];
   const engine = await createEsp32(r.data, { clock, inputs, bus, emit: (e) => events.push(e) });
   return { clock, inputs, bus, events, now: () => clock.nowUs() / 1000, run: (ms: number) => runFor(engine, ms, clock) };
@@ -54,6 +64,12 @@ export async function bootEsp(slug: string, second = false) {
 
 export async function runPi(slug: string, ms: number, prepare?: (inputs: MemoryInputs, clock: VirtualClock) => void) {
   const p = await loadProject(slug);
+  return runPiSource(p.sketch, p.circuit, ms, prepare);
+}
+
+/** Menjalankan program Python sembarang di rangkaian tertentu (board id "pi"). */
+export async function runPiSource(source: string, circuit: Circuit, ms: number, prepare?: (inputs: MemoryInputs, clock: VirtualClock) => void) {
+  const p = { sketch: source, circuit };
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
   const bus = new SimBus(p.circuit, 'pi');

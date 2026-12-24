@@ -36,6 +36,12 @@ const SUPPLY_LEVEL_OUTPUTS: Partial<Record<PartId, { pins: string[]; vcc: string
   dht22: { pins: ['DATA'], vcc: 'VCC' },
   'ldr-module': { pins: ['DO', 'AO'], vcc: 'VCC' },
   joystick: { pins: ['VRx', 'VRy'], vcc: '5V' },
+  'soil-moisture': { pins: ['DO', 'AO'], vcc: 'VCC' },
+  mq2: { pins: ['DO', 'AO'], vcc: 'VCC' },
+  flame: { pins: ['DO', 'AO'], vcc: 'VCC' },
+  rain: { pins: ['DO', 'AO'], vcc: 'VCC' },
+  'water-level': { pins: ['S'], vcc: 'VCC' },
+  ds18b20: { pins: ['DAT'], vcc: 'VCC' },
 };
 
 interface Ctx {

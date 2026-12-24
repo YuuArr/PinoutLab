@@ -36,6 +36,8 @@ RK_IMPORT(unsupported) void rk_unsupported(const char* p, size_t n);
 RK_IMPORT(i2c_write) int rk_i2c_write(int sda, int scl, int addr, const uint8_t* p, size_t n);
 /** DHT: field 0 = suhu °C, 1 = kelembapan %. NAN bila sensor tidak menjawab. */
 RK_IMPORT(dht_read) double rk_dht_read(int pin, int field);
+/** DS18B20: field 0 = jumlah probe di pin, 1 = suhu °C (NAN bila tidak menjawab). */
+RK_IMPORT(ds18b20) double rk_ds18b20(int pin, int field);
 /** UART2 (Serial2, GPIO16 RX / GPIO17 TX). */
 RK_IMPORT(uart2_write) void rk_uart2_write(const char* p, size_t n);
 RK_IMPORT(uart2_avail) int rk_uart2_avail(void);

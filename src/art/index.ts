@@ -4,6 +4,7 @@ import { batteryArt, buttonArt, buzzerArt, l298nArt, ledArt, potentiometerArt, p
 import { esp32Art } from './Esp32Art';
 import { hcsr04Art } from './Hcsr04Art';
 import { dht22Art, joystickArt, keypadArt, lcdArt, ldrArt, pirArt, relayArt, rgbLedArt, sevenSegArt, stepperArt } from './ModulesArt';
+import { ds18b20Art, flameArt, mq2Art, oledArt, rainArt, rtcArt, soilMoistureArt, tm1637Art, waterLevelArt } from './Modules2Art';
 import { powerRailArt } from './PowerRailArt';
 import { rpi4Art } from './Rpi4Art';
 import { sg90Art } from './Sg90Art';
@@ -38,4 +39,13 @@ export const ART: Record<PartId, PartArt> = {
   joystick: joystickArt,
   relay: relayArt,
   stepper: stepperArt,
+  'soil-moisture': soilMoistureArt,
+  mq2: mq2Art,
+  flame: flameArt,
+  rain: rainArt,
+  'water-level': waterLevelArt,
+  ds18b20: ds18b20Art,
+  oled: oledArt,
+  rtc: rtcArt,
+  tm1637: tm1637Art,
 };

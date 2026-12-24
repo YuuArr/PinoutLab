@@ -611,3 +611,65 @@ rplcd_i2c.CharLCD = CharLCD
 rplcd.i2c = rplcd_i2c
 sys.modules["RPLCD"] = rplcd
 sys.modules["RPLCD.i2c"] = rplcd_i2c
+
+# ---------------------------------------------------------------- w1thermsensor (DS18B20 di GPIO4, dtoverlay=w1-gpio)
+w1 = types.ModuleType("w1thermsensor")
+_W1_PIN = 4
+
+
+class NoSensorFoundError(Exception):
+    pass
+
+
+class SensorNotReadyError(Exception):
+    pass
+
+
+class Unit:
+    DEGREES_C = "celsius"
+    DEGREES_F = "fahrenheit"
+    KELVIN = "kelvin"
+
+
+class Sensor:
+    DS18B20 = 0x28
+
+
+class W1ThermSensor:
+    """API sama dengan w1thermsensor 2.x. Bus 1-Wire Raspberry Pi ada di GPIO4 (pin fisik 7)."""
+
+    def __init__(self, sensor_type=None, sensor_id=None):
+        if rk_host.ds18b20(_W1_PIN, 0) < 1:
+            raise NoSensorFoundError("No Unknown temperature sensor with id '' found (periksa kabel DAT ke GPIO4 dan catu probe)")
+        self.type = Sensor.DS18B20
+        self.id = sensor_id or "3c01d607e348"
+        self.name = "DS18B20"
+
+    @classmethod
+    def get_available_sensors(cls, types=None):
+        return [cls() for _ in range(int(rk_host.ds18b20(_W1_PIN, 0)))]
+
+    def get_temperature(self, unit=Unit.DEGREES_C):
+        c = rk_host.ds18b20(_W1_PIN, 1)
+        if c != c:
+            raise SensorNotReadyError("Sensor is not yet ready to read temperature")
+        c = round(float(c) * 16) / 16
+        if unit == Unit.DEGREES_F:
+            return c * 1.8 + 32
+        if unit == Unit.KELVIN:
+            return c + 273.15
+        return c
+
+    def get_temperatures(self, units):
+        return [self.get_temperature(u) for u in units]
+
+    def set_resolution(self, resolution, persist=False):
+        pass
+
+
+w1.W1ThermSensor = W1ThermSensor
+w1.Unit = Unit
+w1.Sensor = Sensor
+w1.NoSensorFoundError = NoSensorFoundError
+w1.SensorNotReadyError = SensorNotReadyError
+sys.modules["w1thermsensor"] = w1

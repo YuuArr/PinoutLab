@@ -31,6 +31,15 @@ const SHORT_NAME: Record<PartId, string> = {
   joystick: 'Joystick',
   relay: 'Relay',
   stepper: 'Stepper',
+  'soil-moisture': 'Sensor tanah',
+  mq2: 'MQ-2',
+  flame: 'Sensor api',
+  rain: 'Sensor hujan',
+  'water-level': 'Sensor air',
+  ds18b20: 'DS18B20',
+  oled: 'OLED',
+  rtc: 'RTC',
+  tm1637: 'TM1637',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {

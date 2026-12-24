@@ -29,6 +29,8 @@ const WIFI_CONNECT_US = 1_500_000;
 const TELEGRAM_SEND_US = 150_000;
 const ADC_MAX = 4095;
 const ADC_VREF = 3.3;
+/** Pencarian ROM 1-Wire (64 × 3 slot ± 70 µs). */
+const DS_SEARCH_US = 13_000;
 const I2C_BYTE_US = 90;
 const I2C_NACK_ADDR = 2;
 const DHT_READ_US = 5000;
@@ -173,6 +175,21 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
         return Number.NaN;
       }
       return field === 0 ? r.tempC : r.humidity;
+    },
+    ds18b20(gpio: number, field: number) {
+      const pin = pinOf(gpio);
+      if (!pin) return field === 0 ? 0 : Number.NaN;
+      if (field === 0) {
+        // Pencarian ROM 64 bit: ± 13 ms.
+        out.sleep(DS_SEARCH_US);
+        return bus.models.devices.countDs18b20(pin, now());
+      }
+      const c = bus.models.devices.readDs18b20(pin, now());
+      if (c === undefined) {
+        warnOnce(`ds${gpio}`, `DS18B20 tidak menjawab di GPIO${gpio}. Periksa kabel DAT dan catu probe.`);
+        return Number.NaN;
+      }
+      return c;
     },
     uart2_write: (p: number, n: number) => out.event({ t: 'uart2', text: str(p, n) }),
     uart2_avail: () => inputs.available('serial2'),

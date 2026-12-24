@@ -2,7 +2,9 @@ import type { PartState } from '../art/types';
 import type { Circuit, PlacedPart } from '../circuit/types';
 import { KEYPAD_KEYS } from '../parts/modules';
 import type { SimBus } from './bus';
+import { ENV_SENSORS, envDoActive, isEnvSensor } from './envSensors';
 import { Hd44780 } from './hd44780';
+import { Ds18b20, DS18B20_DEFAULT_C } from './onewire';
 import type { Driver, NetLevel, Netlist } from './netlist';
 
 /** Nilai bawaan masukan modul saat slider belum digeser. */
@@ -45,6 +47,11 @@ interface Stepper {
   stalled: boolean;
 }
 
+interface Probe {
+  part: PlacedPart;
+  chip: Ds18b20;
+}
+
 interface Lcd {
   part: PlacedPart;
   chip: Hd44780;
@@ -85,6 +92,7 @@ export class Devices {
   private readonly pirs: Pir[];
   private readonly steppers: Stepper[];
   private readonly lcds: Lcd[];
+  private readonly probes: Probe[];
   private i2cTarget?: Lcd;
 
   constructor(
@@ -96,10 +104,11 @@ export class Devices {
     this.pirs = of('pir').map((part) => ({ part }));
     this.steppers = of('stepper').map((part) => ({ part, halfSteps: 0, stalled: false }));
     this.lcds = of('lcd-i2c').map((part) => ({ part, chip: new Hd44780() }));
+    this.probes = of('ds18b20').map((part) => ({ part, chip: new Ds18b20(part.id, () => this.bus.inputs.value(part.id) ?? DS18B20_DEFAULT_C) }));
   }
 
   get active(): boolean {
-    return this.dhts.length + this.pirs.length + this.steppers.length > 0;
+    return this.dhts.length + this.pirs.length + this.steppers.length + this.probes.length > 0;
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -132,6 +141,11 @@ export class Devices {
   onChange(tUs: number, n: Netlist, levels: Map<number, NetLevel>): void {
     for (const d of this.dhts) this.watchDht(d, tUs, n, levels);
     for (const s of this.steppers) this.watchStepper(s, tUs, n, levels);
+    for (const p of this.probes) {
+      if (!this.powered(levels, n, p.part.id)) continue;
+      if (this.boardHoldsLow(n, this.net(n, p.part.id, 'DAT'))) p.chip.fall(tUs);
+      else p.chip.rise(tUs);
+    }
   }
 
   private watchDht(d: Dht, t: number, n: Netlist, levels: Map<number, NetLevel>): void {
@@ -191,6 +205,10 @@ export class Devices {
     };
     for (const d of this.dhts) for (const [at] of d.edges ?? []) offer(at);
     for (const p of this.pirs) if (p.lastMotion !== undefined) offer(p.lastMotion + PIR_HOLD_US);
+    for (const p of this.probes) {
+      const e = p.chip.nextEdge(t);
+      if (e !== undefined) offer(e);
+    }
     return next;
   }
 
@@ -206,6 +224,13 @@ export class Devices {
       for (const [at, l] of d.edges ?? []) if (at <= t) level = l;
       if (level === 0) ds.push({ net, level: 0, kind: 'signal', source: `${d.part.id}.DATA` });
     }
+    for (const p of this.probes) {
+      if (!this.powered(lv, n, p.part.id)) continue;
+      const net = this.net(n, p.part.id, 'DAT');
+      // Pull-up 4.7 kΩ di papan adaptor.
+      ds.push({ net, level: 1, kind: 'rail', cost: 1, source: `${p.part.id}.DAT` });
+      if (p.chip.holdsLow(t)) ds.push({ net, level: 0, kind: 'signal', source: `${p.part.id}.DAT` });
+    }
     for (const p of this.pirs) {
       if (!this.powered(lv, n, p.part.id)) continue;
       ds.push({ net: this.net(n, p.part.id, 'OUT'), level: this.motion(p, t) ? 1 : 0, kind: 'signal', source: `${p.part.id}.OUT` });
@@ -215,13 +240,26 @@ export class Devices {
       const bright = (this.bus.inputs.value(part.id) ?? DEFAULTS.light) >= LDR_THRESHOLD;
       ds.push({ net: this.net(n, part.id, 'DO'), level: bright ? 0 : 1, kind: 'signal', source: `${part.id}.DO` });
     }
+    for (const part of this.circuit.parts.filter((p) => isEnvSensor(p.type) && ENV_SENSORS[p.type].doThreshold !== undefined)) {
+      if (!this.powered(lv, n, part.id)) continue;
+      const active = envDoActive(part.type, this.envValue(part));
+      ds.push({ net: this.net(n, part.id, 'DO'), level: active ? 0 : 1, kind: 'signal', source: `${part.id}.DO` });
+    }
     return ds;
   }
 
-  /** Tegangan analog AO LDR dan VRx/VRy joystick. */
+  /** Nilai slider sensor lingkungan (0..1). */
+  private envValue(part: PlacedPart): number {
+    return Math.max(0, Math.min(1, this.bus.inputs.value(part.id) ?? ENV_SENSORS[part.type].initial));
+  }
+
+  /** Tegangan analog AO LDR, VRx/VRy joystick, dan AO/S sensor lingkungan. */
   analogAt(net: number, t: number): number | undefined {
     const n = this.bus.netlist();
     for (const part of this.circuit.parts) {
+      if (isEnvSensor(part.type) && this.net(n, part.id, ENV_SENSORS[part.type].aoPin) === net) {
+        return this.supplyVolts(this.bus.levels(t), n, part.id) * ENV_SENSORS[part.type].ao(this.envValue(part));
+      }
       if (part.type === 'ldr-module' && this.net(n, part.id, 'AO') === net) {
         const v = this.supplyVolts(this.bus.levels(t), n, part.id);
         return v * (1 - Math.max(0, Math.min(1, this.bus.inputs.value(part.id) ?? DEFAULTS.light)));
@@ -272,12 +310,36 @@ export class Devices {
     return { tempC: Math.round(this.tempOf(d.part.id) * 10) / 10, humidity: Math.round(this.humidityOf(d.part.id) * 10) / 10 };
   }
 
+  /** Pembacaan DS18B20 tingkat tinggi (ESP32/Raspberry Pi/penerjemah): °C bila probe tersambung dan bertenaga. */
+  readDs18b20(pin: string, t: number): number | undefined {
+    const n = this.bus.netlist();
+    const net = n.netOf(this.bus.ref(pin));
+    const levels = this.bus.levels(t);
+    const p = this.probes.find((x) => this.near(n, this.net(n, x.part.id, 'DAT'), net) && this.powered(levels, n, x.part.id));
+    return p?.chip.readNow();
+  }
+
+  /** Jumlah probe DS18B20 yang tersambung dan bertenaga di pin ini. */
+  countDs18b20(pin: string, t: number): number {
+    const n = this.bus.netlist();
+    const net = n.netOf(this.bus.ref(pin));
+    const levels = this.bus.levels(t);
+    return this.probes.filter((x) => this.near(n, this.net(n, x.part.id, 'DAT'), net) && this.powered(levels, n, x.part.id)).length;
+  }
+
   /** State gambar part tambahan; undefined = bukan part di sini. */
   state(part: PlacedPart, t: number, n: Netlist, levels: Map<number, NetLevel>, pwmDuty: (lv: NetLevel | undefined) => number): PartState | undefined {
     const id = part.id;
     const lv = (pin: string) => levels.get(this.net(n, id, pin));
     const inputs = this.bus.inputs;
+    if (isEnvSensor(part.type)) {
+      const powered = this.powered(levels, n, id);
+      const level = this.envValue(part);
+      return { level, powered, doLow: powered && envDoActive(part.type, level) };
+    }
     switch (part.type) {
+      case 'ds18b20':
+        return { tempC: this.bus.inputs.value(id) ?? DS18B20_DEFAULT_C, powered: this.powered(levels, n, id) };
       case 'dht22':
         return { tempC: this.tempOf(id), humidity: this.humidityOf(id), powered: this.powered(levels, n, id) };
       case 'ldr-module': {
