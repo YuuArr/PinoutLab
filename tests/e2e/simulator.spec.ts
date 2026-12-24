@@ -67,13 +67,14 @@ test.describe('simulator', () => {
     await expect(part(page, 'led').locator('[data-led-glow]')).toHaveCount(0);
   });
 
-  test('RK-031: tombol ▲ di HP virtual membuat kedua motor maju', async ({ page }) => {
+  test('RK-031: tombol ▲ di HP virtual membuat kedua roda maju', async ({ page }) => {
     await open(page, 'rk-031');
     await run(page);
     await expect(page.locator('[data-bt-status]')).toContainText('Mobil-Rangkai');
     await page.locator('[data-pad="F"]').click();
     await expect(part(page, 'motorA').locator('[data-motor]')).toHaveAttribute('data-motor', 'maju');
-    await expect(part(page, 'motorB').locator('[data-motor]')).toHaveAttribute('data-motor', 'maju');
+    // Motor kanan terpasang cermin, porosnya berputar balik saat roda maju.
+    await expect(part(page, 'motorB').locator('[data-motor]')).toHaveAttribute('data-motor', 'mundur');
     await page.locator('[data-pad="S"]').click();
     await expect(part(page, 'motorA').locator('[data-motor]')).toHaveAttribute('data-motor', 'diam');
   });
@@ -242,6 +243,15 @@ test.describe('simulator — semua ukuran layar', () => {
     await expect.poll(async () => Number(await arena.getAttribute('data-car-x')), { timeout: 10_000 }).toBeGreaterThan(startX + 20);
     const results = await new AxeBuilder({ page }).include('.sim-arena').analyze();
     expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+  });
+
+  test('RK-031: mobil RC Bluetooth bergerak maju di arena', async ({ page }) => {
+    await open(page, 'rk-031');
+    const arena = page.locator('.sim-arena-svg');
+    const startX = Number(await arena.getAttribute('data-car-x'));
+    await run(page);
+    await page.locator('[data-pad="F"]').click();
+    await expect.poll(async () => Number(await arena.getAttribute('data-car-x')), { timeout: 10_000 }).toBeGreaterThan(startX + 20);
   });
 
   test('tidak ada scroll horizontal', async ({ page }) => {

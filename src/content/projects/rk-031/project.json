@@ -17,7 +17,9 @@
   ],
   "notes": [
     "GND baterai, GND L298N, dan GND ESP32 wajib disatukan. Tanpa ground bersama, motor bergerak acak.",
-    "Biarkan jumper ENA dan ENB terpasang supaya kedua motor selalu aktif."
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3. Dengan begitu huruf F membuat kedua roda maju.",
+    "Biarkan jumper ENA dan ENB terpasang supaya kedua motor selalu aktif.",
+    "Tekan Jalankan lalu lihat panel Arena mobil. Pakai tombol arah di bawah arena (sama seperti huruf F, B, L, R, S dari HP) untuk mengemudikan mobil mengitari kotak rintangan."
   ],
   "concepts": [
     {

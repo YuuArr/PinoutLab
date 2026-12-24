@@ -74,17 +74,18 @@ describe('perilaku kode bawaan proyek', () => {
     expect(s.bus.models.partStates(s.clock.nowUs()).led.on).toBe(true);
   }, 120_000);
 
-  test('RK-031: perintah Bluetooth F → kedua motor maju, S → berhenti', async () => {
+  test('RK-031: perintah Bluetooth F → kedua roda maju (motor kanan dipasang cermin), S → berhenti', async () => {
     const s = await bootEsp32('rk-031');
     s.run(50);
     s.inputs.push('bt', 'F');
     s.run(50);
     let st = s.bus.models.partStates(s.clock.nowUs());
-    expect([st.motorA.speed, st.motorB.speed]).toEqual([1, 1]);
+    // Motor kanan terpasang cermin (kabel ditukar), jadi porosnya berputar balik saat roda maju.
+    expect([st.motorA.speed, st.motorB.speed]).toEqual([1, -1]);
     s.inputs.push('bt', 'S');
     s.run(50);
     st = s.bus.models.partStates(s.clock.nowUs());
-    expect([st.motorA.speed, st.motorB.speed]).toEqual([0, 0]);
+    expect([st.motorA.speed, Math.abs(Number(st.motorB.speed))]).toEqual([0, 0]);
   }, 120_000);
 
   test('RK-034: benda di 10 cm → pesan Telegram dan buzzer', async () => {

@@ -268,7 +268,7 @@
     {
       "from": {
         "part": "drv",
-        "pin": "OUT3"
+        "pin": "OUT4"
       },
       "to": {
         "part": "motorB",
@@ -293,7 +293,7 @@
     {
       "from": {
         "part": "drv",
-        "pin": "OUT4"
+        "pin": "OUT3"
       },
       "to": {
         "part": "motorB",
@@ -315,5 +315,10 @@
         }
       ]
     }
-  ]
+  ],
+  "car": {
+    "track": "rintangan",
+    "left": "motorA",
+    "right": "motorB"
+  }
 }
