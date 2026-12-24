@@ -245,6 +245,28 @@ test.describe('simulator — semua ukuran layar', () => {
     expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
   });
 
+  test('papan kerja bisa diperbesar, diperkecil, digeser, dan dikembalikan pas', async ({ page }) => {
+    await open(page, 'rk-012');
+    const board = page.locator('[data-workbench]');
+    const width = async () => Number((await board.getAttribute('viewBox'))!.split(' ')[2]);
+    const left = async () => Number((await board.getAttribute('viewBox'))!.split(' ')[0]);
+    const fit = await width();
+    await page.getByRole('button', { name: 'Perbesar papan' }).click();
+    expect(await width()).toBeLessThan(fit);
+    await page.getByRole('button', { name: 'Perkecil papan' }).click();
+    await page.getByRole('button', { name: 'Perkecil papan' }).click();
+    expect(await width()).toBeGreaterThan(fit);
+    const box = (await board.boundingBox())!;
+    const x0 = await left();
+    await page.mouse.move(box.x + 6, box.y + 6);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 106, box.y + 6, { steps: 5 });
+    await page.mouse.up();
+    expect(await left()).toBeLessThan(x0);
+    await page.getByRole('button', { name: 'Pas di layar' }).click();
+    expect(await width()).toBe(fit);
+  });
+
   test('RK-031: mobil RC Bluetooth bergerak maju di arena', async ({ page }) => {
     await open(page, 'rk-031');
     const arena = page.locator('.sim-arena-svg');

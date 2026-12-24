@@ -312,7 +312,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
           <p className="sim-hint muted">
             {running
               ? 'Simulasi berjalan. Tahan klik pada tombol tekan untuk menekannya. Mengubah rangkaian akan menghentikan simulasi.'
-              : 'Klik satu pin lalu pin lain untuk memasang kabel. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah.'}
+              : 'Klik satu pin lalu pin lain untuk memasang kabel. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah. Perbesar dengan roda mouse atau tombol + dan −, geser papan dengan menyeret bagian kosong.'}
           </p>
           {(serverSource === 'link' || serverSource === 'saved') && (
             <p className="sim-hint muted" data-server={compileUrl}>

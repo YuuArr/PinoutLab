@@ -21,11 +21,20 @@
 .sim-bench-tools > .btn { cursor: pointer; }
 .sim-bench-tools > .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .sim-board-wrap {
-  border: 1px solid var(--c-line); border-radius: 12px; min-height: 420px; overflow: hidden;
-  background-color: var(--c-surface);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  position: relative; border: 1px solid var(--c-line); border-radius: 12px; min-height: 420px; overflow: hidden;
+  background-color: var(--c-screen);
+  background-image: radial-gradient(rgba(18, 20, 22, 0.16) 1px, transparent 1px);
   background-size: 16px 16px;
+  color: var(--c-screen-ink);
 }
+.sim-board-wrap .sim-board { cursor: grab; }
+.sim-board-wrap .sim-board:active { cursor: grabbing; }
+.sim-zoom { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(18, 20, 22, 0.15); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.sim-zoom-btn { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--c-screen-ink); font: 600 14px var(--font-sans); cursor: pointer; }
+.sim-zoom-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sim-zoom-btn:hover { background: rgba(18, 20, 22, 0.08); }
+.sim-zoom-btn:focus-visible { outline: 2px solid var(--c-accent-deep); outline-offset: 1px; }
+.sim-zoom-level { min-width: 44px; padding-right: 8px; text-align: right; font: 600 13px var(--font-sans); color: var(--c-screen-muted); font-variant-numeric: tabular-nums; }
 .sim-board { display: block; width: 100%; height: 100%; min-height: 420px; max-height: 72vh; touch-action: none; user-select: none; }
 .sim-part { cursor: grab; outline: none; }
 .sim-part:active { cursor: grabbing; }
