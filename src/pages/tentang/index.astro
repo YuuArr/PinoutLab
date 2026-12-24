@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONCEPTS } from '../../content/concepts';
+import { listProjects } from '../../lib/loadProject';
+import { PATHS } from '../../lib/learningPath';
+
+const projects = await listProjects();
+const stats = [
+  { value: projects.length, label: 'proyek siap jalan' },
+  { value: PATHS.length, label: 'board: Uno, ESP32, ATmega328P, Raspberry Pi' },
+  { value: CONCEPTS.length, label: 'halaman konsep' },
+];
+
+const AUTHOR = 'Yudis Jalu Wicaksono';
+const contacts = [
+  { label: 'Email', text: 'yudisjalu03@gmail.com', href: 'mailto:yudisjalu03@gmail.com' },
+  { label: 'LinkedIn', text: 'linkedin.com/in/yudis-jalu-2ba461457', href: 'https://www.linkedin.com/in/yudis-jalu-2ba461457/' },
+  { label: 'GitHub', text: 'github.com/YuuArr', href: 'https://github.com/YuuArr' },
+  { label: 'Portofolio & CV', text: 'yuuarr.github.io/CV', href: 'https://yuuarr.github.io/CV/' },
+];
+
+const built = [
+  {
+    title: 'Simulator di browser',
+    text: 'Kode Arduino Uno dan ATmega328P dijalankan di emulator AVR (avr8js), kode ESP32 dikompilasi ke WebAssembly, dan program Python Raspberry Pi berjalan di Pyodide. Kode yang diubah pengguna dijalankan oleh penerjemah C/C++ khusus di browser, atau dikompilasi ulang di server bila tersedia.',
+  },
+  {
+    title: 'Model komponen dan protokol',
+    text: 'LED, servo, motor, stepper, sensor ultrasonik, DHT22, DS18B20 (1-Wire), LCD dan OLED (I2C), RTC, TM1637, keypad, dan sensor lingkungan dimodelkan sampai tingkat sinyal di pin.',
+  },
+  {
+    title: 'Pemeriksa rangkaian',
+    text: 'Gambar rangkaian dibuat dari data pin datasheet. Simulator memperingatkan kesalahan nyata: LED tanpa resistor, modul 5V ke pin 3,3V, GND tidak tersambung, atau board tanpa catu daya.',
+  },
+  {
+    title: 'Materi belajar',
+    text: 'Setiap proyek punya daftar komponen, rangkaian, penjelasan per baris kode, dan ide otak-atik. Jalur belajar per board menyusunnya dari Pemula sampai Mahir.',
+  },
+];
+
+const stack = ['Astro', 'React', 'TypeScript', 'WebAssembly', 'avr8js', 'Pyodide', 'Vitest', 'Playwright', 'axe-core', 'Cloudflare Pages'];
+---
+<Base title="Tentang — Rangkai" description={`Rangkai dibuat oleh ${AUTHOR}, lulusan S1 Sistem Komputer UNIKOM, sebagai proyek portofolio.`}>
+  <section class="wrap head">
+    <p class="eyebrow eyebrow-accent">Tentang</p>
+    <h1>Rangkai dibuat oleh {AUTHOR}.</h1>
+    <p class="lead">
+      Saya lulusan S1 Sistem Komputer, Universitas Komputer Indonesia (UNIKOM), Bandung. Rangkai adalah proyek portofolio saya: situs belajar
+      mikrokontroler berbahasa Indonesia yang bisa dipakai gratis, langsung di browser, tanpa membeli komponen dulu.
+    </p>
+    <p class="lead">Saya sedang mencari pekerjaan dan terbuka untuk posisi di Bandung dan sekitarnya serta Jabodetabek.</p>
+  </section>
+
+  <section class="wrap stats" aria-label="Rangkai dalam angka">
+    {stats.map((s) => (
+      <div class="stat">
+        <span class="num">{s.value}</span>
+        <span class="muted">{s.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap block" aria-labelledby="dibangun">
+    <h2 id="dibangun">Yang saya bangun</h2>
+    <div class="grid">
+      {built.map((b) => (
+        <article class="card">
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+        </article>
+      ))}
+    </div>
+    <h3 class="sub">Teknologi</h3>
+    <ul class="chips">{stack.map((t) => <li>{t}</li>)}</ul>
+    <p class="muted note">
+      Kualitas dijaga dengan tes unit untuk setiap proyek dan modul, tes end-to-end di layar desktop dan ponsel, serta pemeriksaan
+      aksesibilitas otomatis. Kode sumbernya terbuka di <a href="https://github.com/YuuArr/PinoutLab">GitHub</a>.
+    </p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="kontak">
+    <h2 id="kontak">Kontak</h2>
+    <ul class="contacts">
+      {contacts.map((c) => (
+        <li>
+          <span class="muted">{c.label}</span>
+          <a href={c.href} rel={c.href.startsWith('http') ? 'noopener' : undefined}>{c.text}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 48px; padding-bottom: 8px; }
+  .head > * { max-width: 820px; }
+  h1 { margin: 12px 0 16px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .head .lead { margin: 0 0 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 24px; padding-bottom: 8px; }
+  .stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 2px solid var(--c-text); }
+  .num { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .block { padding-top: 40px; }
+  h2 { margin: 0 0 16px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--c-line); border-radius: 8px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; line-height: 1.55; }
+  .sub { margin: 28px 0 10px; font-size: 17px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--c-line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .note { margin-top: 16px; max-width: 760px; line-height: 1.55; }
+  .contacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-line); max-width: 640px; }
+  .contacts li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--c-line); }
+  @media (max-width: 760px) {
+    .stats, .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
