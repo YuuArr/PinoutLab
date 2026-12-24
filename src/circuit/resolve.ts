@@ -40,6 +40,7 @@ const SHORT_NAME: Record<PartId, string> = {
   oled: 'OLED',
   rtc: 'RTC',
   tm1637: 'TM1637',
+  'line-sensor-5': 'Sensor garis',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {

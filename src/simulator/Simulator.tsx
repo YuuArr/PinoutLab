@@ -9,6 +9,7 @@ import { BOARD_TYPES, validateWiring } from '../sim/validate';
 import { CodeEditor } from './CodeEditor';
 import { getProgram, idbCache, type CompileError, type ProgramFormat } from './compileClient';
 import { addPart, removePart, removeWire } from './edit';
+import { CarArena } from './CarArena';
 import { InputsPanel, PhonePanel, SerialMonitor, TelegramPanel, Warnings } from './Panels';
 import { clearSaved, loadSaved, saveWork } from './storage';
 import { resolveCompileUrl, type ServerSource } from './serverUrl';
@@ -343,6 +344,9 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
 
       <div className="sim-panels">
         <Warnings wiring={wiring} runtime={view.warnings} errors={compileErrors} error={view.error || undefined} />
+        {circuit.car && (
+          <CarArena car={circuit.car} parts={parts} running={view.status === 'running'} onTrack={(track) => circuit.car && changeCircuit({ ...circuit, car: { ...circuit.car, track } })} />
+        )}
         <InputsPanel circuit={circuit} values={values} pressed={pressed} running={view.status === 'running'} onValue={setValue} onPress={press} />
         {monitors.map((m) => (
           <SerialMonitor

@@ -1,0 +1,57 @@
+{
+  "code": "RK-133",
+  "title": "Mobil line follower 5 sensor",
+  "summary": "Mobil dua roda mengikuti lakban hitam di lintasan oval. Lima sensor TCRT5000 di bagian depan memberi tahu seberapa jauh garis bergeser, lalu kecepatan roda kiri dan kanan dibedakan untuk berbelok.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT3/OUT4, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB, sensor garis 5 titik (S1 ke D32, S2 ke D35, S3 ke D34, S4 ke VN/39, S5 ke VP/36, VCC ke 3V3, GND ke GND)",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "Sensor garis 5 titik TCRT5000 (keluaran digital)",
+    "20 kabel jumper"
+  ],
+  "notes": [
+    "Tekan Jalankan lalu lihat panel Arena mobil. Pilih lintasan lain (Angka 8, Siku) sebelum menjalankan.",
+    "Pin 34, 35, 36 (VP) dan 39 (VN) hanya bisa sebagai input, cocok untuk sensor.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3. Dengan begitu IN1 HIGH dan IN3 HIGH sama-sama membuat mobil maju.",
+    "GND baterai motor dan GND ESP32 wajib disambung. Tanpa itu sinyal IN dan EN tidak punya acuan."
+  ],
+  "concepts": [
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Sensor garis TCRT5000",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "PWM",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "if, else if, else",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: line follower PID (RK-134)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: mobil penghindar rintangan (RK-135)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "line_follower.ino"
+}

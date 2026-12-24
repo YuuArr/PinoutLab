@@ -2,6 +2,7 @@ import type { PartState } from '../art/types';
 import type { Circuit, PlacedPart } from '../circuit/types';
 import type { SimBus } from './bus';
 import { getPart } from '../parts/registry';
+import { CarSim } from './car';
 import { Devices } from './devices';
 import type { Driver, NetLevel, Netlist } from './netlist';
 
@@ -14,6 +15,8 @@ const MAX_RANGE_CM = 400;
 const NO_ECHO_US = 38_000;
 const DEFAULT_DISTANCE_CM = 100;
 const TRIG_MIN_US = 10;
+/** Kunci status mobil di partStates. */
+export const CAR_STATE_ID = '__car';
 
 /** Servo SG90: 500–2400 µs → 0–180°. */
 const SERVO_MIN_US = 500;
@@ -39,6 +42,9 @@ export class Models {
   private readonly sonars: Sonar[];
   private readonly servos: Servo[];
   readonly devices: Devices;
+  /** Mobil robot di arena (bila rangkaian punya `car`). */
+  readonly car?: CarSim;
+  private readonly lineSensors: PlacedPart[];
 
   constructor(
     private readonly circuit: Circuit,
@@ -47,6 +53,8 @@ export class Models {
     this.sonars = circuit.parts.filter((p) => p.type === 'hc-sr04').map((part) => ({ part }));
     this.servos = circuit.parts.filter((p) => p.type === 'sg90').map((part) => ({ part, angle: 90 }));
     this.devices = new Devices(circuit, bus);
+    this.lineSensors = circuit.parts.filter((p) => p.type === 'line-sensor-5');
+    if (circuit.car) this.car = new CarSim(circuit.car);
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -59,9 +67,11 @@ export class Models {
 
   onChange(tUs: number): void {
     this.lastT = Math.max(this.lastT, tUs);
-    if (!this.sonars.length && !this.servos.length && !this.devices.active) return;
+    if (!this.sonars.length && !this.servos.length && !this.devices.active && !this.car) return;
+    this.car?.advance(tUs);
     const n = this.bus.netlist();
     const levels = this.bus.levels(tUs);
+    if (this.car) this.driveCar(n, levels);
     this.devices.onChange(tUs, n, levels);
     for (const sv of this.servos) {
       const sig = levels.get(this.net(n, sv.part.id, 'SIG'))?.level;
@@ -81,12 +91,44 @@ export class Models {
         const long = tUs - s.trigHighSince >= TRIG_MIN_US;
         s.trigHighSince = undefined;
         if (long && this.powered(levels, n, s.part.id, 'VCC', 'GND')) {
-          const cm = this.bus.inputs.value(s.part.id) ?? DEFAULT_DISTANCE_CM;
+          const cm = this.sonarDistance(s.part.id);
           s.echoStart = tUs + ECHO_DELAY_US;
           s.echoEnd = s.echoStart + (cm > 0 && cm <= MAX_RANGE_CM ? cm * US_PER_CM : NO_ECHO_US);
         }
       }
     }
+  }
+
+  /** Jarak benda di depan HC-SR04: dari arena mobil, atau dari slider. */
+  private sonarDistance(id: string): number {
+    if (this.car && this.car.config.sonar === id) {
+      const servo = this.car.config.servo ? this.servos.find((x) => x.part.id === this.car!.config.servo) : undefined;
+      return this.car.sonarCm(servo?.angle ?? 90);
+    }
+    return this.bus.inputs.value(id) ?? DEFAULT_DISTANCE_CM;
+  }
+
+  /** Kecepatan motor kiri/kanan mobil dari keluaran L298N saat ini. */
+  private driveCar(n: Netlist, levels: Map<number, NetLevel>): void {
+    const car = this.car!;
+    const motors = this.motorDrive(n, (part, pin) => levels.get(this.net(n, part, pin)), this.boardGround(n));
+    // Motor kanan dipasang mencerminkan motor kiri: putaran positif motor kanan memundurkan rodanya.
+    car.setDrive(motors.get(car.config.left) ?? 0, -(motors.get(car.config.right) ?? 0));
+  }
+
+  private boardGround(n: Netlist): Set<number> {
+    return new Set(
+      this.circuit.parts
+        .filter((p) => p.id === this.bus.boardId)
+        .flatMap((p) => getPart(p.type).pins.filter((pin) => pin.kind === 'ground').map((pin) => this.net(n, p.id, pin.id))),
+    );
+  }
+
+  /** Sensor garis bertenaga: VCC tinggi dan GND rendah. */
+  private lineBits(part: PlacedPart, n: Netlist, levels: Map<number, NetLevel>): boolean[] | undefined {
+    const powered = levels.get(this.net(n, part.id, 'VCC'))?.level === 1 && levels.get(this.net(n, part.id, 'GND'))?.level === 0;
+    if (!powered) return undefined;
+    return this.car?.config.line === part.id ? this.car.lineBits() : [false, false, false, false, false];
   }
 
   /** Waktu perubahan keluaran komponen berikutnya setelah t (tepi ECHO), untuk mesin AVR. */
@@ -108,7 +150,13 @@ export class Models {
       kind: 'signal' as const,
       source: `${s.part.id}.ECHO`,
     }));
-    return [...sonars, ...this.devices.drivers(tUs, n, rails)];
+    this.car?.advance(tUs);
+    const lines: Driver[] = this.lineSensors.flatMap((part) => {
+      const bits = this.lineBits(part, n, rails());
+      if (!bits) return [];
+      return bits.map((on, i) => ({ net: this.net(n, part.id, `S${i + 1}`), level: on ? (1 as const) : (0 as const), kind: 'signal' as const, source: `${part.id}.S${i + 1}` }));
+    });
+    return [...sonars, ...lines, ...this.devices.drivers(tUs, n, rails)];
   }
 
   /** Net yang sama dengan, atau satu resistor dari, net tujuan. */
@@ -152,17 +200,21 @@ export class Models {
     return this.bus.pins.get(pin)?.pwm;
   }
 
+  /** Ada yang bergerak sendiri tanpa perubahan pin (mobil di arena): status perlu dikirim setiap frame. */
+  get animating(): boolean {
+    return this.car?.moving() ?? false;
+  }
+
   partStates(tUs: number): Record<string, PartState> {
     const n = this.bus.netlist();
     const levels = this.bus.levels(tUs);
     const lv = (part: string, pin: string) => levels.get(this.net(n, part, pin));
-    const boardGround = new Set(
-      this.circuit.parts
-        .filter((p) => p.id === this.bus.boardId)
-        .flatMap((p) => getPart(p.type).pins.filter((pin) => pin.kind === 'ground').map((pin) => this.net(n, p.id, pin.id))),
-    );
-    const motors = this.motorDrive(n, lv, boardGround);
+    const motors = this.motorDrive(n, lv, this.boardGround(n));
     const out: Record<string, PartState> = {};
+    if (this.car) {
+      this.car.advance(tUs);
+      out[CAR_STATE_ID] = this.car.state();
+    }
     for (const part of this.circuit.parts) {
       const id = part.id;
       switch (part.type) {
@@ -191,8 +243,13 @@ export class Models {
           out[id] = { value: this.bus.inputs.value(id) ?? 0.5 };
           break;
         case 'hc-sr04':
-          out[id] = { distanceCm: this.bus.inputs.value(id) ?? DEFAULT_DISTANCE_CM };
+          out[id] = { distanceCm: this.sonarDistance(id) };
           break;
+        case 'line-sensor-5': {
+          const bits = this.lineBits(part, n, levels);
+          out[id] = { powered: !!bits, line: (bits ?? []).map((b) => (b ? '1' : '0')).join('').padEnd(5, '0') };
+          break;
+        }
         case 'sg90': {
           const sv = this.servos.find((x) => x.part.id === id)!;
           const powered = this.powered(levels, n, id, '5V', 'GND');

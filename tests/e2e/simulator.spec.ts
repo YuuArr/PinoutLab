@@ -230,6 +230,20 @@ test.describe('simulator — semua ukuran layar', () => {
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
 
+  test('mobil remote: tombol Maju di HP menggerakkan mobil di arena', async ({ page }) => {
+    await open(page, 'rk-137');
+    const arena = page.locator('.sim-arena-svg');
+    await expect(page.locator('[data-track-pick]')).toBeEnabled();
+    const startX = Number(await arena.getAttribute('data-car-x'));
+    await run(page);
+    await expect(page.locator('[data-track-pick]')).toBeDisabled();
+    await expect(page.locator('[data-pad="F"]')).toBeEnabled();
+    await page.locator('[data-pad="F"]').click();
+    await expect.poll(async () => Number(await arena.getAttribute('data-car-x')), { timeout: 10_000 }).toBeGreaterThan(startX + 20);
+    const results = await new AxeBuilder({ page }).include('.sim-arena').analyze();
+    expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+  });
+
   test('tidak ada scroll horizontal', async ({ page }) => {
     await open(page, 'rk-034');
     const { scroll, viewport } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));

@@ -35,6 +35,23 @@ const POWER_HINT: Partial<Record<PartId, string>> = {
 /** Board yang memerlukan pemeriksaan daya. */
 export const NEEDS_POWER = new Set<PartId>(Object.keys(HEADER_INPUTS) as PartId[]);
 
+/**
+ * Regulator 78M05 di modul L298N (jumper 5V-EN terpasang) mengeluarkan 5V di pin 5V
+ * bila 12V dan GND modul mendapat baterai (± 7V ke atas). Mengembalikan id L298N yang aktif.
+ */
+export function regulatedL298n(c: Circuit, n: Netlist): string[] {
+  const batteries = c.parts.filter((p) => SUPPLY[p.type]?.volts === 'VIN');
+  return c.parts
+    .filter((p) => p.type === 'l298n')
+    .filter((d) =>
+      batteries.some((b) => {
+        const s = SUPPLY[b.type]!;
+        return n.netOf({ part: d.id, pin: '12V' }) === n.netOf({ part: b.id, pin: s.high }) && n.netOf({ part: d.id, pin: 'GND' }) === n.netOf({ part: b.id, pin: s.low });
+      }),
+    )
+    .map((d) => d.id);
+}
+
 function nets(n: Netlist, refs: PinRef[]): Set<number> {
   return new Set(refs.map((r) => n.netOf(r)));
 }
@@ -61,9 +78,13 @@ export function isBoardPowered(c: Circuit, boardId: string, n: Netlist): boolean
     n,
     def.pins.filter((p) => p.kind === 'ground').map((p) => ({ part: boardId, pin: p.id })),
   );
-  for (const part of c.parts) {
-    const s = SUPPLY[part.type];
-    if (!s || !grounds.has(n.netOf({ part: part.id, pin: s.low }))) continue;
+  const sources = [
+    ...c.parts.flatMap((p) => (SUPPLY[p.type] ? [{ id: p.id, ...SUPPLY[p.type]! }] : [])),
+    ...regulatedL298n(c, n).map((id) => ({ id, high: '5V', low: 'GND', volts: '5V' as Voltage })),
+  ];
+  for (const s of sources) {
+    const part = { id: s.id };
+    if (!grounds.has(n.netOf({ part: part.id, pin: s.low }))) continue;
     const high = n.netOf({ part: part.id, pin: s.high });
     for (const input of inputs) {
       if (!input.accepts.includes(s.volts)) continue;

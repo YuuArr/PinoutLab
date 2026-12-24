@@ -117,4 +117,72 @@ export const SINYAL: Concept[] = [
     ],
     aliases: ['Pembagi tegangan'],
   },
+{
+    slug: 'penggerak-diferensial',
+    title: 'Mobil robot: penggerak diferensial',
+    category: 'Sinyal, sensor & aktuator',
+    minutes: 8,
+    summary: 'Cara mobil dua roda berbelok tanpa setir: cukup membedakan kecepatan roda kiri dan kanan.',
+    body: [
+      'Mobil robot sederhana punya dua roda bermotor di kiri dan kanan, ditambah satu roda bebas (caster) di depan atau belakang. Tidak ada setir: arah ditentukan oleh selisih kecepatan kedua roda.',
+      'Kedua roda sama cepat: mobil lurus. Roda kanan lebih cepat dari roda kiri: mobil membelok ke kiri. Satu roda maju dan satu mundur dengan kecepatan sama: mobil berputar di tempat.',
+      'Makin besar selisih kecepatan, makin kecil jari-jari belokan. Jarak antar roda juga berpengaruh: sasis yang lebar berbelok lebih lambat untuk selisih yang sama.',
+      'Motor TT murah punya gesekan gearbox. Di bawah duty PWM tertentu (sekitar 25%) roda tidak berputar sama sekali, jadi kecepatan minimum di kode jangan terlalu kecil.',
+      'Pada sasis 2WD, motor kanan biasanya dipasang terbalik (cermin) dari motor kiri. Tukar kabel motor kanan di driver supaya perintah "maju" memutar kedua roda ke depan.',
+    ],
+    examples: [
+      { label: 'Arduino C++ (ESP32)', code: '// kecepatan -255..255, positif = maju\nvoid jalan(int kiri, int kanan) {\n  motor(ENA, IN1, IN2, kiri);\n  motor(ENB, IN3, IN4, kanan);\n}\n\njalan(180, 180);    // lurus\njalan(90, 180);     // belok kiri sambil maju\njalan(-150, 150);   // putar di tempat ke kiri' },
+    ],
+    pitfalls: [
+      'Kedua motor diberi PWM sama tetapi mobil tetap melenceng. Dua motor murah jarang benar-benar sama; tambahkan koreksi kecil di salah satu roda.',
+      'Mobil berputar ke arah yang salah. Kabel salah satu motor terbalik; tukar dua kabelnya di terminal OUT.',
+      'Baterai melemah membuat semua kecepatan turun dan belokan berubah. Uji ulang ambang dan nilai belok dengan baterai penuh.',
+    ],
+    aliases: ['Penggerak diferensial', 'Mobil dua roda'],
+  },
+  {
+    slug: 'sensor-garis',
+    title: 'Sensor garis TCRT5000',
+    category: 'Sinyal, sensor & aktuator',
+    minutes: 6,
+    summary: 'Membedakan lantai terang dan garis hitam dengan pantulan cahaya inframerah.',
+    body: [
+      'TCRT5000 berisi LED inframerah dan fototransistor yang menghadap ke bawah. Permukaan putih memantulkan banyak cahaya; lakban hitam menyerap cahaya sehingga pantulannya sedikit.',
+      'Modul pembanding di belakangnya mengubah pantulan menjadi keluaran digital. Pada modul 5 titik yang dipakai di Rangkai, keluaran bernilai HIGH (1) saat sensor berada di atas garis hitam.',
+      'Lima sensor berjajar memberi gambaran posisi garis: 00100 berarti garis tepat di tengah, 01100 berarti garis sedikit ke kiri, 10000 berarti jauh ke kiri, 00000 berarti garis hilang.',
+      'Jarak sensor ke lantai idealnya 2 sampai 10 mm. Terlalu tinggi membuat semua sensor membaca putih.',
+    ],
+    examples: [
+      { label: 'Arduino C++ (ESP32)', code: 'const int SENSOR[5] = {32, 35, 34, 39, 36};   // S1 (kiri) .. S5 (kanan)\n\nint s[5];\nfor (int i = 0; i < 5; i++) s[i] = digitalRead(SENSOR[i]);\nif (s[2]) Serial.println("garis di tengah");' },
+    ],
+    pitfalls: [
+      'Ada modul yang terbalik: LOW di atas garis hitam. Cek dengan Serial Monitor sebelum menulis logika belok.',
+      'Sinar matahari mengandung inframerah dan mengacaukan bacaan. Uji di dalam ruangan atau beri pelindung di sekitar sensor.',
+      'Menyalakan modul 5V lalu menyambung keluarannya ke ESP32. Untuk ESP32, nyalakan modul dari 3V3.',
+    ],
+    aliases: ['Sensor garis TCRT5000', 'Sensor garis'],
+  },
+  {
+    slug: 'kendali-pid',
+    title: 'Kendali PID',
+    category: 'Sinyal, sensor & aktuator',
+    minutes: 12,
+    summary: 'Mengoreksi kesalahan secara halus: makin jauh menyimpang, makin kuat koreksinya, dan goyangan diredam.',
+    body: [
+      'Kendali PID menghitung koreksi dari error, yaitu selisih antara keadaan yang diinginkan dan keadaan sekarang. Pada line follower, error adalah posisi garis: 0 di tengah, negatif di kiri, positif di kanan.',
+      'P (proporsional): koreksi = Kp × error. Error besar memberi belokan besar. Kp terlalu besar membuat mobil bergoyang kiri-kanan melewati garis.',
+      'D (derivatif): koreksi = Kd × (error − error sebelumnya). Bagian ini melawan perubahan yang cepat, seperti peredam kejut, sehingga goyangan berkurang.',
+      'I (integral): menjumlahkan error dari waktu ke waktu untuk menghapus simpangan yang menetap. Line follower jarang membutuhkannya, jadi sering cukup PD.',
+      'Cara menyetel: mulai dengan Kd = 0, naikkan Kp sampai mobil mulai bergoyang, lalu naikkan Kd sampai goyangannya hilang.',
+    ],
+    examples: [
+      { label: 'Arduino C++ (ESP32)', code: 'float error = posisiGaris();          // -2..2\nfloat koreksi = KP * error + KD * (error - errorLalu);\nerrorLalu = error;\n\njalan(LAJU + koreksi, LAJU - koreksi);' },
+    ],
+    pitfalls: [
+      'Waktu antar perhitungan tidak tetap. Bagian D bergantung pada selang waktu, jadi beri delay tetap kecil di loop atau hitung dengan millis().',
+      'Lupa membatasi kecepatan hasil koreksi. Nilai di luar -255..255 harus dipotong dengan constrain().',
+      'Menyetel semua konstanta sekaligus. Ubah satu per satu dan amati hasilnya.',
+    ],
+    aliases: ['Kendali PID', 'PID'],
+  },
 ];

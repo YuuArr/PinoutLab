@@ -218,7 +218,8 @@ const ENV_LABEL: Record<string, string> = {
 
 /** Slider sensor dan tombol tekan (alternatif keyboard untuk papan). */
 export function InputsPanel({ circuit, values, pressed, running, onValue, onPress }: InputsPanelProps) {
-  const parts = circuit.parts.filter((p) => SLIDER_TYPES.includes(p.type));
+  // HC-SR04 di mobil membaca arena, bukan penggeser.
+  const parts = circuit.parts.filter((p) => SLIDER_TYPES.includes(p.type) && p.id !== circuit.car?.sonar);
   if (!parts.length) return null;
   const pct = (id: string, d: number) => Math.round((values[id] ?? d) * 100);
   return (

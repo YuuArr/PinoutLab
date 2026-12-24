@@ -1,0 +1,44 @@
+[
+  {
+    "line": 2,
+    "why": "Motor kiri: ENA mengatur kecepatan (PWM), IN1/IN2 mengatur arah putar."
+  },
+  {
+    "line": 5,
+    "why": "Bobot posisi tiap sensor. Rata-ratanya memberi error -2 (garis di kiri) sampai 2 (garis di kanan)."
+  },
+  {
+    "line": 8,
+    "why": "Bagian P: makin besar error, makin keras membelok.",
+    "tryIt": "Naikkan menjadi 90. Mobil mulai bergoyang kiri-kanan."
+  },
+  {
+    "line": 9,
+    "why": "Bagian D: melawan perubahan error yang cepat, meredam goyangan.",
+    "tryIt": "Ubah KD menjadi 0 dan bandingkan goyangannya."
+  },
+  {
+    "line": 14,
+    "why": "Satu fungsi untuk satu motor: tanda kecepatan menentukan arah, besarnya menjadi duty PWM."
+  },
+  {
+    "line": 27,
+    "why": "PWM 1 kHz dengan resolusi 8 bit (0..255) di pin ENA."
+  },
+  {
+    "line": 45,
+    "why": "Garis hilang: error dibuat lebih besar dari nilai terbesar agar mobil berbelok tajam ke sisi terakhir."
+  },
+  {
+    "line": 47,
+    "why": "Rata-rata bobot sensor yang aktif. Dua sensor aktif bersebelahan memberi nilai di antara keduanya."
+  },
+  {
+    "line": 50,
+    "why": "Rumus PD. Bagian I (integral) tidak dipakai karena mobil tidak punya simpangan tetap."
+  },
+  {
+    "line": 54,
+    "why": "Koreksi ditambahkan ke satu roda dan dikurangkan dari roda lainnya."
+  }
+]

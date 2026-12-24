@@ -5,7 +5,7 @@ import type { InputChannel } from './inputs';
 import { MemoryInputs } from './inputs';
 import { Models } from './models';
 import { buildNetlist, resolveLevels, type Driver, type NetLevel, type Netlist } from './netlist';
-import { isBoardPowered } from './power';
+import { isBoardPowered, regulatedL298n } from './power';
 
 export type PinMode = 'input' | 'output' | 'pullup' | 'pulldown';
 
@@ -186,6 +186,7 @@ export class SimBus {
         for (const pin of supply.low) ds.push({ net: n.netOf({ part: part.id, pin }), level: 0, kind: 'rail', source: `${part.id}.${pin}` });
       }
     }
+    for (const id of regulatedL298n(this.circuit, n)) ds.push({ net: n.netOf({ part: id, pin: '5V' }), level: 1, kind: 'rail', source: `${id}.5V` });
     return ds;
   }
 

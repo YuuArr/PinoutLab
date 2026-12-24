@@ -1,0 +1,57 @@
+{
+  "code": "RK-137",
+  "title": "Mobil remote Bluetooth",
+  "summary": "Kendalikan mobil dari HP lewat Bluetooth Classic: maju, mundur, belok kiri, belok kanan, berhenti, dan tiga tingkat kecepatan.",
+  "board": "esp32-devkit-v1",
+  "level": "Pemula",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT3/OUT4, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "12 kabel jumper",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal"
+  ],
+  "notes": [
+    "Pakai tombol arah di panel HP virtual, atau ketik 1, 2, 3 untuk mengganti kecepatan.",
+    "Di arena tidak ada garis untuk diikuti: coba kemudikan mobil mengitari kotak rintangan tanpa menabrak.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3. Dengan begitu IN1 HIGH dan IN3 HIGH sama-sama membuat mobil maju.",
+    "GND baterai motor dan GND ESP32 wajib disambung. Tanpa itu sinyal IN dan EN tidak punya acuan."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial di ESP32",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "PWM",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Perintah satu huruf",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: servo dikendalikan lewat Bluetooth (RK-075)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: mobil penghindar rintangan (RK-135)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "mobil_bluetooth.ino"
+}

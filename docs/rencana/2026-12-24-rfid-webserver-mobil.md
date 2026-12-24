@@ -42,10 +42,18 @@ Keputusan diskusi 24-12-2026:
 - Model simulasi: kecepatan roda dari PWM dan arah L298N; posisi dan sudut mobil dihitung tiap langkah;
   sensor garis membaca warna lantai di bawahnya; ultrasonik mengukur jarak ke dinding/rintangan terdekat.
 
+Status 24-12-2026 (tahap 1 selesai):
+- Arena 2D (240 × 160 cm) dengan 4 lintasan: Oval, Angka 8, Kotak bersiku 90°, Arena rintangan.
+- Part baru: sensor garis 5 titik TCRT5000. Regulator 5V L298N kini menjadi sumber daya (servo, sensor).
+- Proyek: RK-133 line follower, RK-134 line follower PID, RK-135 penghindar rintangan,
+  RK-136 penghindar dengan servo menoleh, RK-137 mobil remote Bluetooth.
+- Konsep baru: penggerak diferensial, sensor garis TCRT5000, kendali PID.
+- Belum: penelusur dinding/labirin, sumo, pencapit, editor lintasan.
+
 ## Pertanyaan terbuka
 - Data absensi: sementara selama simulasi, atau tiru penyimpanan permanen (EEPROM/Preferences)?
 - Ide tugas akhir lain dari kampus?
 - Proyek ATmega RFID lewat register: dibuat atau dilewati?
 - Sumo: lawan dikendalikan program bawaan atau kode pengguna kedua?
 - Pencapit: dikendalikan dari HP (Bluetooth) atau otomatis mengambil benda?
-- Urutan pengerjaan: mobil dulu atau RFID + web server dulu?
+- Urutan pengerjaan: diputuskan mobil dulu (tahap 1 selesai), lalu RFID + web server.

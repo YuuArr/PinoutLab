@@ -9,6 +9,7 @@ export interface ProjectGroup {
 
 /** Urutan = prioritas: proyek masuk ke kelompok pertama yang cocok. */
 export const PROJECT_GROUPS: readonly ProjectGroup[] = [
+  { id: 'mobil', title: 'Mobil robot', hint: 'Line follower, penghindar rintangan, mobil remote' },
   { id: 'iot', title: 'IoT & dua board', hint: 'Wi-Fi, Bluetooth, Telegram, dua board' },
   { id: 'tampilan', title: 'Layar & jam', hint: 'LCD, OLED, seven segment, TM1637, RTC' },
   { id: 'lingkungan', title: 'Sensor lingkungan', hint: 'Suhu, cahaya, gerak, tanah, gas, api, hujan, air' },
@@ -26,6 +27,7 @@ const PART_GROUP: Record<string, string> = {
   'seven-seg': 'tampilan',
   oled: 'tampilan',
   tm1637: 'tampilan',
+  'line-sensor-5': 'mobil',
   rtc: 'tampilan',
   dht22: 'lingkungan',
   'ldr-module': 'lingkungan',

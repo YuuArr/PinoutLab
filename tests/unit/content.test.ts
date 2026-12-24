@@ -51,6 +51,18 @@ describe('proyek RK-012', () => {
     expect(() => parseProject(bad, 'src/content/projects/rk-012')).toThrow(/999/);
   });
 
+  test('mobil yang memakai part bukan motor ditolak dengan pesan jelas', () => {
+    const bad = files() as ReturnType<typeof files> & { circuit: { car?: unknown } };
+    bad.circuit.car = { track: 'oval', left: 'servo', right: 'hc' };
+    expect(() => parseProject(bad, 'src/content/projects/rk-012')).toThrow(/mobil.*"servo".*tt-motor/s);
+  });
+
+  test('mobil dengan lintasan yang tidak dikenal ditolak', () => {
+    const bad = files() as ReturnType<typeof files> & { circuit: { car?: unknown } };
+    bad.circuit.car = { track: 'bulan', left: 'a', right: 'b' };
+    expect(() => parseProject(bad, 'x')).toThrow(/track/);
+  });
+
   test('meta dengan kode salah format ditolak', () => {
     const bad = files();
     bad.meta.code = 'rk12';

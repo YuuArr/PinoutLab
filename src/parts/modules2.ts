@@ -110,6 +110,26 @@ export const rtc: PartDef = {
   source: 'ZS-042: DS3231 (alamat 0x68, akurasi ±2 ppm) + EEPROM AT24C32, 38×22 mm, baterai CR2032 menjaga jam saat catu dilepas.',
 };
 
+/** Modul sensor garis 5 titik (5 × TCRT5000 + pembanding LM339) untuk mobil line follower. */
+export const lineSensor5: PartDef = {
+  id: 'line-sensor-5',
+  name: 'Sensor garis 5 titik (TCRT5000)',
+  size: { w: 80, h: 22 },
+  pins: headerRow({ x: centered(80, 7), y: 20.5 }, 'right', [
+    { id: 'VCC', label: 'VCC', func: 'Catu 3.3–5V', ...VCC_5V },
+    GND,
+    ...[1, 2, 3, 4, 5].map((i) => ({
+      id: `S${i}`,
+      label: `S${i}`,
+      func: `Keluaran digital sensor ${i}${i === 1 ? ' (paling kiri)' : i === 5 ? ' (paling kanan)' : i === 3 ? ' (tengah)' : ''}: HIGH di atas garis hitam, LOW di lantai putih`,
+      kind: 'gpio' as const,
+      voltage: '5V' as const,
+      warn: LEVEL_WARN,
+    })),
+  ]),
+  source: 'Modul tracking 5 kanal TCRT5000 (80×22 mm), jarak antar sensor ± 18 mm, tinggi ideal 1–2 cm dari lantai. Keluaran HIGH saat sensor di atas garis hitam (pantulan inframerah lemah).',
+};
+
 /** Display 4 digit 0.36" dengan driver TM1637 (titik dua di tengah). */
 export const tm1637: PartDef = {
   id: 'tm1637',

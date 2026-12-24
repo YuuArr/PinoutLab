@@ -6,7 +6,7 @@ import type { PartId } from '../geometry/types';
 import { getPart } from '../parts/registry';
 
 /** Part yang bisa ditambahkan dari palet (board tidak: satu proyek satu board). */
-export const PALETTE: PartId[] = ['led-5mm', 'resistor', 'button-6mm', 'buzzer', 'potentiometer', 'hc-sr04', 'sg90', 'l298n', 'tt-motor', 'battery-2x18650', 'power-5v', 'usb-power', 'power-rail', 'rgb-led', 'seven-seg', 'ldr-module', 'pir', 'dht22', 'joystick', 'keypad-4x4', 'lcd-i2c', 'relay', 'stepper', 'soil-moisture', 'mq2', 'flame', 'rain', 'water-level', 'ds18b20', 'oled', 'rtc', 'tm1637'];
+export const PALETTE: PartId[] = ['led-5mm', 'resistor', 'button-6mm', 'buzzer', 'potentiometer', 'hc-sr04', 'sg90', 'l298n', 'tt-motor', 'battery-2x18650', 'power-5v', 'usb-power', 'power-rail', 'rgb-led', 'seven-seg', 'ldr-module', 'pir', 'dht22', 'joystick', 'keypad-4x4', 'lcd-i2c', 'relay', 'stepper', 'soil-moisture', 'mq2', 'flame', 'rain', 'water-level', 'ds18b20', 'oled', 'rtc', 'tm1637', 'line-sensor-5'];
 
 interface PaletteProps {
   disabled: boolean;

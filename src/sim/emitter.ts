@@ -50,25 +50,31 @@ export class Emitter {
   maybeFlush(): void {
     if (this.clock.nowUs() - this.lastEmit < FRAME_US) return;
     this.flushSerial();
-    if (this.isDirty) this.emitState();
+    if (this.needsFrame()) this.emitState();
   }
 
   flush(): void {
     this.flushSerial();
-    if (this.isDirty) this.emitState();
+    if (this.needsFrame()) this.emitState();
   }
 
-  /** delay(): kirim status yang tertunda tepat setelah frame berikutnya, lalu tidur sisanya. */
+  /**
+   * delay(): kirim status yang tertunda tepat setelah frame berikutnya, lalu tidur sisanya.
+   * Selama ada yang bergerak sendiri (mobil), status dikirim setiap frame sepanjang jeda.
+   */
   sleep(us: number): void {
     this.flushSerial();
-    if (this.isDirty) {
+    while (this.needsFrame()) {
       const wait = Math.max(0, this.lastEmit + FRAME_US - this.clock.nowUs());
-      if (wait <= us) {
-        this.clock.sleepUs(wait);
-        this.emitState();
-        us -= wait;
-      }
+      if (wait > us) break;
+      this.clock.sleepUs(wait);
+      this.emitState();
+      us -= wait;
     }
     this.clock.sleepUs(us);
+  }
+
+  private needsFrame(): boolean {
+    return this.isDirty || this.bus.models.animating;
   }
 }

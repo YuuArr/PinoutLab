@@ -1,0 +1,39 @@
+[
+  {
+    "line": 2,
+    "why": "Motor kiri: ENA mengatur kecepatan (PWM), IN1/IN2 mengatur arah putar."
+  },
+  {
+    "line": 7,
+    "why": "Benda lebih dekat dari ini dianggap rintangan.",
+    "tryIt": "Turunkan menjadi 15 cm. Apakah mobil masih sempat berhenti?"
+  },
+  {
+    "line": 8,
+    "why": "Mobil berhenti berputar setelah ruang kosong di depannya sejauh ini."
+  },
+  {
+    "line": 10,
+    "why": "Satu fungsi untuk satu motor: tanda kecepatan menentukan arah, besarnya menjadi duty PWM."
+  },
+  {
+    "line": 27,
+    "why": "Lama pantulan dalam mikrodetik. Batas 30 ms supaya program tidak macet bila tidak ada pantulan."
+  },
+  {
+    "line": 29,
+    "why": "Suara menempuh 1 cm pulang-pergi dalam ± 58 µs."
+  },
+  {
+    "line": 34,
+    "why": "Mobil terus berputar sambil mengukur, bukan berputar dengan waktu tetap, sehingga berhasil di sudut sempit maupun lapang."
+  },
+  {
+    "line": 50,
+    "why": "PWM 1 kHz dengan resolusi 8 bit (0..255) di pin ENA."
+  },
+  {
+    "line": 63,
+    "why": "Mundur dulu memberi ruang supaya badan mobil tidak menyenggol rintangan saat berputar."
+  }
+]

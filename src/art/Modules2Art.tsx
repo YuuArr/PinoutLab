@@ -277,3 +277,31 @@ export const tm1637Art: PartArt = {
   label: (_pin, x, y) => ({ x: x - 10, y: y + 3.5, anchor: 'end' }),
   labelColor: SILK,
 };
+
+/** Sensor garis 5 titik: tiap TCRT5000 punya LED indikator yang menyala saat di atas garis hitam. */
+export const lineSensor5Art: PartArt = {
+  draw: (s) => {
+    const bits = String(s.line ?? '00000');
+    return (
+      <>
+        <rect x={0} y={0} width={800} height={220} rx={8} fill="#1B1D20" stroke="#000" strokeWidth={2} />
+        {[0, 1, 2, 3, 4].map((i) => {
+          const cx = 400 + (i - 2) * 140;
+          const on = s.powered === true && bits[i] === '1';
+          return (
+            <g key={i} data-line-led={i + 1} data-on={on ? '1' : '0'}>
+              <rect x={cx - 40} y={30} width={80} height={60} rx={6} fill="#2A2C30" stroke="#55585C" />
+              <circle cx={cx - 18} cy={60} r={14} fill="#2B4E8C" />
+              <circle cx={cx + 18} cy={60} r={14} fill="#18191B" stroke="#444" />
+              <circle cx={cx} cy={125} r={10} fill={on ? '#FF5A4E' : '#4A2523'} />
+              <text x={cx} y={160} fontFamily={MONO} fontSize={22} fill={SILK} textAnchor="middle">{`S${i + 1}`}</text>
+            </g>
+          );
+        })}
+      </>
+    );
+  },
+  pad: headerPad,
+  label: aboveLabel,
+  labelColor: SILK,
+};

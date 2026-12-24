@@ -1,5 +1,6 @@
 import type { PartId, Point } from '../geometry/types';
 import type { Rotation } from '../render/PartView';
+import type { CarConfig } from '../sim/car';
 
 export type WireColor = 'red' | 'black' | 'yellow' | 'green' | 'orange' | 'brown' | 'blue' | 'purple' | 'white';
 
@@ -32,6 +33,8 @@ export interface Wire {
 export interface Circuit {
   parts: PlacedPart[];
   wires: Wire[];
+  /** Rangkaian dipasang di mobil robot yang berjalan di arena. */
+  car?: CarConfig;
 }
 
 export interface CircuitIssue {

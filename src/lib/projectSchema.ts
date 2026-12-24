@@ -1,3 +1,4 @@
+import { TRACK_IDS } from '../sim/car';
 import { z } from 'zod';
 
 const partId = z.enum([
@@ -37,6 +38,7 @@ const partId = z.enum([
   'oled',
   'rtc',
   'tm1637',
+  'line-sensor-5',
 ]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });
@@ -80,6 +82,17 @@ export const circuitSchema = z.object({
       via: z.array(point).optional(),
     }),
   ),
+  /** Rangkaian ini dipasang di mobil yang berjalan di arena. Isinya id part, bukan jenis. */
+  car: z
+    .object({
+      track: z.enum(TRACK_IDS),
+      left: z.string().min(1),
+      right: z.string().min(1),
+      line: z.string().min(1).optional(),
+      sonar: z.string().min(1).optional(),
+      servo: z.string().min(1).optional(),
+    })
+    .optional(),
 });
 
 export const lineNotesSchema = z.array(

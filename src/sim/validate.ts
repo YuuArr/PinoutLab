@@ -46,6 +46,7 @@ const SUPPLY_LEVEL_OUTPUTS: Partial<Record<PartId, { pins: string[]; vcc: string
   oled: { pins: ['SDA', 'SCL'], vcc: 'VCC' },
   rtc: { pins: ['SDA', 'SCL'], vcc: 'VCC' },
   tm1637: { pins: ['CLK', 'DIO'], vcc: 'VCC' },
+  'line-sensor-5': { pins: ['S1', 'S2', 'S3', 'S4', 'S5'], vcc: 'VCC' },
 };
 
 interface Ctx {

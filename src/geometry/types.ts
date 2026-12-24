@@ -54,7 +54,8 @@ export type PartId =
   | 'ds18b20'
   | 'oled'
   | 'rtc'
-  | 'tm1637';
+  | 'tm1637'
+  | 'line-sensor-5';
 
 export interface PartDef {
   id: PartId;

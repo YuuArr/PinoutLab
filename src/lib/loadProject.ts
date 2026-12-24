@@ -50,6 +50,9 @@ export function parseProject(files: ProjectFiles, dir: string, slug = dir.split(
   const issues = validateCircuit(circuit);
   if (issues.length > 0) throw new ProjectError(`${dir}/circuit.json`, issues.map((i) => i.message).join(' '));
 
+  const carProblem = circuit.car && checkCar(circuit);
+  if (carProblem) throw new ProjectError(`${dir}/circuit.json`, carProblem);
+
   const lineCount = files.sketch.split('\n').length;
   const lines = files.sketch.split('\n');
   for (const note of notes) {
@@ -62,6 +65,25 @@ export function parseProject(files: ProjectFiles, dir: string, slug = dir.split(
     if (typeof files.sketch2 !== 'string') throw new ProjectError(dir, `file kode "${meta.second.sketchName}" tidak ditemukan.`);
   }
   return { slug, meta, circuit, notes, sketch: files.sketch, sketch2: files.sketch2 };
+}
+
+/** Bagian mobil harus menunjuk part dengan jenis yang benar. Mengembalikan pesan masalah pertama. */
+function checkCar(circuit: Circuit): string | undefined {
+  const car = circuit.car;
+  if (!car) return undefined;
+  const roles: [keyof typeof car, string | undefined, string][] = [
+    ['left', car.left, 'tt-motor'],
+    ['right', car.right, 'tt-motor'],
+    ['line', car.line, 'line-sensor-5'],
+    ['sonar', car.sonar, 'hc-sr04'],
+    ['servo', car.servo, 'sg90'],
+  ];
+  for (const [role, id, type] of roles) {
+    if (id === undefined) continue;
+    const part = circuit.parts.find((p) => p.id === id);
+    if (part?.type !== type) return `mobil: "${role}" menunjuk part "${id}", seharusnya ${type}.`;
+  }
+  return undefined;
 }
 
 function filesFor(slug: string): ProjectFiles {

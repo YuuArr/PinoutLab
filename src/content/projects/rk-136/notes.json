@@ -1,0 +1,35 @@
+[
+  {
+    "line": 3,
+    "why": "Pustaka servo untuk ESP32 (memakai LEDC 50 Hz)."
+  },
+  {
+    "line": 5,
+    "why": "Motor kiri: ENA mengatur kecepatan (PWM), IN1/IN2 mengatur arah putar."
+  },
+  {
+    "line": 16,
+    "why": "Satu fungsi untuk satu motor: tanda kecepatan menentukan arah, besarnya menjadi duty PWM."
+  },
+  {
+    "line": 39,
+    "why": "Menoleh, menunggu servo sampai, lalu mengukur jarak di arah itu."
+  },
+  {
+    "line": 41,
+    "why": "SG90 butuh ± 0,1 detik per 60°. Mengukur sebelum servo sampai memberi jarak arah yang salah.",
+    "tryIt": "Kurangi menjadi 50 dan lihat pilihan belok jadi acak."
+  },
+  {
+    "line": 63,
+    "why": "PWM 1 kHz dengan resolusi 8 bit (0..255) di pin ENA."
+  },
+  {
+    "line": 80,
+    "why": "Sudut 10° = sensor menghadap kanan, 170° = kiri, 90° = depan."
+  },
+  {
+    "line": 93,
+    "why": "Berputar ke sisi yang jaraknya lebih jauh."
+  }
+]

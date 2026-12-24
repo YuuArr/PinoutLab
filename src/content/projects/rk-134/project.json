@@ -1,0 +1,57 @@
+{
+  "code": "RK-134",
+  "title": "Line follower PID di lintasan angka 8",
+  "summary": "Posisi garis dihitung dari lima sensor menjadi satu angka error, lalu dikoreksi dengan rumus PD. Mobil berbelok halus dan cepat di lintasan angka 8 yang penuh tikungan dan persilangan.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT3/OUT4, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB, sensor garis 5 titik (S1 ke D32, S2 ke D35, S3 ke D34, S4 ke VN/39, S5 ke VP/36, VCC ke 3V3, GND ke GND)",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "Sensor garis 5 titik TCRT5000 (keluaran digital)",
+    "20 kabel jumper"
+  ],
+  "notes": [
+    "Buka Serial Monitor untuk melihat error dan koreksi setiap setengah detik.",
+    "Rangkaiannya sama dengan RK-133, hanya kodenya yang berbeda.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3. Dengan begitu IN1 HIGH dan IN3 HIGH sama-sama membuat mobil maju.",
+    "GND baterai motor dan GND ESP32 wajib disambung. Tanpa itu sinyal IN dan EN tidak punya acuan."
+  ],
+  "concepts": [
+    {
+      "title": "Kendali PID",
+      "minutes": 12,
+      "href": "#"
+    },
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Driver H-bridge",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "PWM",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: line follower 5 sensor (RK-133)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: penghindar rintangan dengan servo (RK-136)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "line_pid.ino"
+}

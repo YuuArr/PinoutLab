@@ -1,0 +1,36 @@
+[
+  {
+    "line": 7,
+    "why": "Motor kiri: ENA mengatur kecepatan (PWM), IN1/IN2 mengatur arah putar."
+  },
+  {
+    "line": 12,
+    "why": "Satu fungsi untuk satu motor: tanda kecepatan menentukan arah, besarnya menjadi duty PWM."
+  },
+  {
+    "line": 25,
+    "why": "Nama yang muncul saat HP mencari perangkat Bluetooth.",
+    "tryIt": "Ganti dengan nama timmu."
+  },
+  {
+    "line": 30,
+    "why": "PWM 1 kHz dengan resolusi 8 bit (0..255) di pin ENA."
+  },
+  {
+    "line": 38,
+    "why": "Membaca satu huruf perintah dari HP."
+  },
+  {
+    "line": 39,
+    "why": "F (forward): kedua roda maju dengan kecepatan sama."
+  },
+  {
+    "line": 41,
+    "why": "Belok kiri di tempat: roda kiri mundur, roda kanan maju.",
+    "tryIt": "Ubah menjadi jalan(0, laju) agar mobil berbelok sambil maju."
+  },
+  {
+    "line": 45,
+    "why": "Mengubah huruf '1'..'3' menjadi angka 0..2, lalu menjadi kecepatan 120, 180, 240."
+  }
+]

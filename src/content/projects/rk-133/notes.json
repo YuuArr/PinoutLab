@@ -1,0 +1,44 @@
+[
+  {
+    "line": 2,
+    "why": "Motor kiri: ENA mengatur kecepatan (PWM), IN1/IN2 mengatur arah putar."
+  },
+  {
+    "line": 4,
+    "why": "Urutan sensor dari kiri (S1) ke kanan (S5). Sensor bernilai 1 saat berada di atas garis hitam."
+  },
+  {
+    "line": 7,
+    "why": "Selisih kecepatan roda saat garis sedikit bergeser.",
+    "tryIt": "Ubah menjadi 20 lalu 120. Lihat mobil terlalu lambat berbelok atau malah zig-zag."
+  },
+  {
+    "line": 9,
+    "why": "Mengingat sisi terakhir garis terlihat, untuk mencari garis saat semua sensor putih."
+  },
+  {
+    "line": 13,
+    "why": "Satu fungsi untuk satu motor: tanda kecepatan menentukan arah, besarnya menjadi duty PWM."
+  },
+  {
+    "line": 30,
+    "why": "PWM 1 kHz dengan resolusi 8 bit (0..255) di pin ENA."
+  },
+  {
+    "line": 40,
+    "why": "Hanya sensor tengah yang melihat garis: mobil tepat di tengah, jalan lurus."
+  },
+  {
+    "line": 43,
+    "why": "Garis di kiri: roda kiri diperlambat dan roda kanan dipercepat, mobil membelok ke kiri."
+  },
+  {
+    "line": 49,
+    "why": "Garis jauh di kiri (hanya S1): roda kiri berhenti agar belok tajam."
+  },
+  {
+    "line": 56,
+    "why": "Garis hilang: mobil berputar di tempat ke arah garis terakhir terlihat.",
+    "tryIt": "Hapus bagian else ini dan lihat apa yang terjadi di tikungan tajam lintasan Siku."
+  }
+]
