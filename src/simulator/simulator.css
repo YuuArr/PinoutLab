@@ -80,6 +80,7 @@
 .sim-pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); grid-template-areas: '. u .' 'l s r' '. d .'; gap: 6px; justify-content: center; }
 .sim-pad-btn { font-size: 20px; border-radius: 12px; border: 1px solid var(--c-line); background: var(--c-surface); cursor: pointer; color: var(--c-text); }
 .sim-pad-btn:active:not(:disabled) { background: var(--c-accent); color: var(--c-on-accent); }
+.sim-grip-btns { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .sim-pad-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .a-u { grid-area: u; } .a-l { grid-area: l; } .a-s { grid-area: s; color: var(--c-accent-dark); } .a-r { grid-area: r; } .a-d { grid-area: d; }
 .sim-chat { list-style: none; margin: 0; padding: 10px; border-radius: 8px; background: var(--c-surface); max-height: 200px; overflow: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
@@ -119,3 +120,4 @@
 .sim-arena-svg { width: 100%; max-height: 460px; border-radius: 8px; border: 1px solid var(--c-line); background: #E9E4D8; }
 .sim-arena-info { margin: 0; font-size: 13px; }
 .sim-arena-hit { color: var(--c-danger); }
+.sim-arena-result { color: var(--c-accent-dark); }

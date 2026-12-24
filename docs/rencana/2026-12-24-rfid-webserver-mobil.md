@@ -50,10 +50,12 @@ Status 24-12-2026 (tahap 1 selesai):
 - Konsep baru: penggerak diferensial, sensor garis TCRT5000, kendali PID.
 - Belum: penelusur dinding/labirin, sumo, pencapit, editor lintasan.
 
+## Keputusan 24-12-2026 (lanjutan)
+- Sumo: lawan berupa robot bawaan yang bergerak sendiri dengan pola sederhana.
+- Pencapit: dua proyek, satu dikendalikan Bluetooth dari HP, satu otomatis mencari dan membawa benda.
+- Absensi RFID: tiru penyimpanan permanen (Preferences di ESP32, EEPROM di Uno), tetap ada setelah reset.
+- Proyek ATmega328P RFID lewat register SPI: dibuat (Mahir).
+- Urutan: mobil tahap 2 (labirin, sumo, pencapit), lalu RFID, lalu web server, lalu proyek besar.
+
 ## Pertanyaan terbuka
-- Data absensi: sementara selama simulasi, atau tiru penyimpanan permanen (EEPROM/Preferences)?
 - Ide tugas akhir lain dari kampus?
-- Proyek ATmega RFID lewat register: dibuat atau dilewati?
-- Sumo: lawan dikendalikan program bawaan atau kode pengguna kedua?
-- Pencapit: dikendalikan dari HP (Bluetooth) atau otomatis mengambil benda?
-- Urutan pengerjaan: diputuskan mobil dulu (tahap 1 selesai), lalu RFID + web server.

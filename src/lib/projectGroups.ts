@@ -9,7 +9,7 @@ export interface ProjectGroup {
 
 /** Urutan = prioritas: proyek masuk ke kelompok pertama yang cocok. */
 export const PROJECT_GROUPS: readonly ProjectGroup[] = [
-  { id: 'mobil', title: 'Mobil robot', hint: 'Line follower, penghindar rintangan, mobil remote' },
+  { id: 'mobil', title: 'Mobil robot', hint: 'Line follower, penghindar rintangan, labirin, sumo, pencapit, mobil remote' },
   { id: 'iot', title: 'IoT & dua board', hint: 'Wi-Fi, Bluetooth, Telegram, dua board' },
   { id: 'tampilan', title: 'Layar & jam', hint: 'LCD, OLED, seven segment, TM1637, RTC' },
   { id: 'lingkungan', title: 'Sensor lingkungan', hint: 'Suhu, cahaya, gerak, tanah, gas, api, hujan, air' },
@@ -59,6 +59,7 @@ const IOT_CODE = /\b(WiFi|BluetoothSerial|BLEDevice|UniversalTelegramBot|Telegra
 export function projectTags(p: Pick<Project, 'meta' | 'circuit' | 'sketch'>): string[] {
   const tags = new Set<string>();
   if (p.meta.second || IOT_CODE.test(p.sketch)) tags.add('iot');
+  if (p.circuit.car) tags.add('mobil');
   for (const part of p.circuit.parts) {
     const g = PART_GROUP[part.type];
     if (g) tags.add(g);

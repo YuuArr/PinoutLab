@@ -1,0 +1,58 @@
+{
+  "code": "RK-140",
+  "title": "Mobil pencapit lewat Bluetooth",
+  "summary": "Kemudikan mobil dari HP lewat Bluetooth, tutup capit servo di depan kaleng, lalu antar kaleng itu ke zona hitam dan lepaskan.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT4/OUT3, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB, servo SG90 capit (SIG ke D27, 5V ke 5V L298N, GND ke GND)",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "Servo SG90 + capit (gripper) akrilik",
+    "HP Android dengan aplikasi Serial Bluetooth Terminal",
+    "20 kabel jumper"
+  ],
+  "notes": [
+    "Tekan Jalankan lalu lihat panel Arena mobil dengan lintasan Ambil dan antar kaleng. Kemudikan mobil dengan tombol arah, lalu pakai tombol Capit tutup (C) dan Capit buka (O).",
+    "Capit hanya bisa memegang kaleng yang berada tepat di antara kedua jepitnya. Berhentilah sekitar satu jari dari kaleng sebelum menutup.",
+    "Servo mendapat 5V dari regulator di L298N (sumber baterai), bukan dari ESP32, karena arus servo bisa melonjak saat berputar.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3."
+  ],
+  "concepts": [
+    {
+      "title": "Bluetooth Serial di ESP32",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Sinyal servo (PWM 50 Hz)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Perintah satu huruf",
+      "minutes": 4,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: mobil remote Bluetooth (RK-137)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: mobil pencapit otomatis (RK-141)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pencapit_bluetooth.ino"
+}

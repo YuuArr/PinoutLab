@@ -77,6 +77,8 @@ function checkCar(circuit: Circuit): string | undefined {
     ['line', car.line, 'line-sensor-5'],
     ['sonar', car.sonar, 'hc-sr04'],
     ['servo', car.servo, 'sg90'],
+    ['gripper', car.gripper, 'sg90'],
+    ...(car.sonars ?? []).map((x): [keyof typeof car, string, string] => ['sonars', x.id, 'hc-sr04']),
   ];
   for (const [role, id, type] of roles) {
     if (id === undefined) continue;

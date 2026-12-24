@@ -1,0 +1,31 @@
+[
+  {
+    "line": 13,
+    "why": "Kecepatan pelan memberi waktu sonar mendeteksi kaleng sebelum menabraknya."
+  },
+  {
+    "line": 15,
+    "why": "Jarak 5 cm dari depan mobil = kaleng sudah berada di antara kedua jepit.",
+    "tryIt": "Ubah menjadi 15 dan lihat capit menutup terlalu cepat, sebelum kaleng sampai."
+  },
+  {
+    "line": 45,
+    "why": "Line follower sederhana: bandingkan jumlah sensor hitam di kiri dan di kanan."
+  },
+  {
+    "line": 80,
+    "why": "Kelima sensor hitam = zona tujuan. Hanya berlaku setelah kaleng dicapit."
+  },
+  {
+    "line": 88,
+    "why": "Mundur sebentar supaya capit tidak menyenggol kaleng yang baru dilepas."
+  },
+  {
+    "line": 94,
+    "why": "Kaleng di depan: berhenti dulu, tutup capit, tunggu servo sampai."
+  },
+  {
+    "line": 98,
+    "why": "SG90 butuh ± 0,1 detik per 60°. Menunggu 500 ms memastikan capit benar-benar menjepit."
+  }
+]

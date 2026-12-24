@@ -364,6 +364,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
             name={view.btName}
             lines={view.bt}
             canSend={view.status === 'running'}
+            gripper={!!circuit.car?.gripper}
             onSend={(t) => {
               engine.inputs.current?.push('bt', t);
               engine.userLine('bt', t);

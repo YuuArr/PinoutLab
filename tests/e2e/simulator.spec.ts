@@ -276,6 +276,25 @@ test.describe('simulator — semua ukuran layar', () => {
     await expect.poll(async () => Number(await arena.getAttribute('data-car-x')), { timeout: 10_000 }).toBeGreaterThan(startX + 20);
   });
 
+  test('RK-141: pencapit otomatis mengantar kaleng ke zona', async ({ page }) => {
+    await open(page, 'rk-141');
+    await run(page);
+    await expect(page.locator('[data-arena-result]')).toContainText('Selesai', { timeout: 20_000 });
+  });
+
+  test('RK-140: tombol capit muncul di panel HP', async ({ page }) => {
+    await open(page, 'rk-140');
+    await run(page);
+    await page.locator('[data-pad="C"]').click();
+    await expect(page.locator('.sim-arena-svg [data-gripper]')).toBeVisible();
+  });
+
+  test('RK-139: robot sumo menang melawan robot bawaan', async ({ page }) => {
+    await open(page, 'rk-139');
+    await run(page);
+    await expect(page.locator('.sim-arena-svg')).toHaveAttribute('data-result', 'menang', { timeout: 20_000 });
+  });
+
   test('tidak ada scroll horizontal', async ({ page }) => {
     await open(page, 'rk-034');
     const { scroll, viewport } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));

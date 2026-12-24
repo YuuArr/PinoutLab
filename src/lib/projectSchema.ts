@@ -91,6 +91,8 @@ export const circuitSchema = z.object({
       line: z.string().min(1).optional(),
       sonar: z.string().min(1).optional(),
       servo: z.string().min(1).optional(),
+      sonars: z.array(z.object({ id: z.string().min(1), deg: z.number().min(-180).max(180) })).optional(),
+      gripper: z.string().min(1).optional(),
     })
     .optional(),
 });

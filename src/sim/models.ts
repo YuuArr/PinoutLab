@@ -2,7 +2,7 @@ import type { PartState } from '../art/types';
 import type { Circuit, PlacedPart } from '../circuit/types';
 import type { SimBus } from './bus';
 import { getPart } from '../parts/registry';
-import { CarSim } from './car';
+import { CarSim, GRIP_CLOSED_DEG } from './car';
 import { Devices } from './devices';
 import type { Driver, NetLevel, Netlist } from './netlist';
 
@@ -105,6 +105,8 @@ export class Models {
       const servo = this.car.config.servo ? this.servos.find((x) => x.part.id === this.car!.config.servo) : undefined;
       return this.car.sonarCm(servo?.angle ?? 90);
     }
+    const fixed = this.car?.config.sonars?.find((x) => x.id === id);
+    if (this.car && fixed) return this.car.sonarAt(fixed.deg);
     return this.bus.inputs.value(id) ?? DEFAULT_DISTANCE_CM;
   }
 
@@ -212,6 +214,8 @@ export class Models {
     const motors = this.motorDrive(n, lv, this.boardGround(n));
     const out: Record<string, PartState> = {};
     if (this.car) {
+      const grip = this.car.config.gripper ? this.servos.find((x) => x.part.id === this.car!.config.gripper) : undefined;
+      if (grip) this.car.setGrip(grip.angle < GRIP_CLOSED_DEG);
       this.car.advance(tUs);
       out[CAR_STATE_ID] = this.car.state();
     }

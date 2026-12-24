@@ -1,0 +1,27 @@
+[
+  {
+    "line": 4,
+    "why": "Pustaka servo untuk ESP32 (memakai LEDC 50 Hz)."
+  },
+  {
+    "line": 14,
+    "why": "Sudut capit terbuka. Sesuaikan dengan bentuk capit akrilik Anda."
+  },
+  {
+    "line": 15,
+    "why": "Sudut capit menjepit. Terlalu kecil membuat servo terus menekan dan panas.",
+    "tryIt": "Coba 50 dan lihat apakah kaleng masih terpegang."
+  },
+  {
+    "line": 30,
+    "why": "Nama yang muncul saat HP mencari perangkat Bluetooth."
+  },
+  {
+    "line": 38,
+    "why": "Capit dibuka saat mulai supaya siap menerima kaleng."
+  },
+  {
+    "line": 51,
+    "why": "C menutup capit. Mobil tidak ikut bergerak, jadi capit bisa ditutup sambil diam di depan kaleng."
+  }
+]

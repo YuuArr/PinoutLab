@@ -1,0 +1,31 @@
+[
+  {
+    "line": 5,
+    "why": "Di ring sumo lantai hitam terbaca 1. Garis tepi putih terbaca 0."
+  },
+  {
+    "line": 10,
+    "why": "Saat menempel, lawan terlalu dekat untuk diukur HC-SR04. Robot tetap mendorong selama 1,5 detik setelah lawan terakhir terlihat."
+  },
+  {
+    "line": 41,
+    "why": "Satu sensor saja yang melihat putih sudah cukup untuk menganggap robot di tepi ring."
+  },
+  {
+    "line": 59,
+    "why": "Aturan sumo: robot menunggu sebentar setelah start sebelum bergerak.",
+    "tryIt": "Ganti menjadi 5000 seperti aturan lomba sungguhan."
+  },
+  {
+    "line": 63,
+    "why": "Menghindari keluar ring lebih penting dari menyerang, maka diperiksa paling awal."
+  },
+  {
+    "line": 76,
+    "why": "Lawan terlihat: dorong dengan PWM penuh 255."
+  },
+  {
+    "line": 88,
+    "why": "Tidak ada lawan: berputar di tempat sampai sonar menemukannya."
+  }
+]

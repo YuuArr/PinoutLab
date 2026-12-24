@@ -1,0 +1,59 @@
+{
+  "code": "RK-138",
+  "title": "Mobil penelusur labirin",
+  "summary": "Dua HC-SR04, depan dan kiri, membuat mobil selalu menempel dinding kiri. Dengan aturan tangan kiri ini mobil menemukan jalan keluar labirin berliku.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT4/OUT3, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB, HC-SR04 depan (TRIG ke D13, ECHO lewat pembagi 1 kΩ/2 kΩ ke D14) dan HC-SR04 kiri (TRIG ke D25, ECHO lewat pembagi 1 kΩ/2 kΩ ke D26), keduanya VCC ke VIN dan GND ke GND",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "2 sensor ultrasonik HC-SR04 (satu menghadap depan, satu menghadap kiri)",
+    "2 resistor 1 kΩ dan 2 resistor 2 kΩ",
+    "26 kabel jumper"
+  ],
+  "notes": [
+    "Tekan Jalankan lalu lihat panel Arena mobil dengan lintasan Labirin berliku. Mobil berhenti dianggap sampai saat masuk kotak hijau di kiri atas.",
+    "Pasang sonar kiri tegak lurus terhadap badan mobil. Kalau miring, jarak ke dinding terbaca lebih jauh dari aslinya.",
+    "ECHO HC-SR04 bertegangan 5V. Pembagi tegangan 1 kΩ dan 2 kΩ menurunkannya menjadi ± 3,3V supaya aman untuk ESP32.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3.",
+    "Waktu belok 90° (PUTAR_90) bergantung pada baterai dan roda. Ukur sekali di lantai, lalu sesuaikan angkanya."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Kendali PID",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi dengan parameter",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: penghindar rintangan dengan sensor menoleh (RK-136)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: mobil penghindar rintangan (RK-135)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "labirin.ino"
+}

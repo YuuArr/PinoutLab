@@ -63,6 +63,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dari potensiometer dan dari HP.', projects: ['rk-037', 'rk-075', 'rk-089'] },
       { topic: 'bluetooth', title: 'Bluetooth', goal: 'Menerima perintah dari HP lewat BluetoothSerial.', projects: ['rk-035', 'rk-088', 'rk-068', 'rk-074', 'rk-086', 'rk-087', 'rk-090', 'rk-036', 'rk-031'] },
       { topic: 'motor-servo', title: 'Mobil robot', goal: 'Mengendalikan mobil dua roda lewat L298N: remote Bluetooth, line follower 5 sensor dan PID, lalu penghindar rintangan HC-SR04.', projects: ['rk-137', 'rk-133', 'rk-135', 'rk-134', 'rk-136'] },
+      { topic: 'motor-servo', title: 'Mobil robot lanjutan', goal: 'Menggabungkan beberapa sensor dan servo di satu mobil: pencapit Bluetooth dan otomatis, penelusur labirin dua sonar, lalu robot sumo melawan robot bawaan.', projects: ['rk-140', 'rk-141', 'rk-138', 'rk-139'] },
       { topic: 'iot', title: 'IoT & notifikasi', goal: 'Tersambung ke Wi-Fi, mengirim dan menerima pesan bot Telegram.', projects: ['rk-038', 'rk-066', 'rk-034', 'rk-091'] },
       { topic: 'mahir', title: 'Sensor lingkungan & layar', goal: 'Sensor hujan dengan servo, level air dengan OLED, dan jam alarm RTC dengan TM1637.', projects: ['rk-129', 'rk-127', 'rk-128'] },
       { topic: 'mahir', title: 'Modul Mahir', goal: 'Menggabungkan sensor DHT22, PIR, dan LDR dengan LCD, relay, LED RGB, dan Bluetooth.', projects: ['rk-115', 'rk-114', 'rk-116'] },

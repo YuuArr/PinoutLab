@@ -1,0 +1,39 @@
+[
+  {
+    "line": 5,
+    "why": "Dua sonar memakai pin berbeda. Mengukur satu per satu mencegah gema sonar depan tertangkap sonar kiri."
+  },
+  {
+    "line": 9,
+    "why": "Jarak ideal ke dinding kiri. Mobil berusaha menjaga angka ini sepanjang lorong."
+  },
+  {
+    "line": 12,
+    "why": "P: makin jauh dari jarak ideal, makin besar beloknya.",
+    "tryIt": "Naikkan ke 6 dan lihat mobil mulai berkelok-kelok."
+  },
+  {
+    "line": 13,
+    "why": "D: melihat seberapa cepat jarak berubah, lalu meredam koreksi sebelum mobil melewati jarak ideal."
+  },
+  {
+    "line": 44,
+    "why": "Berputar di tempat: satu roda maju, roda lain mundur dengan kecepatan sama."
+  },
+  {
+    "line": 85,
+    "why": "Aturan tangan kiri: selama dinding kiri terlihat, mobil 'menempel' padanya."
+  },
+  {
+    "line": 88,
+    "why": "Celah harus terbaca dua kali berturut-turut, supaya satu pantulan meleset tidak membuat mobil berbelok."
+  },
+  {
+    "line": 93,
+    "why": "Buntu di depan: pilih kiri bila terbuka, selain itu kanan. Labirin tanpa pulau selalu bisa diselesaikan dengan cara ini."
+  },
+  {
+    "line": 101,
+    "why": "Kendali PD: koreksi dari jarak (P) ditambah koreksi dari perubahan jarak (D), dibatasi ±50."
+  }
+]

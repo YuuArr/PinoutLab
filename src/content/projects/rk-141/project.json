@@ -1,0 +1,61 @@
+{
+  "code": "RK-141",
+  "title": "Mobil pencapit otomatis",
+  "summary": "Mobil mengikuti garis, berhenti saat HC-SR04 melihat kaleng di depan, mencapitnya dengan servo, lalu terus mengikuti garis sampai zona hitam dan melepas kaleng di sana.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: ESP32, L298N (ENA ke D23, IN1 ke D22, IN2 ke D21, IN3 ke D19, IN4 ke D18, ENB ke D4), motor kiri ke OUT1/OUT2, motor kanan ke OUT4/OUT3, baterai 2x18650 ke 12V dan GND L298N, GND L298N ke GND ESP32, ESP32 dari power bank USB, sensor garis 5 titik (S1 ke D32, S2 ke D35, S3 ke D34, S4 ke VN/39, S5 ke VP/36, VCC ke 3V3, GND ke GND), HC-SR04 depan (VCC ke VIN, TRIG ke D13, ECHO lewat pembagi 1 kΩ/2 kΩ ke D14, GND ke GND), servo SG90 capit (SIG ke D27, 5V ke 5V L298N, GND ke GND)",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Sasis mobil 2WD (akrilik) + 2 motor TT 1:48 + 2 roda 65 mm + roda bebas (caster)",
+    "Driver motor L298N",
+    "Baterai 2x18650 + dudukan (± 7,4V) untuk motor",
+    "Power bank kecil untuk ESP32 (atau kabel USB ke laptop saat mencoba)",
+    "Sensor garis 5 titik TCRT5000 (keluaran digital)",
+    "Sensor ultrasonik HC-SR04",
+    "Servo SG90 + capit (gripper) akrilik",
+    "Resistor 1 kΩ dan 2 kΩ",
+    "30 kabel jumper"
+  ],
+  "notes": [
+    "Tekan Jalankan lalu lihat panel Arena mobil dengan lintasan Ambil dan antar kaleng. Kaleng kuning ada di tengah garis, zona tujuan berupa kotak hitam di ujung kanan.",
+    "Zona hitam terbaca 11111 oleh kelima sensor garis. Itulah tanda mobil sudah sampai dan kaleng boleh dilepas.",
+    "ECHO HC-SR04 bertegangan 5V. Pembagi tegangan 1 kΩ dan 2 kΩ menurunkannya menjadi ± 3,3V supaya aman untuk ESP32.",
+    "Servo mendapat 5V dari regulator di L298N (sumber baterai), bukan dari ESP32, karena arus servo bisa melonjak saat berputar.",
+    "Motor kanan dipasang terbalik (cermin) di sasis, maka kabelnya ditukar: M1 ke OUT4, M2 ke OUT3."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor garis TCRT5000",
+      "minutes": 7,
+      "href": "#"
+    },
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Sinyal servo (PWM 50 Hz)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Penggerak diferensial",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: mobil pencapit lewat Bluetooth (RK-140)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: line follower 5 sensor (RK-133)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pencapit_otomatis.ino"
+}

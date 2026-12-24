@@ -63,10 +63,12 @@ interface PhonePanelProps {
   lines: ChatLine[];
   canSend: boolean;
   onSend: (text: string) => void;
+  /** Tampilkan tombol capit (kirim C = tutup, O = buka). */
+  gripper?: boolean;
 }
 
 /** HP virtual: terminal Bluetooth dengan tombol arah. */
-export function PhonePanel({ name, lines, canSend, onSend }: PhonePanelProps) {
+export function PhonePanel({ name, lines, canSend, onSend, gripper }: PhonePanelProps) {
   const [text, setText] = useState('');
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -87,6 +89,12 @@ export function PhonePanel({ name, lines, canSend, onSend }: PhonePanelProps) {
           </button>
         ))}
       </div>
+      {gripper && (
+        <div className="sim-grip-btns" role="group" aria-label="Tombol capit">
+          <button type="button" className="btn btn-line btn-sm" disabled={!canSend || !name} onClick={() => onSend('C')} data-pad="C">Capit tutup (C)</button>
+          <button type="button" className="btn btn-line btn-sm" disabled={!canSend || !name} onClick={() => onSend('O')} data-pad="O">Capit buka (O)</button>
+        </div>
+      )}
       <ol className="sim-chat" aria-label="Riwayat Bluetooth">
         {lines.slice(-30).map((l, i) => (
           <li key={i} className={l.who === 'user' ? 'me' : ''}>{l.text.replace(/\r?\n$/, '')}</li>

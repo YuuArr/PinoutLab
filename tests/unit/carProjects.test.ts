@@ -92,3 +92,65 @@ describe('Mobil remote Bluetooth', () => {
     expect(btOf(s.events)).toContain('Perintah F');
   }, 120_000);
 });
+
+interface CarResult extends CarView {
+  result: string;
+  held: boolean;
+}
+const resultOf = (s: Boot) => carOf(s) as unknown as CarResult;
+
+/** Jalankan per 100 ms sampai hasil arena muncul atau waktu habis; kembalikan jejaknya. */
+function untilResult(s: Boot, ms: number) {
+  const trail: CarResult[] = [];
+  for (let t = 0; t < ms; t += 100) {
+    s.run(100);
+    trail.push(resultOf(s));
+    if (trail[trail.length - 1].result) break;
+  }
+  return trail;
+}
+
+describe('Mobil tahap 2', () => {
+  test('RK-138: penelusur dinding kiri sampai di kotak finis labirin', async () => {
+    const s = await bootEsp('rk-138');
+    const trail = untilResult(s, 60_000);
+    expect(trail[trail.length - 1].result).toBe('sampai');
+    expect(trail.filter((c) => c.hit).length).toBeLessThanOrEqual(5);
+    expect(serialOf(s.events)).toMatch(/Kiri \d+ cm, depan \d+ cm/);
+  }, 300_000);
+
+  test('RK-139: robot sumo mendorong lawan keluar ring', async () => {
+    const s = await bootEsp('rk-139');
+    const trail = untilResult(s, 20_000);
+    expect(trail[trail.length - 1].result).toBe('menang');
+    expect(serialOf(s.events)).toContain('Lawan terlihat');
+  }, 300_000);
+
+  test('RK-140: maju ke kaleng, capit, bawa ke zona, lepas lewat Bluetooth', async () => {
+    const s = await bootEsp('rk-140');
+    s.run(300);
+    s.inputs.push('bt', 'F');
+    for (let t = 0; t < 4000 && carOf(s).x < 112; t += 20) s.run(20);
+    s.inputs.push('bt', 'S');
+    s.run(400);
+    s.inputs.push('bt', 'C');
+    s.run(600);
+    expect(resultOf(s).held).toBe(true);
+    s.inputs.push('bt', 'F');
+    for (let t = 0; t < 4000 && carOf(s).x < 192; t += 20) s.run(20);
+    s.inputs.push('bt', 'S');
+    s.run(400);
+    s.inputs.push('bt', 'O');
+    s.run(600);
+    expect(resultOf(s).result).toBe('selesai');
+    expect(btOf(s.events)).toContain('Capit tutup');
+  }, 120_000);
+
+  test('RK-141: mengikuti garis, mencapit kaleng, lalu melepasnya di zona hitam', async () => {
+    const s = await bootEsp('rk-141');
+    const trail = untilResult(s, 25_000);
+    expect(trail.some((c) => c.held)).toBe(true);
+    expect(trail[trail.length - 1].result).toBe('selesai');
+    expect(serialOf(s.events)).toContain('Kaleng dicapit');
+  }, 300_000);
+});
