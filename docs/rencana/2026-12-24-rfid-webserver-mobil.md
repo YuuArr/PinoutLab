@@ -27,13 +27,25 @@ Format: campuran — proyek kecil per modul, lalu proyek besar yang menggabungka
 - Parkir pintar (Uno): RFID membuka palang servo, ultrasonik mendeteksi mobil, LCD sisa slot.
 - Setiap proyek besar punya langkah bertahap: rangkai sebagian, uji, tambah modul.
 
-## 5. Mobil mikrokontroler (usulan baru, sedang didiskusikan)
-- Arena 2D di simulator: mobil bergerak sesuai PWM dua motor (penggerak diferensial lewat L298N).
-- Sensor yang dibaca dari arena: sensor garis IR (TCRT5000/array), ultrasonik ke dinding/rintangan.
-- Calon proyek: line follower, penghindar rintangan, mobil Bluetooth dari HP, mobil web ESP32.
+## 5. Mobil mikrokontroler
+Keputusan diskusi 24-12-2026:
+- Board: ESP32 + L298N, 2 motor DC (penggerak diferensial).
+- Arena 2D dengan lintasan siap pakai (editor lintasan menyusul nanti).
+- Sensor garis: array 5 sensor IR (bisa untuk logika sederhana dan PID).
+- Jenis mobil:
+  - Line follower (5 sensor, versi logika if dan versi PID).
+  - Penghindar rintangan (ultrasonik, opsional di atas servo yang menoleh).
+  - Mobil remote Bluetooth dari panel HP.
+  - Penelusur dinding / labirin.
+  - Robot sumo (dorong lawan keluar ring; sensor tepi ring + deteksi lawan).
+  - Robot pencapit (gripper servo mengambil dan memindahkan benda).
+- Model simulasi: kecepatan roda dari PWM dan arah L298N; posisi dan sudut mobil dihitung tiap langkah;
+  sensor garis membaca warna lantai di bawahnya; ultrasonik mengukur jarak ke dinding/rintangan terdekat.
 
 ## Pertanyaan terbuka
 - Data absensi: sementara selama simulasi, atau tiru penyimpanan permanen (EEPROM/Preferences)?
 - Ide tugas akhir lain dari kampus?
 - Proyek ATmega RFID lewat register: dibuat atau dilewati?
-- Mobil: jenis tugas, board, bentuk arena, jumlah roda/sensor.
+- Sumo: lawan dikendalikan program bawaan atau kode pengguna kedua?
+- Pencapit: dikendalikan dari HP (Bluetooth) atau otomatis mengambil benda?
+- Urutan pengerjaan: mobil dulu atau RFID + web server dulu?
