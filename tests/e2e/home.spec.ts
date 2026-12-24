@@ -7,7 +7,7 @@ test.describe('beranda', () => {
   });
 
   test('judul utama dan 4 kartu board', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Belajar mikrokontroler');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rakit. Kode. Jalankan.');
     await expect(page.locator('[data-board-card]')).toHaveCount(4);
   });
 

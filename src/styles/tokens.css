@@ -1,30 +1,66 @@
-@import '@fontsource/ibm-plex-sans/latin-400.css';
-@import '@fontsource/ibm-plex-sans/latin-500.css';
-@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/sora/latin-600.css';
+@import '@fontsource/sora/latin-700.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import '@fontsource/ibm-plex-mono/latin-600.css';
+/*
+ * Kokpit gelap: ruang kendali hitam kehijauan, panel kaca, lampu hijau
+ * hanya untuk aksi utama dan status menyala. Gambar board dan papan
+ * simulator tetap di atas "layar" terang (--c-screen) supaya warna
+ * komponen asli tetap terbaca.
+ */
 :root {
-  --c-text: #121416;
-  --c-muted: #575D64;
-  --c-line: #E3E3DF;
-  --c-surface: #F6F6F4;
-  --c-bg: #FFFFFF;
-  --c-accent: #B4532A;
-  --c-accent-dark: #8E3F1F;
-  --c-note: #FBF4F0;
-  --c-editor: #15171A;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: dark;
+  --c-bg: #080B09;
+  --c-bg-glow: #13241A;
+  --c-panel: #0E1511;
+  --c-glass: rgba(255, 255, 255, 0.045);
+  --c-glass-hi: rgba(255, 255, 255, 0.08);
+  --c-line: #26332B;
+  --c-line-hi: #3C4D42;
+  --c-text: #E9F5EC;
+  --c-muted: #A3B0A8;
+  --c-accent: #5BE37A;
+  --c-accent-dark: #8EF0A6;
+  --c-accent-deep: #2FA552;
+  --c-on-accent: #06140A;
+  --c-accent-tint: rgba(91, 227, 122, 0.12);
+  --c-note: rgba(91, 227, 122, 0.07);
+  --c-danger: #FF8A7A;
+  --c-editor: #050806;
+  /* Layar terang untuk gambar board, papan kerja simulator, arena. */
+  --c-screen: #E6ECE7;
+  --c-screen-ink: #121416;
+  --c-screen-muted: #4C554F;
+  --c-surface: var(--c-glass);
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-lg: 22px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-glow: 0 6px 24px rgba(91, 227, 122, 0.35);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--c-bg); color: var(--c-text); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
-a { color: inherit; }
+html { -webkit-text-size-adjust: 100%; background: var(--c-bg); }
+body {
+  margin: 0; min-height: 100vh; color: var(--c-text); font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+  background: radial-gradient(ellipse 80% 60% at 65% 0%, var(--c-bg-glow) 0%, var(--c-bg) 70%) no-repeat, var(--c-bg);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
 a:hover { color: var(--c-accent-dark); }
+::selection { background: rgba(91, 227, 122, 0.35); color: #fff; }
 :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+input, select, textarea { caret-color: var(--c-accent); }
+* { scrollbar-color: var(--c-line-hi) transparent; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .mono { font-family: var(--font-mono); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

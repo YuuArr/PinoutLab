@@ -215,7 +215,7 @@ const titleOf = (s: string) => {
   .links .mono { font-size: 12px; }
   .path { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; margin-bottom: 40px; }
   .path-goal { margin: 6px 0 0; font-size: 15px; }
-  .path [aria-pressed='true'] { border-color: #1E7A3C; color: #1E7A3C; font-weight: 600; }
+  .path [aria-pressed='true'] { border-color: var(--c-accent); color: var(--c-accent); font-weight: 600; }
   .path-nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; border-top: 1px solid var(--c-line); font-size: 15px; }
   @media (max-width: 640px) { .path { grid-template-columns: minmax(0, 1fr); } }
 </style>

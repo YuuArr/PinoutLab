@@ -1,36 +1,53 @@
-/* Tata letak situs. Nilai warna/font dari tokens.css. */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; }
-.btn-dark { background: var(--c-text); color: #fff; }
-.btn-dark:hover { background: #2A2E33; color: #fff; }
-.btn-line { border-color: var(--c-line); color: var(--c-text); background: var(--c-bg); }
-.btn-line:hover { border-color: var(--c-text); }
-.btn[aria-disabled='true'] { background: var(--c-surface); color: var(--c-muted); border-color: var(--c-line); cursor: not-allowed; }
-.btn-sm { padding: 8px 12px; font-size: 14px; border-radius: 6px; }
+/* Tata letak situs (kokpit gelap). Nilai warna/font dari tokens.css. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+  font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.btn:active:not(:disabled):not([aria-disabled='true']) { transform: translateY(1px); }
+/* Aksi utama: lampu hijau menyala. */
+.btn-dark, .btn-primary { background: linear-gradient(180deg, var(--c-accent), var(--c-accent-deep)); color: var(--c-on-accent); box-shadow: var(--shadow-glow); }
+.btn-dark:hover, .btn-primary:hover { color: var(--c-on-accent); box-shadow: 0 8px 32px rgba(91, 227, 122, 0.5); }
+.btn-line { border-color: var(--c-line-hi); color: var(--c-text); background: var(--c-glass); }
+.btn-line:hover { border-color: var(--c-accent); color: var(--c-text); background: var(--c-accent-tint); }
+.btn[aria-disabled='true'], .btn:disabled { background: var(--c-glass); color: var(--c-muted); border-color: var(--c-line); box-shadow: none; cursor: not-allowed; }
+.btn-sm { padding: 8px 14px; font-size: 14px; }
 .soon { font-size: 12px; font-family: var(--font-mono); }
 
-.eyebrow { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--c-muted); }
-.eyebrow-accent { color: var(--c-accent-dark); }
-.section { padding: 48px 0; }
-.section + .section { border-top: 1px solid var(--c-line); }
-.h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
-.lead { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: #3D4248; max-width: 660px; }
+/* Label langkah berurutan (Langkah 1, Tahap 2). Bukan hiasan di atas judul. */
+.eyebrow { margin: 0; font-size: 14px; font-weight: 600; color: var(--c-muted); }
+.eyebrow-accent { color: var(--c-accent); }
+.section { padding: 56px 0; }
+.h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.lead { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: var(--c-muted); max-width: 660px; }
 .muted { color: var(--c-muted); }
 
-.callout { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid var(--c-accent); background: var(--c-note); font-size: 14px; line-height: 1.55; color: #3D4248; }
+.callout { margin: 14px 0 0; padding: 12px 16px; border: 1px solid rgba(91, 227, 122, 0.3); border-radius: var(--radius-sm); background: var(--c-note); font-size: 14px; line-height: 1.55; color: var(--c-text); }
 
-.figure { margin: 0; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-surface); padding: 16px; min-width: 0; }
-.figure svg { display: block; width: 100%; height: auto; }
-.figure figcaption { margin-top: 8px; font-size: 13px; color: var(--c-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+/* Gambar board di atas layar terang, dibingkai panel kaca. */
+.figure { margin: 0; border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-glass); padding: 12px; min-width: 0; }
+.figure svg { display: block; width: 100%; height: auto; background: var(--c-screen); border-radius: var(--radius-sm); }
+.figure figcaption { margin-top: 10px; padding: 0 4px; font-size: 13px; color: var(--c-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
 
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1000px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
 
-.panel { border: 1px solid var(--c-line); border-radius: 12px; padding: 24px; background: var(--c-bg); min-width: 0; }
+.panel { border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: 24px; background: linear-gradient(160deg, var(--c-glass-hi), rgba(255, 255, 255, 0.015)); min-width: 0; }
 
-.skip { position: absolute; left: 12px; top: -48px; padding: 8px 12px; background: var(--c-text); color: #fff; border-radius: 6px; z-index: 10; }
+.skip { position: absolute; left: 12px; top: -48px; padding: 8px 12px; background: var(--c-accent); color: var(--c-on-accent); border-radius: 8px; z-index: 10; }
 .skip:focus { top: 12px; }
+
+/* Kolom isian bersama. */
+.field { width: 100%; padding: 12px 16px; font: inherit; color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-line-hi); border-radius: 999px; }
+.field::placeholder { color: #7D8B83; }
+.field:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; border-color: transparent; }
+
+/* Tombol saring berbentuk chip, menyala saat aktif. */
+.chip { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--c-line-hi); border-radius: 999px; background: var(--c-glass); color: var(--c-text); cursor: pointer; transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
+.chip:hover { border-color: var(--c-accent); }
+.chip[aria-pressed='true'] { background: var(--c-accent-tint); border-color: var(--c-accent); color: var(--c-accent-dark); font-weight: 600; }
 
 /* Motor TT berputar saat simulasi; dimatikan oleh prefers-reduced-motion di tokens.css. */
 @keyframes motor-spin { to { transform: rotate(360deg); } }

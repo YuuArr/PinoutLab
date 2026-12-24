@@ -2,7 +2,8 @@
 import BoardCard from '../components/BoardCard.astro';
 import { HeroBoard } from '../components/HeroBoard';
 import Base from '../layouts/Base.astro';
-import { PATHS, TOPICS, pathProjects } from '../lib/learningPath';
+import { PATHS, TOPICS, pathProjects, positionOf } from '../lib/learningPath';
+import { CONCEPTS } from '../content/concepts';
 import { listProjects } from '../lib/loadProject';
 import { PROJECT_GROUPS, groupProjects, projectTags } from '../lib/projectGroups';
 import { getPart } from '../parts/registry';
@@ -24,41 +25,97 @@ const boards = [
   { partId: 'rpi4-b', spec: 'Header GPIO 40 pin · Python', viewBox: '-10 -10 900 600', stage: 'Simulator: tahap 3' },
 ] as const;
 
+const FEATURED = 'rk-133';
+const featured = projects.find((p) => p.slug === FEATURED)!;
+const featuredPos = positionOf(FEATURED);
+const featuredTopic = TOPICS.findIndex((t) => t.id === featuredPos?.stage.topic);
+const LEVELS = ['Pemula', 'Menengah', 'Mahir'] as const;
+const levelCount = LEVELS.map((l) => ({ level: l, n: projects.filter((p) => p.meta.level === l).length }));
+const maxLevel = Math.max(...levelCount.map((l) => l.n));
+const conceptSample = [...CONCEPTS].sort((a, b) => a.title.length - b.title.length).slice(0, 5);
 ---
-<Base title="Rangkai — belajar mikrokontroler">
-  <section class="wrap hero">
-    <div class="hero-text">
-      <p class="eyebrow eyebrow-accent">ESP32 · Arduino · AVR · Raspberry Pi</p>
-      <h1>Belajar mikrokontroler dengan board yang sama persis seperti di mejamu.</h1>
-      <p class="lead">Rangkai kabel ke pin yang benar, tulis kode, lalu jalankan. Setiap baris kode dijelaskan dalam bahasa Indonesia.</p>
-      <div class="hero-cta">
-        <a class="btn btn-dark" href="#proyek">Cari proyek untuk tugasku</a>
-        <a class="btn btn-line" href="/belajar/">Belajar dari nol</a>
+<Base title="Rangkai, belajar mikrokontroler">
+  <div class="wrap cockpit">
+    <section class="hero" aria-labelledby="judul">
+      <div class="hero-text">
+        <h1 id="judul">Rakit. Kode. Jalankan.</h1>
+        <p class="hero-lead">Belajar mikrokontroler dengan board yang sama persis seperti di mejamu: {projects.length} proyek ESP32, Arduino Uno, ATmega328P, dan Raspberry Pi 4 yang langsung berjalan di simulator browser.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#cari">Cari proyek untuk tugasku</a>
+          <a class="btn btn-line" href="/belajar/">Belajar dari nol</a>
+        </div>
       </div>
-    </div>
-    <figure class="figure hero-fig">
-      <HeroBoard />
-      <figcaption><span>ESP32 DevKit V1 · tampak atas</span><span>Arahkan kursor ke pin untuk melihat fungsinya</span></figcaption>
-    </figure>
-  </section>
+      <figure class="hero-fig">
+        <HeroBoard />
+        <figcaption>ESP32 DevKit V1, tampak atas. Arahkan kursor ke pin untuk melihat fungsinya.</figcaption>
+      </figure>
+    </section>
+
+    <aside class="pick" aria-labelledby="pilihan">
+      <h2 id="pilihan" class="pick-h">Proyek pilihan minggu ini</h2>
+      <p class="pick-title"><a href={`/proyek/${featured.slug}/`}>{featured.meta.title}</a></p>
+      <p class="pick-meta">{featured.meta.code}, {getPart(featured.meta.board).name}, {featured.meta.level}, {featured.meta.minutes} menit</p>
+      <p class="pick-sum">{featured.meta.summary}</p>
+      {featuredTopic >= 0 && (
+        <div class="pick-stage">
+          <p class="pick-stage-t">Letaknya di jalur belajar: tahap {featuredTopic + 1} dari {TOPICS.length}</p>
+          <div class="stage-bar" aria-hidden="true">
+            {TOPICS.map((_, i) => <span class={i < featuredTopic ? 'past' : i === featuredTopic ? 'now' : ''}></span>)}
+          </div>
+        </div>
+      )}
+      <a class="btn btn-line pick-btn" href={`/simulator/?proyek=${featured.slug}`}>Buka di simulator</a>
+    </aside>
+
+    <nav class="tiles" aria-label="Isi Rangkai">
+      <a class="tile" href="#board">
+        <span class="tile-h">Board</span>
+        <span class="tile-sub">{boards.length} tersedia</span>
+        <span class="tile-chips">{BOARD_FILTERS.map((b) => <span>{b.label}</span>)}</span>
+      </a>
+      <a class="tile" href="#proyek">
+        <span class="tile-h">Proyek</span>
+        <span class="tile-sub">{projects.length} proyek, 3 tingkat</span>
+        <span class="tile-bars">
+          {levelCount.map((l) => <span class="bar-row"><span class="bar-l">{l.level}</span><span class="bar" style={`--w:${(l.n / maxLevel) * 100}%`}></span><span class="bar-n">{l.n}</span></span>)}
+        </span>
+      </a>
+      <a class="tile" href="/belajar/">
+        <span class="tile-h">Jalur belajar</span>
+        <span class="tile-sub">{TOPICS.length} tahap berurutan</span>
+        <span class="tile-line" aria-hidden="true">{TOPICS.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</span>
+      </a>
+      <a class="tile" href="/konsep/">
+        <span class="tile-h">Konsep</span>
+        <span class="tile-sub">{CONCEPTS.length} penjelasan</span>
+        <span class="tile-chips">{conceptSample.map((c) => <span>{c.title}</span>)}</span>
+      </a>
+    </nav>
+
+    <ul class="status" aria-label="Yang kamu dapat">
+      <li><b>Simulator</b> berjalan di browser</li>
+      <li><b>Kode</b> C++ dan Python, dijelaskan per baris</li>
+      <li><b>Daya</b> tergambar di setiap rangkaian</li>
+      <li class="status-free">Gratis, tanpa daftar</li>
+    </ul>
+  </div>
 
   <section class="section">
     <div class="wrap grid-2">
-      <div class="panel">
-        <p class="eyebrow">01 — Punya tugas?</p>
-        <h2 class="h2 mt">Temukan proyek yang mirip tugasmu</h2>
-        <label for="cari" class="lbl">Alat apa yang diminta?</label>
-        <input id="cari" type="search" class="search" placeholder="contoh: palang pintu otomatis" autocomplete="off" data-project-search />
+      <div class="panel" id="cari">
+        <h2 class="h2">Temukan proyek yang mirip tugasmu</h2>
+        <label for="cari-input" class="lbl">Alat apa yang diminta?</label>
+        <input id="cari-input" type="search" class="field search" placeholder="contoh: palang pintu otomatis" autocomplete="off" data-project-search />
+        <p class="small muted">Hasilnya muncul di daftar proyek di bawah.</p>
       </div>
       <div class="panel" id="jalur">
-        <p class="eyebrow">02 — Mulai dari nol?</p>
-        <h2 class="h2 mt">Jalur belajar bertahap</h2>
+        <h2 class="h2">Jalur belajar bertahap</h2>
         <ol class="path">
-          {TOPICS.map((t, i) => <li><a href={`/belajar/topik/${t.id}/`}><span class="mono eyebrow-accent">{i + 1}</span>{t.title}</a></li>)}
+          {TOPICS.map((t, i) => <li><a href={`/belajar/topik/${t.id}/`}><span class="path-n">{i + 1}</span>{t.title}</a></li>)}
         </ol>
         <p class="small">Pilih board-mu:</p>
         <ul class="boards">
-          {PATHS.map((p) => <li><a href={`/belajar/${p.slug}/`}>{p.title}</a> <span class="muted mono">{pathProjects(p).length} proyek</span></li>)}
+          {PATHS.map((p) => <li><a href={`/belajar/${p.slug}/`}>{p.title}</a> <span class="muted">{pathProjects(p).length} proyek</span></li>)}
         </ul>
       </div>
     </div>
@@ -97,7 +154,7 @@ const boards = [
               <summary>
                 <span class="gtitle">{group.title}</span>
                 <span class="muted ghint">{group.hint}</span>
-                <span class="mono gcount" data-group-count>{list.length} proyek</span>
+                <span class="gcount" data-group-count>{list.length} proyek</span>
               </summary>
               <ul class="plist">
                 {list.map((p) => (
@@ -106,7 +163,7 @@ const boards = [
                       <span class="mono muted">{p.meta.code}</span>
                       <span class="prow-title">{p.meta.title}</span>
                       <span class="muted">{getPart(p.meta.board).name}</span>
-                      <span class={`muted lvl lvl-${p.meta.level.toLowerCase()}`}>{p.meta.level}</span>
+                      <span class={`lvl lvl-${p.meta.level.toLowerCase()}`}>{p.meta.level}</span>
                     </a>
                   </li>
                 ))}
@@ -171,45 +228,95 @@ const boards = [
 </script>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
-  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
-  h1 { margin: 14px 0 0; font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .cockpit { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding-top: 28px; }
+  .hero {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; overflow: hidden;
+    padding: 40px 32px 32px 40px; border: 1px solid var(--c-line); border-radius: var(--radius-lg);
+    background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(91, 227, 122, 0.12), transparent 70%), linear-gradient(120deg, rgba(10, 18, 13, 0.9) 35%, rgba(19, 36, 26, 0.55));
+  }
+  h1 { margin: 0; font-size: clamp(40px, 4.6vw, 58px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+  .hero-lead { margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: var(--c-muted); max-width: 46ch; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .hero-fig { max-width: 560px; justify-self: center; width: 100%; }
-  .mt { margin-top: 8px; }
+  .hero-fig { margin: 0; min-width: 0; }
+  .hero-fig :global(svg) { display: block; width: 100%; height: auto; max-height: 480px; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 60px rgba(91, 227, 122, 0.12)); }
+  .hero-fig figcaption { margin-top: 6px; font-size: 13px; color: var(--c-muted); text-align: center; }
+
+  .pick { display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: linear-gradient(160deg, var(--c-glass-hi), rgba(255, 255, 255, 0.015)); }
+  .pick-h { margin: 0; font-size: 17px; font-weight: 600; }
+  .pick-title { margin: 20px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .pick-title a { text-decoration: none; }
+  .pick-title a:hover { text-decoration: underline; }
+  .pick-meta { margin: 6px 0 0; font-size: 14px; color: var(--c-accent); }
+  .pick-sum { margin: 14px 0 0; font-size: 15px; color: var(--c-muted); }
+  .pick-stage { margin-top: 20px; }
+  .pick-stage-t { margin: 0 0 10px; font-size: 14px; color: var(--c-muted); }
+  .stage-bar { display: flex; gap: 6px; }
+  .stage-bar span { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); }
+  .stage-bar .past { background: rgba(91, 227, 122, 0.35); }
+  .stage-bar .now { background: var(--c-accent); box-shadow: 0 0 12px rgba(91, 227, 122, 0.6); }
+  .pick-btn { margin-top: auto; }
+  .pick-stage + .pick-btn, .pick-sum + .pick-btn { margin-top: 24px; }
+
+  .tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .tile { display: flex; flex-direction: column; gap: 4px; min-height: 172px; padding: 20px 22px; border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: linear-gradient(160deg, var(--c-glass-hi), rgba(255, 255, 255, 0.015)); text-decoration: none; transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out); }
+  .tile:hover { border-color: rgba(91, 227, 122, 0.55); transform: translateY(-2px); color: inherit; }
+  .tile-h { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .tile-sub { font-size: 14px; color: var(--c-accent); }
+  .tile-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tile-chips span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); font-size: 13px; }
+  .tile-bars { display: grid; gap: 7px; margin-top: 16px; font-size: 13px; color: var(--c-muted); }
+  .bar-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 26px; align-items: center; gap: 8px; }
+  .bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c-accent) var(--w), rgba(255, 255, 255, 0.08) var(--w)); }
+  .bar-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tile-line { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; background: linear-gradient(rgba(91, 227, 122, 0.5), rgba(91, 227, 122, 0.5)) center / 100% 2px no-repeat; }
+  .tile-line span { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--c-accent); background: var(--c-bg); }
+  .tile-line span.on { background: var(--c-accent); box-shadow: 0 0 10px rgba(91, 227, 122, 0.7); }
+
+  .status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 40px; margin: 0; padding: 14px 24px; list-style: none; border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-glass); font-size: 14px; color: var(--c-muted); }
+  .status b { color: var(--c-text); font-weight: 600; }
+  .status-free { margin-left: auto; color: var(--c-accent); font-weight: 700; }
+
+  @media (max-width: 1100px) {
+    .cockpit { grid-template-columns: minmax(0, 1fr); }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 32px 22px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+    .status-free { margin-left: 0; }
+  }
+
   .mt-lg { margin-top: 28px; }
   .small { font-size: 14px; margin: 12px 0 0; }
-  .lbl { display: block; margin-top: 20px; font-size: 14px; font-weight: 500; }
-  .search { margin-top: 8px; width: 100%; padding: 12px 14px; font: inherit; border: 1px solid #8A9097; border-radius: 8px; }
-  .search:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
-  .path { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
-  .path a { display: flex; gap: 10px; height: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 8px; font-size: 15px; color: inherit; text-decoration: none; }
-  .path a:hover { border-color: var(--c-text); color: var(--c-accent-dark); }
+  .lbl { display: block; margin-top: 20px; font-size: 14px; font-weight: 600; }
+  .search { margin-top: 8px; }
+  .path { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .path a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 10px 14px; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-glass); font-size: 15px; text-decoration: none; transition: border-color 0.2s; }
+  .path a:hover { border-color: var(--c-accent); color: var(--c-text); }
+  .path-n { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1.5px solid var(--c-accent); color: var(--c-accent); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .boards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
-  .boards .mono { font-size: 12px; }
-  .filters { margin-top: 20px; display: grid; gap: 10px; }
+  .boards .muted { font-size: 13px; }
+  .filters { margin-top: 20px; display: grid; gap: 12px; }
   .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .flabel { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; min-width: 64px; }
-  .chip { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--c-line); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
-  .chip:hover { border-color: var(--c-text); }
-  .chip:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
-  .chip[aria-pressed='true'] { background: var(--c-text); border-color: var(--c-text); color: #fff; }
-  .groups { margin-top: 24px; border-top: 1px solid var(--c-line); }
+  .flabel { font-size: 14px; font-weight: 600; color: var(--c-muted); min-width: 64px; }
+  .groups { margin-top: 24px; border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: var(--c-glass); overflow: hidden; }
   .pgroup[hidden] { display: none; }
-  .pgroup > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 18px 4px; border-bottom: 1px solid var(--c-line); cursor: pointer; list-style: none; }
+  .pgroup + .pgroup { border-top: 1px solid var(--c-line); }
+  .pgroup > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 18px 22px; cursor: pointer; list-style: none; transition: background-color 0.2s; }
+  .pgroup > summary:hover { background: rgba(255, 255, 255, 0.03); }
   .pgroup > summary::-webkit-details-marker { display: none; }
-  .pgroup > summary::before { content: '+'; font-family: var(--font-mono, monospace); width: 14px; color: var(--c-accent-dark); }
-  .pgroup[open] > summary::before { content: '−'; }
-  .pgroup > summary:hover .gtitle { color: var(--c-accent-dark); }
+  .pgroup > summary::before { content: '+'; width: 14px; font-weight: 700; color: var(--c-accent); }
+  .pgroup[open] > summary::before { content: '\2212'; }
   .pgroup > summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
-  .gtitle { font-size: 18px; font-weight: 600; }
+  .gtitle { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
   .ghint { font-size: 14px; flex: 1 1 200px; }
-  .gcount { font-size: 13px; }
-  .plist { list-style: none; margin: 0 0 8px 18px; padding: 0; }
+  .gcount { font-size: 13px; color: var(--c-accent); font-variant-numeric: tabular-nums; }
+  .plist { list-style: none; margin: 0; padding: 0 22px 10px 50px; }
   .plist li[hidden] { display: none; }
-  .lvl-mahir { color: var(--c-accent-dark); font-weight: 600; }
-  .prow { display: grid; grid-template-columns: 90px minmax(0, 2fr) minmax(0, 1fr) 100px; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--c-line); text-decoration: none; font-size: 15px; }
+  .prow { display: grid; grid-template-columns: 90px minmax(0, 2fr) minmax(0, 1fr) 100px; gap: 16px; padding: 14px 4px; border-top: 1px solid var(--c-line); text-decoration: none; font-size: 15px; }
   .prow:hover .prow-title { color: var(--c-accent-dark); text-decoration: underline; }
-  .prow-title { font-weight: 500; }
-  @media (max-width: 640px) { .prow { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .prow-title { font-weight: 600; }
+  .lvl { color: var(--c-muted); }
+  .lvl-mahir { color: var(--c-accent); font-weight: 700; }
+  @media (max-width: 640px) { .prow { grid-template-columns: minmax(0, 1fr); gap: 2px; } .plist { padding-left: 22px; } .path { grid-template-columns: minmax(0, 1fr); } }
 </style>
