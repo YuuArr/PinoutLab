@@ -162,7 +162,7 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
 
   usart.onByteTransmit = (b) => out.serial(String.fromCharCode(b));
 
-  // I2C (TWI) diteruskan ke komponen virtual: LCD PCF8574.
+  // I2C (TWI) diteruskan ke komponen virtual: LCD PCF8574, OLED SSD1306, RTC DS3231.
   const twi = new AVRTWI(cpu, twiConfig, freq);
   const sda = mcu === 'uno' ? 'A4' : atmegaPinId('C', 4)!;
   const scl = mcu === 'uno' ? 'A5' : atmegaPinId('C', 5)!;
@@ -175,7 +175,7 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
       twi.completeStop();
     },
     connectToSlave: (addr, write) => {
-      const ack = write && devices.i2cConnect(addr, sda, scl, nowUs());
+      const ack = devices.i2cConnect(addr, sda, scl, nowUs(), !write);
       if (!ack && !warnedI2c.has(addr)) {
         warnedI2c.add(addr);
         out.event({ t: 'warn', message: `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)}. Periksa kabel SDA/SCL, catu modul, dan alamatnya.` });
@@ -187,7 +187,7 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
       out.dirty();
       twi.completeWrite(ack);
     },
-    readByte: () => twi.completeRead(0xff),
+    readByte: () => twi.completeRead(devices.i2cRead()),
   };
   twi.eventHandler = i2c;
 

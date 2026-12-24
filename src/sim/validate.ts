@@ -42,6 +42,10 @@ const SUPPLY_LEVEL_OUTPUTS: Partial<Record<PartId, { pins: string[]; vcc: string
   rain: { pins: ['DO', 'AO'], vcc: 'VCC' },
   'water-level': { pins: ['S'], vcc: 'VCC' },
   ds18b20: { pins: ['DAT'], vcc: 'VCC' },
+  // Pull-up modul ke VCC: modul 5V menaikkan SDA/SCL/CLK/DIO ke 5V.
+  oled: { pins: ['SDA', 'SCL'], vcc: 'VCC' },
+  rtc: { pins: ['SDA', 'SCL'], vcc: 'VCC' },
+  tm1637: { pins: ['CLK', 'DIO'], vcc: 'VCC' },
 };
 
 interface Ctx {

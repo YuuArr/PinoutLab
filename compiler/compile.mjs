@@ -25,7 +25,7 @@ export const ESP32_HOST_IMPORTS = [
   'pin_mode', 'pin_write', 'pin_read', 'adc_read', 'pwm_set', 'tone_set', 'clock_us', 'sleep_us', 'pulse_in', 'rand_u32',
   'serial_write', 'serial_avail', 'serial_read', 'bt_begin', 'bt_write', 'bt_avail', 'bt_read', 'wifi_begin', 'wifi_status',
   'tg_send', 'tg_poll', 'tg_read', 'tg_pop', 'unsupported', 'emscripten_notify_memory_growth',
-  'i2c_write', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read', 'ds18b20',
+  'i2c_write', 'i2c_read', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read', 'ds18b20',
 ];
 
 const AVR_DEFS = ['-mmcu=atmega328p', '-DF_CPU=16000000L', '-DARDUINO=10806', '-DARDUINO_AVR_UNO', '-DARDUINO_ARCH_AVR'];
@@ -35,9 +35,9 @@ const AVR_C = ['-c', '-Os', '-w', '-std=gnu11', '-ffunction-sections', '-fdata-s
 const AVR_CPP = ['-c', '-Os', '-std=gnu++11', '-fpermissive', '-fno-exceptions', '-fno-threadsafe-statics', '-Wno-error=narrowing', '-ffunction-sections', '-fdata-sections'];
 const EMCC_FLAGS = ['-O2', '-std=gnu++17', '-fno-exceptions', '-I', join(SDK, 'include'), '-I', RANGKAI_LIBS];
 /** Pustaka Rangkai yang ikut dibangun ke SDK ESP32 (DHT punya versi host sendiri di esp32-sdk/include). */
-const ESP32_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp'];
+const ESP32_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'Adafruit_GFX.cpp', 'Adafruit_SSD1306.cpp', 'RTClib.cpp', 'TM1637Display.cpp'];
 /** Pustaka Rangkai yang ikut dibangun untuk Uno/ATmega. */
-const UNO_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'DHT.cpp', 'OneWire.cpp', 'DallasTemperature.cpp'];
+const UNO_LIB_SOURCES = ['LiquidCrystal_I2C.cpp', 'Keypad.cpp', 'DHT.cpp', 'OneWire.cpp', 'DallasTemperature.cpp', 'Adafruit_GFX.cpp', 'Adafruit_SSD1306.cpp', 'RTClib.cpp', 'TM1637Display.cpp'];
 
 class CompileError extends Error {
   constructor(stderr) {

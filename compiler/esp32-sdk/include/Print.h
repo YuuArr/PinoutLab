@@ -17,6 +17,7 @@ class Print {
 
   size_t print(const String& s) { return write((const uint8_t*)s.c_str(), s.length()); }
   size_t print(const char* s) { return write(s); }
+  size_t print(const class __FlashStringHelper* s) { return write(reinterpret_cast<const char*>(s)); }
   size_t print(char c) { return write((uint8_t)c); }
   size_t print(int v, int base = DEC) { return print(String((long)v, (unsigned char)base)); }
   size_t print(unsigned int v, int base = DEC) { return print(String((unsigned long)v, (unsigned char)base)); }

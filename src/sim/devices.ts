@@ -3,7 +3,10 @@ import type { Circuit, PlacedPart } from '../circuit/types';
 import { KEYPAD_KEYS } from '../parts/modules';
 import type { SimBus } from './bus';
 import { ENV_SENSORS, envDoActive, isEnvSensor } from './envSensors';
+import { Ds3231, localNowSeconds, RTC_ADDR } from './ds3231';
 import { Hd44780 } from './hd44780';
+import { OLED_ADDR, Ssd1306 } from './ssd1306';
+import { Tm1637 } from './tm1637';
 import { Ds18b20, DS18B20_DEFAULT_C } from './onewire';
 import type { Driver, NetLevel, Netlist } from './netlist';
 
@@ -52,9 +55,38 @@ interface Probe {
   chip: Ds18b20;
 }
 
+/** Komponen I2C: LCD (PCF8574), OLED SSD1306, RTC DS3231. */
+interface I2cChip {
+  start(t: number, read: boolean): void;
+  write(b: number): void;
+  read(): number;
+  stop(): void;
+}
+
+interface I2cDevice {
+  part: PlacedPart;
+  addr: number;
+  chip: I2cChip;
+}
+
 interface Lcd {
   part: PlacedPart;
   chip: Hd44780;
+}
+
+interface Oled {
+  part: PlacedPart;
+  chip: Ssd1306;
+}
+
+interface Rtc {
+  part: PlacedPart;
+  chip: Ds3231;
+}
+
+interface SegDisplay {
+  part: PlacedPart;
+  chip: Tm1637;
 }
 
 /** Bit sensor DHT22 untuk suhu dan kelembapan tertentu (resolusi 0.1). */
@@ -93,7 +125,11 @@ export class Devices {
   private readonly steppers: Stepper[];
   private readonly lcds: Lcd[];
   private readonly probes: Probe[];
-  private i2cTarget?: Lcd;
+  private readonly oleds: Oled[];
+  private readonly rtcs: Rtc[];
+  private readonly tm1637s: SegDisplay[];
+  private readonly i2c: I2cDevice[];
+  private i2cTarget?: I2cDevice;
 
   constructor(
     private readonly circuit: Circuit,
@@ -105,10 +141,27 @@ export class Devices {
     this.steppers = of('stepper').map((part) => ({ part, halfSteps: 0, stalled: false }));
     this.lcds = of('lcd-i2c').map((part) => ({ part, chip: new Hd44780() }));
     this.probes = of('ds18b20').map((part) => ({ part, chip: new Ds18b20(part.id, () => this.bus.inputs.value(part.id) ?? DS18B20_DEFAULT_C) }));
+    this.oleds = of('oled').map((part) => ({ part, chip: new Ssd1306() }));
+    const start = localNowSeconds();
+    this.rtcs = of('rtc').map((part) => ({ part, chip: new Ds3231(this.bus.inputs.value(`${part.id}.start`) ?? start) }));
+    this.tm1637s = of('tm1637').map((part) => ({ part, chip: new Tm1637() }));
+    this.i2c = [
+      ...this.lcds.map(({ part, chip }) => ({
+        part,
+        addr: LCD_ADDR,
+        chip: { start: () => {}, write: (b: number) => chip.port(b), read: () => 0xff, stop: () => {} },
+      })),
+      ...this.oleds.map(({ part, chip }) => ({
+        part,
+        addr: OLED_ADDR,
+        chip: { start: () => chip.start(), write: (b: number) => chip.write(b), read: () => 0xff, stop: () => {} },
+      })),
+      ...this.rtcs.map(({ part, chip }) => ({ part, addr: RTC_ADDR, chip })),
+    ];
   }
 
   get active(): boolean {
-    return this.dhts.length + this.pirs.length + this.steppers.length + this.probes.length > 0;
+    return this.dhts.length + this.pirs.length + this.steppers.length + this.probes.length + this.tm1637s.length > 0;
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -145,6 +198,12 @@ export class Devices {
       if (!this.powered(levels, n, p.part.id)) continue;
       if (this.boardHoldsLow(n, this.net(n, p.part.id, 'DAT'))) p.chip.fall(tUs);
       else p.chip.rise(tUs);
+    }
+    for (const d of this.tm1637s) {
+      if (!this.powered(levels, n, d.part.id)) continue;
+      const clk = this.boardHoldsLow(n, this.net(n, d.part.id, 'CLK')) ? 0 : 1;
+      const dio = this.boardHoldsLow(n, this.net(n, d.part.id, 'DIO')) ? 0 : 1;
+      d.chip.lines(clk, dio);
     }
   }
 
@@ -231,6 +290,12 @@ export class Devices {
       ds.push({ net, level: 1, kind: 'rail', cost: 1, source: `${p.part.id}.DAT` });
       if (p.chip.holdsLow(t)) ds.push({ net, level: 0, kind: 'signal', source: `${p.part.id}.DAT` });
     }
+    for (const d of this.tm1637s) {
+      if (!this.powered(lv, n, d.part.id)) continue;
+      // Pull-up 10 kΩ di modul pada CLK dan DIO.
+      for (const pin of ['CLK', 'DIO']) ds.push({ net: this.net(n, d.part.id, pin), level: 1, kind: 'rail', cost: 1, source: `${d.part.id}.${pin}` });
+      if (d.chip.holdsDio) ds.push({ net: this.net(n, d.part.id, 'DIO'), level: 0, kind: 'signal', source: `${d.part.id}.DIO` });
+    }
     for (const p of this.pirs) {
       if (!this.powered(lv, n, p.part.id)) continue;
       ds.push({ net: this.net(n, p.part.id, 'OUT'), level: this.motion(p, t) ? 1 : 0, kind: 'signal', source: `${p.part.id}.OUT` });
@@ -274,29 +339,36 @@ export class Devices {
     return undefined;
   }
 
-  // ---- I2C (LCD PCF8574)
-  /** Board memulai transaksi tulis ke alamat `addr` lewat pin SDA/SCL-nya. true = ada yang menjawab ACK. */
-  i2cConnect(addr: number, sdaPin: string, sclPin: string, t: number): boolean {
+  // ---- I2C (LCD PCF8574, OLED SSD1306, RTC DS3231)
+  /** Board memulai transaksi ke alamat `addr` lewat pin SDA/SCL-nya. true = ada yang menjawab ACK. */
+  i2cConnect(addr: number, sdaPin: string, sclPin: string, t: number, read = false): boolean {
     const n = this.bus.netlist();
     const levels = this.bus.levels(t);
     const sda = n.netOf(this.bus.ref(sdaPin));
     const scl = n.netOf(this.bus.ref(sclPin));
-    this.i2cTarget = this.lcds.find(
-      (l) =>
-        addr === LCD_ADDR &&
-        this.near(n, this.net(n, l.part.id, 'SDA'), sda) &&
-        this.near(n, this.net(n, l.part.id, 'SCL'), scl) &&
-        this.powered(levels, n, l.part.id),
+    this.i2cTarget = this.i2c.find(
+      (d) =>
+        d.addr === addr &&
+        this.near(n, this.net(n, d.part.id, 'SDA'), sda) &&
+        this.near(n, this.net(n, d.part.id, 'SCL'), scl) &&
+        this.powered(levels, n, d.part.id),
     );
+    this.i2cTarget?.chip.start(t, read);
     return this.i2cTarget !== undefined;
   }
 
   i2cWrite(byte: number): boolean {
-    this.i2cTarget?.chip.port(byte);
+    this.i2cTarget?.chip.write(byte);
     return this.i2cTarget !== undefined;
   }
 
+  /** Satu byte dari perangkat yang sedang dibaca (0xFF bila tidak ada: jalur ditarik pull-up). */
+  i2cRead(): number {
+    return this.i2cTarget?.chip.read() ?? 0xff;
+  }
+
   i2cStop(): void {
+    this.i2cTarget?.chip.stop();
     this.i2cTarget = undefined;
   }
 
@@ -355,6 +427,21 @@ export class Devices {
       case 'lcd-i2c': {
         const chip = this.lcds.find((x) => x.part.id === id)!.chip;
         return { powered: this.powered(levels, n, id), backlight: chip.backlight, displayOn: chip.displayOn, line0: chip.line(0), line1: chip.line(1), cgram: chip.cgramHex() };
+      }
+      case 'oled': {
+        const chip = this.oleds.find((x) => x.part.id === id)!.chip;
+        const powered = this.powered(levels, n, id);
+        return { powered, on: powered && chip.on, invert: chip.invert, fb: powered ? chip.hex() : '' };
+      }
+      case 'rtc': {
+        const chip = this.rtcs.find((x) => x.part.id === id)!.chip;
+        const c = new Date(Date.UTC(2000, 0, 1) + chip.seconds(t) * 1000).toISOString();
+        return { powered: this.powered(levels, n, id), date: c.slice(0, 10), time: c.slice(11, 19) };
+      }
+      case 'tm1637': {
+        const chip = this.tm1637s.find((x) => x.part.id === id)!.chip;
+        const powered = this.powered(levels, n, id);
+        return { powered, on: powered && chip.on, brightness: chip.brightness, digits: powered ? chip.text() : '' };
       }
       case 'rgb-led': {
         const k = lv('K')?.level === 0;

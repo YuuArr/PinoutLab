@@ -6,3 +6,11 @@ dari tutorial umum tetap jalan di simulator dan di board asli:
 - `DHT` — sama dengan DHT sensor library (Adafruit).
 
 Wire memakai pustaka Wire bawaan core Arduino AVR.
+- `OneWire` — sama dengan OneWire 2.3 (Paul Stoffregen), bit-bang lewat register port.
+- `DallasTemperature` — sama dengan DallasTemperature 3.9 (Miles Burton) untuk DS18B20.
+- `Adafruit_GFX` + `Adafruit_SSD1306` — sama dengan Adafruit GFX 1.11 dan Adafruit SSD1306 2.5
+  (bagian yang umum dipakai), dengan font 5x7 milik Rangkai (`rk_font5x7.h`, dibuat oleh
+  `scripts/font5x7.py`). Gulir perangkat keras belum disimulasikan.
+- `RTClib` — sama dengan RTClib 2.1 (Adafruit) untuk DS3231: DateTime, TimeSpan, RTC_DS3231.
+- `TM1637Display` — sama dengan TM1637 1.2 (Avishay Orpaz).
+- `SPI` — kerangka kosong supaya `#include <SPI.h>` pada contoh OLED tetap terkompilasi.

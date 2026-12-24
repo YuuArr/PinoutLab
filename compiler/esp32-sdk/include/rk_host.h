@@ -34,6 +34,8 @@ RK_IMPORT(tg_pop) void rk_tg_pop(void);
 RK_IMPORT(unsupported) void rk_unsupported(const char* p, size_t n);
 /** Satu transaksi tulis I2C. 0 = berhasil, 2 = alamat tidak menjawab (NACK). */
 RK_IMPORT(i2c_write) int rk_i2c_write(int sda, int scl, int addr, const uint8_t* p, size_t n);
+/** Membaca n byte dari perangkat I2C; hasil = banyak byte (0 bila alamat tidak menjawab). */
+RK_IMPORT(i2c_read) int rk_i2c_read(int sda, int scl, int addr, uint8_t* p, size_t n);
 /** DHT: field 0 = suhu °C, 1 = kelembapan %. NAN bila sensor tidak menjawab. */
 RK_IMPORT(dht_read) double rk_dht_read(int pin, int field);
 /** DS18B20: field 0 = jumlah probe di pin, 1 = suhu °C (NAN bila tidak menjawab). */

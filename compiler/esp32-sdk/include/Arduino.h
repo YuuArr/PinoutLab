@@ -9,6 +9,17 @@
 #include "WString.h"
 
 typedef uint8_t byte;
+
+/** ESP32 tidak memisahkan flash dan RAM untuk data konstan: PROGMEM dan F() tidak mengubah apa pun. */
+#define PROGMEM
+#define pgm_read_byte(addr) (*(const unsigned char*)(addr))
+#define pgm_read_word(addr) (*(const unsigned short*)(addr))
+#define memcpy_P memcpy
+#define strlen_P strlen
+#define strcpy_P strcpy
+#define PSTR(s) (s)
+class __FlashStringHelper;
+#define F(s) (reinterpret_cast<const __FlashStringHelper*>(s))
 typedef bool boolean;
 typedef unsigned int word;
 

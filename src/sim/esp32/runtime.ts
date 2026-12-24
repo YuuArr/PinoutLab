@@ -165,6 +165,19 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
       out.dirty();
       return 0;
     },
+    i2c_read(sda: number, scl: number, addr: number, p: number, n: number) {
+      const sdaPin = pinOf(sda);
+      const sclPin = pinOf(scl);
+      out.sleep((n + 1) * I2C_BYTE_US);
+      if (!sdaPin || !sclPin || !bus.models.devices.i2cConnect(addr, sdaPin, sclPin, now(), true)) {
+        warnOnce(`i2c${addr}`, `Tidak ada perangkat I2C yang menjawab di alamat 0x${addr.toString(16)} (SDA GPIO${sda}, SCL GPIO${scl}). Periksa kabel SDA/SCL, catu modul, dan alamatnya.`);
+        return 0;
+      }
+      const bytes = new Uint8Array(memory!.buffer, p, n);
+      for (let i = 0; i < n; i++) bytes[i] = bus.models.devices.i2cRead();
+      bus.models.devices.i2cStop();
+      return n;
+    },
     dht_read(gpio: number, field: number) {
       const pin = pinOf(gpio);
       // Pembacaan DHT22 butuh ± 5 ms (sinyal mulai + 40 bit).
