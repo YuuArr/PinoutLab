@@ -1,0 +1,53 @@
+{
+  "code": "RK-131",
+  "title": "Termometer DS18B20 Raspberry Pi",
+  "summary": "Raspberry Pi membaca DS18B20 lewat 1-Wire di GPIO4 dan menampilkan suhu di TM1637, sambil mencatat suhu terendah dan tertinggi.",
+  "board": "rpi4-b",
+  "level": "Mahir",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, DS18B20 (DAT ke GPIO4 pin 7, VCC ke 3V3 pin 1, GND ke pin 9), TM1637 (CLK ke GPIO17 pin 11, DIO ke GPIO27 pin 13, VCC ke 3V3 pin 17, GND ke pin 14), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor suhu DS18B20 (modul 3 pin atau kabel tahan air + resistor 4,7 kΩ)",
+    "Modul display 4 digit TM1637",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider suhu DS18B20 di panel Masukan.",
+    "Di Pi sungguhan, tambahkan dtoverlay=w1-gpio di config.txt lalu reboot."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor suhu DS18B20 (1-Wire)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Display 4 digit TM1637",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "try / finally",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Python: while True",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: termometer DS18B20 dan TM1637 (RK-126)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: jam alarm RTC dan TM1637 (RK-128)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "termometer_tm1637.py"
+}

@@ -1,0 +1,49 @@
+{
+  "code": "RK-125",
+  "title": "Detektor gas MQ-2",
+  "summary": "Sensor MQ-2 mendeteksi gas LPG dan asap. Di atas ambang, LED merah menyala dan buzzer berbunyi putus-putus.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Arduino Uno, sensor MQ-2 (AO ke A0, VCC ke 5V, GND ke GND), LED hijau di D5, LED merah di D6 (masing-masing + resistor 220 Ω), buzzer aktif di D12, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Modul sensor gas MQ-2",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Buzzer aktif 5V",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider gas di panel Masukan melewati ambang untuk menyalakan alarm.",
+    "MQ-2 asli butuh pemanasan 1-2 menit; di simulator cukup 2 detik."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "ADC: membaca tegangan",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Ambang batas",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: alarm kebakaran sensor api (RK-130)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: alarm api dan hujan (RK-132)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "detektor_gas_mq2.ino"
+}

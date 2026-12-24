@@ -1,0 +1,48 @@
+{
+  "code": "RK-126",
+  "title": "Termometer DS18B20 dan TM1637",
+  "summary": "DS18B20 mengukur suhu dengan satu kabel data. Layar 4 digit TM1637 menampilkan suhu dengan satu angka desimal dan huruf C.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: Arduino Uno, DS18B20 (DAT ke D2, VCC ke 3.3V, GND ke GND), TM1637 (CLK ke D3, DIO ke D4, VCC ke 5V, GND ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor suhu DS18B20 (modul 3 pin atau kabel tahan air + resistor 4,7 kΩ)",
+    "Modul display 4 digit TM1637",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider suhu DS18B20 di panel Masukan dan lihat angka di layar berubah.",
+    "Cabut kabel DAT di simulator untuk melihat tanda ----."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor suhu DS18B20 (1-Wire)",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Display 4 digit TM1637",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Bilangan biner",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Raspberry Pi: termometer DS18B20 dan TM1637 (RK-131)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: jam digital OLED dan RTC (RK-123)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "termometer_tm1637.ino"
+}

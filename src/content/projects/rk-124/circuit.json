@@ -1,0 +1,262 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "soil",
+      "type": "soil-moisture",
+      "x": 840,
+      "y": 380,
+      "scale": 0.8
+    },
+    {
+      "id": "relay",
+      "type": "relay",
+      "x": 780,
+      "y": 0,
+      "scale": 0.8
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 583.8,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 589.0,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "red"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "soil",
+        "pin": "AO"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "A0"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 950.5,
+          "y": 1030
+        },
+        {
+          "x": 548.0,
+          "y": 1030
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "soil",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-1"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 909.8,
+          "y": 1015
+        },
+        {
+          "x": 421.0,
+          "y": 1015
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "soil",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 889.5,
+          "y": 1000
+        },
+        {
+          "x": 395.6,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "relay",
+        "pin": "IN"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D7"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 760,
+          "y": 116.3
+        },
+        {
+          "x": 760,
+          "y": 150
+        },
+        {
+          "x": 522.6,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "relay",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 745,
+          "y": 96.0
+        },
+        {
+          "x": 745,
+          "y": 135
+        },
+        {
+          "x": 329.6,
+          "y": 135
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "relay",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 775,
+          "y": 75.7
+        },
+        {
+          "x": 775,
+          "y": 740
+        },
+        {
+          "x": 395.6,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 630.8,
+          "y": 85.0
+        },
+        {
+          "x": 630.8,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

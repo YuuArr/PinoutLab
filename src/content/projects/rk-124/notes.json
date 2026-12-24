@@ -1,0 +1,32 @@
+[
+  {
+    "line": 5,
+    "why": "Ambang bawah: di bawah 40% pompa mulai menyiram."
+  },
+  {
+    "line": 6,
+    "why": "Ambang atas berbeda dari ambang bawah (histeresis) supaya relay tidak berkedip saat nilai di sekitar 40%.",
+    "tryIt": "Samakan CUKUP dengan KERING lalu geser slider pelan-pelan di sekitar 40%."
+  },
+  {
+    "line": 7,
+    "why": "Pengaman: pompa dimatikan setelah 15 detik walau tanah belum basah, misalnya bila air habis."
+  },
+  {
+    "line": 15,
+    "why": "Tanah kering memberi angka besar, tanah basah angka kecil. map() membalik dan mengubahnya menjadi persen."
+  },
+  {
+    "line": 16,
+    "why": "Menjaga hasil tetap 0..100 walau bacaan di luar 300..1023."
+  },
+  {
+    "line": 35,
+    "why": "Menghitung lama pompa menyala tanpa delay, memakai millis() sebagai stopwatch.",
+    "tryIt": "Ubah batasnya menjadi 5 detik."
+  },
+  {
+    "line": 39,
+    "why": "Relay mengikuti keadaan menyiram."
+  }
+]

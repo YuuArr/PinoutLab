@@ -46,7 +46,7 @@ export const SUPPORT: BoardSupport[] = [
     engine: 'Python 3 (Pyodide) di browser, tanpa server. Dimuat ± 10 MB sekali, lalu disimpan cache browser.',
     groups: [
       { title: 'RPi.GPIO', items: ['setmode (BCM, BOARD), setup (OUT, IN, PUD_UP, PUD_DOWN, initial)', 'output, input, cleanup', 'PWM (start, ChangeDutyCycle, ChangeFrequency, stop)'] },
-      { title: 'gpiozero', items: ['LED (on, off, toggle, blink, value, is_lit)', 'PWMLED (value 0–1)', 'Button (is_pressed, when_pressed, when_released, wait_for_press)', 'Buzzer', 'MotionSensor (PIR), DigitalInputDevice, OutputDevice, RGBLED'] },
+      { title: 'gpiozero', items: ['LED (on, off, toggle, blink, value, is_lit)', 'PWMLED (value 0–1)', 'Button (is_pressed, when_pressed, when_released, wait_for_press)', 'Buzzer (on, off, beep)', 'MotionSensor (PIR), DigitalInputDevice (when_activated, when_deactivated), OutputDevice, RGBLED'] },
       { title: 'Modul', items: ['adafruit_dht + board (DHT22, DHT11: temperature, humidity)', 'RPLCD.i2c CharLCD (write_string, cursor_pos, clear, create_char) → LCD 0x27', 'w1thermsensor (W1ThermSensor, get_temperature) → DS18B20 di GPIO4', 'tm1637 (TM1637: numbers, number, show, write, brightness, temperature)'] },
       { title: 'Lainnya', items: ['time.sleep, time.time', 'signal.pause', 'print → terminal (Serial Monitor)', 'pustaka standar Python'] },
     ],

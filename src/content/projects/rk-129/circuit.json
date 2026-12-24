@@ -1,0 +1,197 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 71,
+      "y": 844
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "x": 420,
+      "y": 760,
+      "scale": 0.6
+    },
+    {
+      "id": "servo",
+      "type": "sg90",
+      "x": 33.6,
+      "y": 763.8,
+      "rotation": 180,
+      "scale": 0.8
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "rain",
+        "pin": "DO"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D26"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 589.6,
+          "y": 1230
+        },
+        {
+          "x": -380,
+          "y": 1230
+        },
+        {
+          "x": -380,
+          "y": 565
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rain",
+        "pin": "AO"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D35"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 604.9,
+          "y": 1245
+        },
+        {
+          "x": -395,
+          "y": 1245
+        },
+        {
+          "x": -395,
+          "y": 464
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rain",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 559.1,
+          "y": 1200
+        },
+        {
+          "x": 360,
+          "y": 1200
+        },
+        {
+          "x": 360,
+          "y": 718
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rain",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 574.4,
+          "y": 1215
+        },
+        {
+          "x": 380,
+          "y": 1215
+        },
+        {
+          "x": 380,
+          "y": 692
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "servo",
+        "pin": "SIG"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D13"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "servo",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "brown",
+      "via": [
+        {
+          "x": 40,
+          "y": 707.8
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "servo",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-VIN"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 30,
+          "y": 687.5
+        },
+        {
+          "x": 30,
+          "y": 717.6
+        }
+      ]
+    }
+  ]
+}

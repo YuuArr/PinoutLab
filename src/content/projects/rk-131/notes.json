@@ -1,0 +1,31 @@
+[
+  {
+    "line": 7,
+    "why": "Layar TM1637 di GPIO17 (CLK) dan GPIO27 (DIO)."
+  },
+  {
+    "line": 8,
+    "why": "Kecerahan 0..7.",
+    "tryIt": "Ubah menjadi 7."
+  },
+  {
+    "line": 11,
+    "why": "Mencari DS18B20 pertama di jalur 1-Wire."
+  },
+  {
+    "line": 12,
+    "why": "Bila sensor tidak ditemukan, tampilkan ---- dan hentikan program dengan pesan yang jelas."
+  },
+  {
+    "line": 22,
+    "why": "TM1637.temperature() hanya menerima bilangan bulat."
+  },
+  {
+    "line": 23,
+    "why": "Bacaan pertama menjadi nilai awal, berikutnya dibandingkan dengan min() dan max()."
+  },
+  {
+    "line": 25,
+    "why": "Menampilkan suhu dengan simbol derajat dan huruf C."
+  }
+]

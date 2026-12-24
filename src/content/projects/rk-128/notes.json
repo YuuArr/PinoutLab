@@ -1,0 +1,31 @@
+[
+  {
+    "line": 10,
+    "why": "Jam alarm berbunyi.",
+    "tryIt": "Ubah alarm menjadi 06:01 dan tunggu satu menit lebih lama."
+  },
+  {
+    "line": 28,
+    "why": "Mengatur RTC ke 05:59:05 untuk percobaan."
+  },
+  {
+    "line": 35,
+    "why": "Titik dua menyala pada detik genap dan padam pada detik ganjil."
+  },
+  {
+    "line": 36,
+    "why": "06:00 dikirim sebagai angka 600; true menampilkan nol di depan."
+  },
+  {
+    "line": 38,
+    "why": "Alarm hanya dipicu sekali per menit, jadi tidak menyala lagi setelah dimatikan."
+  },
+  {
+    "line": 43,
+    "why": "Tombol memakai INPUT_PULLUP: ditekan berarti LOW."
+  },
+  {
+    "line": 48,
+    "why": "Buzzer menyala 200 ms dan diam 200 ms tanpa delay, sehingga tombol tetap terbaca."
+  }
+]

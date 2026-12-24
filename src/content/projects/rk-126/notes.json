@@ -1,0 +1,35 @@
+[
+  {
+    "line": 10,
+    "why": "Protokol 1-Wire di pin 2. Semua sensor DS18B20 bisa berbagi pin ini."
+  },
+  {
+    "line": 11,
+    "why": "Library perintah sensor suhu memakai jalur 1-Wire tadi."
+  },
+  {
+    "line": 12,
+    "why": "Layar 4 digit cukup memakai 2 pin bebas."
+  },
+  {
+    "line": 15,
+    "why": "Huruf C dibentuk dari segmen atas, bawah, kiri bawah, dan kiri atas.",
+    "tryIt": "Buat huruf F dengan SEG_A | SEG_E | SEG_F | SEG_G."
+  },
+  {
+    "line": 29,
+    "why": "Sensor yang putus memberi -127. Tampilkan ---- alih-alih angka palsu."
+  },
+  {
+    "line": 34,
+    "why": "25,4 °C menjadi 254 supaya bisa ditampilkan dengan titik desimal."
+  },
+  {
+    "line": 35,
+    "why": "Tampilkan 3 digit mulai posisi 0, dengan titik di digit kedua: 25.4"
+  },
+  {
+    "line": 37,
+    "why": "Digit keempat diisi huruf C."
+  }
+]

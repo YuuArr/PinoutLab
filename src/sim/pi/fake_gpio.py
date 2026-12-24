@@ -294,7 +294,8 @@ class Button:
 
 
 class Buzzer(LED):
-    pass
+    def beep(self, on_time=1, off_time=1, n=None, background=True):
+        return self.blink(on_time, off_time, n, background)
 
 
 zero.LED = LED

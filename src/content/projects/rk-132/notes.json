@@ -1,0 +1,23 @@
+[
+  {
+    "line": 6,
+    "why": "pull_up=True membuat sensor dianggap aktif saat DO LOW, sesuai modul yang aktif LOW."
+  },
+  {
+    "line": 14,
+    "why": "beep() berbunyi putus-putus di latar belakang, program tetap berjalan.",
+    "tryIt": "Ubah on_time menjadi 0.05."
+  },
+  {
+    "line": 32,
+    "why": "Fungsi dipanggil otomatis saat api terdeteksi. Tanpa tanda kurung: fungsinya diserahkan, bukan dipanggil."
+  },
+  {
+    "line": 35,
+    "why": "Fungsi dipanggil saat sensor kembali tidak aktif."
+  },
+  {
+    "line": 37,
+    "why": "Menahan program tetap hidup sambil menunggu kejadian dari sensor."
+  }
+]

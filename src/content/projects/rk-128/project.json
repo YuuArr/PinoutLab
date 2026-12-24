@@ -1,0 +1,55 @@
+{
+  "code": "RK-128",
+  "title": "Jam alarm RTC dan TM1637",
+  "summary": "RTC DS3231 menjaga waktu, TM1637 menampilkan jam dengan titik dua berkedip. Pukul 06:00 buzzer berbunyi sampai tombol ditekan.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32, RTC DS3231 (SDA ke GPIO21, SCL ke GPIO22, VCC ke 3V3, GND ke GND), TM1637 (CLK ke GPIO18, DIO ke GPIO19, VCC ke 3V3, GND ke GND), buzzer aktif di GPIO27, tombol di GPIO4 ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Modul RTC DS3231 + baterai koin",
+    "Modul display 4 digit TM1637",
+    "Buzzer aktif 3,3-5V",
+    "Tombol push 6 mm",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Jam diatur 55 detik sebelum 06:00 supaya alarm cepat terdengar. Tekan tombol untuk mematikannya.",
+    "Hapus baris rtc.adjust() setelah jam benar supaya waktu tidak diatur ulang setiap board menyala."
+  ],
+  "concepts": [
+    {
+      "title": "Jam waktu nyata RTC DS3231",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Display 4 digit TM1637",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "INPUT_PULLUP",
+      "minutes": 5,
+      "href": "#"
+    },
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: jam digital OLED dan RTC (RK-123)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: termometer DS18B20 dan TM1637 (RK-131)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "jam_alarm_tm1637.ino"
+}

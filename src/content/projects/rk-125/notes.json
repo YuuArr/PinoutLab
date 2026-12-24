@@ -1,0 +1,28 @@
+[
+  {
+    "line": 6,
+    "why": "Bacaan analog di atas 400 dianggap berbahaya. Nilai sungguhan perlu dicoba di udara bersih dulu.",
+    "tryIt": "Turunkan ambang menjadi 250 supaya alarm lebih peka."
+  },
+  {
+    "line": 14,
+    "why": "Elemen pemanas MQ-2 butuh waktu sebelum bacaannya stabil."
+  },
+  {
+    "line": 19,
+    "why": "Makin banyak gas, tegangan AO makin besar."
+  },
+  {
+    "line": 20,
+    "why": "Satu keputusan dipakai untuk LED, buzzer, dan pesan Serial."
+  },
+  {
+    "line": 22,
+    "why": "LED hijau dan merah selalu berkebalikan."
+  },
+  {
+    "line": 25,
+    "why": "Buzzer berbunyi 150 ms lalu diam 150 ms, terdengar putus-putus.",
+    "tryIt": "Ubah kedua delay menjadi 50 supaya bunyinya lebih cepat."
+  }
+]

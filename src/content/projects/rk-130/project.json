@@ -1,0 +1,48 @@
+{
+  "code": "RK-130",
+  "title": "Alarm kebakaran register",
+  "summary": "Sensor api di PD2 memicu sirine dua nada di buzzer dan LED merah berkedip. Saat aman, LED hijau menyala. Semua lewat register.",
+  "board": "atmega328p-dip28",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ATmega328P dengan catu 5V, sensor api (DO ke PD2 pin 4, VCC ke 5V, GND ke GND), LED merah di PB1 (pin 15), LED hijau di PB2 (pin 16), masing-masing + resistor 220 Ω, buzzer pasif di PB3 (pin 17)",
+  "components": [
+    "ATmega328P (DIP-28, clock internal 8 MHz) + programmer USBasp",
+    "Modul sensor api (flame, AO/DO)",
+    "LED merah dan hijau + 2 resistor 220 Ω",
+    "Buzzer pasif",
+    "Breadboard + kabel jumper"
+  ],
+  "notes": [
+    "Geser slider api di panel Masukan untuk memicu sirine.",
+    "Buzzer pasif butuh gelombang kotak; nada dibuat dengan membalik PB3 berulang-ulang."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Register DDR, PORT, PIN",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit: |=, ^=, <<",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: detektor gas MQ-2 (RK-125)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: alarm api dan hujan (RK-132)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_api.c"
+}

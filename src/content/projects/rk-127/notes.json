@@ -1,0 +1,32 @@
+[
+  {
+    "line": 6,
+    "why": "GPIO34 termasuk ADC1 yang tetap bisa dipakai saat Wi-Fi aktif. GPIO34 hanya bisa menjadi masukan."
+  },
+  {
+    "line": 8,
+    "why": "Bacaan saat sensor terendam penuh. Ukur sendiri di tandonmu lalu ganti angka ini.",
+    "tryIt": "Ganti menjadi 2000 dan lihat persennya naik lebih cepat."
+  },
+  {
+    "line": 13,
+    "why": "Rata-rata 10 bacaan meredam riak air dan derau ADC."
+  },
+  {
+    "line": 21,
+    "why": "Menggambar tandon: bingkai kotak, lalu kotak penuh setinggi isi air."
+  },
+  {
+    "line": 24,
+    "why": "Persen diubah menjadi tinggi piksel (bagian dalam tandon 48 piksel)."
+  },
+  {
+    "line": 50,
+    "why": "Status teks di bawah angka.",
+    "tryIt": "Tambahkan status \"setengah\" untuk 40..60%."
+  },
+  {
+    "line": 57,
+    "why": "%% mencetak tanda persen."
+  }
+]

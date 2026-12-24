@@ -1,0 +1,27 @@
+[
+  {
+    "line": 10,
+    "why": "Membaca bit PD2 dari register PIND. Bit 0 berarti DO LOW: ada api."
+  },
+  {
+    "line": 15,
+    "why": "PB1, PB2, dan PB3 dijadikan keluaran."
+  },
+  {
+    "line": 16,
+    "why": "PD2 dijadikan masukan."
+  },
+  {
+    "line": 25,
+    "why": "Membalik pin buzzer. Dibalik setiap 500 µs menghasilkan nada 1 kHz.",
+    "tryIt": "Ubah _delay_us(500) menjadi 1000 untuk nada lebih rendah."
+  },
+  {
+    "line": 31,
+    "why": "Setengah periode 250 µs: nada kedua 2 kHz, terdengar seperti sirine."
+  },
+  {
+    "line": 35,
+    "why": "Tidak ada api: LED hijau menyala."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "line": 8,
+    "why": "Sudut servo saat atap tertutup.",
+    "tryIt": "Ubah menjadi 90 derajat."
+  },
+  {
+    "line": 9,
+    "why": "Atap baru dibuka setelah pelat kering 5 detik berturut-turut, supaya tidak buka-tutup saat gerimis."
+  },
+  {
+    "line": 18,
+    "why": "Menyambungkan objek servo ke GPIO13."
+  },
+  {
+    "line": 24,
+    "why": "DO modul aktif LOW: LOW berarti pelat basah."
+  },
+  {
+    "line": 26,
+    "why": "Mencatat waktu terakhir pelat basah."
+  },
+  {
+    "line": 32,
+    "why": "Buka atap hanya bila sudah kering cukup lama.",
+    "tryIt": "Ubah TUNGGU_KERING menjadi 2000."
+  }
+]

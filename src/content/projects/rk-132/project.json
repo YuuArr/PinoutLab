@@ -1,0 +1,50 @@
+{
+  "code": "RK-132",
+  "title": "Alarm api dan hujan gpiozero",
+  "summary": "Dua sensor DO memicu callback gpiozero: api membunyikan buzzer putus-putus, hujan menyalakan LED biru.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 30,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, sensor api (DO ke GPIO17 pin 11, VCC ke 3V3 pin 1, GND ke pin 9), sensor hujan (DO ke GPIO27 pin 13, VCC ke 3V3 pin 17, GND ke pin 25), buzzer aktif di GPIO22 (pin 15), LED biru + resistor 220 Ω di GPIO25 (pin 22), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Raspberry Pi 4 Model B + catu daya USB-C",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Modul sensor api (flame, AO/DO)",
+    "Sensor hujan (pelat + modul pembanding AO/DO)",
+    "Buzzer aktif",
+    "LED biru + resistor 220 Ω",
+    "12 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider api dan hujan di panel Masukan.",
+    "Raspberry Pi tidak punya ADC, jadi hanya pin DO yang dipakai."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Callback (fungsi panggilan balik)",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Digital input dan pull-up",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ATmega328P: alarm kebakaran register (RK-130)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: jemuran otomatis sensor hujan (RK-129)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "alarm_api_hujan.py"
+}

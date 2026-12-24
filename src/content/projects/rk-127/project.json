@@ -1,0 +1,54 @@
+{
+  "code": "RK-127",
+  "title": "Monitor tandon air OLED",
+  "summary": "Sensor level air mengukur isi tandon. OLED menampilkan persen dan gambar tandon yang terisi, LED merah menyala saat air hampir habis.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ESP32, sensor level air (S ke GPIO34, VCC ke 3V3, GND ke GND), OLED SSD1306 (SDA ke GPIO21, SCL ke GPIO22, VCC ke 3V3, GND ke GND), LED merah + resistor 220 Ω di GPIO25, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor level air (water level, 3 pin)",
+    "Modul OLED 0,96\" 128x64 I2C (SSD1306, alamat 0x3C)",
+    "LED merah + resistor 220 Ω",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider level air di panel Masukan. Di bawah 20% LED merah menyala.",
+    "Sensor dicatu 3,3V supaya sinyal S aman untuk pin ESP32."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Layar OLED SSD1306",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "ADC: membaca tegangan",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Membuat fungsi sendiri",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: penyiram tanaman otomatis (RK-124)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: jam digital OLED dan RTC (RK-123)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "monitor_tandon.ino"
+}

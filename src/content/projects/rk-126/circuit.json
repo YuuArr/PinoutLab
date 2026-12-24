@@ -1,0 +1,196 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "tm",
+      "type": "tm1637",
+      "x": 0,
+      "y": -200,
+      "scale": 0.8
+    },
+    {
+      "id": "ds",
+      "type": "ds18b20",
+      "x": 780,
+      "y": -420,
+      "scale": 0.8
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "tm",
+        "pin": "CLK"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D3"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 624.2,
+          "y": -134.5
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "tm",
+        "pin": "DIO"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 598.8,
+          "y": -114.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "tm",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 329.6,
+          "y": -73.5
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "tm",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "5V"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 755,
+          "y": -93.8
+        },
+        {
+          "x": 755,
+          "y": 745
+        },
+        {
+          "x": 395.6,
+          "y": 745
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "ds",
+        "pin": "DAT"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 860.0,
+          "y": 170
+        },
+        {
+          "x": 649.6,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "ds",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 839.7,
+          "y": 150
+        },
+        {
+          "x": 770,
+          "y": 150
+        },
+        {
+          "x": 770,
+          "y": 760
+        },
+        {
+          "x": 370.2,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "ds",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-2"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 880.3,
+          "y": 775
+        },
+        {
+          "x": 446.4,
+          "y": 775
+        }
+      ]
+    }
+  ]
+}

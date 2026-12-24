@@ -1,0 +1,294 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 71,
+      "y": 844
+    },
+    {
+      "id": "wl",
+      "type": "water-level",
+      "x": 520,
+      "y": 640,
+      "scale": 0.8
+    },
+    {
+      "id": "oled",
+      "type": "oled",
+      "x": 520,
+      "y": 120
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": -135,
+      "y": 309,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": -129.8,
+      "y": 94,
+      "scale": 0.6,
+      "props": {
+        "value": "red"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "wl",
+        "pin": "S"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D34"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 579.7,
+          "y": 1220
+        },
+        {
+          "x": 20,
+          "y": 1220
+        },
+        {
+          "x": 20,
+          "y": 438.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "wl",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 620.3,
+          "y": 1200
+        },
+        {
+          "x": 40,
+          "y": 1200
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "wl",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 600.0,
+          "y": 1180
+        },
+        {
+          "x": 360,
+          "y": 1180
+        },
+        {
+          "x": 360,
+          "y": 717.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "oled",
+        "pin": "SCL"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D22"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 667.7,
+          "y": 80
+        },
+        {
+          "x": 400,
+          "y": 80
+        },
+        {
+          "x": 400,
+          "y": 387.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "oled",
+        "pin": "SDA"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D21"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 693.1,
+          "y": 70
+        },
+        {
+          "x": 420,
+          "y": 70
+        },
+        {
+          "x": 420,
+          "y": 463.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "oled",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 642.3,
+          "y": 100
+        },
+        {
+          "x": 460,
+          "y": 100
+        },
+        {
+          "x": 460,
+          "y": 717.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "oled",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 616.9,
+          "y": 110
+        },
+        {
+          "x": 440,
+          "y": 110
+        },
+        {
+          "x": 440,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "esp",
+        "pin": "L-D25"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": -120,
+          "y": 539.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": -88,
+          "y": 184.0
+        },
+        {
+          "x": -88,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 70
+        },
+        {
+          "x": 40,
+          "y": 692.2
+        }
+      ]
+    }
+  ]
+}

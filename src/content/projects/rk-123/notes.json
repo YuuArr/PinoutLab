@@ -1,0 +1,41 @@
+[
+  {
+    "line": 9,
+    "why": "Objek OLED 128x64 di bus I2C. -1 berarti modul tidak punya pin reset terpisah."
+  },
+  {
+    "line": 10,
+    "why": "Objek jam RTC. Alamat I2C-nya selalu 0x68."
+  },
+  {
+    "line": 11,
+    "why": "Nama hari. dayOfTheWeek() memberi 0 untuk Minggu sampai 6 untuk Sabtu.",
+    "tryIt": "Ganti menjadi nama hari dalam bahasa daerahmu."
+  },
+  {
+    "line": 23,
+    "why": "Jam hanya diatur ulang bila baterai RTC pernah habis. Tanpa pemeriksaan ini jam mundur setiap reset."
+  },
+  {
+    "line": 25,
+    "why": "Mengatur RTC ke tanggal dan jam saat sketsa dikompilasi."
+  },
+  {
+    "line": 29,
+    "why": "Menambahkan angka 0 di depan supaya 9:5 tampil sebagai 09:05.",
+    "tryIt": "Hapus baris if-nya dan lihat jam tampil tidak rata."
+  },
+  {
+    "line": 43,
+    "why": "Karakter nomor 247 di font OLED adalah simbol derajat."
+  },
+  {
+    "line": 47,
+    "why": "Jam ditampilkan dua kali lebih besar: setiap huruf 12x16 piksel.",
+    "tryIt": "Coba ukuran 3. Apakah jam:menit:detik masih muat?"
+  },
+  {
+    "line": 62,
+    "why": "Semua gambar baru dikirim ke layar di sini, sekaligus, supaya tidak berkedip."
+  }
+]

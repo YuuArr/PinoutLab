@@ -1,0 +1,53 @@
+{
+  "code": "RK-123",
+  "title": "Jam digital OLED dan RTC",
+  "summary": "RTC DS3231 menjaga jam tetap berjalan walau board mati. OLED menampilkan hari, jam, tanggal, dan suhu dari sensor di dalam RTC.",
+  "board": "arduino-uno-r3",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: Arduino Uno, OLED SSD1306 (SDA ke A4, SCL ke A5, VCC ke 5V, GND ke GND), RTC DS3231 (SDA dan SCL ke pin SDA/SCL di header atas, VCC ke 3.3V, GND ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Modul OLED 0,96\" 128x64 I2C (SSD1306, alamat 0x3C)",
+    "Modul RTC DS3231 + baterai koin",
+    "8 kabel jumper"
+  ],
+  "notes": [
+    "OLED dan RTC berbagi bus I2C yang sama: alamat OLED 0x3C, alamat RTC 0x68.",
+    "Pin SDA/SCL di header atas Uno tersambung ke A4/A5 di dalam board."
+  ],
+  "concepts": [
+    {
+      "title": "Jam waktu nyata RTC DS3231",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Layar OLED SSD1306",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Komunikasi I2C",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Array karakter",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: jam alarm RTC dan TM1637 (RK-128)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: termometer DS18B20 dan TM1637 (RK-126)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "jam_oled_rtc.ino"
+}

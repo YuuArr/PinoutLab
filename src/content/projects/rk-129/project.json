@@ -1,0 +1,48 @@
+{
+  "code": "RK-129",
+  "title": "Jemuran otomatis sensor hujan",
+  "summary": "Saat pelat sensor hujan basah, servo menutup atap jemuran. Setelah kering 5 detik, atap dibuka lagi.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: ESP32, sensor hujan (DO ke GPIO26, AO ke GPIO35, VCC ke 3V3, GND ke GND), servo SG90 (SIG ke GPIO13, 5V ke VIN, GND ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel micro-USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor hujan (pelat + modul pembanding AO/DO)",
+    "Servo SG90",
+    "7 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider hujan di panel Masukan melewati ambang untuk menutup atap.",
+    "Servo besar untuk atap sungguhan butuh catu sendiri; GND-nya disatukan dengan ESP32."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "millis(): stopwatch",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: penyiram tanaman otomatis (RK-124)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: alarm api dan hujan (RK-132)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "jemuran_otomatis.ino"
+}

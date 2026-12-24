@@ -1,0 +1,55 @@
+{
+  "code": "RK-124",
+  "title": "Penyiram tanaman otomatis",
+  "summary": "Sensor kelembapan tanah menyalakan pompa lewat relay saat tanah kering dan mematikannya saat cukup basah, dengan batas waktu siram untuk keamanan.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 35,
+  "circuitLabel": "Rangkaian: Arduino Uno, sensor kelembapan tanah (AO ke A0, VCC ke 5V, GND ke GND), modul relay (IN ke D7, VCC ke 5V, GND ke GND), LED merah + resistor 220 Ω di D4, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Adaptor USB 5V 2A (charger ponsel) atau power bank",
+    "Sensor kelembapan tanah + modul pembanding (AO/DO)",
+    "Modul relay 5V 1 kanal",
+    "Pompa air mini 5V + selang (di sisi kontak relay)",
+    "LED merah + resistor 220 Ω",
+    "9 kabel jumper"
+  ],
+  "notes": [
+    "Geser slider kelembapan tanah di panel Masukan. Pompa menyala di bawah 40% dan mati di atas 60%.",
+    "Pompa sungguhan memakai catu sendiri lewat kontak relay, bukan dari pin Arduino."
+  ],
+  "concepts": [
+    {
+      "title": "Sensor modul AO dan DO",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Histeresis",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Fungsi map",
+      "minutes": 5,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: detektor gas MQ-2 (RK-125)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: jemuran otomatis sensor hujan (RK-129)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "penyiram_tanaman.ino"
+}
