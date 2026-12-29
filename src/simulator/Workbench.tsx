@@ -7,7 +7,7 @@ import type { Point } from '../geometry/types';
 import { getPart } from '../parts/registry';
 import { circuitViewBox } from '../render/CircuitView';
 import { PartView } from '../render/PartView';
-import { movePart, removePart, removeWire } from './edit';
+import { insertBend, moveBend, movePart, nearestSegment, removeBend, removePart, removeWire, snapBend, straightenWire } from './edit';
 import { FIT, panBy, viewBoxOf, zoomAt, type BoardView } from './view';
 
 export type Selection = { kind: 'part'; id: string } | { kind: 'wire'; index: number } | null;
@@ -18,7 +18,11 @@ interface WorkbenchProps {
   running: boolean;
   selection: Selection;
   onSelect: (s: Selection) => void;
-  onChange: (c: Circuit) => void;
+  /** `gesture`: perubahan beruntun dari satu tarikan dihitung satu langkah urungkan. */
+  onChange: (c: Circuit, gesture?: string) => void;
+  /** Tidak diisi = tombol Urungkan/Ulangi nonaktif. */
+  onUndo?: () => void;
+  onRedo?: () => void;
   onPress: (partId: string, down: boolean) => void;
   /** Teks untuk wilayah aria-live: langkah pemasangan kabel, dsb. */
   onAnnounce: (text: string) => void;
@@ -28,6 +32,10 @@ const WIRE_WIDTH = 5;
 const KEY_STEP = 10;
 const PAD = 60;
 const ZOOM_STEP = 1.25;
+/** Jarak tarik (px layar) sebelum klik kabel dianggap membengkokkan. */
+const DRAG_START_PX = 3;
+/** Titik belok menempel lurus ke tetangganya dalam jarak ini (px layar). */
+const SNAP_PX = 8;
 const fmt = (p: Point) => `${Math.round(p.x * 10) / 10} ${Math.round(p.y * 10) / 10}`;
 
 export function defaultWireColor(c: Circuit, ref: PinRef): WireColor {
@@ -41,11 +49,15 @@ function grow(viewBox: string): string {
   return [x - PAD, y - PAD, w + 2 * PAD, h + 2 * PAD].join(' ');
 }
 
-export function Workbench({ circuit, states, running, selection, onSelect, onChange, onPress, onAnnounce }: WorkbenchProps) {
+export function Workbench({ circuit, states, running, selection, onSelect, onChange, onUndo, onRedo, onPress, onAnnounce }: WorkbenchProps) {
   const svg = useRef<SVGSVGElement>(null);
   const [pending, setPending] = useState<PinRef | null>(null);
   const [layoutKey, setLayoutKey] = useState(0);
-  const drag = useRef<{ id: string; dx: number; dy: number; moved: boolean } | null>(null);
+  const drag = useRef<{ id: string; dx: number; dy: number; moved: boolean; gesture: string } | null>(null);
+  /** Tarikan kabel: `bend` belum ada = titik belok baru disisipkan di `segment` saat mulai bergerak. */
+  const bendDrag = useRef<{ wire: number; segment: number; bend?: number; x: number; y: number; moved: boolean; gesture: string } | null>(null);
+  const gestureN = useRef(0);
+  const nextGesture = (kind: string) => `${kind}-${++gestureN.current}`;
   const pressed = useRef<string | null>(null);
   // viewBox dihitung ulang hanya setelah geser selesai atau jumlah part berubah, agar papan tidak "lari" saat digeser.
   const baseBox = useMemo(() => grow(circuitViewBox(circuit)), [layoutKey, circuit.parts.length]);
@@ -135,7 +147,7 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
     }
     const part = circuit.parts.find((p) => p.id === id)!;
     const at = toSvg(e);
-    drag.current = { id, dx: at.x - part.x, dy: at.y - part.y, moved: false };
+    drag.current = { id, dx: at.x - part.x, dy: at.y - part.y, moved: false, gesture: nextGesture('part') };
     onSelect({ kind: 'part', id });
   };
 
@@ -144,7 +156,7 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
     if (!d) return;
     const at = toSvg(e);
     d.moved = true;
-    onChange(movePart(circuit, d.id, Math.round(at.x - d.dx), Math.round(at.y - d.dy)));
+    onChange(movePart(circuit, d.id, Math.round(at.x - d.dx), Math.round(at.y - d.dy)), d.gesture);
   };
 
   const partUp = () => {
@@ -188,6 +200,66 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
     onAnnounce('Kabel dilepas.');
   };
 
+  const wirePoints = (i: number): Point[] => {
+    const w = circuit.wires[i];
+    return [pinPosition(circuit, w.from), ...(w.via ?? []), pinPosition(circuit, w.to)];
+  };
+
+  /** Mulai menarik badan kabel (`bend` kosong) atau titik beloknya. */
+  const wireDown = (wire: number, bend?: number) => (e: PointerEvent<SVGElement>) => {
+    if (running || e.button !== 0) return;
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const segment = bend === undefined ? nearestSegment(wirePoints(wire), toSvg(e)) : bend;
+    bendDrag.current = { wire, segment, bend, x: e.clientX, y: e.clientY, moved: false, gesture: nextGesture('bend') };
+    onSelect({ kind: 'wire', index: wire });
+  };
+
+  const wireMove = (e: PointerEvent<SVGElement>) => {
+    const d = bendDrag.current;
+    if (!d) return;
+    if (!d.moved && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < DRAG_START_PX) return;
+    const at = toSvg(e);
+    let c = circuit;
+    if (d.bend === undefined) {
+      c = insertBend(c, d.wire, d.segment, at);
+      d.bend = d.segment;
+    }
+    const pts = [pinPosition(c, c.wires[d.wire].from), ...(c.wires[d.wire].via ?? []), pinPosition(c, c.wires[d.wire].to)];
+    const snapped = snapBend(at, pts[d.bend], pts[d.bend + 2], SNAP_PX * unitsPerPx());
+    d.moved = true;
+    onChange(moveBend(c, d.wire, d.bend, snapped), d.gesture);
+  };
+
+  const wireUp = () => {
+    if (bendDrag.current?.moved) setLayoutKey((k) => k + 1);
+    bendDrag.current = null;
+  };
+
+  const dropBend = (wire: number, bend: number) => {
+    onChange(removeBend(circuit, wire, bend));
+    onAnnounce('Titik belok dihapus.');
+  };
+
+  const bendKey = (wire: number, bend: number) => (e: KeyboardEvent<SVGCircleElement>) => {
+    if (running) return;
+    const p = circuit.wires[wire].via![bend];
+    const step = e.shiftKey ? 1 : KEY_STEP;
+    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (moves[e.key]) {
+      e.preventDefault();
+      e.stopPropagation();
+      onChange(moveBend(circuit, wire, bend, { x: p.x + moves[e.key][0], y: p.y + moves[e.key][1] }));
+    } else if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      e.stopPropagation();
+      dropBend(wire, bend);
+    }
+  };
+
+  const selectedWire = selection?.kind === 'wire' && circuit.wires[selection.index] ? selection.index : null;
+  const bends = selectedWire !== null && !running ? circuit.wires[selectedWire].via ?? [] : [];
+
   const pendingAt = pending ? pinPosition(circuit, pending) : null;
 
   return (
@@ -204,6 +276,28 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
       </button>
       <span className="sim-zoom-level" aria-live="polite">{Math.round(view.zoom * 100)}%</span>
     </div>
+    <div className="sim-zoom sim-history" role="group" aria-label="Riwayat rangkaian">
+      <button type="button" className="sim-zoom-btn" aria-label="Urungkan (Ctrl+Z)" title="Urungkan (Ctrl+Z)" disabled={!onUndo} onClick={onUndo} data-undo>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7" /></svg>
+      </button>
+      <button type="button" className="sim-zoom-btn" aria-label="Ulangi (Ctrl+Y)" title="Ulangi (Ctrl+Y)" disabled={!onRedo} onClick={onRedo} data-redo>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3 3.5 3.5L10 10m3-3.5H6.5a3.5 3.5 0 0 0 0 7H9" /></svg>
+      </button>
+      {selectedWire !== null && bends.length > 0 && (
+        <button
+          type="button"
+          className="sim-zoom-btn sim-zoom-fit"
+          title="Hapus semua titik belok kabel ini"
+          onClick={() => {
+            onChange(straightenWire(circuit, selectedWire));
+            onAnnounce('Kabel diluruskan.');
+          }}
+          data-straighten
+        >
+          Luruskan
+        </button>
+      )}
+    </div>
     <svg
       ref={svg}
       viewBox={viewBox}
@@ -211,9 +305,18 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
       aria-label="Papan kerja rangkaian"
       data-workbench
       onPointerDown={panDown}
-      onPointerMove={panMove}
-      onPointerUp={panUp}
-      onPointerCancel={panUp}
+      onPointerMove={(e) => {
+        wireMove(e);
+        panMove(e);
+      }}
+      onPointerUp={() => {
+        wireUp();
+        panUp();
+      }}
+      onPointerCancel={() => {
+        wireUp();
+        panUp();
+      }}
       onClick={(e) => {
         const ref = pickPin(e.target);
         if (ref) clickPin(ref);
@@ -262,6 +365,7 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
             tabIndex={0}
             aria-label={`${label}. Delete untuk melepas.`}
             className={`sim-wire${selected ? ' is-selected' : ''}`}
+            onPointerDown={wireDown(i)}
             onClick={(e) => {
               e.stopPropagation();
               onSelect({ kind: 'wire', index: i });
@@ -280,6 +384,26 @@ export function Workbench({ circuit, states, running, selection, onSelect, onCha
           </g>
         );
       })}
+      {selectedWire !== null &&
+        bends.map((p, j) => (
+          <circle
+            key={`b${j}`}
+            cx={p.x}
+            cy={p.y}
+            r={WIRE_WIDTH + 2}
+            className="sim-bend"
+            data-bend={j}
+            role="button"
+            tabIndex={0}
+            aria-label={`Titik belok ${j + 1} dari ${bends.length}: geser dengan tombol panah, Delete atau klik ganda untuk menghapus`}
+            onPointerDown={wireDown(selectedWire, j)}
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              dropBend(selectedWire, j);
+            }}
+            onKeyDown={bendKey(selectedWire, j)}
+          />
+        ))}
       {pendingAt && <circle cx={pendingAt.x} cy={pendingAt.y} r={9} fill="none" stroke="var(--c-accent)" strokeWidth={3} pointerEvents="none" />}
     </svg>
     </>

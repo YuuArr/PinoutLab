@@ -16,6 +16,7 @@ import { resolveCompileUrl, type ServerSource } from './serverUrl';
 import { Palette, WireForm } from './Tools';
 import { useEngine, type StartParams } from './useEngine';
 import { Workbench, type Selection } from './Workbench';
+import { canRedo, canUndo, createHistory, record, redo, undo, type History } from './history';
 import './simulator.css';
 
 export interface SimProject {
@@ -86,7 +87,8 @@ interface BenchProps {
 
 function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const saved = useMemo(() => loadSaved(project.slug), [project.slug]);
-  const [circuit, setCircuit] = useState<Circuit>(saved?.circuit ?? project.circuit);
+  const [history, setHistory] = useState<History<Circuit>>(() => createHistory(saved?.circuit ?? project.circuit));
+  const circuit = history.present;
   const [code, setCode] = useState(saved?.code ?? project.sketch);
   const [code2, setCode2] = useState(saved?.code2 ?? project.second?.sketch ?? '');
   const [tab, setTab] = useState<0 | 1>(0);
@@ -121,14 +123,39 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
     saveWork(project.slug, project.second ? { circuit, code, code2 } : { circuit, code });
   }, [circuit, code, code2, project]);
 
-  const changeCircuit = (c: Circuit) => {
+  const changeCircuit = (c: Circuit, gesture?: string) => {
     if (running) {
       runId.current++;
       engine.stop('Rangkaian berubah, jalankan ulang.');
       setAnnounce('Rangkaian berubah, simulasi dihentikan. Jalankan ulang.');
     }
-    setCircuit(c);
+    setHistory((h) => record(h, c, gesture));
   };
+
+  const stepHistory = (dir: 'undo' | 'redo') => {
+    if (running) return;
+    const can = dir === 'undo' ? canUndo(history) : canRedo(history);
+    if (!can) return;
+    setHistory(dir === 'undo' ? undo : redo);
+    setSelection(null);
+    setAnnounce(dir === 'undo' ? 'Perubahan rangkaian diurungkan.' : 'Perubahan rangkaian diulangi.');
+  };
+
+  // Ctrl+Z / Ctrl+Y untuk rangkaian. Di editor kode dan kolom isian, pintasan itu milik editornya sendiri.
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const target = e.target as Element | null;
+      if (target?.closest?.('.cm-editor, input, textarea, select, [contenteditable="true"]')) return;
+      const key = e.key.toLowerCase();
+      const dir = key === 'y' || (key === 'z' && e.shiftKey) ? 'redo' : key === 'z' ? 'undo' : null;
+      if (!dir) return;
+      e.preventDefault();
+      stepHistory(dir);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   /** Program siap jalan untuk satu board: hasil precompile, cache, server, atau penerjemah. */
   const prepare = async (
@@ -219,7 +246,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
     setCompileErrors([]);
     setSerialCut({});
     clearSaved(project.slug);
-    setCircuit(project.circuit);
+    setHistory(createHistory(project.circuit));
     setCode(project.sketch);
     setCode2(project.second?.sketch ?? '');
     setSelection(null);
@@ -305,6 +332,8 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
               selection={selection}
               onSelect={setSelection}
               onChange={changeCircuit}
+              onUndo={canUndo(history) && !running ? () => stepHistory('undo') : undefined}
+              onRedo={canRedo(history) && !running ? () => stepHistory('redo') : undefined}
               onPress={press}
               onAnnounce={setAnnounce}
             />
@@ -312,7 +341,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
           <p className="sim-hint muted">
             {running
               ? 'Simulasi berjalan. Tahan klik pada tombol tekan untuk menekannya. Mengubah rangkaian akan menghentikan simulasi.'
-              : 'Klik satu pin lalu pin lain untuk memasang kabel. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah. Perbesar dengan roda mouse atau tombol + dan −, geser papan dengan menyeret bagian kosong.'}
+              : 'Klik satu pin lalu pin lain untuk memasang kabel. Tarik badan kabel untuk membengkokkannya, tarik titik beloknya untuk memindah, klik ganda titik belok untuk menghapusnya. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah. Ctrl+Z mengurungkan, Ctrl+Y mengulangi. Perbesar dengan roda mouse atau tombol + dan −, geser papan dengan menyeret bagian kosong.'}
           </p>
           {(serverSource === 'link' || serverSource === 'saved') && (
             <p className="sim-hint muted" data-server={compileUrl}>

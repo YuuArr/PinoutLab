@@ -289,6 +289,43 @@ test.describe('simulator — semua ukuran layar', () => {
     await expect(page.locator('.sim-arena-svg [data-gripper]')).toBeVisible();
   });
 
+  test('kabel bisa dibengkokkan, titik beloknya dihapus, dan semua bisa diurungkan', async ({ page }) => {
+    await open(page, 'rk-012');
+    const wire = page.locator('[data-workbench] [data-wire="0"]');
+    const bendCount = async () => (await wire.locator('path').last().getAttribute('d'))!.split('L').length - 1;
+    const before = await bendCount();
+    // Titik tengah badan kabel dalam koordinat layar.
+    const mid = await wire.evaluate((g) => {
+      const path = g.querySelectorAll('path')[g.querySelectorAll('path').length - 1] as SVGPathElement;
+      const p = path.getPointAtLength(path.getTotalLength() / 2);
+      const m = path.getScreenCTM()!;
+      return { x: p.x * m.a + m.e, y: p.y * m.d + m.f };
+    });
+    await expect(page.locator('[data-undo]')).toBeDisabled();
+    await page.mouse.move(mid.x, mid.y);
+    await page.mouse.down();
+    await page.mouse.move(mid.x + 30, mid.y + 40, { steps: 6 });
+    await page.mouse.up();
+    expect(await bendCount()).toBe(before + 1);
+    // Kabel yang dipilih menampilkan pegangan untuk setiap titik belok.
+    const handles = page.locator('[data-workbench] [data-bend]');
+    await expect(handles).toHaveCount(before);
+    await page.locator('[data-undo]').click();
+    expect(await bendCount()).toBe(before);
+    await page.locator('[data-redo]').click();
+    expect(await bendCount()).toBe(before + 1);
+    await page.keyboard.press('Control+z');
+    expect(await bendCount()).toBe(before);
+    await page.keyboard.press('Control+y');
+    expect(await bendCount()).toBe(before + 1);
+    await wire.focus();
+    // Klik ganda pegangan yang paling dekat dengan titik tarikan menghapus titik belok itu.
+    const boxes = await handles.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }));
+    const near = boxes.reduce((a, b) => (Math.hypot(b.x - mid.x - 30, b.y - mid.y - 40) < Math.hypot(a.x - mid.x - 30, a.y - mid.y - 40) ? b : a));
+    await page.mouse.dblclick(near.x, near.y);
+    expect(await bendCount()).toBe(before);
+  });
+
   test('RK-142: kartu di panel ditempel ke RC522 lalu UID tampil di Serial', async ({ page }) => {
     await open(page, 'rk-142');
     await run(page);
