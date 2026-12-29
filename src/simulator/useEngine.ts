@@ -21,6 +21,8 @@ export interface EngineView {
   serial: string;
   /** Serial Monitor per board (rangkaian dua board); kunci = id board. */
   serialBy: Record<string, string>;
+  /** Serial ditambah log aktivitas pin per board; baris log diawali TRACE_MARK. */
+  logBy: Record<string, string>;
   bt: ChatLine[];
   btName?: string;
   telegram: ChatLine[];
@@ -32,9 +34,20 @@ export interface EngineView {
 /** Status saat kode dijalankan penerjemah di browser. */
 export const INTERPRET_STATUS = 'Berjalan (penerjemah di browser)';
 
-const EMPTY: EngineView = { status: 'idle', statusText: '', parts: {}, serial: '', serialBy: {}, bt: [], telegram: [], warnings: [] };
+const EMPTY: EngineView = { status: 'idle', statusText: '', parts: {}, serial: '', serialBy: {}, logBy: {}, bt: [], telegram: [], warnings: [] };
 /** Serial Monitor menyimpan paling banyak 20 000 karakter terakhir. */
 const SERIAL_LIMIT = 20_000;
+/** Log Serial + aktivitas pin menyimpan paling banyak 40 000 karakter terakhir. */
+const LOG_LIMIT = 40_000;
+/** Penanda awal baris log aktivitas pin di dalam teks log. */
+export const TRACE_MARK = '\u0001';
+
+/** Tambahkan baris log pin; baris Serial yang masih terkirim tetap utuh dan pindah ke bawahnya. */
+export function appendTrace(log: string, lines: readonly string[]): string {
+  const cut = log.lastIndexOf('\n') + 1;
+  return (log.slice(0, cut) + lines.map((l) => `${TRACE_MARK}${l}\n`).join('') + log.slice(cut)).slice(-LOG_LIMIT);
+}
+
 /** Pesan worker digabung dan digambar paling sering sekali per frame. */
 const FLUSH_MS = 50;
 
@@ -67,8 +80,10 @@ function applyTagged(v: EngineView, { e, boardId, primary, owned }: Tagged): Eng
   if (e.t === 'serial') {
     const text = ((v.serialBy[boardId] ?? '') + e.text).slice(-SERIAL_LIMIT);
     const serialBy = { ...v.serialBy, [boardId]: text };
-    return primary ? { ...v, serial: text, serialBy } : { ...v, serialBy };
+    const logBy = { ...v.logBy, [boardId]: ((v.logBy[boardId] ?? '') + e.text).slice(-LOG_LIMIT) };
+    return primary ? { ...v, serial: text, serialBy, logBy } : { ...v, serialBy, logBy };
   }
+  if (e.t === 'trace') return { ...v, logBy: { ...v.logBy, [boardId]: appendTrace(v.logBy[boardId] ?? '', e.lines) } };
   // Board kedua tidak mengubah status keseluruhan kecuali error.
   if (!primary && (e.t === 'status' || e.t === 'stopped') && !(e.t === 'stopped' && e.reason === 'error')) return v;
   return apply(v, e);

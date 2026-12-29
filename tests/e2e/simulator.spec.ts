@@ -326,6 +326,23 @@ test.describe('simulator — semua ukuran layar', () => {
     expect(await bendCount()).toBe(before);
   });
 
+  test('Serial Monitor menampilkan aktivitas pin dan bisa disembunyikan; kontrol ada di bawah papan', async ({ page }) => {
+    await open(page, 'rk-010');
+    await run(page);
+    const serial = page.locator('[data-serial]');
+    await expect(serial).toContainText('D8 dijadikan OUTPUT · ke LED 5 mm (led)', { timeout: 10_000 });
+    await expect(serial).toContainText('D8 → HIGH');
+    await expect(serial.locator('.sim-pinlog').first()).toBeVisible();
+    await page.locator('[data-pinlog-toggle]').uncheck();
+    await expect(serial).not.toContainText('D8');
+    await page.locator('[data-pinlog-toggle]').check();
+    await expect(serial).toContainText('D8 → HIGH');
+    // Panel kontrol dan Serial Monitor berada di kolom papan, tidak di bawah kode.
+    await expect(page.locator('.sim-left .sim-panels [data-serial]')).toHaveCount(1);
+    const results = await new AxeBuilder({ page }).include('.sim-panels').analyze();
+    expect(results.violations).toEqual([]);
+  });
+
   test('RK-142: kartu di panel ditempel ke RC522 lalu UID tampil di Serial', async ({ page }) => {
     await open(page, 'rk-142');
     await run(page);

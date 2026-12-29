@@ -65,7 +65,7 @@
 .sim-editor { flex: 1; min-height: 380px; height: 64vh; overflow: hidden; }
 .sim-editor .cm-editor { height: 100%; }
 
-.sim-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+.sim-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 4px; }
 .sim-panel { border: 1px solid var(--c-line); border-radius: 12px; padding: 14px 16px; background: var(--c-bg); min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .sim-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sim-panel-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
@@ -131,3 +131,20 @@
 .sim-bend { fill: #fff; stroke: var(--c-accent-deep); stroke-width: 2.5; cursor: move; outline: none; }
 .sim-bend:hover, .sim-bend:focus-visible { fill: var(--c-accent); }
 .sim-board:not(.is-running) .sim-wire { cursor: move; }
+
+/* Kontrol dan Serial Monitor tepat di bawah papan; kode menempel di samping saat digulir. */
+.sim-left { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 1101px) {
+  .sim-grid { align-items: start; }
+  /* Header situs menempel setinggi ± 69px. */
+  .sim-code-col { position: sticky; top: 84px; }
+  .sim-editor { height: calc(100vh - 150px); }
+  /* Papan dibuat lebih pendek supaya kontrol dan Serial Monitor terlihat tanpa menggulir jauh. */
+  .sim-board-wrap, .sim-board { min-height: 340px; }
+  .sim-board { max-height: max(340px, calc(100vh - 430px)); }
+}
+.sim-serial-tools { display: flex; align-items: center; gap: 14px; }
+.sim-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--c-muted); cursor: pointer; }
+.sim-check input { accent-color: var(--c-accent-deep); margin: 0; }
+.sim-serial { height: 240px; }
+.sim-serial .sim-pinlog { color: #8FB8DE; }

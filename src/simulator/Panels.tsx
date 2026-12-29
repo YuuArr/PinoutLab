@@ -7,7 +7,7 @@ import { DEFAULTS } from '../sim/devices';
 import { ENV_SENSORS } from '../sim/envSensors';
 import { DS18B20_DEFAULT_C } from '../sim/onewire';
 import type { CompileError } from './compileClient';
-import type { ChatLine } from './useEngine';
+import { TRACE_MARK, type ChatLine } from './useEngine';
 
 interface SerialMonitorProps {
   /** Judul panel; rangkaian dua board punya satu Serial Monitor per board. */
@@ -15,17 +15,40 @@ interface SerialMonitorProps {
   /** Akhiran id unik bila ada lebih dari satu panel. */
   idSuffix?: string;
   text: string;
+  /** Keluaran Serial ditambah log aktivitas pin (baris diawali TRACE_MARK). */
+  log: string;
   canSend: boolean;
   onSend: (text: string) => void;
   onClear: () => void;
 }
 
-export function SerialMonitor({ title = 'Serial Monitor', idSuffix = '', text, canSend, onSend, onClear }: SerialMonitorProps) {
+/** Teks log → potongan teks biasa dan baris aktivitas pin yang diberi gaya sendiri. */
+function renderLog(log: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let plain = '';
+  const lines = log.split('\n');
+  lines.forEach((l, i) => {
+    const nl = i < lines.length - 1 ? '\n' : '';
+    if (!l.startsWith(TRACE_MARK)) {
+      plain += l + nl;
+      return;
+    }
+    if (plain) out.push(plain);
+    plain = '';
+    out.push(<span key={i} className="sim-pinlog">{l.slice(TRACE_MARK.length) + nl}</span>);
+  });
+  if (plain) out.push(plain);
+  return out;
+}
+
+export function SerialMonitor({ title = 'Serial Monitor', idSuffix = '', text, log, canSend, onSend, onClear }: SerialMonitorProps) {
   const out = useRef<HTMLPreElement>(null);
   const [line, setLine] = useState('');
+  const [showPins, setShowPins] = useState(true);
+  const shown = showPins ? log : text;
   useEffect(() => {
     if (out.current) out.current.scrollTop = out.current.scrollHeight;
-  }, [text]);
+  }, [shown]);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!line) return;
@@ -36,10 +59,22 @@ export function SerialMonitor({ title = 'Serial Monitor', idSuffix = '', text, c
     <section className="sim-panel" aria-labelledby={`sp-serial${idSuffix}`}>
       <header className="sim-panel-head">
         <h2 id={`sp-serial${idSuffix}`}>{title}</h2>
-        <button type="button" className="sim-link" onClick={onClear}>Bersihkan</button>
+        <div className="sim-serial-tools">
+          <label className="sim-check">
+            <input type="checkbox" checked={showPins} onChange={(e) => setShowPins(e.target.checked)} data-pinlog-toggle={idSuffix || ''} />
+            Aktivitas pin
+          </label>
+          <button type="button" className="sim-link" onClick={onClear}>Bersihkan</button>
+        </div>
       </header>
       <pre ref={out} className="sim-serial" role="log" aria-label={`Keluaran ${title}`} tabIndex={0} data-serial={idSuffix || ''}>
-        {text || <span className="muted">Keluaran Serial.print() muncul di sini.</span>}
+        {shown ? (
+          renderLog(shown)
+        ) : (
+          <span className="muted">
+            {showPins ? 'Keluaran Serial.print() dan setiap perubahan pin (pinMode, digitalWrite, PWM, nada) muncul di sini.' : 'Keluaran Serial.print() muncul di sini.'}
+          </span>
+        )}
       </pre>
       <form className="sim-send" onSubmit={submit}>
         <label className="visually-hidden" htmlFor={`serial-in${idSuffix}`}>Kirim ke {title}</label>

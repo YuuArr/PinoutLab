@@ -5,6 +5,8 @@ import type { Circuit } from '../circuit/types';
 export type SimEvent =
   | { t: 'state'; ms: number; parts: Record<string, PartState> }
   | { t: 'serial'; text: string }
+  /** Log aktivitas pin board (mode, level, PWM, nada) untuk Serial Monitor. */
+  | { t: 'trace'; lines: string[] }
   /** Keluaran UART kedua (Serial2 ESP32 di TX2). */
   | { t: 'uart2'; text: string }
   | { t: 'bt'; text: string }

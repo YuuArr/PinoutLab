@@ -6,6 +6,7 @@ import { MemoryInputs } from './inputs';
 import { Models } from './models';
 import { buildNetlist, resolveLevels, type Driver, type NetLevel, type Netlist } from './netlist';
 import { isBoardPowered, regulatedL298n } from './power';
+import type { TraceEvent } from './pinTrace';
 
 export type PinMode = 'input' | 'output' | 'pullup' | 'pulldown';
 
@@ -40,6 +41,8 @@ const HISTORY_LIMIT = 5000;
 export class SimBus {
   readonly pins = new Map<string, PinOut>();
   readonly history: LevelChange[] = [];
+  /** Pengamat perubahan pin board untuk log aktivitas di Serial Monitor. */
+  trace?: (e: TraceEvent) => void;
   readonly models: Models;
   inputs: InputChannel = new MemoryInputs();
   private cache?: { key: string; netlist: Netlist };
@@ -95,6 +98,7 @@ export class SimBus {
   setMode(pin: string, mode: PinMode, tUs: number): void {
     const p = this.out(pin);
     p.mode = mode;
+    this.trace?.({ t: tUs, pin, kind: 'mode', mode });
     if (mode !== 'output') {
       p.pwm = undefined;
       p.tone = undefined;
@@ -110,6 +114,7 @@ export class SimBus {
     }
     p.pwm = undefined;
     p.level = level;
+    if (this.lastRecorded.get(pin) !== level) this.trace?.({ t: tUs, pin, kind: 'level', level });
     this.record(pin, level, tUs);
     this.changed(tUs);
   }
@@ -118,6 +123,7 @@ export class SimBus {
     const p = this.out(pin);
     p.mode = 'output';
     p.pwm = freq > 0 ? { freq, duty: Math.max(0, Math.min(1, duty)) } : undefined;
+    this.trace?.({ t: tUs, pin, kind: 'pwm', freq: p.pwm?.freq ?? 0, duty: p.pwm?.duty ?? 0 });
     p.level = p.pwm && p.pwm.duty > 0 ? 1 : 0;
     this.record(pin, p.level, tUs);
     this.changed(tUs);
@@ -128,6 +134,7 @@ export class SimBus {
     p.mode = 'output';
     p.tone = freq > 0 ? freq : undefined;
     p.level = freq > 0 ? 1 : 0;
+    this.trace?.({ t: tUs, pin, kind: 'tone', freq: Math.max(0, freq) });
     this.record(pin, p.level, tUs);
     this.changed(tUs);
   }

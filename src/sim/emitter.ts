@@ -1,5 +1,6 @@
 import type { SimBus } from './bus';
 import type { Clock } from './clock';
+import { PinTracer, pinLabeler, type TraceLine } from './pinTrace';
 import type { SimEvent } from './protocol';
 
 /** Status komponen dikirim paling sering sekali per frame (± 30 fps). */
@@ -10,21 +11,31 @@ const SERIAL_FLUSH_BYTES = 4096;
 export class Emitter {
   private isDirty = true;
   private lastEmit = Number.NEGATIVE_INFINITY;
-  private serialBuf = '';
+  /** Keluaran Serial yang belum dikirim; `seq` = jumlah kejadian pin sebelum potongan ini. */
+  private chunks: { seq: number; text: string }[] = [];
+  private chunkLen = 0;
+  private seq = 0;
+  private readonly tracer: PinTracer;
 
   constructor(
     private readonly send: (e: SimEvent) => void,
     private readonly clock: Clock,
     private readonly bus: SimBus,
-  ) {}
+  ) {
+    this.tracer = new PinTracer(pinLabeler(bus));
+    bus.trace = (e) => this.tracer.observe(e, ++this.seq);
+  }
 
   dirty(): void {
     this.isDirty = true;
   }
 
   serial(text: string): void {
-    this.serialBuf += text;
-    if (this.serialBuf.length >= SERIAL_FLUSH_BYTES) this.flushSerial();
+    const last = this.chunks[this.chunks.length - 1];
+    if (last?.seq === this.seq) last.text += text;
+    else this.chunks.push({ seq: this.seq, text });
+    this.chunkLen += text.length;
+    if (this.chunkLen >= SERIAL_FLUSH_BYTES) this.flushSerial();
   }
 
   event(e: SimEvent): void {
@@ -32,11 +43,27 @@ export class Emitter {
     this.send(e);
   }
 
+  /** Kirim keluaran Serial dan log pin yang tertunda, berurutan sesuai kejadiannya. */
   private flushSerial(): void {
-    if (!this.serialBuf) return;
-    const text = this.serialBuf;
-    this.serialBuf = '';
-    this.send({ t: 'serial', text });
+    const lines = this.tracer.flushTagged(this.clock.nowUs());
+    const chunks = this.chunks;
+    if (!lines.length && !chunks.length) return;
+    this.chunks = [];
+    this.chunkLen = 0;
+    let i = 0;
+    let j = 0;
+    while (i < chunks.length || j < lines.length) {
+      // Baris log dengan seq s terjadi sebelum potongan Serial ber-seq s.
+      if (j < lines.length && (i >= chunks.length || lines[j].seq <= chunks[i].seq)) {
+        const batch: TraceLine[] = [];
+        while (j < lines.length && (i >= chunks.length || lines[j].seq <= chunks[i].seq)) batch.push(lines[j++]);
+        this.send({ t: 'trace', lines: batch.map((l) => l.text) });
+      } else {
+        let text = '';
+        while (i < chunks.length && (j >= lines.length || chunks[i].seq < lines[j].seq)) text += chunks[i++].text;
+        this.send({ t: 'serial', text });
+      }
+    }
   }
 
   private emitState(): void {

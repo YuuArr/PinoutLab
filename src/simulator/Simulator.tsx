@@ -98,7 +98,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const [values, setValues] = useState<Record<string, number>>({});
   const [pressed, setPressed] = useState<Record<string, boolean>>({});
   /** Posisi "Bersihkan" Serial Monitor per board. */
-  const [serialCut, setSerialCut] = useState<Record<string, number>>({});
+  const [serialCut, setSerialCut] = useState<Record<string, { serial: number; log: number }>>({});
   const engine = useEngine();
   const { view } = engine;
   const running = view.status === 'running' || view.status === 'compiling';
@@ -283,7 +283,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
 
   const parts = view.parts;
   const monitors = (project.second && board2 ? [board, board2] : [board]).flatMap((b, i) =>
-    b ? [{ id: b.id, index: i, title: project.second ? `Serial Monitor · ${getPart(b.type).name}` : 'Serial Monitor', text: (view.serialBy[b.id] ?? '').slice(serialCut[b.id] ?? 0) }] : [],
+    b ? [{ id: b.id, index: i, title: project.second ? `Serial Monitor · ${getPart(b.type).name}` : 'Serial Monitor', text: (view.serialBy[b.id] ?? '').slice(serialCut[b.id]?.serial ?? 0), log: (view.logBy[b.id] ?? '').slice(serialCut[b.id]?.log ?? 0) }] : [],
   );
   const statusText = view.statusText || (view.status === 'idle' ? 'Siap' : '');
 
@@ -316,40 +316,84 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
       <p className="visually-hidden" aria-live="polite">{announce}</p>
 
       <div className="sim-grid">
-        <section className="sim-bench" aria-label="Papan kerja">
-          <div className="sim-bench-tools">
-            <Palette disabled={running} onAdd={add} />
-            <WireForm circuit={circuit} disabled={running} onAdd={addWire} />
-            <button type="button" className="btn btn-line btn-sm" onClick={removeSelected} disabled={!selection || running}>
-              Hapus yang dipilih
-            </button>
-          </div>
-          <div className="sim-board-wrap">
-            <Workbench
-              circuit={circuit}
-              states={parts}
-              running={running}
-              selection={selection}
-              onSelect={setSelection}
-              onChange={changeCircuit}
-              onUndo={canUndo(history) && !running ? () => stepHistory('undo') : undefined}
-              onRedo={canRedo(history) && !running ? () => stepHistory('redo') : undefined}
-              onPress={press}
-              onAnnounce={setAnnounce}
-            />
-          </div>
-          <p className="sim-hint muted">
-            {running
-              ? 'Simulasi berjalan. Tahan klik pada tombol tekan untuk menekannya. Mengubah rangkaian akan menghentikan simulasi.'
-              : 'Klik satu pin lalu pin lain untuk memasang kabel. Tarik badan kabel untuk membengkokkannya, tarik titik beloknya untuk memindah, klik ganda titik belok untuk menghapusnya. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah. Ctrl+Z mengurungkan, Ctrl+Y mengulangi. Perbesar dengan roda mouse atau tombol + dan −, geser papan dengan menyeret bagian kosong.'}
-          </p>
-          {(serverSource === 'link' || serverSource === 'saved') && (
-            <p className="sim-hint muted" data-server={compileUrl}>
-              Server kompilasi: <span className="mono">{new URL(compileUrl).host}</span> ·{' '}
-              <a href={`?proyek=${project.slug}&server=hapus`}>lupakan</a>
+        <div className="sim-left">
+          <section className="sim-bench" aria-label="Papan kerja">
+            <div className="sim-bench-tools">
+              <Palette disabled={running} onAdd={add} />
+              <WireForm circuit={circuit} disabled={running} onAdd={addWire} />
+              <button type="button" className="btn btn-line btn-sm" onClick={removeSelected} disabled={!selection || running}>
+                Hapus yang dipilih
+              </button>
+            </div>
+            <div className="sim-board-wrap">
+              <Workbench
+                circuit={circuit}
+                states={parts}
+                running={running}
+                selection={selection}
+                onSelect={setSelection}
+                onChange={changeCircuit}
+                onUndo={canUndo(history) && !running ? () => stepHistory('undo') : undefined}
+                onRedo={canRedo(history) && !running ? () => stepHistory('redo') : undefined}
+                onPress={press}
+                onAnnounce={setAnnounce}
+              />
+            </div>
+            <p className="sim-hint muted">
+              {running
+                ? 'Simulasi berjalan. Tahan klik pada tombol tekan untuk menekannya. Mengubah rangkaian akan menghentikan simulasi.'
+                : 'Klik satu pin lalu pin lain untuk memasang kabel. Tarik badan kabel untuk membengkokkannya, tarik titik beloknya untuk memindah, klik ganda titik belok untuk menghapusnya. Pilih kabel lalu tekan Delete untuk melepas. Geser komponen dengan mouse atau tombol panah. Ctrl+Z mengurungkan, Ctrl+Y mengulangi. Perbesar dengan roda mouse atau tombol + dan −, geser papan dengan menyeret bagian kosong.'}
             </p>
-          )}
-        </section>
+            {(serverSource === 'link' || serverSource === 'saved') && (
+              <p className="sim-hint muted" data-server={compileUrl}>
+                Server kompilasi: <span className="mono">{new URL(compileUrl).host}</span> ·{' '}
+                <a href={`?proyek=${project.slug}&server=hapus`}>lupakan</a>
+              </p>
+            )}
+          </section>
+          <div className="sim-panels">
+            <Warnings wiring={wiring} runtime={view.warnings} errors={compileErrors} error={view.error || undefined} />
+            {circuit.car && (
+              <CarArena car={circuit.car} parts={parts} running={view.status === 'running'} onTrack={(track) => circuit.car && changeCircuit({ ...circuit, car: { ...circuit.car, track } })} />
+            )}
+            <InputsPanel circuit={circuit} values={values} pressed={pressed} running={view.status === 'running'} onValue={setValue} onPress={press} />
+            {monitors.map((m) => (
+              <SerialMonitor
+                key={m.id}
+                title={m.title}
+                idSuffix={m.index ? `-${m.index + 1}` : ''}
+                text={m.text}
+                log={m.log}
+                canSend={view.status === 'running'}
+                onSend={(t) => engine.inputs.current?.push('serial', t, m.index)}
+                onClear={() => setSerialCut((c) => ({ ...c, [m.id]: { serial: (view.serialBy[m.id] ?? '').length, log: (view.logBy[m.id] ?? '').length } }))}
+              />
+            ))}
+            {usesBt && (
+              <PhonePanel
+                name={view.btName}
+                lines={view.bt}
+                canSend={view.status === 'running'}
+                gripper={!!circuit.car?.gripper}
+                onSend={(t) => {
+                  engine.inputs.current?.push('bt', t);
+                  engine.userLine('bt', t);
+                }}
+              />
+            )}
+            {usesTg && (
+              <TelegramPanel
+                wifi={view.wifi}
+                lines={view.telegram}
+                canSend={view.status === 'running'}
+                onSend={(t) => {
+                  engine.inputs.current?.pushTelegram({ text: t, chat: USER_CHAT, from: 'Anda' });
+                  engine.userLine('telegram', t);
+                }}
+              />
+            )}
+          </div>
+        </div>
 
         <section className="sim-code-col" aria-label="Kode">
           {files.length > 1 ? (
@@ -369,48 +413,6 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
             <CodeEditor key="b1" value={code} language={language} label={`Kode ${project.sketchName}`} onChange={setCode} />
           )}
         </section>
-      </div>
-
-      <div className="sim-panels">
-        <Warnings wiring={wiring} runtime={view.warnings} errors={compileErrors} error={view.error || undefined} />
-        {circuit.car && (
-          <CarArena car={circuit.car} parts={parts} running={view.status === 'running'} onTrack={(track) => circuit.car && changeCircuit({ ...circuit, car: { ...circuit.car, track } })} />
-        )}
-        <InputsPanel circuit={circuit} values={values} pressed={pressed} running={view.status === 'running'} onValue={setValue} onPress={press} />
-        {monitors.map((m) => (
-          <SerialMonitor
-            key={m.id}
-            title={m.title}
-            idSuffix={m.index ? `-${m.index + 1}` : ''}
-            text={m.text}
-            canSend={view.status === 'running'}
-            onSend={(t) => engine.inputs.current?.push('serial', t, m.index)}
-            onClear={() => setSerialCut((c) => ({ ...c, [m.id]: (view.serialBy[m.id] ?? '').length }))}
-          />
-        ))}
-        {usesBt && (
-          <PhonePanel
-            name={view.btName}
-            lines={view.bt}
-            canSend={view.status === 'running'}
-            gripper={!!circuit.car?.gripper}
-            onSend={(t) => {
-              engine.inputs.current?.push('bt', t);
-              engine.userLine('bt', t);
-            }}
-          />
-        )}
-        {usesTg && (
-          <TelegramPanel
-            wifi={view.wifi}
-            lines={view.telegram}
-            canSend={view.status === 'running'}
-            onSend={(t) => {
-              engine.inputs.current?.pushTelegram({ text: t, chat: USER_CHAT, from: 'Anda' });
-              engine.userLine('telegram', t);
-            }}
-          />
-        )}
       </div>
     </div>
   );
