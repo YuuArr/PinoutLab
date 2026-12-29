@@ -31,12 +31,31 @@ const ESC: Record<string, number> = { n: 10, t: 9, r: 13, '0': 0, '\\': 92, "'":
 const isIdStart = (c: string) => /[A-Za-z_]/.test(c);
 const isId = (c: string) => /[A-Za-z0-9_]/.test(c);
 
-/** Mengganti komentar dengan spasi, menjaga jumlah baris. */
-function stripComments(src: string): string {
+/** Penanda raw string di teks hasil stripComments: "\u0002<nomor>". */
+const RAW_MARK = '\u0002';
+
+/**
+ * Mengganti komentar dengan spasi, menjaga jumlah baris. Raw string R"tanda( ... )tanda" diganti
+ * penanda satu baris; isinya disimpan di `raws` dan baris barunya dipertahankan sesudah penanda.
+ */
+function stripComments(src: string, raws: string[]): string {
   let out = '';
   let i = 0;
   while (i < src.length) {
     const c = src[i];
+    if (c === 'R' && src[i + 1] === '"' && !isId(src[i - 1] ?? '')) {
+      const open = src.indexOf('(', i + 2);
+      const delim = open < 0 ? '' : src.slice(i + 2, open);
+      const line = src.slice(0, i).split('\n').length;
+      if (open < 0 || delim.length > 16 || /[\s\\()]/.test(delim)) throw new SourceError('Raw string harus berbentuk R"tanda( ... )tanda".', line);
+      const close = src.indexOf(`)${delim}"`, open + 1);
+      if (close < 0) throw new SourceError(`Raw string belum ditutup dengan )${delim}".`, line);
+      const body = src.slice(open + 1, close);
+      raws.push(body);
+      out += `"${RAW_MARK}${raws.length - 1}"${'\n'.repeat(body.split('\n').length - 1)}`;
+      i = close + delim.length + 2;
+      continue;
+    }
     if (c === '"' || c === "'") {
       const q = c;
       out += c;
@@ -72,7 +91,7 @@ function stripComments(src: string): string {
   return out;
 }
 
-function tokenizeLine(text: string, line: number, out: Tok[]): void {
+function tokenizeLine(text: string, line: number, out: Tok[], raws: readonly string[] = []): void {
   let i = 0;
   while (i < text.length) {
     const c = text[i];
@@ -110,6 +129,7 @@ function tokenizeLine(text: string, line: number, out: Tok[]): void {
         s += text[j++];
       }
       if (j >= text.length) throw new SourceError('Teks (string) belum ditutup dengan tanda kutip ".', line);
+      if (s.startsWith(RAW_MARK)) s = raws[Number(s.slice(1))] ?? '';
       const prev = out[out.length - 1];
       // "a" "b" digabung seperti di C.
       if (prev?.k === 'str') prev.v += s;
@@ -165,15 +185,17 @@ interface Macro {
 
 /** Preprocessor + pemindai: #include dicatat, #define (tanpa parameter) diganti. */
 export function lex(source: string): Lexed {
-  const lines = stripComments(source).split('\n');
+  const raws: string[] = [];
+  const lines = stripComments(source, raws).split('\n');
   const raw: Tok[] = [];
   const includes: Lexed['includes'] = [];
-  const macros = new Map<string, Macro>();
+  // PROGMEM (simpan di flash) tidak berpengaruh di simulator.
+  const macros = new Map<string, Macro>([['PROGMEM', { toks: [], line: 0 }]]);
   lines.forEach((text, idx) => {
     const line = idx + 1;
     const d = /^\s*#\s*([A-Za-z_]*)\s*(.*)$/.exec(text);
     if (!d) {
-      tokenizeLine(text, line, raw);
+      tokenizeLine(text, line, raw, raws);
       return;
     }
     const [, name, rest] = d;

@@ -32,8 +32,8 @@ describe('sanitize', () => {
   });
 
   test('menolak library di luar daftar dukungan dan menyebut daftarnya', () => {
-    const msg = sanitize('#include <WebServer.h>\n' + ok, 'esp32');
-    expect(msg).toMatch(/WebServer\.h/);
+    const msg = sanitize('#include <HTTPClient.h>\n' + ok, 'esp32');
+    expect(msg).toMatch(/HTTPClient\.h/);
     expect(msg).toMatch(/BluetoothSerial\.h/);
     expect(sanitize('#include <BluetoothSerial.h>\n' + ok, 'uno')).toMatch(/tidak didukung/);
   });

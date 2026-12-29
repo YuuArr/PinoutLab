@@ -1,0 +1,45 @@
+{
+  "code": "RK-147",
+  "title": "Monitor suhu di browser",
+  "summary": "Halaman web dari ESP32 menampilkan suhu dan kelembapan DHT22 dan memperbaruinya sendiri setiap 2 detik. JavaScript di halaman mengambil data JSON dari path /data dengan fetch().",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 50,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, DHT22 (DATA ke GPIO4, VCC ke 3V3, GND ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "Sensor DHT22 (modul 3 pin)",
+    "Kabel jumper",
+    "HP dengan browser, tersambung ke WiFi yang sama"
+  ],
+  "notes": [
+    "HTML ditulis sebagai raw string R\"html( ... )html\", jadi tanda kutip di dalamnya tidak perlu di-escape.",
+    "Geser slider suhu DHT22 di panel Masukan: angka di browser HP berubah dalam 2 detik tanpa memuat ulang halaman.",
+    "Kalau sensor gagal dibaca, /data menjawab kode 503 supaya halaman tahu datanya tidak valid."
+  ],
+  "concepts": [
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Sensor DHT22",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "WiFi di ESP32",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu lewat web (RK-146)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "monitor_suhu_web.ino"
+}

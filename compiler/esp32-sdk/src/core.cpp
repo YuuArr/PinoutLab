@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "Arduino.h"
 #include "UniversalTelegramBot.h"
+#include "WebServer.h"
 #include "WiFi.h"
 #include "Wire.h"
 
@@ -205,6 +206,66 @@ int UniversalTelegramBot::getUpdates(long offset) {
   rk_sleep_us(50000);
   return n;
 }
+
+// ---------- WebServer ----------
+static String http_text(int (*read)(char*, size_t)) {
+  static char buf[4096];
+  int n = read(buf, sizeof buf - 1);
+  if (n < 0) n = 0;
+  if (n > (int)sizeof buf - 1) n = sizeof buf - 1;
+  buf[n] = 0;
+  return String(buf);
+}
+
+void WebServer::on(const String& uri, HTTPMethod method, THandlerFunction fn) {
+  int m = method == HTTP_GET ? 1 : method == HTTP_POST ? 2 : 0;
+  int id = rk_http_route(uri.c_str(), uri.length(), m);
+  if (id >= 0 && id < MAX_HANDLERS) handlers_[id] = fn;
+}
+void WebServer::onNotFound(THandlerFunction fn) {
+  notFound_ = fn;
+  notFoundId_ = rk_http_not_found();
+}
+void WebServer::begin() { rk_http_begin(); }
+void WebServer::handleClient() {
+  int id = rk_http_next();
+  if (id < 0) return;
+  THandlerFunction fn = id == notFoundId_ ? notFound_ : (id < MAX_HANDLERS ? handlers_[id] : nullptr);
+  if (fn) fn();
+  rk_http_done();
+}
+void WebServer::send(int code, const char* type, const String& content) {
+  rk_http_send(code, type, strlen(type), content.c_str(), content.length());
+}
+void WebServer::sendHeader(const String& name, const String& value, bool first) {
+  (void)first;
+  rk_http_header(name.c_str(), name.length(), value.c_str(), value.length());
+}
+static const char* g_arg_name;
+static size_t g_arg_len;
+static int g_arg_i;
+String WebServer::arg(const String& name) {
+  g_arg_name = name.c_str();
+  g_arg_len = name.length();
+  return http_text([](char* b, size_t c) { return rk_http_arg(g_arg_name, g_arg_len, b, c); });
+}
+bool WebServer::hasArg(const String& name) {
+  char b[1];
+  return rk_http_arg(name.c_str(), name.length(), b, 0) >= 0;
+}
+String WebServer::arg(int i) {
+  g_arg_i = i;
+  return http_text([](char* b, size_t c) { return rk_http_arg_at(g_arg_i, 1, b, c); });
+}
+String WebServer::argName(int i) {
+  g_arg_i = i;
+  return http_text([](char* b, size_t c) { return rk_http_arg_at(g_arg_i, 0, b, c); });
+}
+int WebServer::args() { return rk_http_arg_count(); }
+String WebServer::uri() {
+  return http_text([](char* b, size_t c) { return rk_http_info(0, b, c); });
+}
+HTTPMethod WebServer::method() { return rk_http_method() == 2 ? HTTP_POST : HTTP_GET; }
 
 // ---------- titik masuk untuk simulator ----------
 extern "C" {

@@ -4,9 +4,9 @@
 const KEYWORDS = new Set(['if', 'for', 'while', 'switch', 'return', 'else', 'do', 'sizeof', 'catch']);
 const SIGNATURE = /^\s*((?:const\s+|unsigned\s+|signed\s+|static\s+|inline\s+)*[A-Za-z_][\w:<>]*(?:\s*[*&]+)?)\s+([*&]*)([A-Za-z_]\w*)\s*\(([^()]*)\)\s*(\{.*)?$/;
 
-/** Ganti isi komentar dan string dengan spasi agar tidak dikira kode; panjang baris dipertahankan. */
+/** Ganti isi komentar, string, dan raw string R"(...)" dengan spasi agar tidak dikira kode; panjang baris dipertahankan. */
 function blank(source) {
-  return source.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, ' '));
+  return source.replace(/\bR"([^()\\\s]{0,16})\([\s\S]*?\)\1"|\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, ' '));
 }
 
 export function findPrototypes(source) {

@@ -1,0 +1,23 @@
+[
+  {
+    "line": 23,
+    "why": "Setiap kali slider digeser, browser memanggil /servo?sudut=angka."
+  },
+  {
+    "line": 32,
+    "why": "Permintaan tanpa argumen sudut ditolak dengan kode 400."
+  },
+  {
+    "line": 36,
+    "why": "server.arg() mengembalikan String, jadi diubah ke angka dengan toInt() lalu dibatasi 0–180.",
+    "tryIt": "Ketik 192.168.4.1/servo?sudut=500 di Browser HP: servo berhenti di 180."
+  },
+  {
+    "line": 48,
+    "why": "ESP32 membuat WiFi sendiri, jadi tidak perlu router. HP tersambung langsung ke ESP32."
+  },
+  {
+    "line": 52,
+    "why": "Alamat access point ESP32 selalu 192.168.4.1."
+  }
+]

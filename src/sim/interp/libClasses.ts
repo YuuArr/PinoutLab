@@ -475,7 +475,23 @@ export function wifiClass(): ClassDef {
         const rt = c.rt;
         return ce(STRING, () => rt.hal!.wifiSsid(), line);
       },
-      localIP: k(STRING, '192.168.1.50'),
+      localIP: (_s, _a, line, c) => {
+        const rt = c.rt;
+        return ce(STRING, () => rt.hal!.wifiIp(false), line);
+      },
+      softAP: (_s, args, line, c) => {
+        arity(c, 'softAP', args, 1, 5, line);
+        const ssid = str(c, args[0]);
+        const rt = c.rt;
+        return ce(BOOL, (L) => {
+          rt.hal!.wifiAp(ssid(L));
+          return 1;
+        }, line);
+      },
+      softAPIP: (_s, _a, line, c) => {
+        const rt = c.rt;
+        return ce(STRING, () => rt.hal!.wifiIp(true), line);
+      },
       RSSI: k(I(32), -55),
       mode: k(BOOL, 1),
       disconnect: k(BOOL, 1),

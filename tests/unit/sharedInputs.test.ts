@@ -44,4 +44,19 @@ describe('SharedInputs (SharedArrayBuffer UI ⇄ worker)', () => {
     ui.setPressed('btn', false);
     expect(worker.pressed().size).toBe(0);
   });
+
+  test('permintaan HTTP dari browser HP diantre utuh, termasuk teks berbaris banyak', () => {
+    const sab = createInputBuffer();
+    const ui = new SharedInputs(sab, ids);
+    const worker = new SharedInputs(sab, ids);
+    expect(worker.httpCount()).toBe(0);
+    expect(ui.pushHttp({ id: 1, method: 'GET', path: '/led', args: [['state', 'on']] })).toBe(true);
+    ui.pushHttp({ id: 2, method: 'POST', path: '/simpan', args: [['plain', 'baris 1\nbaris 2']] });
+    expect(worker.httpCount()).toBe(2);
+    expect(worker.httpPeek()).toEqual({ id: 1, method: 'GET', path: '/led', args: [['state', 'on']] });
+    worker.httpPop();
+    expect(worker.httpPeek()?.args[0][1]).toBe('baris 1\nbaris 2');
+    worker.httpPop();
+    expect(worker.httpPeek()).toBeUndefined();
+  });
 });

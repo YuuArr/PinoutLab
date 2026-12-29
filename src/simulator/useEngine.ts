@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PartState } from '../art/types';
 import type { Circuit } from '../circuit/types';
 import type { SerialLink } from '../sim/dual';
-import type { ByteStream, TelegramIn } from '../sim/inputs';
+import type { ByteStream, HttpIn, TelegramIn } from '../sim/inputs';
 import type { EngineBoard, SimEvent, StartMessage } from '../sim/protocol';
 import { inputIds } from '../sim/inputIds';
 import { SharedInputs, createInputBuffer } from '../sim/sharedInputs';
@@ -27,6 +27,8 @@ export interface EngineView {
   btName?: string;
   telegram: ChatLine[];
   wifi?: { ssid: string; connected: boolean };
+  /** Alamat IP web server board setelah server.begin(). */
+  web?: string;
   warnings: string[];
   error?: string;
 }
@@ -101,6 +103,8 @@ function apply(v: EngineView, e: SimEvent): EngineView {
       return { ...v, btName: e.name };
     case 'wifi':
       return { ...v, wifi: { ssid: e.ssid, connected: e.connected } };
+    case 'web':
+      return { ...v, web: e.ip };
     case 'telegram':
       return { ...v, telegram: [...v.telegram, { who: 'board' as const, text: e.text }].slice(-200) };
     case 'warn':
@@ -146,6 +150,26 @@ export class EngineInputs {
   pushTelegram(m: TelegramIn): boolean {
     return this.boards[0].pushTelegram(m);
   }
+  pushHttp(r: HttpIn): boolean {
+    return this.boards[0].pushHttp(r);
+  }
+}
+
+/** Jawaban web server board untuk Browser HP. */
+export interface HttpReply {
+  status: number;
+  type: string;
+  body: string;
+  location?: string;
+}
+
+/** Batas tunggu jawaban web server (waktu nyata). */
+const HTTP_TIMEOUT_MS = 5000;
+
+interface PendingHttp {
+  resolve: (r: HttpReply) => void;
+  reject: (e: Error) => void;
+  timer: number;
 }
 
 /** Mengelola worker simulasi (satu per board) dan masukan bersama (SharedArrayBuffer). */
@@ -155,6 +179,16 @@ export function useEngine() {
   const inputs = useRef<EngineInputs | null>(null);
   const queue = useRef<Tagged[]>([]);
   const timer = useRef<number | undefined>(undefined);
+  const pending = useRef(new Map<number, PendingHttp>());
+  const nextHttp = useRef(1);
+
+  const dropPending = (reason: string) => {
+    for (const p of pending.current.values()) {
+      window.clearTimeout(p.timer);
+      p.reject(new Error(reason));
+    }
+    pending.current.clear();
+  };
 
   const flush = useCallback(() => {
     timer.current = undefined;
@@ -164,6 +198,7 @@ export function useEngine() {
   }, []);
 
   const terminate = () => {
+    dropPending('Simulasi dihentikan, jadi board tidak bisa menjawab.');
     workers.current.forEach((w) => w.terminate());
     workers.current = [];
     inputs.current = null;
@@ -195,6 +230,15 @@ export function useEngine() {
           for (const l of relays) if (l.out === ev.t) shared[index.get(l.to)!]?.push(l.in, ev.text);
         }
         if (ev.t === 'uart2') return;
+        if (ev.t === 'http') {
+          const p = pending.current.get(ev.id);
+          if (p) {
+            pending.current.delete(ev.id);
+            window.clearTimeout(p.timer);
+            p.resolve({ status: ev.status, type: ev.type, body: ev.body, location: ev.location });
+          }
+          return;
+        }
         queue.current.push({ e: ev, boardId: p.boardId, primary: i === 0, owned });
         if (timer.current === undefined) timer.current = window.setTimeout(flush, FLUSH_MS);
       };
@@ -221,5 +265,20 @@ export function useEngine() {
   const setError = useCallback((error: string) => setView((v) => ({ ...v, status: 'idle', statusText: '', error })), []);
   const userLine = useCallback((kind: 'bt' | 'telegram', text: string) => setView((v) => ({ ...v, [kind]: [...v[kind], { who: 'user', text }] })), []);
 
-  return { view, start, stop, clear, setCompiling, setError, userLine, inputs };
+  /** Kirim permintaan dari Browser HP ke web server board utama. */
+  const requestHttp = useCallback((req: Omit<HttpIn, 'id'>): Promise<HttpReply> => {
+    const shared = inputs.current;
+    if (!shared) return Promise.reject(new Error('Simulasi belum berjalan. Tekan Jalankan dulu.'));
+    const id = nextHttp.current++;
+    if (!shared.pushHttp({ ...req, id })) return Promise.reject(new Error('Antrean permintaan penuh. Tunggu sebentar lalu coba lagi.'));
+    return new Promise((resolve, reject) => {
+      const timer = window.setTimeout(() => {
+        pending.current.delete(id);
+        reject(new Error('Board tidak menjawab dalam 5 detik. Pastikan server.handleClient() dipanggil di loop() tanpa delay() panjang.'));
+      }, HTTP_TIMEOUT_MS);
+      pending.current.set(id, { resolve, reject, timer });
+    });
+  }, []);
+
+  return { view, start, stop, clear, setCompiling, setError, userLine, inputs, requestHttp };
 }

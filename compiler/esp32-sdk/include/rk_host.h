@@ -26,6 +26,26 @@ RK_IMPORT(bt_avail) int rk_bt_avail(void);
 RK_IMPORT(bt_read) int rk_bt_read(void);
 RK_IMPORT(wifi_begin) void rk_wifi_begin(const char* p, size_t n);
 RK_IMPORT(wifi_status) int rk_wifi_status(void);
+/** WiFi.softAP(): board menjadi access point, langsung siap. */
+RK_IMPORT(wifi_ap) void rk_wifi_ap(const char* p, size_t n);
+/** Alamat IP board (STA atau AP) sebagai teks; hasil = panjang. */
+RK_IMPORT(wifi_ip) int rk_wifi_ip(int ap, char* buf, size_t cap);
+/** WebServer: daftar handler → nomor; next() → nomor handler untuk permintaan berikutnya atau -1. */
+RK_IMPORT(http_route) int rk_http_route(const char* p, size_t n, int method);
+RK_IMPORT(http_not_found) int rk_http_not_found(void);
+RK_IMPORT(http_begin) void rk_http_begin(void);
+RK_IMPORT(http_next) int rk_http_next(void);
+/** Nilai argumen bernama; -1 bila tidak ada. */
+RK_IMPORT(http_arg) int rk_http_arg(const char* p, size_t n, char* buf, size_t cap);
+/** field 0 = nama, 1 = nilai argumen ke-i. */
+RK_IMPORT(http_arg_at) int rk_http_arg_at(int i, int field, char* buf, size_t cap);
+RK_IMPORT(http_arg_count) int rk_http_arg_count(void);
+/** field 0 = uri; hasil = panjang. */
+RK_IMPORT(http_info) int rk_http_info(int field, char* buf, size_t cap);
+RK_IMPORT(http_method) int rk_http_method(void);
+RK_IMPORT(http_header) void rk_http_header(const char* np, size_t nn, const char* vp, size_t vn);
+RK_IMPORT(http_send) void rk_http_send(int code, const char* tp, size_t tn, const char* bp, size_t bn);
+RK_IMPORT(http_done) void rk_http_done(void);
 RK_IMPORT(tg_send) int rk_tg_send(const char* chat, size_t chat_n, const char* text, size_t text_n);
 RK_IMPORT(tg_poll) int rk_tg_poll(void);
 /** field: 0 = teks, 1 = chat_id, 2 = nama pengirim. Mengembalikan panjang. */

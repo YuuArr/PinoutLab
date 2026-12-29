@@ -8,6 +8,7 @@ import { Emitter } from '../emitter';
 import type { ByteStream, InputChannel, TelegramIn } from '../inputs';
 import type { SimEvent } from '../protocol';
 import { Halt } from './errors';
+import { AP_IP, STA_IP, WebHost } from '../webServer';
 
 export interface InterpHost {
   clock: Clock;
@@ -44,7 +45,9 @@ export class Hal {
   readonly out: Emitter;
   private readonly warned = new Set<string>();
   private readonly peeked: Record<ByteStream, number | undefined> = { serial: undefined, serial2: undefined, bt: undefined };
-  private wifi?: { ssid: string; at: number; announced: boolean };
+  private wifi?: { ssid: string; at: number; announced: boolean; ap?: boolean };
+  /** Web server ESP32 (WebServer.h). */
+  readonly web: WebHost;
   private readonly toneStops = new Map<number, number>();
   /** Isi latch PORT per pin Arduino (AVR). */
   private readonly latch = new Map<number, number>();
@@ -60,6 +63,7 @@ export class Hal {
   ) {
     host.bus.inputs = host.inputs;
     this.out = new Emitter(host.emit, host.clock, host.bus);
+    this.web = new WebHost(host.inputs, (e) => this.out.event(e), () => this.online());
     const m = PIN_MODES[board];
     this.modes = Object.fromEntries(Object.entries(m).map(([k, v]) => [v, k === 'OUTPUT' ? 'output' : k === 'INPUT_PULLUP' ? 'pullup' : k === 'INPUT_PULLDOWN' ? 'pulldown' : 'input']));
   }
@@ -353,6 +357,16 @@ export class Hal {
       this.out.event({ t: 'wifi', ssid: this.wifi.ssid, connected: true });
     }
     return WL_CONNECTED;
+  }
+
+  /** WiFi.softAP(): ESP32 membuat jaringan sendiri, langsung siap. */
+  wifiAp(ssid: string): void {
+    this.wifi = { ssid, at: this.now(), announced: true, ap: true };
+    this.out.event({ t: 'wifi', ssid, connected: true });
+  }
+
+  wifiIp(ap: boolean): string {
+    return ap || this.wifi?.ap ? AP_IP : STA_IP;
   }
 
   wifiSsid(): string {

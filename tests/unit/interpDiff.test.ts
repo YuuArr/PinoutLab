@@ -33,6 +33,11 @@ function releaseOnBuzzer(pin: string) {
   };
 }
 
+/** Permintaan dari Browser HP virtual, diproses setelah server.begin(). */
+function requests(...list: [string, [string, string][]?][]) {
+  return (inputs: MemoryInputs) => list.forEach(([path, args = []], i) => inputs.pushHttp({ id: i + 1, method: 'GET', path, args }));
+}
+
 const CASES: Case[] = [
   { slug: 'rk-010', file: 'blink.ino', board: 'uno', ms: 2900 },
   { slug: 'rk-012', file: 'palang_pintu.ino', board: 'uno', ms: 2000, prepare: (i) => i.setValue('hc', 12) },
@@ -63,6 +68,9 @@ const CASES: Case[] = [
   { slug: 'rk-037', file: 'servo_potensio_esp32.ino', board: 'esp32', ms: 500, prepare: (i) => i.setValue('pot', 0.5) },
   { slug: 'rk-038', file: 'bel_telegram.ino', board: 'esp32', ms: 3000, prepare: releaseOnBuzzer('R-D19') },
   { slug: 'rk-039', file: 'penghitung_pengunjung.ino', board: 'esp32', ms: 1000, prepare: (i) => i.setValue('hc', 30) },
+  { slug: 'rk-146', file: 'lampu_web.ino', board: 'esp32', ms: 2600, prepare: requests(['/'], ['/on'], ['/apa']) },
+  { slug: 'rk-147', file: 'monitor_suhu_web.ino', board: 'esp32', ms: 2600, prepare: (i) => { i.setValue('dht', 28); requests(['/'], ['/data'])(i); } },
+  { slug: 'rk-148', file: 'servo_wifi_ap.ino', board: 'esp32', ms: 900, prepare: requests(['/'], ['/servo', [['sudut', '30']]], ['/servo'], ['/servo', [['sudut', '500']]]) },
 ];
 
 const TOLERANCE_US = 3000;
@@ -108,7 +116,7 @@ function interp(c: Case): Trace {
 }
 
 const text = (events: SimEvent[], kind: 'serial' | 'bt') => events.flatMap((e) => (e.t === kind ? [e.text] : [])).join('');
-const others = (events: SimEvent[]) => events.filter((e) => e.t === 'telegram' || e.t === 'wifi' || e.t === 'bt-begin' || e.t === 'warn' || e.t === 'error');
+const others = (events: SimEvent[]) => events.filter((e) => e.t === 'telegram' || e.t === 'wifi' || e.t === 'web' || e.t === 'http' || e.t === 'bt-begin' || e.t === 'warn' || e.t === 'error');
 
 /** Keadaan komponen (sudut servo, LED, motor) pada waktu t, dibulatkan agar beda kecil waktu tidak berpengaruh. */
 function partsAt(bus: SimBus, tUs: number): unknown {

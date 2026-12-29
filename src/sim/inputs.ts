@@ -7,6 +7,16 @@ export interface TelegramIn {
   from: string;
 }
 
+/** Permintaan HTTP dari browser HP virtual ke web server di board. */
+export interface HttpIn {
+  id: number;
+  method: 'GET' | 'POST';
+  /** Path tanpa query, mis. "/led". */
+  path: string;
+  /** Argumen yang sudah didekode dari query dan formulir; badan non-formulir sebagai "plain". */
+  args: [string, string][];
+}
+
 /** Masukan dari UI ke mesin yang sedang berjalan (Serial Monitor, HP virtual, Telegram, tombol, slider). */
 export interface InputChannel {
   available(stream: ByteStream): number;
@@ -14,6 +24,9 @@ export interface InputChannel {
   telegramCount(): number;
   telegramPeek(): TelegramIn | undefined;
   telegramPop(): void;
+  httpCount(): number;
+  httpPeek(): HttpIn | undefined;
+  httpPop(): void;
   pressed(): ReadonlySet<string>;
   /** Nilai slider per part: jarak cm (HC-SR04), posisi 0..1 (potensiometer). */
   value(partId: string): number | undefined;
@@ -23,6 +36,7 @@ export interface InputChannel {
 export class MemoryInputs implements InputChannel {
   private readonly bytes: Record<ByteStream, number[]> = { serial: [], serial2: [], bt: [] };
   private readonly tg: TelegramIn[] = [];
+  private readonly http: HttpIn[] = [];
   private readonly down = new Set<string>();
   private readonly values = new Map<string, number>();
 
@@ -31,6 +45,9 @@ export class MemoryInputs implements InputChannel {
   }
   pushTelegram(m: TelegramIn): void {
     this.tg.push(m);
+  }
+  pushHttp(r: HttpIn): void {
+    this.http.push(r);
   }
   setPressed(partId: string, pressed: boolean): void {
     if (pressed) this.down.add(partId);
@@ -54,6 +71,15 @@ export class MemoryInputs implements InputChannel {
   }
   telegramPop(): void {
     this.tg.shift();
+  }
+  httpCount(): number {
+    return this.http.length;
+  }
+  httpPeek(): HttpIn | undefined {
+    return this.http[0];
+  }
+  httpPop(): void {
+    this.http.shift();
   }
   pressed(): ReadonlySet<string> {
     return this.down;

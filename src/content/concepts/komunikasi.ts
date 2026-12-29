@@ -89,6 +89,31 @@ export const KOMUNIKASI: Concept[] = [
     aliases: ['WiFi dan internet', 'WiFi di ESP32'],
   },
   {
+    slug: 'web-server-esp32',
+    title: 'Web server ESP32',
+    category: 'Komunikasi & IoT',
+    minutes: 10,
+    summary: 'ESP32 menyajikan halaman web sendiri, jadi alat bisa dikendalikan dari browser HP tanpa aplikasi tambahan.',
+    body: [
+      '`WebServer server(80);` membuat server di port 80, port bawaan alamat `http://`. Setiap alamat (path) dipasangkan dengan fungsi lewat `server.on("/on", lampuNyala);`. Tulis nama fungsi tanpa tanda kurung.',
+      'Fungsi itu menjawab dengan `server.send(kode, jenis, isi)`. Kode 200 berarti berhasil, 404 berarti halaman tidak ada. Jenis `text/html` untuk halaman, `application/json` untuk data, `text/plain` untuk teks biasa.',
+      '`server.handleClient()` di `loop()` memeriksa apakah ada permintaan baru. Hindari `delay()` panjang di `loop()`, karena selama itu browser menunggu.',
+      'Nilai dari alamat seperti `/servo?sudut=90` atau dari formulir dibaca dengan `server.arg("sudut")`. Hasilnya String, jadi ubah ke angka dengan `.toInt()`.',
+      'Tanpa router, `WiFi.softAP(nama, sandi)` membuat ESP32 menjadi access point. HP tersambung langsung ke ESP32 dan membuka `http://192.168.4.1`.',
+    ],
+    examples: [
+      { label: 'ESP32', code: '#include <WiFi.h>\n#include <WebServer.h>\n\nWebServer server(80);\n\nvoid beranda() {\n  server.send(200, "text/html", "<h1>Halo dari ESP32</h1>");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin("NamaWiFi", "SandiWiFi");\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  Serial.println(WiFi.localIP());\n  server.on("/", beranda);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}' },
+      { label: 'Membaca argumen', code: 'void aturSudut() {\n  if (!server.hasArg("sudut")) {\n    server.send(400, "text/plain", "sudut belum ada");\n    return;\n  }\n  int sudut = server.arg("sudut").toInt();\n  server.send(200, "text/plain", "OK");\n}' },
+    ],
+    pitfalls: [
+      'Menulis `server.on("/", beranda());` dengan tanda kurung. Itu memanggil fungsinya saat itu juga; yang benar `server.on("/", beranda);`.',
+      'Lupa `server.send()` di salah satu cabang if. Browser terus menunggu jawaban.',
+      'HP dan ESP32 berada di jaringan WiFi berbeda, sehingga alamat IP tidak bisa dibuka.',
+      'Halaman HTML panjang ditulis dengan banyak tanda kutip yang di-escape. Raw string `R"html( ... )html"` lebih mudah dibaca.',
+    ],
+    aliases: ['Web server ESP32', 'Mode access point (softAP)'],
+  },
+  {
     slug: 'bot-telegram',
     title: 'Bot Telegram dan token',
     category: 'Komunikasi & IoT',

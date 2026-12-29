@@ -5,7 +5,7 @@ export const MAX_SOURCE_BYTES = 64 * 1024;
 
 /** Header yang boleh di-include, per board. */
 export const ALLOWED_INCLUDES = {
-  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
+  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h', 'WebServer.h'],
   uno: ['Arduino.h', 'Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
   atmega328p: ['avr/io.h', 'util/delay.h', 'avr/interrupt.h', 'stdint.h', 'stdbool.h'],
 };

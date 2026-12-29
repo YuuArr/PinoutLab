@@ -1,3 +1,4 @@
+import { BrowserPanel } from './BrowserPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Circuit, PinRef, WireColor } from '../circuit/types';
 import type { PartId } from '../geometry/types';
@@ -117,6 +118,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const allCode = project.second ? `${code}\n${code2}` : code;
   const usesBt = /BluetoothSerial/.test(allCode);
   const usesTg = /UniversalTelegramBot/.test(allCode);
+  const usesWeb = /\bWebServer\b/.test(allCode);
 
   useEffect(() => {
     if (circuit === project.circuit && code === project.sketch && (!project.second || code2 === project.second.sketch)) return;
@@ -381,6 +383,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
                 }}
               />
             )}
+            {usesWeb && <BrowserPanel ip={view.status === 'running' ? view.web : undefined} running={view.status === 'running'} request={engine.requestHttp} />}
             {usesTg && (
               <TelegramPanel
                 wifi={view.wifi}

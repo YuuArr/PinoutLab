@@ -1,0 +1,45 @@
+{
+  "code": "RK-148",
+  "title": "Servo lewat WiFi tanpa router",
+  "summary": "ESP32 membuat WiFi sendiri (access point). HP tersambung langsung ke ESP32, membuka 192.168.4.1, lalu menggeser slider untuk memutar servo. Cocok untuk alat di lapangan yang jauh dari router.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, servo SG90 (oranye ke GPIO13, merah ke VIN, cokelat ke GND), board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "Servo SG90",
+    "Kabel jumper",
+    "HP dengan browser"
+  ],
+  "notes": [
+    "WiFi.softAP() membuat jaringan Rangkai-Servo dengan sandi minimal 8 karakter. Alamat ESP32 di jaringan ini selalu 192.168.4.1.",
+    "Slider mengirim fetch('/servo?sudut=...') setiap kali digeser. ESP32 membaca angkanya dengan server.arg(\"sudut\").",
+    "constrain() menjaga sudut tetap di 0–180 walau ada yang mengetik alamat dengan angka lain."
+  ],
+  "concepts": [
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Mode access point (softAP)",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: servo dikendalikan HP lewat Bluetooth (RK-075)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "servo_wifi_ap.ino"
+}

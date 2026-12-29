@@ -7,8 +7,17 @@ typedef enum { WIFI_OFF = 0, WIFI_STA = 1, WIFI_AP = 2, WIFI_AP_STA = 3 } wifi_m
 
 class IPAddress {
  public:
-  String toString() const { return String("192.168.1.50"); }
+  explicit IPAddress(bool ap = false) : ap_(ap) {}
+  String toString() const {
+    char buf[32];
+    int n = rk_wifi_ip(ap_ ? 1 : 0, buf, sizeof buf - 1);
+    buf[n < 0 ? 0 : n] = 0;
+    return String(buf);
+  }
   operator String() const { return toString(); }
+
+ private:
+  bool ap_;
 };
 inline size_t operator<<(Print& p, const IPAddress& ip) { return p.print(ip.toString()); }
 
@@ -19,7 +28,9 @@ class WiFiClass {
   bool mode(wifi_mode_t) { return true; }
   bool disconnect(bool = false) { return true; }
   bool isConnected() { return status() == WL_CONNECTED; }
-  IPAddress localIP() { return IPAddress(); }
+  IPAddress localIP() { return IPAddress(false); }
+  bool softAP(const char* ssid, const char* pass = nullptr) { (void)pass; rk_wifi_ap(ssid, strlen(ssid)); return true; }
+  IPAddress softAPIP() { return IPAddress(true); }
   bool setSleep(bool) { return true; }
 };
 extern WiFiClass WiFi;

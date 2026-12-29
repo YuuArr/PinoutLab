@@ -1,3 +1,4 @@
+import { AP_IP, STA_IP, WebHost, type RouteMethod } from '../webServer';
 import type { SimBus } from '../bus';
 import type { Clock } from '../clock';
 import { VirtualClock } from '../clock';
@@ -36,6 +37,8 @@ const I2C_BYTE_US = 90;
 const SPI_BYTE_US = 2;
 const I2C_NACK_ADDR = 2;
 const DHT_READ_US = 5000;
+/** Jeda handleClient() saat tidak ada permintaan. */
+const IDLE_HANDLE_US = 1000;
 
 export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise<LoopEngine> {
   const { clock, inputs, bus } = host;
@@ -60,7 +63,17 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
     clock.tick();
     return clock.nowUs();
   };
-  let wifi: { ssid: string; at: number; announced: boolean } | undefined;
+  let wifi: { ssid: string; at: number; announced: boolean; ap?: boolean } | undefined;
+  const online = () => Boolean(wifi && now() >= wifi.at);
+  const web = new WebHost(inputs, (e) => out.event(e), online);
+  /** Tulis teks ke buffer wasm; hasil = panjang yang muat. */
+  const put = (text: string, buf: number, cap: number) => {
+    const bytes = encoder.encode(text);
+    const n = Math.min(bytes.length, cap);
+    if (n > 0) new Uint8Array(memory!.buffer, buf, n).set(bytes.subarray(0, n));
+    return n;
+  };
+  const METHOD: RouteMethod[] = ['ANY', 'GET', 'POST'];
 
   const env = {
     pin_mode(gpio: number, mode: number) {
@@ -131,6 +144,31 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
       }
       return WL_CONNECTED;
     },
+    wifi_ap(p: number, n: number) {
+      wifi = { ssid: str(p, n), at: now(), announced: true, ap: true };
+      out.event({ t: 'wifi', ssid: wifi.ssid, connected: true });
+    },
+    wifi_ip: (ap: number, buf: number, cap: number) => put(ap || wifi?.ap ? AP_IP : STA_IP, buf, cap),
+    http_route: (p: number, n: number, m: number) => web.route(str(p, n), METHOD[m] ?? 'ANY'),
+    http_not_found: () => web.notFound(),
+    http_begin: () => web.begin(wifi?.ap ? AP_IP : STA_IP),
+    http_next() {
+      const id = web.next();
+      // Seperti WebServer ESP32 asli: tanpa permintaan, handleClient() memberi jeda 1 ms.
+      if (id < 0) out.sleep(IDLE_HANDLE_US);
+      return id;
+    },
+    http_arg(p: number, n: number, buf: number, cap: number) {
+      const v = web.arg(str(p, n));
+      return v === undefined ? -1 : put(v, buf, cap);
+    },
+    http_arg_at: (i: number, field: number, buf: number, cap: number) => put(web.argAt(i)[field ? 1 : 0], buf, cap),
+    http_arg_count: () => web.argCount(),
+    http_info: (_field: number, buf: number, cap: number) => put(web.uri(), buf, cap),
+    http_method: () => (web.method() === 'POST' ? 2 : 1),
+    http_header: (np: number, nn: number, vp: number, vn: number) => web.header(str(np, nn), str(vp, vn)),
+    http_send: (code: number, tp: number, tn: number, bp: number, bn: number) => web.send(code, str(tp, tn), str(bp, bn)),
+    http_done: () => web.done(),
     tg_send(cp: number, cn: number, tp: number, tn: number) {
       if (!wifi || now() < wifi.at) {
         warnOnce('tg-offline', 'Pesan Telegram tidak terkirim karena WiFi belum tersambung.');

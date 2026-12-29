@@ -26,4 +26,12 @@ describe('addPrototypes', () => {
     expect(out).not.toContain('juga();');
     expect(out).toContain('void asli();');
   });
+
+  test('isi raw string R"tanda(...)tanda" tidak dianggap kode', () => {
+    const src = 'const char H[] = R"html(<script>\nfunction ambil() {\n}\n</script>)html";\nvoid kirim() {}\n';
+    const out = addPrototypes(src);
+    expect(out).toContain('void kirim();');
+    expect(out).not.toContain('ambil();');
+    expect(out.indexOf('void kirim();')).toBeGreaterThan(out.indexOf(')html";'));
+  });
 });

@@ -13,6 +13,10 @@ export type SimEvent =
   | { t: 'bt-begin'; name: string }
   | { t: 'wifi'; ssid: string; connected: boolean }
   | { t: 'telegram'; chat: string; text: string }
+  /** server.begin(): web server siap di alamat ini. */
+  | { t: 'web'; ip: string }
+  /** Jawaban web server untuk permintaan browser HP bernomor id. */
+  | { t: 'http'; id: number; status: number; type: string; body: string; location?: string }
   | { t: 'warn'; message: string }
   | { t: 'error'; message: string }
   | { t: 'status'; text: string }

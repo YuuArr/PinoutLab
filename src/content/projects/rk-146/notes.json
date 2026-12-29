@@ -1,0 +1,28 @@
+[
+  {
+    "line": 8,
+    "why": "Objek web server yang mendengarkan port 80, port bawaan browser untuk http://."
+  },
+  {
+    "line": 11,
+    "why": "Halaman HTML disusun sebagai String. Statusnya ikut variabel nyala, jadi halaman selalu menampilkan keadaan terbaru.",
+    "tryIt": "Ubah warna .on menjadi #1d6fd6 lalu muat ulang halaman di Browser HP."
+  },
+  {
+    "line": 26,
+    "why": "Kode 200 berarti berhasil. text/html memberi tahu browser bahwa isinya halaman web."
+  },
+  {
+    "line": 52,
+    "why": "Menunggu sampai WiFi tersambung. Tanpa WiFi, HP tidak bisa menemukan ESP32."
+  },
+  {
+    "line": 60,
+    "why": "Setiap path dipasangkan dengan fungsi. Membuka /on menjalankan lampuNyala().",
+    "tryIt": "Tambahkan server.on(\"/kedip\", ...) yang menyalakan LED sebentar lalu mematikannya."
+  },
+  {
+    "line": 68,
+    "why": "handleClient() memeriksa permintaan baru. Jangan pakai delay panjang di loop(), nanti browser menunggu lama."
+  }
+]

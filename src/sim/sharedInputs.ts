@@ -1,11 +1,13 @@
-import type { ByteStream, InputChannel, TelegramIn } from './inputs';
+import type { ByteStream, HttpIn, InputChannel, TelegramIn } from './inputs';
 
 /** Jumlah part maksimum yang punya masukan (tombol/slider) per rangkaian. */
 const MAX_PARTS = 64;
-const RING = { serial: 4096, serial2: 4096, bt: 4096, tg: 16384 } as const;
+const RING = { serial: 4096, serial2: 4096, bt: 4096, tg: 16384, http: 16384 } as const;
 type Ring = keyof typeof RING;
-const HEAD: Record<Ring, number> = { serial: 0, bt: 2, tg: 4, serial2: 6 };
-const PRESSED_AT = 8;
+/** Antrean berisi satu JSON per baris. */
+type JsonRing = 'tg' | 'http';
+const HEAD: Record<Ring, number> = { serial: 0, bt: 2, tg: 4, serial2: 6, http: 8 };
+const PRESSED_AT = 10;
 const CTRL_INTS = PRESSED_AT + MAX_PARTS;
 const VALUES_AT = CTRL_INTS * 4;
 const DATA_AT = VALUES_AT + MAX_PARTS * 8;
@@ -14,8 +16,9 @@ const OFFSET: Record<Ring, number> = {
   bt: DATA_AT + RING.serial,
   tg: DATA_AT + RING.serial + RING.bt,
   serial2: DATA_AT + RING.serial + RING.bt + RING.tg,
+  http: DATA_AT + RING.serial + RING.bt + RING.tg + RING.serial2,
 };
-const TOTAL = OFFSET.serial2 + RING.serial2;
+const TOTAL = OFFSET.http + RING.http;
 const NEWLINE = 10;
 
 export function createInputBuffer(): SharedArrayBuffer {
@@ -80,6 +83,9 @@ export class SharedInputs implements InputChannel {
   pushTelegram(m: TelegramIn): boolean {
     return this.write('tg', this.encoder.encode(`${JSON.stringify(m)}\n`));
   }
+  pushHttp(r: HttpIn): boolean {
+    return this.write('http', this.encoder.encode(`${JSON.stringify(r)}\n`));
+  }
   setPressed(partId: string, down: boolean): void {
     const i = this.index.get(partId);
     if (i !== undefined) Atomics.store(this.ctrl, PRESSED_AT + i, down ? 1 : 0);
@@ -99,27 +105,45 @@ export class SharedInputs implements InputChannel {
     this.skip(stream, 1);
     return b;
   }
-  telegramCount(): number {
+  private jsonCount(r: JsonRing): number {
     let n = 0;
-    const used = this.used('tg');
-    for (let k = 0; k < used; k++) if (this.byteAt('tg', k) === NEWLINE) n++;
+    const used = this.used(r);
+    for (let k = 0; k < used; k++) if (this.byteAt(r, k) === NEWLINE) n++;
     return n;
   }
-  private telegramLength(): number {
-    const used = this.used('tg');
-    for (let k = 0; k < used; k++) if (this.byteAt('tg', k) === NEWLINE) return k;
+  private jsonLength(r: JsonRing): number {
+    const used = this.used(r);
+    for (let k = 0; k < used; k++) if (this.byteAt(r, k) === NEWLINE) return k;
     return -1;
   }
-  telegramPeek(): TelegramIn | undefined {
-    const len = this.telegramLength();
+  private jsonPeek(r: JsonRing): unknown {
+    const len = this.jsonLength(r);
     if (len < 0) return undefined;
     const raw = new Uint8Array(len);
-    for (let k = 0; k < len; k++) raw[k] = this.byteAt('tg', k);
-    return JSON.parse(this.decoder.decode(raw)) as TelegramIn;
+    for (let k = 0; k < len; k++) raw[k] = this.byteAt(r, k);
+    return JSON.parse(this.decoder.decode(raw));
+  }
+  private jsonPop(r: JsonRing): void {
+    const len = this.jsonLength(r);
+    if (len >= 0) this.skip(r, len + 1);
+  }
+  telegramCount(): number {
+    return this.jsonCount('tg');
+  }
+  telegramPeek(): TelegramIn | undefined {
+    return this.jsonPeek('tg') as TelegramIn | undefined;
   }
   telegramPop(): void {
-    const len = this.telegramLength();
-    if (len >= 0) this.skip('tg', len + 1);
+    this.jsonPop('tg');
+  }
+  httpCount(): number {
+    return this.jsonCount('http');
+  }
+  httpPeek(): HttpIn | undefined {
+    return this.jsonPeek('http') as HttpIn | undefined;
+  }
+  httpPop(): void {
+    this.jsonPop('http');
   }
   pressed(): ReadonlySet<string> {
     const s = new Set<string>();

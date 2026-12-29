@@ -1,0 +1,23 @@
+[
+  {
+    "line": 12,
+    "why": "Raw string: semua teks sampai )html\" diambil apa adanya, termasuk tanda kutip dan baris baru."
+  },
+  {
+    "line": 28,
+    "why": "JavaScript di HP meminta /data tanpa memuat ulang halaman, lalu menulis angkanya ke elemen suhu dan lembap."
+  },
+  {
+    "line": 37,
+    "why": "Halaman meminta data baru setiap 2000 ms.",
+    "tryIt": "Ubah menjadi 5000 dan lihat Serial Monitor: permintaan /data jadi lebih jarang."
+  },
+  {
+    "line": 45,
+    "why": "Jawaban /data berupa JSON, format yang langsung bisa dibaca JavaScript dengan r.json()."
+  },
+  {
+    "line": 48,
+    "why": "Bacaan gagal dijawab 503, bukan angka palsu."
+  }
+]

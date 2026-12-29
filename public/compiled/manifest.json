@@ -533,5 +533,20 @@
     "hash": "d07567dab8cb4b3454486c4f9f1075fee4c221805d9fd6be73bcb485d67713df",
     "format": "hex",
     "board": "atmega328p"
+  },
+  "rk-146": {
+    "hash": "9b9e03cfa2f02f1c058a22329208ed029b6522179d9ac2569c006e3073a155e7",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-147": {
+    "hash": "925ec4ae3023b7f512d5fcdf2e3f10a76e724f092c615962669c9ffd6d1c17a0",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-148": {
+    "hash": "2fcfb118b9c451fd50a5530652cbeedaa6ba4d772a0c720f1e964984efbadfee",
+    "format": "wasm",
+    "board": "esp32"
   }
 }

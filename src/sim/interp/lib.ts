@@ -6,12 +6,13 @@ import { PIN_MODES, type AvrPort } from './hal';
 import { arity, botClass, btClass, ce, clientClass, serial2Class, serialClass, servoClass, stringClass, telegramMessageClass, wifiClass } from './libClasses';
 import { dallasClass, dateTimeClass, DEVICE_DISCONNECTED_C, oledClass, OLED_CONSTANTS, oneWireClass, rtcClass, timeSpanClass, tm1637Class, TM1637_CONSTANTS } from './libDisplays';
 import { mfrc522Class, rfidUidClass, spiClass } from './libRfid';
+import { HTTP_METHODS, webServerClass } from './libWeb';
 import { dhtClass, keypadClass, lcdClass, wireClass } from './libModules';
 import { BOOL, CHAR, CSTR, F32, F64, I, STRING, VOID, isNum, isText, numText, usual, wrapper, type CType } from './types';
 
 /** Header yang boleh di-include (sama dengan server kompilasi). */
 export const ALLOWED_INCLUDES: Record<CompileBoard, string[]> = {
-  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
+  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h', 'WebServer.h'],
   uno: ['Arduino.h', 'Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
   atmega328p: ['avr/io.h', 'util/delay.h', 'avr/interrupt.h', 'stdint.h', 'stdbool.h'],
 };
@@ -20,6 +21,7 @@ export const ALLOWED_INCLUDES: Record<CompileBoard, string[]> = {
 const NEEDS_INCLUDE: Record<string, string> = {
   WiFi: 'WiFi.h', WL_CONNECTED: 'WiFi.h', WL_DISCONNECTED: 'WiFi.h', WL_IDLE_STATUS: 'WiFi.h', WIFI_STA: 'WiFi.h',
   WiFiClientSecure: 'WiFiClientSecure.h', UniversalTelegramBot: 'UniversalTelegramBot.h', BluetoothSerial: 'BluetoothSerial.h',
+  WebServer: 'WebServer.h', HTTP_GET: 'WebServer.h', HTTP_POST: 'WebServer.h', HTTP_ANY: 'WebServer.h',
   Wire: 'Wire.h', LiquidCrystal_I2C: 'LiquidCrystal_I2C.h', DHT: 'DHT.h', DHT11: 'DHT.h', DHT22: 'DHT.h', Keypad: 'Keypad.h', makeKeymap: 'Keypad.h', NO_KEY: 'Keypad.h',
   OneWire: 'OneWire.h', DallasTemperature: 'DallasTemperature.h', Adafruit_SSD1306: 'Adafruit_SSD1306.h', SSD1306_WHITE: 'Adafruit_SSD1306.h',
   RTC_DS3231: 'RTClib.h', DateTime: 'RTClib.h', TimeSpan: 'RTClib.h', TM1637Display: 'TM1637Display.h', MFRC522: 'MFRC522.h', SPI: 'SPI.h',
@@ -47,7 +49,7 @@ const UNSUPPORTED_FN: Record<string, [string, string]> = {
   printf: ['printf() tanpa Serial belum didukung.', 'Gunakan Serial.print() atau Serial.printf().'],
   malloc: ['Memori dinamis (malloc) belum didukung.', 'Gunakan array biasa.'],
 };
-const ESP_ONLY = new Set(['ledcSetup', 'ledcAttachPin', 'ledcWrite', 'ledcAttach', 'ledcDetachPin', 'WiFi', 'BluetoothSerial', 'UniversalTelegramBot', 'WiFiClientSecure', 'INPUT_PULLDOWN']);
+const ESP_ONLY = new Set(['ledcSetup', 'ledcAttachPin', 'ledcWrite', 'ledcAttach', 'ledcDetachPin', 'WiFi', 'BluetoothSerial', 'UniversalTelegramBot', 'WiFiClientSecure', 'INPUT_PULLDOWN', 'WebServer']);
 
 const n = (c: Compiler, e: CE, t: CType = I(32)) => c.conv(e, t) as (L: Frame) => number;
 
@@ -118,7 +120,7 @@ export function makeLib(board: CompileBoard, includes: ReadonlySet<string>): Lib
   }
 
   if (board === 'esp32') {
-    if (has('WiFi.h') || has('WiFiClientSecure.h') || has('UniversalTelegramBot.h')) {
+    if (has('WiFi.h') || has('WiFiClientSecure.h') || has('UniversalTelegramBot.h') || has('WebServer.h')) {
       classes.set('WiFiClass', wifiClass());
       obj('WiFi', 'WiFiClass');
       for (const [k, v] of Object.entries({ WL_IDLE_STATUS: 0, WL_NO_SSID_AVAIL: 1, WL_CONNECTED: 3, WL_CONNECT_FAILED: 4, WL_DISCONNECTED: 6, WIFI_OFF: 0, WIFI_STA: 1, WIFI_AP: 2, WIFI_AP_STA: 3 })) konst(k, I(32), v);
@@ -129,6 +131,10 @@ export function makeLib(board: CompileBoard, includes: ReadonlySet<string>): Lib
       classes.set('UniversalTelegramBot', botClass());
       classes.set('telegramMessage', telegramMessageClass());
       konst('TELEGRAM_CERTIFICATE_ROOT', { k: 'cstr' }, '');
+    }
+    if (has('WebServer.h')) {
+      classes.set('WebServer', webServerClass());
+      for (const [k, v] of Object.entries(HTTP_METHODS)) konst(k, I(32), v);
     }
     if (has('BluetoothSerial.h')) classes.set('BluetoothSerial', btClass());
     if (has('ESP32Servo.h')) {

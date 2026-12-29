@@ -89,6 +89,17 @@
 .sim-chat li.note { color: var(--c-muted); background: none; border: none; }
 .sim-chat.tg { background: rgba(80, 150, 220, 0.08); }
 
+/* Browser HP: layar putih seperti browser sungguhan, bingkai gelap mengikuti kokpit. */
+.sim-browser-bar { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 12px 12px 0 0; background: var(--c-surface); border: 1px solid var(--c-line); border-bottom: none; }
+.sim-browser-bar input { flex: 1; min-width: 0; font-size: 13px; padding: 6px 8px; border: 1px solid var(--c-line-hi); border-radius: 8px; background: var(--c-panel); color: var(--c-text); }
+.sim-browser-bar .btn { cursor: pointer; }
+.sim-browser-bar .btn:disabled, .sim-browser-bar input:disabled { opacity: 0.55; cursor: not-allowed; }
+.sim-browser-host { font-size: 13px; color: var(--c-muted); white-space: nowrap; }
+.sim-browser-screen { height: 380px; border: 1px solid var(--c-line); border-radius: 0 0 12px 12px; background: #fff; overflow: hidden; display: grid; }
+.sim-browser-screen iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.sim-browser-screen .note { margin: auto; padding: 16px; max-width: 34ch; text-align: center; color: #4a5560; font-size: 14px; }
+.sim-browser-status { margin: 6px 2px 0; min-height: 1.4em; font-size: 13px; color: var(--c-muted); }
+
 .sim-inputs { display: grid; gap: 12px; }
 .sim-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 14px; }
 .sim-slider span { grid-column: 1 / -1; color: var(--c-muted); }

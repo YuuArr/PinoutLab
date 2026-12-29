@@ -87,6 +87,41 @@ test.describe('simulator', () => {
     await expect(page.locator('[data-telegram]')).toContainText('Awas! Ada benda 10 cm', { timeout: 10_000 });
   });
 
+  test('RK-146: Browser HP membuka halaman ESP32 dan tombolnya menyalakan LED', async ({ page }) => {
+    await open(page, 'rk-146');
+    await run(page);
+    const web = page.frameLocator('[data-browser-frame]');
+    await expect(web.locator('body')).toContainText('Status: MATI', { timeout: 15_000 });
+    await expect(page.locator('[data-browser-status]')).toHaveText('200 · text/html');
+    await web.getByRole('link', { name: 'Nyalakan' }).click();
+    await expect(web.locator('body')).toContainText('Status: NYALA');
+    await expect(page.locator('[data-browser-url]')).toHaveValue('/on');
+    await expect(part(page, 'led1').locator('[data-led-glow]')).toHaveCount(1);
+    await page.locator('[data-browser-url]').fill('/apa');
+    await page.locator('[data-browser-url]').press('Enter');
+    await expect(web.locator('body')).toContainText('Halaman tidak ditemukan');
+    await expect(page.locator('[data-browser-status]')).toContainText('404');
+  });
+
+  test('RK-147: halaman mengambil data DHT22 dengan fetch() lewat penerjemah', async ({ page }) => {
+    await open(page, 'rk-147');
+    await editFirstLine(page, 'h> // diubah');
+    await run(page);
+    await expect(page.locator('[data-status]')).toContainText('penerjemah');
+    const web = page.frameLocator('[data-browser-frame]');
+    await expect(web.locator('#suhu')).toHaveText(/^\d+\.\d$/, { timeout: 15_000 });
+    await expect(web.locator('#waktu')).toContainText('Diperbarui');
+  });
+
+  test('RK-148: slider di Browser HP memutar servo lewat access point', async ({ page }) => {
+    await open(page, 'rk-148');
+    await run(page);
+    await expect(page.locator('[data-browser]')).toContainText('192.168.4.1', { timeout: 15_000 });
+    const web = page.frameLocator('[data-browser-frame]');
+    await web.locator('input[type=range]').fill('30');
+    await expect(page.locator('[data-serial]').first()).toContainText('Servo ke 30', { timeout: 10_000 });
+  });
+
   test('RK-012: Uno mengangkat palang servo saat kendaraan dekat', async ({ page }) => {
     await open(page, 'rk-012');
     await run(page);

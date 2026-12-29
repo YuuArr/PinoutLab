@@ -1,0 +1,46 @@
+{
+  "code": "RK-146",
+  "title": "Lampu lewat web",
+  "summary": "ESP32 menjadi web server di WiFi rumah. Buka alamatnya di browser HP, lalu tekan Nyalakan atau Matikan untuk mengendalikan LED. Setiap tombol adalah link ke path /on dan /off.",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, LED di GPIO4 lewat resistor 220 Ω ke GND, board mendapat daya dari adaptor USB 5V",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "LED 5 mm",
+    "Resistor 220 Ω",
+    "Kabel jumper",
+    "HP dengan browser, tersambung ke WiFi yang sama"
+  ],
+  "notes": [
+    "Ganti NAMA_WIFI dan SANDI_WIFI dengan WiFi rumah Anda sebelum mengunggah ke board asli. Di simulator, nama apa pun langsung tersambung.",
+    "HP harus tersambung ke WiFi yang sama dengan ESP32. Alamat IP-nya tercetak di Serial Monitor.",
+    "Di simulator, buka panel Browser HP lalu ketuk Nyalakan: LED di papan ikut menyala."
+  ],
+  "concepts": [
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "WiFi di ESP32",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Membuat fungsi sendiri",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: lampu lewat bot Telegram (RK-066)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "lampu_web.ino"
+}

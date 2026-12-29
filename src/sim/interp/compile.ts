@@ -101,6 +101,9 @@ function distance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
+/** Tipe rujukan fungsi (callback); nilainya () => void. */
+export const FUNC_REF: CType = { k: 'obj', cls: '(fungsi)' };
+
 export class Compiler {
   readonly G: unknown[] = [];
   readonly rt: Rt;
@@ -697,7 +700,13 @@ export class Compiler {
       }
       return { t, ev: (L) => L[slot], set: (L, v) => (L[slot] = v), isConst: sym.isConst, line };
     }
-    if (this.funcs.has(name) || this.lib.functions.has(name)) this.fail(`${name} adalah fungsi; panggil dengan tanda kurung, mis. ${name}().`, line);
+    const fn = this.funcs.get(name);
+    if (fn && fn.params.every((p) => p.def)) {
+      // Nama fungsi tanpa () = rujukan fungsi, mis. server.on("/", kirimHalaman).
+      const callee = this.callUser(fn, [], line);
+      return { t: FUNC_REF, ev: (L) => () => callee.ev(L), line };
+    }
+    if (fn || this.lib.functions.has(name)) this.fail(`${name} adalah fungsi; panggil dengan tanda kurung, mis. ${name}().`, line);
     const special = this.lib.ids.get(name);
     if (special) return special(line, this);
     return this.unknown(name, line);
