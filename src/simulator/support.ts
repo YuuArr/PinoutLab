@@ -19,7 +19,7 @@ export const SUPPORT: BoardSupport[] = [
       { title: 'Dasar', items: ['pinMode (INPUT, OUTPUT, INPUT_PULLUP, INPUT_PULLDOWN)', 'digitalWrite, digitalRead', 'analogRead (12 bit, 0–4095, 3.3 V)', 'analogWrite', 'delay, delayMicroseconds, millis, micros', 'pulseIn', 'tone, noTone', 'map, constrain, random'] },
       { title: 'PWM (LEDC)', items: ['ledcSetup, ledcAttachPin, ledcWrite (Arduino-ESP32 2.x)', 'ledcAttach, ledcWrite (Arduino-ESP32 3.x)'] },
       { title: 'Library', items: ['Serial (print, println, printf, available, read)', 'BluetoothSerial → HP virtual', 'WiFi.begin, WiFi.status (tersambung ± 1,5 detik)', 'WiFiClientSecure (setInsecure)', 'UniversalTelegramBot (sendMessage, getUpdates) → Telegram virtual', 'ESP32Servo (attach, write, writeMicroseconds)', 'String', 'Serial2 (RX2 GPIO16, TX2 GPIO17) → board lain'] },
-      { title: 'Modul', items: ['Wire (I2C tulis dan baca) di SDA GPIO21, SCL GPIO22', 'LiquidCrystal_I2C → LCD 16x2 alamat 0x27', 'Adafruit_GFX + Adafruit_SSD1306 → OLED 0.96" alamat 0x3C', 'RTClib (RTC_DS3231, DateTime, TimeSpan) → RTC alamat 0x68', 'TM1637Display → 4 digit 7-segmen', 'OneWire + DallasTemperature → DS18B20 (dibaca tingkat tinggi)', 'DHT (DHT11, DHT22)', 'Keypad (makeKeymap, getKey, waitForKey)'] },
+      { title: 'Modul', items: ['Wire (I2C tulis dan baca) di SDA GPIO21, SCL GPIO22', 'LiquidCrystal_I2C → LCD 16x2 alamat 0x27', 'Adafruit_GFX + Adafruit_SSD1306 → OLED 0.96" alamat 0x3C', 'RTClib (RTC_DS3231, DateTime, TimeSpan) → RTC alamat 0x68', 'TM1637Display → 4 digit 7-segmen', 'OneWire + DallasTemperature → DS18B20 (dibaca tingkat tinggi)', 'DHT (DHT11, DHT22)', 'Keypad (makeKeymap, getKey, waitForKey)', 'SPI (SCK GPIO18, MISO GPIO19, MOSI GPIO23) + MFRC522 → pembaca RFID RC522'] },
     ],
     limits: ['Library lain di luar daftar #include di atas ditolak saat kompilasi.', 'Interrupt (attachInterrupt), FreeRTOS task, dan deep sleep belum didukung.', 'GPIO34, 35, 36 (VP), dan 39 (VN) hanya input, seperti di chip asli.'],
   },
@@ -28,16 +28,17 @@ export const SUPPORT: BoardSupport[] = [
     engine: 'HEX asli dari avr-gcc dan core Arduino AVR 1.8.6, dijalankan emulator ATmega328P (avr8js) pada 16 MHz.',
     groups: [
       { title: 'Dasar', items: ['Semua fungsi core Arduino AVR (pinMode, digitalWrite, analogRead 10 bit, analogWrite di pin ~3, 5, 6, 9, 10, 11, delay, millis, pulseIn, tone)'] },
-      { title: 'Library', items: ['Serial (USART0, juga ke board lain lewat D0/D1)', 'Servo 1.2.2', 'Wire (I2C bawaan core, A4 SDA / A5 SCL)'] },
-      { title: 'Modul', items: ['LiquidCrystal_I2C → LCD 16x2 alamat 0x27', 'Adafruit_GFX + Adafruit_SSD1306 → OLED 0.96" alamat 0x3C', 'RTClib (RTC_DS3231, DateTime, TimeSpan) → RTC alamat 0x68 (I2C baca)', 'TM1637Display → 4 digit 7-segmen (protokol dua kabel asli)', 'OneWire + DallasTemperature → DS18B20 (protokol 1-Wire asli)', 'DHT (DHT11, DHT22) lewat protokol satu kabel asli', 'Keypad (makeKeymap, getKey, waitForKey)'] },
+      { title: 'Library', items: ['Serial (USART0, juga ke board lain lewat D0/D1)', 'Servo 1.2.2', 'Wire (I2C bawaan core, A4 SDA / A5 SCL)', 'SPI (perangkat keras, D13 SCK / D12 MISO / D11 MOSI)'] },
+      { title: 'Modul', items: ['LiquidCrystal_I2C → LCD 16x2 alamat 0x27', 'Adafruit_GFX + Adafruit_SSD1306 → OLED 0.96" alamat 0x3C', 'RTClib (RTC_DS3231, DateTime, TimeSpan) → RTC alamat 0x68 (I2C baca)', 'TM1637Display → 4 digit 7-segmen (protokol dua kabel asli)', 'OneWire + DallasTemperature → DS18B20 (protokol 1-Wire asli)', 'DHT (DHT11, DHT22) lewat protokol satu kabel asli', 'Keypad (makeKeymap, getKey, waitForKey)', 'MFRC522 → pembaca RFID RC522 (register SPI asli; baca UID, belum baca/tulis blok)'] },
     ],
-    limits: ['Hanya #include pustaka yang tercantum di atas (plus <SPI.h> kosong untuk contoh OLED).', 'Komponen SPI belum ada; gulir perangkat keras OLED (startscroll…) belum menggeser gambar.'],
+    limits: ['Hanya #include pustaka yang tercantum di atas.', 'Gulir perangkat keras OLED (startscroll…) belum menggeser gambar.'],
   },
   {
     board: 'ATmega328P (DIP-28)',
     engine: 'C murni dengan avr-gcc, F_CPU 8 MHz (osilator internal), dijalankan avr8js.',
     groups: [
       { title: 'Header', items: ['avr/io.h (DDRx, PORTx, PINx, register timer dan ADC)', 'util/delay.h (_delay_ms, _delay_us)', 'avr/interrupt.h', 'stdint.h, stdbool.h'] },
+      { title: 'Periferal', items: ['SPI perangkat keras (SPCR, SPSR, SPDR) → pembaca RFID RC522 di PB2–PB5'] },
     ],
     limits: ['Chip hanya berjalan bila VCC (pin 7) mendapat 5V dan GND (pin 8) tersambung.', 'Inline assembly (asm) ditolak demi keamanan server.'],
   },
@@ -47,7 +48,7 @@ export const SUPPORT: BoardSupport[] = [
     groups: [
       { title: 'RPi.GPIO', items: ['setmode (BCM, BOARD), setup (OUT, IN, PUD_UP, PUD_DOWN, initial)', 'output, input, cleanup', 'PWM (start, ChangeDutyCycle, ChangeFrequency, stop)'] },
       { title: 'gpiozero', items: ['LED (on, off, toggle, blink, value, is_lit)', 'PWMLED (value 0–1)', 'Button (is_pressed, when_pressed, when_released, wait_for_press)', 'Buzzer (on, off, beep)', 'MotionSensor (PIR), DigitalInputDevice (when_activated, when_deactivated), OutputDevice, RGBLED'] },
-      { title: 'Modul', items: ['adafruit_dht + board (DHT22, DHT11: temperature, humidity)', 'RPLCD.i2c CharLCD (write_string, cursor_pos, clear, create_char) → LCD 0x27', 'w1thermsensor (W1ThermSensor, get_temperature) → DS18B20 di GPIO4', 'tm1637 (TM1637: numbers, number, show, write, brightness, temperature)'] },
+      { title: 'Modul', items: ['adafruit_dht + board (DHT22, DHT11: temperature, humidity)', 'RPLCD.i2c CharLCD (write_string, cursor_pos, clear, create_char) → LCD 0x27', 'w1thermsensor (W1ThermSensor, get_temperature) → DS18B20 di GPIO4', 'tm1637 (TM1637: numbers, number, show, write, brightness, temperature)', 'spidev (SpiDev: open, xfer2, xfer) di SPI0', 'mfrc522 (SimpleMFRC522.read_id, MFRC522 tingkat rendah) → RC522, belum baca/tulis teks blok'] },
       { title: 'Lainnya', items: ['time.sleep, time.time', 'signal.pause', 'print → terminal (Serial Monitor)', 'pustaka standar Python'] },
     ],
     limits: ['GPIO.add_event_detect belum didukung; gunakan polling GPIO.input() di dalam loop.', 'Paket pip (numpy, requests, dll.) belum tersedia.', 'OLED, RTC, dan sensor analog (tanah, gas, api, hujan, level air AO) belum didukung di Raspberry Pi: Pi tidak punya ADC, dan pustaka OLED/RTC Python belum disimulasikan. Gunakan keluaran DO sensor.'],
@@ -62,7 +63,7 @@ export const INTERPRETER: BoardSupport = {
   groups: [
     { title: 'Bahasa', items: ['Tipe: int, long, unsigned, byte, char, bool, float, double, uint8_t–uint64_t, int8_t–int64_t, String, const char*', 'Array (juga 2 dimensi) dan array sebagai parameter', 'Fungsi, rekursi, nilai bawaan parameter, variabel static', 'if, switch, for, while, do-while, break, continue, operator ? :', '#define tanpa parameter, enum, const'] },
     { title: 'Arduino', items: ['Semua fungsi Dasar ESP32 dan Uno di atas, termasuk ledc* di ESP32', 'Serial, Serial2 (ESP32), BluetoothSerial, WiFi, WiFiClientSecure, UniversalTelegramBot, Servo / ESP32Servo',
-      'Wire, LiquidCrystal_I2C, DHT, Keypad', 'Adafruit_SSD1306 (gambar dan teks), RTClib (RTC_DS3231, DateTime, TimeSpan), TM1637Display, OneWire + DallasTemperature', 'F("teks"), __DATE__, __TIME__, &Wire / &oneWire', 'String (length, substring, indexOf, toInt, toFloat, trim, replace, dll.)', 'bitRead, bitSet, bitClear, bitWrite, lowByte, highByte, sq, sqrt, pow, sin, cos'] },
+      'Wire, LiquidCrystal_I2C, DHT, Keypad, SPI + MFRC522 (baca UID)', 'Adafruit_SSD1306 (gambar dan teks), RTClib (RTC_DS3231, DateTime, TimeSpan), TM1637Display, OneWire + DallasTemperature', 'F("teks"), __DATE__, __TIME__, &Wire / &oneWire', 'String (length, substring, indexOf, toInt, toFloat, trim, replace, dll.)', 'bitRead, bitSet, bitClear, bitWrite, lowByte, highByte, sq, sqrt, pow, sin, cos'] },
     { title: 'ATmega328P (C murni)', items: ['DDRB/C/D, PORTB/C/D, PINB/C/D beserta nama bit (PB5, DDB5, PORTD2, PIND2, …)', '_BV, _delay_ms, _delay_us'] },
   ],
   limits: [

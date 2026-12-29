@@ -42,7 +42,7 @@ export const REGISTER: Concept[] = [
       'Menulis `PORTB = (1 << PB0);` alih-alih `|=`. Semua bit lain di port ikut menjadi 0 dan LED lain padam.',
       'Tertukar antara `&` (bit) dan `&&` (logika), atau `~` dan `!`. `~0x01` adalah `0xFE`, sedangkan `!0x01` adalah 0.',
     ],
-    aliases: ['Operator bit >> dan &', 'Operator bit: |=, ^=, <<', 'Operator geser <<', 'Geser dan masker bit', 'Masker bit'],
+    aliases: ['Operator bit >> dan &', 'Operator bit: |=, ^=, <<', 'Operator bit: |=, &=, <<', 'Operator geser <<', 'Geser dan masker bit', 'Masker bit'],
   },
   {
     slug: 'register-ddr-port-pin',
@@ -87,5 +87,26 @@ export const REGISTER: Concept[] = [
       'Menulis fuse sembarangan. Memilih sumber clock luar padahal tidak ada kristal membuat chip tidak bisa diprogram lagi tanpa alat khusus.',
     ],
     aliases: ['Fuse dan sumber clock'],
+  },
+  {
+    slug: 'register-spi',
+    title: 'Register SPI: SPCR, SPSR, SPDR',
+    category: 'Register & bit',
+    minutes: 10,
+    summary: 'SPI perangkat keras ATmega328P diatur lewat tiga register: kendali, status, dan data.',
+    body: [
+      '`SPCR` (kendali): bit `SPE` menyalakan SPI, `MSTR` menjadikan chip master, `SPR1:SPR0` memilih pembagi clock. Mode 0 berarti `CPOL` dan `CPHA` nol.',
+      'Pin MOSI (PB3), SCK (PB5), dan SS (PB2) harus dijadikan keluaran lewat `DDRB` sebelum SPI dipakai. MISO (PB4) otomatis menjadi masukan.',
+      'Menulis ke `SPDR` langsung memulai pengiriman 8 bit. Setelah bit `SPIF` di `SPSR` menyala, byte balasan dari modul bisa dibaca dari `SPDR`.',
+      'Pilih chip dilakukan sendiri: tarik SS LOW sebelum transaksi dan kembalikan HIGH sesudahnya.',
+    ],
+    examples: [
+      { label: 'C (avr-gcc)', code: 'DDRB |= (1 << PB2) | (1 << PB3) | (1 << PB5);\nSPCR = (1 << SPE) | (1 << MSTR) | (1 << SPR0);\n\nuint8_t kirim(uint8_t b) {\n  SPDR = b;\n  while (!(SPSR & (1 << SPIF))) {}\n  return SPDR;\n}' },
+    ],
+    pitfalls: [
+      'Membiarkan PB2 (SS) sebagai masukan. Kalau pin itu tertarik LOW, ATmega keluar dari mode master tanpa peringatan.',
+      'Membaca `SPDR` sebelum `SPIF` menyala. Byte yang terbaca masih byte lama.',
+    ],
+    aliases: ['Register SPI: SPCR, SPSR, SPDR'],
   },
 ];

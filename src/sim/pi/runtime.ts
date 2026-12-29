@@ -34,13 +34,17 @@ export interface PiEngine {
 
 const FILENAME = 'program.py';
 const STOP = 'RkStop';
-const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, w1thermsensor, tm1637, time, dan pustaka standar Python';
+const SUPPORTED = 'RPi.GPIO, gpiozero, adafruit_dht, board, RPLCD, w1thermsensor, tm1637, spidev, mfrc522, time, dan pustaka standar Python';
 /** Pembacaan suhu DS18B20 lewat kernel w1-therm (resolusi 12 bit). */
 const DS_CONVERT_US = 750_000;
 /** Pin fisik I2C1: GPIO2 SDA (pin 3), GPIO3 SCL (pin 5). */
 const SDA_PIN = 'P3';
 const SCL_PIN = 'P5';
 const I2C_BYTE_US = 90;
+/** SPI0: SCLK GPIO11 (pin 23), MOSI GPIO10 (pin 19), MISO GPIO9 (pin 21), CE0 GPIO8 (pin 24), CE1 GPIO7 (pin 26). */
+const SPI_PINS = { sck: 'P23', mosi: 'P19', miso: 'P21', ce: ['P24', 'P26'] } as const;
+/** spidev 1 MHz: 8 µs per byte. */
+const SPI_BYTE_US = 8;
 const DHT_READ_US = 5000;
 type Mode = 'input' | 'output' | 'pullup' | 'pulldown';
 
@@ -163,6 +167,20 @@ export async function createPi(host: PiHost, opts: PiOptions = {}): Promise<PiEn
       // Kernel w1-therm: konversi 12 bit ± 750 ms per pembacaan.
       out.sleep(DS_CONVERT_US);
       return bus.models.devices.readDs18b20(id, clock.nowUs()) ?? Number.NaN;
+    },
+    /** Satu transaksi spidev (bytes dalam heksadesimal); hasil = byte dari MISO dalam heksadesimal. */
+    spi_xfer(device: number, hex: string) {
+      checkStop();
+      const bytes = (hex.match(/../g) ?? []).map((h) => parseInt(h, 16));
+      out.sleep(bytes.length * SPI_BYTE_US);
+      const cs = SPI_PINS.ce[device === 1 ? 1 : 0];
+      const back = bus.models.devices.spiFrame(bytes, SPI_PINS.sck, SPI_PINS.mosi, SPI_PINS.miso, cs, clock.nowUs());
+      const w = bus.models.devices.takeRfidWarning();
+      if (w && !warned.has(w)) {
+        warned.add(w);
+        out.event({ t: 'warn', message: w });
+      }
+      return back.map((b) => b.toString(16).padStart(2, '0')).join('');
     },
     unsupported(name: string) {
       if (warned.has(name)) return;

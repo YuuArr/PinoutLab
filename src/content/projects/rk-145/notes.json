@@ -1,0 +1,31 @@
+[
+  {
+    "line": 35,
+    "why": "SPCR: SPE menyalakan SPI, MSTR menjadikan ATmega master, SPR0 membagi clock 8 MHz dengan 16."
+  },
+  {
+    "line": 40,
+    "why": "Menunggu bit SPIF: satu byte selesai bertukar. Byte balasan dari MISO ada di SPDR."
+  },
+  {
+    "line": 46,
+    "why": "Alamat register digeser satu bit ke kiri. Bit 7 nol berarti tulis."
+  },
+  {
+    "line": 53,
+    "why": "Bit 7 satu berarti baca. Byte kedua hanya pengisi supaya chip mengirim isinya."
+  },
+  {
+    "line": 93,
+    "why": "REQA hanya 7 bit, jadi bitAkhir diisi 7. Kartu menjawab 2 byte (ATQA)."
+  },
+  {
+    "line": 96,
+    "why": "Byte kelima adalah BCC: XOR empat byte UID. Kalau tidak cocok, data rusak."
+  },
+  {
+    "line": 112,
+    "why": "VersionReg RC522 asli berisi 0x92. Nilai lain berarti kabel SPI salah.",
+    "tryIt": "Lepas kabel MISO di rangkaian: LED merah menyala terus."
+  }
+]

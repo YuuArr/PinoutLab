@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { RFID_CARDS, uidText } from '../sim/rfidCards';
 import type { Circuit } from '../circuit/types';
 import { KEYPAD_KEYS } from '../parts/modules';
 import { getPart } from '../parts/registry';
@@ -190,6 +191,43 @@ function HoldButton({ id, pressed, running, onPress, children, data, onDown }: H
   );
 }
 
+interface CardTrayProps {
+  id: string;
+  /** Kartu yang sedang menempel (1 = kartu pertama), 0 = tidak ada. */
+  tapped: number;
+  running: boolean;
+  onValue: (id: string, v: number) => void;
+  onPress: (id: string, down: boolean) => void;
+}
+
+/** Kartu RFID: klik untuk menempelkan ke pembaca, klik lagi untuk mengangkatnya. */
+function CardTray({ id, tapped, running, onValue, onPress }: CardTrayProps) {
+  const toggle = (n: number) => {
+    if (tapped === n) return onPress(id, false);
+    onValue(id, n);
+    onPress(id, true);
+  };
+  return (
+    <div className="sim-cards" role="group" aria-label={`Kartu untuk pembaca RFID ${id}`}>
+      <span>Tempelkan kartu ke {id} (klik lagi untuk mengangkat)</span>
+      {RFID_CARDS.map((c, i) => (
+        <button
+          key={c.name}
+          type="button"
+          className="btn btn-line btn-sm"
+          aria-pressed={tapped === i + 1}
+          disabled={!running}
+          onClick={() => toggle(i + 1)}
+          data-card={`${id}:${i + 1}`}
+        >
+          {c.name}
+          <small className="mono">{uidText(c.uid)}</small>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 interface SliderProps {
   label: string;
   min: number;
@@ -214,7 +252,7 @@ function Slider({ label, min, max, step, value, unit, onChange, data }: SliderPr
   );
 }
 
-const SLIDER_TYPES = ['hc-sr04', 'potentiometer', 'button-6mm', 'ldr-module', 'dht22', 'pir', 'keypad-4x4', 'joystick', 'ds18b20', ...Object.keys(ENV_SENSORS)];
+const SLIDER_TYPES = ['rc522', 'hc-sr04', 'potentiometer', 'button-6mm', 'ldr-module', 'dht22', 'pir', 'keypad-4x4', 'joystick', 'ds18b20', ...Object.keys(ENV_SENSORS)];
 /** Judul slider sensor lingkungan. */
 const ENV_LABEL: Record<string, string> = {
   'soil-moisture': 'Kebasahan tanah',
@@ -275,6 +313,8 @@ export function InputsPanel({ circuit, values, pressed, running, onValue, onPres
                   Tahan: ada orang bergerak di depan PIR {p.id}
                 </HoldButton>
               );
+            case 'rc522':
+              return <CardTray key={p.id} id={p.id} tapped={pressed[p.id] ? (values[p.id] ?? 1) : 0} running={running} onValue={onValue} onPress={onPress} />;
             case 'keypad-4x4':
               return (
                 <div key={p.id} className="sim-keypad" role="group" aria-label={`Keypad ${p.id}`}>

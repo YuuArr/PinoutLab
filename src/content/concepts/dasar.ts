@@ -105,7 +105,7 @@ export const DASAR: Concept[] = [
       'Mengakses indeks di luar batas. C tidak memberi peringatan; program membaca nilai acak dari memori.',
       'Mengambil kunci yang tidak ada di dictionary Python. Program berhenti dengan `KeyError`; periksa dulu dengan `if huruf in MORSE`.',
     ],
-    aliases: ['Array: daftar nilai', 'Array konstanta', 'Array karakter', 'Tabel teks (array string)', 'List dan slicing', 'Dictionary'],
+    aliases: ['Array: daftar nilai', 'Array konstanta', 'Array karakter', 'Tabel teks (array string)', 'List dan slicing', 'Dictionary', 'Dictionary Python', 'Array dua dimensi'],
   },
   {
     slug: 'percabangan-if',
@@ -150,7 +150,7 @@ export const DASAR: Concept[] = [
       'Menyimpan `millis()` di variabel `int`. Nilainya meluap setelah sekitar 32 detik; selalu pakai `unsigned long`.',
       'Menulis `if (millis() >= terakhir + JEDA)`. Setelah sekitar 49,7 hari `millis()` kembali ke nol dan bentuk ini gagal, sedangkan bentuk pengurangan tetap benar.',
     ],
-    aliases: ['millis(): stopwatch', 'time.monotonic(): stopwatch', 'Mengukur waktu dengan time.time()', 'Mengukur waktu dengan hitungan', 'Detak waktu tanpa delay panjang', 'Penghitung detak', 'BPM dan milidetik'],
+    aliases: ['millis(): stopwatch', 'millis() tanpa delay', 'time.monotonic(): stopwatch', 'Mengukur waktu dengan time.time()', 'Mengukur waktu dengan hitungan', 'Detak waktu tanpa delay panjang', 'Penghitung detak', 'BPM dan milidetik'],
   },
   {
     slug: 'bilangan-acak',

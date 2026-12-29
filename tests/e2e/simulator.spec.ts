@@ -289,6 +289,20 @@ test.describe('simulator — semua ukuran layar', () => {
     await expect(page.locator('.sim-arena-svg [data-gripper]')).toBeVisible();
   });
 
+  test('RK-142: kartu di panel ditempel ke RC522 lalu UID tampil di Serial', async ({ page }) => {
+    await open(page, 'rk-142');
+    await run(page);
+    await expect(page.locator('[data-serial]')).toContainText('Firmware Version: 0x92', { timeout: 10_000 });
+    const card = page.locator('[data-card="rfid:1"]');
+    await card.click();
+    await expect(card).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-serial]')).toContainText('UID: 7A 3F 21 C4', { timeout: 10_000 });
+    await expect(page.locator('[data-serial]')).toContainText('Akses diterima');
+    await expect(part(page, 'rfid').locator('[data-rfid-card="Kartu A"]')).toHaveAttribute('data-rfid-read', '1');
+    const results = await new AxeBuilder({ page }).include('.sim-cards').analyze();
+    expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+  });
+
   test('RK-139: robot sumo menang melawan robot bawaan', async ({ page }) => {
     await open(page, 'rk-139');
     await run(page);

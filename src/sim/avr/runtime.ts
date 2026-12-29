@@ -2,6 +2,7 @@ import {
   ADCMuxInputType,
   AVRADC,
   AVRIOPort,
+  AVRSPI,
   AVRTimer,
   AVRTWI,
   AVRUSART,
@@ -11,6 +12,7 @@ import {
   portBConfig,
   portCConfig,
   portDConfig,
+  spiConfig,
   timer0Config,
   timer1Config,
   timer2Config,
@@ -190,6 +192,17 @@ export function createAvr(hex: string, host: AvrHost, mcu: AvrMcu): AvrEngine {
     readByte: () => twi.completeRead(devices.i2cRead()),
   };
   twi.eventHandler = i2c;
+
+  // SPI perangkat keras (SCK PB5, MISO PB4, MOSI PB3) diteruskan ke pembaca RFID RC522.
+  const spi = new AVRSPI(cpu, spiConfig, freq);
+  const spiPin = (bit: number) => (mcu === 'uno' ? unoPinId(8 + bit)! : atmegaPinId('B', bit)!);
+  spi.onByte = (value) => {
+    const t = nowUs();
+    const miso = devices.spiTransfer(value, spiPin(5), spiPin(3), spiPin(4), t);
+    const w = devices.takeRfidWarning();
+    if (w) out.event({ t: 'warn', message: w });
+    cpu.addClockEvent(() => spi.completeTransfer(miso), spi.transferCycles);
+  };
 
   const feedSerial = () => {
     if (inputs.available('serial') && !usart.rxBusy) usart.writeByte(inputs.read('serial'));

@@ -49,6 +49,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Menggerakkan servo SG90 dan motor DC lewat driver L298N.', projects: ['rk-019', 'rk-012', 'rk-022', 'rk-083', 'rk-029', 'rk-021'] },
       { topic: 'mahir', title: 'Sensor lingkungan & layar', goal: 'Membaca sensor tanah, gas, dan DS18B20, lalu menampilkan jam dan suhu di OLED dan TM1637.', projects: ['rk-124', 'rk-125', 'rk-126', 'rk-123'] },
       { topic: 'mahir', title: 'Modul & dua board', goal: 'Memakai LCD I2C, DHT22, keypad, stepper, relay, lalu menyambung Uno dengan ESP32 lewat Serial.', projects: ['rk-111', 'rk-113', 'rk-112', 'rk-121', 'rk-122'] },
+      { topic: 'mahir', title: 'RFID', goal: 'Membaca UID kartu RC522 lewat SPI dan memutuskan akses dengan LED dan buzzer.', projects: ['rk-142'] },
     ],
   },
   {
@@ -66,6 +67,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Mobil robot lanjutan', goal: 'Menggabungkan beberapa sensor dan servo di satu mobil: pencapit Bluetooth dan otomatis, penelusur labirin dua sonar, lalu robot sumo melawan robot bawaan.', projects: ['rk-140', 'rk-141', 'rk-138', 'rk-139'] },
       { topic: 'iot', title: 'IoT & notifikasi', goal: 'Tersambung ke Wi-Fi, mengirim dan menerima pesan bot Telegram.', projects: ['rk-038', 'rk-066', 'rk-034', 'rk-091'] },
       { topic: 'mahir', title: 'Sensor lingkungan & layar', goal: 'Sensor hujan dengan servo, level air dengan OLED, dan jam alarm RTC dengan TM1637.', projects: ['rk-129', 'rk-127', 'rk-128'] },
+      { topic: 'mahir', title: 'Kunci pintu RFID', goal: 'Membuka relay kunci pintu dengan kartu RC522 dan menutupnya lagi memakai millis().', projects: ['rk-143'] },
       { topic: 'mahir', title: 'Modul Mahir', goal: 'Menggabungkan sensor DHT22, PIR, dan LDR dengan LCD, relay, LED RGB, dan Bluetooth.', projects: ['rk-115', 'rk-114', 'rk-116'] },
     ],
   },
@@ -82,6 +84,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Servo tanpa library', goal: 'Membuat pulsa servo 50 Hz sendiri dengan register dan jeda.', projects: ['rk-047', 'rk-065', 'rk-100'] },
       { topic: 'mahir', title: 'Sensor api', goal: 'Membaca DO sensor api lewat PIND dan membuat sirine dua nada dengan register.', projects: ['rk-130'] },
       { topic: 'mahir', title: 'Seven segment & stepper', goal: 'Menulis pola seven segment dan urutan kumparan stepper langsung ke register.', projects: ['rk-117', 'rk-118'] },
+      { topic: 'mahir', title: 'SPI lewat register', goal: 'Mengirim perintah ke chip MFRC522 lewat SPCR dan SPDR, lalu membaca UID kartu tanpa pustaka.', projects: ['rk-145'] },
     ],
   },
   {
@@ -96,6 +99,7 @@ export const PATHS: BoardPath[] = [
       { topic: 'motor-servo', title: 'Motor & servo', goal: 'Mengatur sudut servo dengan PWM RPi.GPIO.', projects: ['rk-059', 'rk-107'] },
       { topic: 'mahir', title: 'Sensor lingkungan & layar', goal: 'Membaca sensor api dan hujan dengan callback, lalu DS18B20 lewat 1-Wire ke layar TM1637.', projects: ['rk-132', 'rk-131'] },
       { topic: 'mahir', title: 'Modul Mahir', goal: 'Membaca DHT22 dan PIR, menampilkan di LCD I2C dengan RPLCD, dan mengatur LED RGB.', projects: ['rk-120', 'rk-119'] },
+      { topic: 'mahir', title: 'RFID', goal: 'Membaca ID kartu RC522 dengan SimpleMFRC522 lewat SPI0.', projects: ['rk-144'] },
     ],
   },
 ];

@@ -5,13 +5,14 @@ import { RunError } from './errors';
 import { PIN_MODES, type AvrPort } from './hal';
 import { arity, botClass, btClass, ce, clientClass, serial2Class, serialClass, servoClass, stringClass, telegramMessageClass, wifiClass } from './libClasses';
 import { dallasClass, dateTimeClass, DEVICE_DISCONNECTED_C, oledClass, OLED_CONSTANTS, oneWireClass, rtcClass, timeSpanClass, tm1637Class, TM1637_CONSTANTS } from './libDisplays';
+import { mfrc522Class, rfidUidClass, spiClass } from './libRfid';
 import { dhtClass, keypadClass, lcdClass, wireClass } from './libModules';
 import { BOOL, CHAR, CSTR, F32, F64, I, STRING, VOID, isNum, isText, numText, usual, wrapper, type CType } from './types';
 
 /** Header yang boleh di-include (sama dengan server kompilasi). */
 export const ALLOWED_INCLUDES: Record<CompileBoard, string[]> = {
-  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h'],
-  uno: ['Arduino.h', 'Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h'],
+  esp32: ['Arduino.h', 'BluetoothSerial.h', 'WiFi.h', 'WiFiClientSecure.h', 'UniversalTelegramBot.h', 'ESP32Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
+  uno: ['Arduino.h', 'Servo.h', 'Wire.h', 'LiquidCrystal_I2C.h', 'DHT.h', 'Keypad.h', 'OneWire.h', 'DallasTemperature.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h', 'SPI.h', 'RTClib.h', 'TM1637Display.h', 'MFRC522.h'],
   atmega328p: ['avr/io.h', 'util/delay.h', 'avr/interrupt.h', 'stdint.h', 'stdbool.h'],
 };
 
@@ -21,7 +22,7 @@ const NEEDS_INCLUDE: Record<string, string> = {
   WiFiClientSecure: 'WiFiClientSecure.h', UniversalTelegramBot: 'UniversalTelegramBot.h', BluetoothSerial: 'BluetoothSerial.h',
   Wire: 'Wire.h', LiquidCrystal_I2C: 'LiquidCrystal_I2C.h', DHT: 'DHT.h', DHT11: 'DHT.h', DHT22: 'DHT.h', Keypad: 'Keypad.h', makeKeymap: 'Keypad.h', NO_KEY: 'Keypad.h',
   OneWire: 'OneWire.h', DallasTemperature: 'DallasTemperature.h', Adafruit_SSD1306: 'Adafruit_SSD1306.h', SSD1306_WHITE: 'Adafruit_SSD1306.h',
-  RTC_DS3231: 'RTClib.h', DateTime: 'RTClib.h', TimeSpan: 'RTClib.h', TM1637Display: 'TM1637Display.h',
+  RTC_DS3231: 'RTClib.h', DateTime: 'RTClib.h', TimeSpan: 'RTClib.h', TM1637Display: 'TM1637Display.h', MFRC522: 'MFRC522.h', SPI: 'SPI.h',
   Servo: 'Servo.h', DDRB: 'avr/io.h', PORTB: 'avr/io.h', PINB: 'avr/io.h', _delay_ms: 'util/delay.h', _delay_us: 'util/delay.h', _BV: 'avr/io.h',
 };
 
@@ -35,7 +36,6 @@ const UNSUPPORTED_FN: Record<string, [string, string]> = {
   sei: ['Interrupt (sei) belum didukung penerjemah di browser.', 'Gunakan polling register PINx di dalam perulangan.'],
   cli: ['Interrupt (cli) belum didukung penerjemah di browser.', ''],
   ISR: ['ISR (interrupt) belum didukung penerjemah di browser.', 'Gunakan polling register PINx di dalam perulangan.'],
-  SPI: ['Library SPI belum didukung simulator.', ''],
   EEPROM: ['EEPROM belum didukung simulator.', ''],
   Serial1: ['Hanya Serial yang tersedia di simulator.', 'Gunakan Serial.'],
   Serial2: ['Serial2 hanya ada di ESP32.', 'Di Uno gunakan Serial (pin D0 RX, D1 TX).'],
@@ -168,6 +168,14 @@ export function makeLib(board: CompileBoard, includes: ReadonlySet<string>): Lib
     if (has('TM1637Display.h')) {
       classes.set('TM1637Display', tm1637Class(board));
       for (const [k, v] of Object.entries(TM1637_CONSTANTS)) konst(k, I(8, true), v);
+    }
+    if (has('SPI.h') || has('MFRC522.h')) {
+      classes.set('SPIClass', spiClass());
+      obj('SPI', 'SPIClass');
+    }
+    if (has('MFRC522.h')) {
+      classes.set('MFRC522_Uid', rfidUidClass());
+      classes.set('MFRC522', mfrc522Class(board));
     }
     if (has('OneWire.h') || has('DallasTemperature.h')) classes.set('OneWire', oneWireClass());
     if (has('DallasTemperature.h')) {

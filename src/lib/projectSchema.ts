@@ -39,6 +39,7 @@ const partId = z.enum([
   'rtc',
   'tm1637',
   'line-sensor-5',
+  'rc522',
 ]);
 const point = z.object({ x: z.number(), y: z.number() });
 const pinRef = z.object({ part: z.string().min(1), pin: z.string().min(1) });

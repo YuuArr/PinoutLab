@@ -28,7 +28,7 @@ const VOLTS: Record<Voltage, number> = { '3V3': 3.3, '5V': 5, VIN: 5, none: 0 };
 const POWERED_BOARDS: PartId[] = ['esp32-devkit-v1', 'arduino-uno-r3', 'rpi4-b'];
 /** Part lain yang menjadi sumber daya: id pin + → level 1, − → level 0. */
 const SUPPLIES: Partial<Record<PartId, { high: string[]; low: string[] }>> = {
-  'power-5v': { high: ['5V'], low: ['GND'] },
+  'power-5v': { high: ['5V', '3V3'], low: ['GND'] },
   'battery-2x18650': { high: ['P'], low: ['N'] },
 };
 const HISTORY_LIMIT = 5000;

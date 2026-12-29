@@ -793,3 +793,285 @@ class TM1637:
 
 tm1637_mod.TM1637 = TM1637
 sys.modules["tm1637"] = tm1637_mod
+
+# ---------------------------------------------------------------- spidev + mfrc522
+spidev_mod = types.ModuleType("spidev")
+
+
+class SpiDev:
+    """API sama dengan py-spidev. Bus 0 (SPI0); device 0 = CE0 (pin 24), 1 = CE1 (pin 26)."""
+
+    def __init__(self, bus=None, device=None):
+        self._dev = 0
+        self.max_speed_hz = 500000
+        self.mode = 0
+        if bus is not None:
+            self.open(bus, device or 0)
+
+    def open(self, bus, device):
+        self._dev = device
+
+    def close(self):
+        pass
+
+    def xfer2(self, data, *args):
+        back = rk_host.spi_xfer(self._dev, bytes(b & 0xFF for b in data).hex())
+        return list(bytes.fromhex(back))
+
+    xfer = xfer2
+    xfer3 = xfer2
+
+    def writebytes(self, data):
+        self.xfer2(data)
+
+    def readbytes(self, n):
+        return self.xfer2([0] * n)
+
+
+spidev_mod.SpiDev = SpiDev
+sys.modules["spidev"] = spidev_mod
+
+mfrc_mod = types.ModuleType("mfrc522")
+
+
+class MFRC522:
+    """API sama dengan pustaka mfrc522 (pimylifeup) untuk Raspberry Pi, lewat register SPI asli."""
+
+    MAX_LEN = 16
+    PCD_IDLE = 0x00
+    PCD_AUTHENT = 0x0E
+    PCD_TRANSCEIVE = 0x0C
+    PCD_RESETPHASE = 0x0F
+    PCD_CALCCRC = 0x03
+    PICC_REQIDL = 0x26
+    PICC_REQALL = 0x52
+    PICC_ANTICOLL = 0x93
+    PICC_SElECTTAG = 0x93
+    PICC_AUTHENT1A = 0x60
+    PICC_AUTHENT1B = 0x61
+    PICC_READ = 0x30
+    PICC_WRITE = 0xA0
+    PICC_HALT = 0x50
+    MI_OK = 0
+    MI_NOTAGERR = 1
+    MI_ERR = 2
+    CommandReg = 0x01
+    CommIEnReg = 0x02
+    CommIrqReg = 0x04
+    DivIrqReg = 0x05
+    ErrorReg = 0x06
+    Status2Reg = 0x08
+    FIFODataReg = 0x09
+    FIFOLevelReg = 0x0A
+    ControlReg = 0x0C
+    BitFramingReg = 0x0D
+    ModeReg = 0x11
+    TxControlReg = 0x14
+    TxAutoReg = 0x15
+    CRCResultRegM = 0x21
+    CRCResultRegL = 0x22
+    TModeReg = 0x2A
+    TPrescalerReg = 0x2B
+    TReloadRegH = 0x2C
+    TReloadRegL = 0x2D
+
+    def __init__(self, bus=0, device=0, spd=1000000, pin_mode=10, pin_rst=-1, debugLevel="WARNING"):
+        self.spi = SpiDev()
+        self.spi.open(bus, device)
+        self.spi.max_speed_hz = spd
+        mode = gpio.getmode()
+        if mode is None:
+            gpio.setmode(pin_mode)
+            mode = pin_mode
+        if pin_rst == -1:
+            pin_rst = 15 if mode == 11 else 22  # BCM 22 / BOARD 15, sama dengan pustaka asli
+        gpio.setup(pin_rst, gpio.OUT)
+        gpio.output(pin_rst, 1)
+        self.MFRC522_Init()
+
+    def Write_MFRC522(self, addr, val):
+        self.spi.xfer2([(addr << 1) & 0x7E, val])
+
+    def Read_MFRC522(self, addr):
+        return self.spi.xfer2([((addr << 1) & 0x7E) | 0x80, 0])[1]
+
+    def Close_MFRC522(self):
+        self.spi.close()
+
+    def SetBitMask(self, reg, mask):
+        self.Write_MFRC522(reg, self.Read_MFRC522(reg) | mask)
+
+    def ClearBitMask(self, reg, mask):
+        self.Write_MFRC522(reg, self.Read_MFRC522(reg) & (~mask))
+
+    def AntennaOn(self):
+        if ~(self.Read_MFRC522(self.TxControlReg) & 0x03):
+            self.SetBitMask(self.TxControlReg, 0x03)
+
+    def AntennaOff(self):
+        self.ClearBitMask(self.TxControlReg, 0x03)
+
+    def MFRC522_Reset(self):
+        self.Write_MFRC522(self.CommandReg, self.PCD_RESETPHASE)
+
+    def MFRC522_Init(self):
+        self.MFRC522_Reset()
+        self.Write_MFRC522(self.TModeReg, 0x8D)
+        self.Write_MFRC522(self.TPrescalerReg, 0x3E)
+        self.Write_MFRC522(self.TReloadRegL, 30)
+        self.Write_MFRC522(self.TReloadRegH, 0)
+        self.Write_MFRC522(self.TxAutoReg, 0x40)
+        self.Write_MFRC522(self.ModeReg, 0x3D)
+        self.AntennaOn()
+
+    def MFRC522_ToCard(self, command, sendData):
+        backData = []
+        backLen = 0
+        status = self.MI_ERR
+        irqEn = 0x12 if command == self.PCD_AUTHENT else 0x77
+        waitIRq = 0x10 if command == self.PCD_AUTHENT else 0x30
+        self.Write_MFRC522(self.CommIEnReg, irqEn | 0x80)
+        self.ClearBitMask(self.CommIrqReg, 0x80)
+        self.SetBitMask(self.FIFOLevelReg, 0x80)
+        self.Write_MFRC522(self.CommandReg, self.PCD_IDLE)
+        for b in sendData:
+            self.Write_MFRC522(self.FIFODataReg, b)
+        self.Write_MFRC522(self.CommandReg, command)
+        if command == self.PCD_TRANSCEIVE:
+            self.SetBitMask(self.BitFramingReg, 0x80)
+        i = 2000
+        while True:
+            n = self.Read_MFRC522(self.CommIrqReg)
+            i -= 1
+            if not ((i != 0) and not (n & 0x01) and not (n & waitIRq)):
+                break
+        self.ClearBitMask(self.BitFramingReg, 0x80)
+        if i != 0:
+            if (self.Read_MFRC522(self.ErrorReg) & 0x1B) == 0x00:
+                status = self.MI_OK
+                if n & irqEn & 0x01:
+                    status = self.MI_NOTAGERR
+                if command == self.PCD_TRANSCEIVE:
+                    n = self.Read_MFRC522(self.FIFOLevelReg)
+                    lastBits = self.Read_MFRC522(self.ControlReg) & 0x07
+                    backLen = (n - 1) * 8 + lastBits if lastBits != 0 else n * 8
+                    n = max(1, min(n, self.MAX_LEN))
+                    backData = [self.Read_MFRC522(self.FIFODataReg) for _ in range(n)]
+            else:
+                status = self.MI_ERR
+        return (status, backData, backLen)
+
+    def MFRC522_Request(self, reqMode):
+        self.Write_MFRC522(self.BitFramingReg, 0x07)
+        (status, backData, backBits) = self.MFRC522_ToCard(self.PCD_TRANSCEIVE, [reqMode])
+        if (status != self.MI_OK) | (backBits != 0x10):
+            status = self.MI_ERR
+        return (status, backBits)
+
+    def MFRC522_Anticoll(self):
+        self.Write_MFRC522(self.BitFramingReg, 0x00)
+        (status, backData, backBits) = self.MFRC522_ToCard(self.PCD_TRANSCEIVE, [self.PICC_ANTICOLL, 0x20])
+        if status == self.MI_OK:
+            if len(backData) == 5:
+                check = 0
+                for b in backData[:4]:
+                    check ^= b
+                if check != backData[4]:
+                    status = self.MI_ERR
+            else:
+                status = self.MI_ERR
+        return (status, backData)
+
+    def CalulateCRC(self, pIndata):
+        self.ClearBitMask(self.DivIrqReg, 0x04)
+        self.SetBitMask(self.FIFOLevelReg, 0x80)
+        for b in pIndata:
+            self.Write_MFRC522(self.FIFODataReg, b)
+        self.Write_MFRC522(self.CommandReg, self.PCD_CALCCRC)
+        i = 0xFF
+        while True:
+            n = self.Read_MFRC522(self.DivIrqReg)
+            i -= 1
+            if not ((i != 0) and not (n & 0x04)):
+                break
+        return [self.Read_MFRC522(self.CRCResultRegL), self.Read_MFRC522(self.CRCResultRegM)]
+
+    def MFRC522_SelectTag(self, serNum):
+        buf = [self.PICC_SElECTTAG, 0x70] + list(serNum[:5])
+        buf += self.CalulateCRC(buf)
+        (status, backData, backLen) = self.MFRC522_ToCard(self.PCD_TRANSCEIVE, buf)
+        if status == self.MI_OK and backLen == 0x18:
+            return backData[0]
+        return 0
+
+    def MFRC522_Auth(self, authMode, BlockAddr, Sectorkey, serNum):
+        buf = [authMode, BlockAddr] + list(Sectorkey) + list(serNum[:4])
+        (status, backData, backLen) = self.MFRC522_ToCard(self.PCD_AUTHENT, buf)
+        return status
+
+    def MFRC522_StopCrypto1(self):
+        self.ClearBitMask(self.Status2Reg, 0x08)
+
+    def MFRC522_Read(self, blockAddr):
+        rk_host.unsupported("Membaca isi blok kartu (MFRC522_Read)")
+        return None
+
+
+def _uid_to_num(uid):
+    n = 0
+    for i in range(0, 5):
+        n = n * 256 + uid[i]
+    return n
+
+
+class SimpleMFRC522:
+    """API sama dengan mfrc522.SimpleMFRC522. Isi teks kartu belum disimulasikan: read() memberi teks kosong."""
+
+    KEY = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+    BLOCK_ADDRS = [8, 9, 10]
+
+    def __init__(self):
+        self.READER = MFRC522()
+
+    def read_id_no_block(self):
+        (status, TagType) = self.READER.MFRC522_Request(self.READER.PICC_REQIDL)
+        if status != self.READER.MI_OK:
+            return None
+        (status, uid) = self.READER.MFRC522_Anticoll()
+        if status != self.READER.MI_OK:
+            return None
+        return _uid_to_num(uid)
+
+    def read_id(self):
+        id = self.read_id_no_block()
+        while not id:
+            _sleep(0.05)
+            id = self.read_id_no_block()
+        return id
+
+    def read_no_block(self):
+        id = self.read_id_no_block()
+        if not id:
+            return None, None
+        rk_host.unsupported("Isi teks kartu RFID (SimpleMFRC522.read)")
+        return id, ""
+
+    def read(self):
+        id, text = self.read_no_block()
+        while not id:
+            _sleep(0.05)
+            id, text = self.read_no_block()
+        return id, text
+
+    def write(self, text):
+        rk_host.unsupported("Menulis ke kartu RFID (SimpleMFRC522.write)")
+        id = self.read_id()
+        return id, text[: len(self.BLOCK_ADDRS) * 16]
+
+    def uid_to_num(self, uid):
+        return _uid_to_num(uid)
+
+
+mfrc_mod.MFRC522 = MFRC522
+mfrc_mod.SimpleMFRC522 = SimpleMFRC522
+sys.modules["mfrc522"] = mfrc_mod

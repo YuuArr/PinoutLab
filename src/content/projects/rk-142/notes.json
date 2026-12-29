@@ -1,0 +1,28 @@
+[
+  {
+    "line": 11,
+    "why": "Objek pembaca: SDA (pilih chip) di D10, RST di D9. Pin SCK, MOSI, MISO ikut SPI perangkat keras Uno: D13, D11, D12."
+  },
+  {
+    "line": 15,
+    "why": "Daftar UID yang diizinkan, satu baris per kartu, empat byte per UID.",
+    "tryIt": "Tambahkan baris {0x93, 0x5E, 0x0B, 0x1D} dan ubah JUMLAH_KARTU menjadi 3 supaya Kartu B ikut diterima."
+  },
+  {
+    "line": 67,
+    "why": "Menyalakan SPI perangkat keras sebelum modul diinisialisasi."
+  },
+  {
+    "line": 74,
+    "why": "Kirim REQA: true kalau ada kartu baru di dekat antena."
+  },
+  {
+    "line": 75,
+    "why": "Antitabrakan dan SELECT: UID tersimpan di rfid.uid."
+  },
+  {
+    "line": 81,
+    "why": "HALT membuat kartu diam, jadi satu tempelan hanya terbaca sekali.",
+    "tryIt": "Hapus baris ini dan tempelkan kartu: UID tercetak dua kali, lalu diam, lalu tercetak lagi."
+  }
+]

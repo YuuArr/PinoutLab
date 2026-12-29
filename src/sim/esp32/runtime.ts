@@ -32,6 +32,8 @@ const ADC_VREF = 3.3;
 /** Pencarian ROM 1-Wire (64 × 3 slot ± 70 µs). */
 const DS_SEARCH_US = 13_000;
 const I2C_BYTE_US = 90;
+/** SPI 4 MHz: 8 bit = 2 µs per byte. */
+const SPI_BYTE_US = 2;
 const I2C_NACK_ADDR = 2;
 const DHT_READ_US = 5000;
 
@@ -164,6 +166,17 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
       bus.models.devices.i2cStop();
       out.dirty();
       return 0;
+    },
+    spi_transfer(sck: number, mosi: number, miso: number, byte: number) {
+      const sckPin = pinOf(sck);
+      const mosiPin = pinOf(mosi);
+      const misoPin = pinOf(miso);
+      out.sleep(SPI_BYTE_US);
+      if (!sckPin || !mosiPin || !misoPin) return 0;
+      const v = bus.models.devices.spiTransfer(byte, sckPin, mosiPin, misoPin, now());
+      const w = bus.models.devices.takeRfidWarning();
+      if (w) warnOnce(`spi:${w}`, w);
+      return v;
     },
     i2c_read(sda: number, scl: number, addr: number, p: number, n: number) {
       const sdaPin = pinOf(sda);

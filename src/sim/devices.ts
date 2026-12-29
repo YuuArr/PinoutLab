@@ -5,6 +5,8 @@ import type { SimBus } from './bus';
 import { ENV_SENSORS, envDoActive, isEnvSensor } from './envSensors';
 import { Ds3231, localNowSeconds, RTC_ADDR } from './ds3231';
 import { Hd44780 } from './hd44780';
+import { Mfrc522 } from './mfrc522';
+import { RFID_CARDS, uidText } from './rfidCards';
 import { OLED_ADDR, Ssd1306 } from './ssd1306';
 import { Tm1637 } from './tm1637';
 import { Ds18b20, DS18B20_DEFAULT_C } from './onewire';
@@ -84,6 +86,13 @@ interface Rtc {
   chip: Ds3231;
 }
 
+interface Reader {
+  part: PlacedPart;
+  chip: Mfrc522;
+  /** SDA (chip select) sedang ditahan LOW oleh board. */
+  selected: boolean;
+}
+
 interface SegDisplay {
   part: PlacedPart;
   chip: Tm1637;
@@ -128,6 +137,7 @@ export class Devices {
   private readonly oleds: Oled[];
   private readonly rtcs: Rtc[];
   private readonly tm1637s: SegDisplay[];
+  private readonly readers: Reader[];
   private readonly i2c: I2cDevice[];
   private i2cTarget?: I2cDevice;
 
@@ -145,6 +155,7 @@ export class Devices {
     const start = localNowSeconds();
     this.rtcs = of('rtc').map((part) => ({ part, chip: new Ds3231(this.bus.inputs.value(`${part.id}.start`) ?? start) }));
     this.tm1637s = of('tm1637').map((part) => ({ part, chip: new Tm1637() }));
+    this.readers = of('rc522').map((part) => ({ part, chip: new Mfrc522(), selected: false }));
     this.i2c = [
       ...this.lcds.map(({ part, chip }) => ({
         part,
@@ -161,7 +172,7 @@ export class Devices {
   }
 
   get active(): boolean {
-    return this.dhts.length + this.pirs.length + this.steppers.length + this.probes.length + this.tm1637s.length > 0;
+    return this.dhts.length + this.pirs.length + this.steppers.length + this.probes.length + this.tm1637s.length + this.readers.length > 0;
   }
 
   private net(n: Netlist, part: string, pin: string): number {
@@ -198,6 +209,12 @@ export class Devices {
       if (!this.powered(levels, n, p.part.id)) continue;
       if (this.boardHoldsLow(n, this.net(n, p.part.id, 'DAT'))) p.chip.fall(tUs);
       else p.chip.rise(tUs);
+    }
+    for (const r of this.readers) {
+      const low = this.boardHoldsLow(n, this.net(n, r.part.id, 'SDA'));
+      if (low && !r.selected) r.chip.select();
+      if (!low && r.selected) r.chip.deselect();
+      r.selected = low;
     }
     for (const d of this.tm1637s) {
       if (!this.powered(levels, n, d.part.id)) continue;
@@ -372,6 +389,66 @@ export class Devices {
     this.i2cTarget = undefined;
   }
 
+  // ---- SPI (RC522)
+  /** Kartu yang sedang ditempelkan ke pembaca ini dari panel Masukan. */
+  private cardOf(id: string): readonly number[] | undefined {
+    if (!this.bus.inputs.pressed().has(id)) return undefined;
+    return RFID_CARDS[(this.bus.inputs.value(id) ?? 1) - 1]?.uid;
+  }
+
+  /** Pembaca yang jalur SCK/MOSI/MISO-nya tersambung ke pin board ini, bertenaga, dan tidak di-reset. */
+  private spiReaders(sckPin: string, mosiPin: string, misoPin: string, t: number): Reader[] {
+    const n = this.bus.netlist();
+    const levels = this.bus.levels(t);
+    const on = (pin: string, part: string, partPin: string) => this.near(n, n.netOf(this.bus.ref(pin)), this.net(n, part, partPin));
+    return this.readers.filter(
+      (r) =>
+        on(sckPin, r.part.id, 'SCK') &&
+        on(mosiPin, r.part.id, 'MOSI') &&
+        on(misoPin, r.part.id, 'MISO') &&
+        this.powered(levels, n, r.part.id, '3V3') &&
+        !this.boardHoldsLow(n, this.net(n, r.part.id, 'RST')),
+    );
+  }
+
+  /** Satu byte SPI dengan chip select dari pin GPIO board (Uno, ESP32, ATmega, penerjemah). Tanpa pembaca: 0x00. */
+  spiTransfer(byte: number, sckPin: string, mosiPin: string, misoPin: string, t: number): number {
+    const n = this.bus.netlist();
+    const r = this.spiReaders(sckPin, mosiPin, misoPin, t).find((x) => this.boardHoldsLow(n, this.net(n, x.part.id, 'SDA')));
+    if (!r) return 0;
+    if (!r.selected) {
+      r.chip.select();
+      r.selected = true;
+    }
+    r.chip.setCard(this.cardOf(r.part.id));
+    return r.chip.transfer(byte & 0xff);
+  }
+
+  /** Satu transaksi SPI dengan chip select perangkat keras (spidev Raspberry Pi: CE0/CE1). */
+  spiFrame(bytes: readonly number[], sckPin: string, mosiPin: string, misoPin: string, csPin: string, t: number): number[] {
+    const n = this.bus.netlist();
+    const cs = n.netOf(this.bus.ref(csPin));
+    const r = this.spiReaders(sckPin, mosiPin, misoPin, t).find((x) => this.near(n, this.net(n, x.part.id, 'SDA'), cs));
+    if (!r) return bytes.map(() => 0);
+    r.chip.setCard(this.cardOf(r.part.id));
+    r.chip.select();
+    const out = bytes.map((b) => r.chip.transfer(b & 0xff));
+    r.chip.deselect();
+    return out;
+  }
+
+  /** Pesan bila program memakai fitur RC522 yang belum dimodelkan (sekali per pembaca). */
+  takeRfidWarning(): string | undefined {
+    for (const r of this.readers) {
+      const w = r.chip.unsupported;
+      if (w) {
+        r.chip.unsupported = undefined;
+        return w;
+      }
+    }
+    return undefined;
+  }
+
   /** Pembacaan DHT22 tingkat tinggi (ESP32/Raspberry Pi/penerjemah): nilai bila sensor tersambung dan bertenaga. */
   readDht(pin: string, t: number): { tempC: number; humidity: number } | undefined {
     const n = this.bus.netlist();
@@ -442,6 +519,13 @@ export class Devices {
         const chip = this.tm1637s.find((x) => x.part.id === id)!.chip;
         const powered = this.powered(levels, n, id);
         return { powered, on: powered && chip.on, brightness: chip.brightness, digits: powered ? chip.text() : '' };
+      }
+      case 'rc522': {
+        const r = this.readers.find((x) => x.part.id === id)!;
+        const powered = this.powered(levels, n, id, '3V3');
+        const idx = inputs.pressed().has(id) ? (inputs.value(id) ?? 1) - 1 : -1;
+        const card = RFID_CARDS[idx];
+        return { powered, card: card?.name ?? '', uid: card ? uidText(card.uid) : '', read: !!card && r.chip.cardRead };
       }
       case 'rgb-led': {
         const k = lv('K')?.level === 0;

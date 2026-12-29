@@ -153,6 +153,7 @@ export const power5v: PartDef = {
   pins: headerRow({ x: 10 - PITCH_MM / 2, y: 11.5 }, 'right', [
     { id: '5V', label: '5V', func: 'Keluaran 5V', kind: 'power', voltage: '5V' },
     { id: 'GND', label: 'GND', func: 'Ground', kind: 'ground', voltage: 'none' },
+    { id: '3V3', label: '3.3V', func: 'Keluaran 3.3V dari regulator AMS1117 di modul (maks. ± 500 mA), untuk modul 3.3V seperti RC522', kind: 'power', voltage: '3V3' },
   ]),
-  source: 'Modul breakout USB 5V (mis. micro-USB breakout) — header 2 pin 2.54 mm.',
+  source: 'Modul catu USB dengan regulator AMS1117-3.3 (mis. modul catu breadboard): header 2.54 mm 5V, GND, dan 3.3V.',
 };

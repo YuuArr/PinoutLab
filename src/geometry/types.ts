@@ -55,7 +55,8 @@ export type PartId =
   | 'oled'
   | 'rtc'
   | 'tm1637'
-  | 'line-sensor-5';
+  | 'line-sensor-5'
+  | 'rc522';
 
 export interface PartDef {
   id: PartId;

@@ -13,4 +13,5 @@ Wire memakai pustaka Wire bawaan core Arduino AVR.
   `scripts/font5x7.py`). Gulir perangkat keras belum disimulasikan.
 - `RTClib` — sama dengan RTClib 2.1 (Adafruit) untuk DS3231: DateTime, TimeSpan, RTC_DS3231.
 - `TM1637Display` — sama dengan TM1637 1.2 (Avishay Orpaz).
-- `SPI` — kerangka kosong supaya `#include <SPI.h>` pada contoh OLED tetap terkompilasi.
+- `SPI` — SPI perangkat keras AVR lewat register SPCR/SPSR/SPDR, dengan API SPI 1.0 core Arduino AVR (`SPISettings`, `beginTransaction`, `transfer`). `SPI.cpp` hanya berisi objek `SPI`.
+- `MFRC522` — ditulis ulang untuk Rangkai dengan API MFRC522 1.4 (GithubCommunity): `PCD_Init`, `PICC_IsNewCardPresent`, `PICC_ReadCardSerial`, `PICC_HaltA`, `PCD_DumpVersionToSerial`, `uid`. Hanya UID 4 byte; baca blok dan autentikasi MIFARE belum didukung.

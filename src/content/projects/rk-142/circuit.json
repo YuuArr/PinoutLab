@@ -1,0 +1,390 @@
+{
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno-r3",
+      "x": 40,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": -316,
+      "y": 461
+    },
+    {
+      "id": "rfid",
+      "type": "rc522",
+      "x": -520,
+      "y": -560,
+      "scale": 0.8
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 507.6,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "led-5mm",
+      "x": 512.8,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "green"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "x": 583.8,
+      "y": 210,
+      "rotation": 270,
+      "props": {
+        "value": "220 Ω"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "led-5mm",
+      "x": 589.0,
+      "y": -5,
+      "scale": 0.6,
+      "props": {
+        "value": "red"
+      }
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": 634.2,
+      "y": 100,
+      "scale": 0.7
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "USB"
+      },
+      "color": "white",
+      "via": [
+        {
+          "x": -186,
+          "y": 351
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "SDA"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D10"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": -431.1,
+          "y": 30
+        },
+        {
+          "x": 431.2,
+          "y": 30
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "SCK"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D13"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": -410.8,
+          "y": 58
+        },
+        {
+          "x": 355.0,
+          "y": 58
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "MOSI"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D11"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": -390.5,
+          "y": 86
+        },
+        {
+          "x": 405.8,
+          "y": 86
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "MISO"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D12"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": -370.2,
+          "y": 114
+        },
+        {
+          "x": 380.4,
+          "y": 114
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "RST"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "D9"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": -309.2,
+          "y": 142
+        },
+        {
+          "x": 456.6,
+          "y": 142
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "3V3"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": -288.9,
+          "y": 820
+        },
+        {
+          "x": 370.2,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-1"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": -329.5,
+          "y": 800
+        },
+        {
+          "x": 421.0,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D7"
+      },
+      "to": {
+        "part": "r1",
+        "pin": "1"
+      },
+      "color": "yellow"
+    },
+    {
+      "from": {
+        "part": "r1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led1",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led1",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 554.6,
+          "y": 85.0
+        },
+        {
+          "x": 554.6,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D4"
+      },
+      "to": {
+        "part": "r2",
+        "pin": "1"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "r2",
+        "pin": "2"
+      },
+      "to": {
+        "part": "led2",
+        "pin": "A"
+      },
+      "color": "orange"
+    },
+    {
+      "from": {
+        "part": "led2",
+        "pin": "K"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 630.8,
+          "y": 85.0
+        },
+        {
+          "x": 630.8,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "uno",
+        "pin": "D2"
+      },
+      "to": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "color": "purple"
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "uno",
+        "pin": "GND-T"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 732.9,
+          "y": 142.0
+        },
+        {
+          "x": 732.9,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": -25
+        },
+        {
+          "x": 318,
+          "y": 212
+        },
+        {
+          "x": 329.6,
+          "y": 212
+        }
+      ]
+    }
+  ]
+}

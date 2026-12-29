@@ -223,7 +223,7 @@ export const power5vArt: PartArt = {
       <rect x={0} y={0} width={200} height={140} rx={6} fill="#1F4F8F" stroke="#143766" />
       <rect x={70} y={0} width={60} height={34} rx={4} fill="#C9CDD1" stroke="#8E9297" />
       <text x={100} y={78} textAnchor="middle" fontFamily={MONO} fontSize={14} fill="#FFFFFF">
-        USB 5V
+        USB 5V · 3.3V
       </text>
     </>
   ),

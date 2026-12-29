@@ -1,0 +1,49 @@
+{
+  "code": "RK-145",
+  "title": "RFID lewat register SPI",
+  "summary": "ATmega328P berbicara langsung dengan chip MFRC522 lewat register SPCR, SPSR, dan SPDR tanpa pustaka: mengirim REQA, membaca UID dengan antitabrakan, lalu menyalakan LED hijau atau merah.",
+  "board": "atmega328p-dip28",
+  "level": "Mahir",
+  "minutes": 60,
+  "circuitLabel": "Rangkaian: ATmega328P dengan catu 5V, modul RFID RC522 (SDA ke PB2 pin 16, MOSI ke PB3 pin 17, MISO ke PB4 pin 18, SCK ke PB5 pin 19, RST dan 3.3V ke keluaran 3.3V modul catu, GND ke GND), LED hijau di PB1 (pin 15) dan LED merah di PB0 (pin 14) masing-masing + resistor 220 Ω",
+  "components": [
+    "ATmega328P (DIP-28, clock internal 8 MHz) + programmer USBasp",
+    "Modul catu breadboard 5V/3.3V",
+    "Modul RFID RC522 + kartu",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Breadboard + kabel jumper"
+  ],
+  "notes": [
+    "Kode tidak memakai SELECT dan HALT, jadi selama kartu menempel LED berkedip berulang. Itu perilaku kartu ISO 14443 yang asli.",
+    "Pin SPI ATmega ikut kabel ISP USBasp. Lepas kabel programmer sebelum mencoba modul RFID.",
+    "ATmega bertegangan 5V, RC522 3.3V. Sinyal 5V ke RC522 umumnya masih diterima, tapi untuk alat jadi pakai pengubah level."
+  ],
+  "concepts": [
+    {
+      "title": "Register SPI: SPCR, SPSR, SPDR",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Protokol ISO 14443A: REQA dan antitabrakan",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Operator bit: |=, &=, <<",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: pembaca kartu RFID (RK-142)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: pembaca RFID Python (RK-144)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "rfid_register.c"
+}

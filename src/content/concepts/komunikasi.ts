@@ -110,4 +110,26 @@ export const KOMUNIKASI: Concept[] = [
     ],
     aliases: ['Bot Telegram', 'Bot Telegram dan token', 'Membuat bot Telegram'],
   },
+  {
+    slug: 'spi',
+    title: 'Antarmuka SPI',
+    category: 'Komunikasi & IoT',
+    minutes: 8,
+    summary: 'Bus serial cepat empat kabel: SCK, MOSI, MISO, dan satu kabel pilih chip untuk setiap perangkat.',
+    body: [
+      'SPI memakai satu master (board) dan satu atau lebih slave (modul). Master membuat detak di SCK, mengirim bit lewat MOSI, dan menerima bit lewat MISO pada saat yang sama.',
+      'Setiap modul punya kabel pilih chip sendiri (CS, SS, atau SDA di RC522). Kabel ini aktif LOW: modul hanya mendengarkan saat pinnya LOW.',
+      'Pin SPI perangkat keras tetap: Uno memakai D13 (SCK), D12 (MISO), D11 (MOSI). ESP32 memakai GPIO18, 19, 23. Raspberry Pi memakai SPI0 di pin 23, 21, 19, dengan CE0 di pin 24.',
+      'Setiap byte yang dikirim selalu ditukar dengan satu byte yang diterima. Untuk membaca, master mengirim byte pengisi seperti `0x00`.',
+    ],
+    examples: [
+      { label: 'Arduino C++', code: '#include <SPI.h>\n\nSPI.begin();\ndigitalWrite(SS_PIN, LOW);\nbyte balasan = SPI.transfer(0x80 | (0x37 << 1));\nbalasan = SPI.transfer(0x00);\ndigitalWrite(SS_PIN, HIGH);' },
+      { label: 'Python', code: 'import spidev\n\nspi = spidev.SpiDev()\nspi.open(0, 0)          # bus 0, CE0\nbalasan = spi.xfer2([0xEE, 0x00])' },
+    ],
+    pitfalls: [
+      'Menukar MOSI dan MISO. Keluaran master (MOSI) harus ke masukan modul dengan nama yang sama, tidak disilang seperti TX/RX UART.',
+      'Lupa mengaktifkan SPI di Raspberry Pi. Jalankan sudo raspi-config, lalu Interface Options, SPI.',
+    ],
+    aliases: ['Antarmuka SPI', 'SPI'],
+  },
 ];

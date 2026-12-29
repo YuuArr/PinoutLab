@@ -31,6 +31,8 @@ const WL_DISCONNECTED = 6;
 const WIFI_CONNECT_US = 1_500_000;
 const TELEGRAM_SEND_US = 150_000;
 const TELEGRAM_POLL_US = 50_000;
+/** SPI 4 MHz: ± 2 µs per byte. */
+const SPI_BYTE_US = 2;
 const I2C_BYTE_US = 90;
 const DHT_READ_US = 5000;
 /** Pencarian ROM 1-Wire (64 × 3 slot ± 70 µs). */
@@ -300,6 +302,17 @@ export class Hal {
     const out = Array.from({ length: n }, () => dev.i2cRead());
     dev.i2cStop();
     return out;
+  }
+
+  /** Satu byte SPI perangkat keras (Uno D13/D11/D12, ESP32 GPIO18/23/19); 0 bila tidak ada pembaca yang dipilih. */
+  spiTransfer(byte: number): number {
+    this.sleepUs(SPI_BYTE_US);
+    const [sck, mosi, miso] = this.board === 'esp32' ? ['R-D18', 'R-D23', 'R-D19'] : ['D13', 'D11', 'D12'];
+    const dev = this.bus.models.devices;
+    const v = dev.spiTransfer(byte, sck, mosi, miso, this.now());
+    const w = dev.takeRfidWarning();
+    if (w) this.warnOnce(`spi:${w}`, w);
+    return v;
   }
 
   /** DS18B20: field 0 = jumlah probe di pin, 1 = suhu °C (NaN bila tidak menjawab). */

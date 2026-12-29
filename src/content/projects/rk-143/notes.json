@@ -1,0 +1,24 @@
+[
+  {
+    "line": 11,
+    "why": "SDA di GPIO5 dan RST di GPIO22. SCK, MISO, MOSI memakai pin VSPI bawaan."
+  },
+  {
+    "line": 27,
+    "why": "Relay aktif HIGH: kunci terbuka."
+  },
+  {
+    "line": 50,
+    "why": "Memeriksa lama buka dengan millis(), jadi pembaca kartu tetap bekerja selama pintu terbuka.",
+    "tryIt": "Ubah LAMA_BUKA menjadi 5000 untuk membuka 5 detik."
+  },
+  {
+    "line": 56,
+    "why": "Kalau tidak ada kartu baru, loop berhenti di sini dan mulai lagi."
+  },
+  {
+    "line": 64,
+    "why": "Hanya UID 4 byte yang cocok dengan Kartu A atau Kartu B yang membuka pintu.",
+    "tryIt": "Hapus cocok(KARTU_B) lalu tempelkan Kartu B: pintu tetap terkunci."
+  }
+]

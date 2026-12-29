@@ -1,0 +1,48 @@
+{
+  "code": "RK-144",
+  "title": "Pembaca RFID Python",
+  "summary": "Raspberry Pi membaca ID kartu dengan pustaka mfrc522 (SimpleMFRC522). Kartu terdaftar menyalakan LED hijau dan menyapa namanya, kartu asing menyalakan LED merah.",
+  "board": "rpi4-b",
+  "level": "Menengah",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: Raspberry Pi 4, modul RFID RC522 (SDA ke pin 24 CE0, SCK ke pin 23, MOSI ke pin 19, MISO ke pin 21, RST ke pin 22 GPIO25, 3.3V ke pin 17, GND ke pin 25), LED hijau di GPIO17 (pin 11) dan LED merah di GPIO22 (pin 15) masing-masing + resistor 220 Ω",
+  "components": [
+    "Raspberry Pi 4 + adaptor USB-C 5V 3A",
+    "Modul RFID RC522 + kartu",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Kabel jumper female-female"
+  ],
+  "notes": [
+    "Aktifkan SPI dulu: sudo raspi-config, Interface Options, SPI.",
+    "Pasang pustakanya: pip install mfrc522 spidev.",
+    "ID dari SimpleMFRC522 berisi 4 byte UID ditambah 1 byte cek, jadi angkanya lebih panjang dari UID biasa."
+  ],
+  "concepts": [
+    {
+      "title": "Antarmuka SPI",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "RFID dan UID kartu",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Dictionary Python",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: pembaca kartu RFID (RK-142)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: kunci pintu RFID (RK-143)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pembaca_rfid.py"
+}

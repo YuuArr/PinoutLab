@@ -1,0 +1,51 @@
+{
+  "code": "RK-143",
+  "title": "Kunci pintu RFID",
+  "summary": "ESP32 membuka relay kunci pintu selama 3 detik saat kartu terdaftar ditempel. Kartu asing ditolak dengan bunyi panjang. Penghitung waktu memakai millis().",
+  "board": "esp32-devkit-v1",
+  "level": "Menengah",
+  "minutes": 45,
+  "circuitLabel": "Rangkaian: ESP32 DevKit, modul RFID RC522 (SDA ke GPIO5, SCK ke GPIO18, MOSI ke GPIO23, MISO ke GPIO19, RST ke GPIO22, 3.3V ke 3V3, GND ke GND), modul relay (IN ke GPIO26, VCC ke VIN, GND ke GND), buzzer pasif di GPIO25",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "Modul RFID RC522 + kartu",
+    "Modul relay 5V 1 kanal",
+    "Buzzer pasif",
+    "Solenoid kunci 12V + adaptor 12V (opsional, di sisi kontak relay)",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Kartu A dan Kartu B terdaftar. Coba tempelkan Kartu asing untuk melihat penolakan.",
+    "Pin SPI bawaan ESP32: SCK 18, MISO 19, MOSI 23. SDA (SS) bebas, di sini GPIO5.",
+    "Relay mengunci lagi sendiri setelah 3 detik walau kartu masih menempel."
+  ],
+  "concepts": [
+    {
+      "title": "Antarmuka SPI",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "millis() tanpa delay",
+      "minutes": 8,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "Arduino Uno: pembaca kartu RFID (RK-142)",
+      "href": "#"
+    },
+    {
+      "title": "Arduino Uno: kunci pintu keypad (RK-112)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "kunci_pintu_rfid.ino"
+}

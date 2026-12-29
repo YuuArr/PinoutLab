@@ -7,6 +7,7 @@ import { hcsr04 } from './hcsr04';
 import { ds18b20, flame, lineSensor5, mq2, oled, rain, rtc, soilMoisture, tm1637, waterLevel } from './modules2';
 import { dht22, joystick, keypad4x4, lcdI2c, ldrModule, pir, relay, rgbLed, sevenSeg, stepper } from './modules';
 import { powerRail } from './powerRail';
+import { rc522 } from './rc522';
 import { sg90 } from './sg90';
 import type { PartDef, PartId, PinDef } from '../geometry/types';
 
@@ -58,6 +59,7 @@ const PARTS: Record<PartId, PartDef> = {
   rtc,
   tm1637,
   'line-sensor-5': lineSensor5,
+  rc522,
 };
 
 export function getPart(id: PartId): PartDef {

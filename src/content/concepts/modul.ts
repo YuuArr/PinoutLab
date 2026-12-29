@@ -282,4 +282,27 @@ export const MODUL: Concept[] = [
     ],
     aliases: ['Display 4 digit TM1637', 'Modul TM1637', 'Display TM1637'],
   },
+  {
+    slug: 'rfid',
+    title: 'RFID dan UID kartu',
+    category: 'Sinyal, sensor & aktuator',
+    minutes: 8,
+    summary: 'Pembaca RC522 memancarkan medan 13,56 MHz; kartu di dekatnya mendapat daya dari medan itu dan mengirim nomor unik (UID).',
+    body: [
+      'Kartu RFID pasif tidak punya baterai. Antena di kartu menangkap energi dari antena pembaca, lalu chip kartu menjawab perintah pembaca.',
+      'Percakapan mengikuti ISO 14443A. Pembaca mengirim REQA (7 bit, `0x26`); kartu menjawab ATQA. Lalu perintah antitabrakan `0x93 0x20` membuat kartu mengirim UID 4 byte ditambah byte cek BCC.',
+      'BCC adalah XOR keempat byte UID. Kalau hasilnya tidak sama, data rusak di udara dan harus dibaca ulang.',
+      'Setelah SELECT, perintah HALT membuat kartu diam sampai diangkat dan ditempel lagi. Tanpa HALT, kartu menjawab lagi setiap kali pembaca bertanya.',
+      'UID cocok untuk mengenali kartu, tapi mudah ditiru. Untuk sistem keamanan sungguhan, pakai kartu dengan autentikasi kunci.',
+    ],
+    examples: [
+      { label: 'Arduino C++', code: 'if (rfid.PICC_IsNewCardPresent() && rfid.PICC_ReadCardSerial()) {\n  Serial.println(rfid.uid.uidByte[0], HEX);\n  rfid.PICC_HaltA();\n}' },
+      { label: 'Python', code: 'from mfrc522 import SimpleMFRC522\n\npembaca = SimpleMFRC522()\nprint(pembaca.read_id())' },
+    ],
+    pitfalls: [
+      'Menyambung pin 3.3V RC522 ke 5V. Chip MFRC522 bisa rusak; pakai pin 3V3 board.',
+      'Membandingkan UID dengan == pada array. Bandingkan byte demi byte dalam perulangan.',
+    ],
+    aliases: ['RFID dan UID kartu', 'RFID', 'Protokol ISO 14443A: REQA dan antitabrakan'],
+  },
 ];

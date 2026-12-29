@@ -41,6 +41,7 @@ const SHORT_NAME: Record<PartId, string> = {
   rtc: 'RTC',
   tm1637: 'TM1637',
   'line-sensor-5': 'Sensor garis',
+  rc522: 'RFID RC522',
 };
 
 function placed(c: Circuit, id: string): PlacedPart {

@@ -110,3 +110,28 @@ describe('rangkaian bawaan proyek', () => {
     }
   });
 });
+
+describe('RC522', () => {
+  const rc = (vcc: string): Circuit => ({
+    parts: [{ id: 'uno', type: 'arduino-uno-r3', x: 0, y: 0 }, { id: 'rfid', type: 'rc522', x: 0, y: 0 }],
+    wires: [
+      { from: { part: 'rfid', pin: '3V3' }, to: { part: 'uno', pin: vcc }, color: 'red' },
+      { from: { part: 'rfid', pin: 'GND' }, to: { part: 'uno', pin: 'GND-1' }, color: 'black' },
+    ],
+  });
+  test('pin 3.3V RC522 dicatu 5V diberi peringatan', () => {
+    const warn = validateWiring(rc('5V')).find((x) => x.rule === '5v-into-3v3');
+    expect(warn?.message).toContain('RC522');
+    expect(warn?.refs).toContainEqual({ part: 'rfid', pin: '3V3' });
+  });
+  test('pin 3.3V RC522 dari 3V3 Uno aman', () => {
+    expect(validateWiring(rc('3V3')).filter((x) => x.rule === '5v-into-3v3')).toEqual([]);
+  });
+  test('SDA RC522 di GPIO5 (SS bawaan VSPI) tidak dianggap beban strapping', () => {
+    const c: Circuit = {
+      parts: [{ id: 'esp', type: 'esp32-devkit-v1', x: 0, y: 0 }, { id: 'rfid', type: 'rc522', x: 0, y: 0 }],
+      wires: [{ from: { part: 'rfid', pin: 'SDA' }, to: { part: 'esp', pin: 'R-D5' }, color: 'yellow' }],
+    };
+    expect(validateWiring(c).filter((x) => x.rule === 'strapping-load')).toEqual([]);
+  });
+});

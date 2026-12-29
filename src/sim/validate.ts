@@ -29,6 +29,7 @@ const LOAD_INPUTS: Partial<Record<PartId, string[]>> = {
   'seven-seg': ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'],
   relay: ['IN'],
   stepper: ['IN1', 'IN2', 'IN3', 'IN4'],
+  rc522: ['SDA', 'SCK', 'MOSI', 'RST'],
 };
 
 /** Keluaran modul yang level tegangannya mengikuti pin catu modul. */
@@ -108,6 +109,22 @@ function isFiveVoltNet(ctx: Ctx, net: number): boolean {
   });
 }
 
+/** Pin catu komponen yang hanya tahan 3.3V. */
+const SUPPLY_3V3_ONLY: Partial<Record<PartId, string>> = { rc522: '3V3' };
+
+function fiveVoltSupply(ctx: Ctx): Warning[] {
+  return ctx.c.parts.flatMap((p) => {
+    const pin = SUPPLY_3V3_ONLY[p.type];
+    const ref = pin ? { part: p.id, pin } : undefined;
+    if (!ref || !isFiveVoltNet(ctx, ctx.n.netOf(ref))) return [];
+    return [{
+      rule: '5v-into-3v3' as const,
+      refs: [ref],
+      message: `${getPart(p.type).name} hanya tahan catu 3.3V, padahal pin 3.3V-nya tersambung ke 5V. Pindahkan kabelnya ke pin 3V3 board.`,
+    }];
+  });
+}
+
 function fiveVolt(ctx: Ctx): Warning[] {
   const pins = boardPins(ctx, (b, pin) => LOGIC_3V3.includes(b.type) && pin.kind === 'gpio');
   return pins.flatMap((ref) => {
@@ -164,10 +181,14 @@ function ledResistor(ctx: Ctx): Warning[] {
     });
 }
 
+/** Masukan CMOS murni tanpa pull-up/pull-down: tidak mengubah level strapping pin saat boot. */
+const STRAPPING_SAFE: PartId[] = ['rc522'];
+const STRAPPING_LOADS = Object.fromEntries(Object.entries(LOAD_INPUTS).filter(([type]) => !STRAPPING_SAFE.includes(type as PartId))) as typeof LOAD_INPUTS;
+
 function strapping(ctx: Ctx): Warning[] {
   const pins = boardPins(ctx, (b, pin) => b.type === 'esp32-devkit-v1' && /^Strapping/.test(pin.warn ?? ''));
   return pins.flatMap((ref) => {
-    const loads = partPinsIn(ctx, reach(ctx, ctx.n.netOf(ref)), LOAD_INPUTS);
+    const loads = partPinsIn(ctx, reach(ctx, ctx.n.netOf(ref)), STRAPPING_LOADS);
     if (!loads.length) return [];
     return [{
       rule: 'strapping-load' as const,
@@ -226,5 +247,5 @@ export function validateWiring(c: Circuit): Warning[] {
     return p;
   };
   const ctx: Ctx = { c, n, part, pin: (ref) => findPin(getPart(part(ref.part).type), ref.pin) };
-  return [...inputOnly(ctx), ...fiveVolt(ctx), ...ledResistor(ctx), ...strapping(ctx), ...commonGround(ctx), ...powerFromBoard(ctx), ...noPower(ctx)];
+  return [...inputOnly(ctx), ...fiveVolt(ctx), ...fiveVoltSupply(ctx), ...ledResistor(ctx), ...strapping(ctx), ...commonGround(ctx), ...powerFromBoard(ctx), ...noPower(ctx)];
 }

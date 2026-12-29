@@ -1,0 +1,53 @@
+{
+  "code": "RK-142",
+  "title": "Pembaca kartu RFID",
+  "summary": "Tempelkan kartu ke modul RC522. UID-nya tampil di Serial; kartu terdaftar menyalakan LED hijau, kartu asing membuat LED merah berkedip tiga kali.",
+  "board": "arduino-uno-r3",
+  "level": "Menengah",
+  "minutes": 40,
+  "circuitLabel": "Rangkaian: Arduino Uno, modul RFID RC522 (SDA ke D10, SCK ke D13, MOSI ke D11, MISO ke D12, RST ke D9, 3.3V ke 3V3, GND ke GND), LED hijau di D7 dan LED merah di D4 masing-masing + resistor 220 Ω, buzzer pasif di D2",
+  "components": [
+    "Arduino Uno R3 + kabel USB",
+    "Modul RFID RC522 + kartu dan gantungan kunci 13,56 MHz",
+    "LED hijau dan merah + 2 resistor 220 Ω",
+    "Buzzer pasif",
+    "Kabel jumper"
+  ],
+  "notes": [
+    "Klik kartu di panel Kartu RFID untuk menempelkannya, klik lagi untuk mengangkat.",
+    "RC522 hanya tahan 3.3V. Sambungkan pin 3.3V modul ke pin 3V3 Uno, jangan ke 5V.",
+    "Pustaka yang dipakai: MFRC522 (GithubCommunity). Pasang lewat Library Manager di Arduino IDE."
+  ],
+  "concepts": [
+    {
+      "title": "Antarmuka SPI",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "RFID dan UID kartu",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Array dua dimensi",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: kunci pintu RFID (RK-143)",
+      "href": "#"
+    },
+    {
+      "title": "Raspberry Pi: pembaca RFID Python (RK-144)",
+      "href": "#"
+    },
+    {
+      "title": "ATmega328P: RFID lewat register SPI (RK-145)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "pembaca_kartu_rfid.ino"
+}

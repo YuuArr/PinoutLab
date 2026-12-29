@@ -1,0 +1,15 @@
+[
+  {
+    "line": 19,
+    "why": "SimpleMFRC522 memakai SPI0 (CE0) dan RST di GPIO25 secara bawaan."
+  },
+  {
+    "line": 29,
+    "why": "read_id() menunggu sampai ada kartu, lalu mengembalikan UID beserta byte ceknya sebagai satu bilangan."
+  },
+  {
+    "line": 30,
+    "why": "Mencari nama pemilik di dictionary. Kartu asing menghasilkan None.",
+    "tryIt": "Tambahkan ID Kartu B, 632937979355, ke TERDAFTAR dengan nama kamu."
+  }
+]

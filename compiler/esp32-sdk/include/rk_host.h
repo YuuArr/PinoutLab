@@ -36,6 +36,8 @@ RK_IMPORT(unsupported) void rk_unsupported(const char* p, size_t n);
 RK_IMPORT(i2c_write) int rk_i2c_write(int sda, int scl, int addr, const uint8_t* p, size_t n);
 /** Membaca n byte dari perangkat I2C; hasil = banyak byte (0 bila alamat tidak menjawab). */
 RK_IMPORT(i2c_read) int rk_i2c_read(int sda, int scl, int addr, uint8_t* p, size_t n);
+/** Satu byte SPI (mode 0, MSB dulu) lewat pin SCK/MOSI/MISO; hasil = byte dari MISO (0 bila tidak ada perangkat). */
+RK_IMPORT(spi_transfer) int rk_spi_transfer(int sck, int mosi, int miso, int byte);
 /** DHT: field 0 = suhu °C, 1 = kelembapan %. NAN bila sensor tidak menjawab. */
 RK_IMPORT(dht_read) double rk_dht_read(int pin, int field);
 /** DS18B20: field 0 = jumlah probe di pin, 1 = suhu °C (NAN bila tidak menjawab). */
