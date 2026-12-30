@@ -548,5 +548,20 @@
     "hash": "2fcfb118b9c451fd50a5530652cbeedaa6ba4d772a0c720f1e964984efbadfee",
     "format": "wasm",
     "board": "esp32"
+  },
+  "rk-149": {
+    "hash": "34bf03917dad8a376f4abfae273812490019f4f760d8719198d9faf02f7f5184",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-150": {
+    "hash": "ed8071ad147abc6588be7c6b1d8bae1b68f2d58adc608f644fd23b5cf241381b",
+    "format": "wasm",
+    "board": "esp32"
+  },
+  "rk-151": {
+    "hash": "0d4afad38c27b4c388e8c0ea3e91b1dc2a55e4c0bfac5bc460ce8baf386f57c7",
+    "format": "wasm",
+    "board": "esp32"
   }
 }

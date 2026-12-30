@@ -1,4 +1,5 @@
 // Alat bantu tes perilaku proyek: menjalankan sketch di mesin simulator tiap board.
+import type { PrefData } from '../../src/sim/prefs';
 import { readFileSync } from 'node:fs';
 import { compile } from '../../compiler/compile.mjs';
 import { loadProject } from '../../src/lib/loadProject';
@@ -43,22 +44,22 @@ export function bootAtmega(slug: string) {
 }
 
 /** `second`: jalankan program board kedua (ESP32) dari proyek dua board. */
-export async function bootEsp(slug: string, second = false) {
+export async function bootEsp(slug: string, second = false, prefs?: PrefData) {
   const p = await loadProject(slug);
   const src = second ? p.sketch2 : p.sketch;
   if (src === undefined) throw new Error(`${slug} tidak punya program board kedua`);
-  return bootEspSource(src, p.circuit);
+  return bootEspSource(src, p.circuit, prefs);
 }
 
 /** Menjalankan kode ESP32 sembarang di rangkaian tertentu (board id "esp"). */
-export async function bootEspSource(src: string, circuit: Circuit) {
+export async function bootEspSource(src: string, circuit: Circuit, prefs?: PrefData) {
   const r = await compile('esp32', src);
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const clock = new VirtualClock();
   const inputs = new MemoryInputs();
   const bus = new SimBus(circuit, 'esp');
   const events: SimEvent[] = [];
-  const engine = await createEsp32(r.data, { clock, inputs, bus, emit: (e) => events.push(e) });
+  const engine = await createEsp32(r.data, { clock, inputs, bus, emit: (e) => events.push(e), prefs });
   return { clock, inputs, bus, events, now: () => clock.nowUs() / 1000, run: (ms: number) => runFor(engine, ms, clock) };
 }
 

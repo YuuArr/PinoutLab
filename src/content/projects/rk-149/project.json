@@ -1,0 +1,56 @@
+{
+  "code": "RK-149",
+  "title": "Absensi RFID dengan rekap web",
+  "summary": "Siswa menempelkan kartu RFID untuk absen. ESP32 menyapa di LCD, berbunyi, dan menyimpan jumlah hadir di Preferences sehingga data tetap ada walau listrik padam. Rekap absensi dibuka di browser HP dan bisa dihapus dari sana.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 90,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, RFID RC522 (SDA ke GPIO5, SCK ke GPIO18, MOSI ke GPIO23, MISO ke GPIO19, RST ke GPIO4, 3.3V ke 3V3, GND ke GND), LCD I2C 16x2 (SDA ke GPIO21, SCL ke GPIO22, VCC ke VIN, GND ke GND), buzzer pasif di GPIO25",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "Modul RFID RC522 + kartu dan gantungan kunci",
+    "LCD 16x2 dengan modul I2C (alamat 0x27)",
+    "Buzzer pasif",
+    "Kabel jumper",
+    "HP dengan browser, tersambung ke WiFi yang sama"
+  ],
+  "notes": [
+    "Kartu A milik Andi, Kartu B milik Bunga, gantungan kunci milik Citra. Kartu asing ditolak dengan bunyi panjang.",
+    "Tekan Jalankan lagi setelah beberapa kali absen: jumlah hadir tidak kembali ke nol, karena tersimpan di Preferences. Isinya terlihat di panel Memori board.",
+    "Tombol Hapus rekap di browser mengirim POST /reset. Kartu yang sama baru dihitung lagi setelah 3 detik."
+  ],
+  "concepts": [
+    {
+      "title": "Preferences: memori tetap",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Antarmuka SPI",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "LCD I2C",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: kunci pintu RFID (RK-143)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: monitor suhu di browser (RK-147)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "absensi_rfid.ino"
+}

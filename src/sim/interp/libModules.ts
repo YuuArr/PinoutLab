@@ -106,8 +106,12 @@ interface LcdState {
 export function lcdClass(): ClassDef {
   type Hal = NonNullable<Compiler['rt']['hal']>;
   const nibble = (hal: Hal, s: LcdState, v: number) => {
-    // Satu transaksi: data, E naik, E turun (LCD mengunci data saat E turun).
-    hal.i2cWrite(s.addr, [v | s.bl, v | EN | s.bl, (v & ~EN) | s.bl]);
+    // Sama dengan LiquidCrystal_I2C::write4bits: tiga transaksi (data, E naik, E turun);
+    // LCD mengunci data saat E turun.
+    hal.i2cWrite(s.addr, [v | s.bl]);
+    hal.i2cWrite(s.addr, [v | EN | s.bl]);
+    hal.sleepUs(1);
+    hal.i2cWrite(s.addr, [(v & ~EN) | s.bl]);
     hal.sleepUs(50);
   };
   const send = (hal: Hal, s: LcdState, v: number, mode: number) => {
@@ -116,8 +120,10 @@ export function lcdClass(): ClassDef {
   };
   const command = (hal: Hal, s: LcdState, v: number) => send(hal, s, v, 0);
   const begin = (hal: Hal, s: LcdState) => {
-    hal.i2cWrite(s.addr, [s.bl]);
+    // Sama dengan LiquidCrystal_I2C::begin: tunggu 50 ms, nyalakan backlight, tunggu 1 detik.
     hal.sleepUs(50_000);
+    hal.i2cWrite(s.addr, [s.bl]);
+    hal.sleepUs(1_000_000);
     for (const [v, wait] of [[0x30, 4500], [0x30, 4500], [0x30, 150], [0x20, 0]] as const) {
       nibble(hal, s, v);
       hal.sleepUs(wait);

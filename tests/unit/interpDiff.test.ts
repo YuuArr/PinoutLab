@@ -71,6 +71,9 @@ const CASES: Case[] = [
   { slug: 'rk-146', file: 'lampu_web.ino', board: 'esp32', ms: 2600, prepare: requests(['/'], ['/on'], ['/apa']) },
   { slug: 'rk-147', file: 'monitor_suhu_web.ino', board: 'esp32', ms: 2600, prepare: (i) => { i.setValue('dht', 28); requests(['/'], ['/data'])(i); } },
   { slug: 'rk-148', file: 'servo_wifi_ap.ino', board: 'esp32', ms: 900, prepare: requests(['/'], ['/servo', [['sudut', '30']]], ['/servo'], ['/servo', [['sudut', '500']]]) },
+  { slug: 'rk-149', file: 'absensi_rfid.ino', board: 'esp32', ms: 2900, prepare: (i) => { i.setValue('rfid', 2); i.setPressed('rfid', true); requests(['/'], ['/data'])(i); } },
+  { slug: 'rk-150', file: 'smart_home.ino', board: 'esp32', ms: 3000, prepare: (i) => { i.setValue('ldr', 0.1); i.setValue('dht', 27); requests(['/data'], ['/atur', [['alarm', '1'], ['ambang', '40']]])(i); i.setPressed('pir', true); } },
+  { slug: 'rk-151', file: 'parkir_pintar.ino', board: 'esp32', ms: 3000, prepare: (i) => { i.setValue('hcM', 8); i.setValue('hc1', 5); i.setValue('hc2', 100); requests(['/'], ['/data'])(i); } },
 ];
 
 const TOLERANCE_US = 3000;

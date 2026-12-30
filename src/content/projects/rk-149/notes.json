@@ -1,0 +1,32 @@
+[
+  {
+    "line": 5,
+    "why": "Preferences menyimpan data di flash ESP32. Isinya tetap ada walau board dimatikan atau disimulasikan ulang."
+  },
+  {
+    "line": 22,
+    "why": "UID setiap kartu dipasangkan dengan nama siswa pada urutan yang sama.",
+    "tryIt": "Tambahkan siswa keempat: naikkan JUMLAH_SISWA, lalu tambah UID dan nama baru."
+  },
+  {
+    "line": 45,
+    "why": "begin(\"absensi\", false) membuka namespace absensi untuk dibaca dan ditulis. Nilai lama dimuat di setup()."
+  },
+  {
+    "line": 87,
+    "why": "Setiap absen langsung ditulis ke flash, jadi tidak hilang walau listrik padam sesaat setelahnya."
+  },
+  {
+    "line": 104,
+    "why": "Kartu hanya dibaca saat baru ditempel. Kartu yang sama diabaikan selama JEDA_KARTU agar tidak terhitung dua kali.",
+    "tryIt": "Ubah JEDA_KARTU menjadi 10000 lalu tempel kartu yang sama dua kali."
+  },
+  {
+    "line": 175,
+    "why": "clear() menghapus semua key di namespace absensi. Tombol Hapus rekap di browser memanggil fungsi ini."
+  },
+  {
+    "line": 202,
+    "why": "/ mengirim halaman rekap, /data mengirim JSON yang diambil halaman dengan fetch()."
+  }
+]

@@ -1,3 +1,7 @@
+import { PrefStore, type PrefData, type PrefType } from '../prefs';
+
+/** Nomor jenis nilai di Preferences.h (rk_pref_put_num). */
+const PREF_TYPES = ['int', 'uint', 'float', 'bool'] as const satisfies readonly PrefType[];
 import { AP_IP, STA_IP, WebHost, type RouteMethod } from '../webServer';
 import type { SimBus } from '../bus';
 import type { Clock } from '../clock';
@@ -12,6 +16,8 @@ export interface EngineHost {
   inputs: InputChannel;
   bus: SimBus;
   emit: (e: SimEvent) => void;
+  /** Isi Preferences dari run sebelumnya. */
+  prefs?: PrefData;
 }
 
 export interface LoopEngine {
@@ -44,6 +50,8 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
   const { clock, inputs, bus } = host;
   bus.inputs = inputs;
   const out = new Emitter(host.emit, clock, bus);
+  const prefs = new PrefStore(host.prefs, (message) => out.event({ t: 'warn', message }));
+  out.poll(() => prefs.takeChange());
   let memory: WebAssembly.Memory | undefined;
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
@@ -169,6 +177,23 @@ export async function createEsp32(wasm: BufferSource, host: EngineHost): Promise
     http_header: (np: number, nn: number, vp: number, vn: number) => web.header(str(np, nn), str(vp, vn)),
     http_send: (code: number, tp: number, tn: number, bp: number, bn: number) => web.send(code, str(tp, tn), str(bp, bn)),
     http_done: () => web.done(),
+    pref_begin: (p: number, n: number, ro: number) => prefs.begin(str(p, n), ro !== 0),
+    pref_end: (h: number) => prefs.end(h),
+    pref_put_num: (h: number, kp: number, kn: number, type: number, value: number, bytes: number) =>
+      prefs.put(h, str(kp, kn), { t: PREF_TYPES[type] ?? 'int', v: type === 3 ? (value ? 1 : 0) : value }, bytes),
+    pref_get_num: (h: number, kp: number, kn: number, type: number, def: number) => {
+      const v = prefs.get(h, str(kp, kn), PREF_TYPES[type] ?? 'int');
+      return typeof v?.v === 'number' ? v.v : def;
+    },
+    pref_put_str: (h: number, kp: number, kn: number, vp: number, vn: number) => prefs.put(h, str(kp, kn), { t: 'str', v: str(vp, vn) }, vn),
+    pref_get_str: (h: number, kp: number, kn: number, buf: number, cap: number) => {
+      const v = prefs.get(h, str(kp, kn), 'str');
+      return typeof v?.v === 'string' ? put(v.v, buf, cap) : -1;
+    },
+    pref_is_key: (h: number, kp: number, kn: number) => (prefs.isKey(h, str(kp, kn)) ? 1 : 0),
+    pref_remove: (h: number, kp: number, kn: number) => (prefs.remove(h, str(kp, kn)) ? 1 : 0),
+    pref_clear: (h: number) => (prefs.clear(h) ? 1 : 0),
+    pref_free: () => prefs.freeEntries(),
     tg_send(cp: number, cn: number, tp: number, tn: number) {
       if (!wifi || now() < wifi.at) {
         warnOnce('tg-offline', 'Pesan Telegram tidak terkirim karena WiFi belum tersambung.');

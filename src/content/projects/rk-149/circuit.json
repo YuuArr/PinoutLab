@@ -1,0 +1,340 @@
+{
+  "parts": [
+    {
+      "id": "esp",
+      "type": "esp32-devkit-v1",
+      "x": 60,
+      "y": 200
+    },
+    {
+      "id": "usb",
+      "type": "usb-power",
+      "x": 71,
+      "y": 844
+    },
+    {
+      "id": "rfid",
+      "type": "rc522",
+      "x": 960,
+      "y": 300,
+      "rotation": 90,
+      "scale": 0.8
+    },
+    {
+      "id": "lcd",
+      "type": "lcd-i2c",
+      "x": 520,
+      "y": -120,
+      "scale": 0.6
+    },
+    {
+      "id": "bz",
+      "type": "buzzer",
+      "x": -200,
+      "y": 420,
+      "scale": 0.7
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "part": "usb",
+        "pin": "USB"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "USB"
+      },
+      "color": "white"
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "MOSI"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D23"
+      },
+      "color": "green",
+      "via": [
+        {
+          "x": 375,
+          "y": 429.5
+        },
+        {
+          "x": 375,
+          "y": 362.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "MISO"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D19"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": 390,
+          "y": 449.8
+        },
+        {
+          "x": 390,
+          "y": 489.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "SCK"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D18"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 405,
+          "y": 409.2
+        },
+        {
+          "x": 405,
+          "y": 514.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "SDA"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D5"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 420,
+          "y": 388.9
+        },
+        {
+          "x": 420,
+          "y": 539.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "RST"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D4"
+      },
+      "color": "purple",
+      "via": [
+        {
+          "x": 435,
+          "y": 510.8
+        },
+        {
+          "x": 435,
+          "y": 616.0
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 450,
+          "y": 490.5
+        },
+        {
+          "x": 450,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "rfid",
+        "pin": "3V3"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-3V3"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 465,
+          "y": 531.1
+        },
+        {
+          "x": 465,
+          "y": 717.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "SCL"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D22"
+      },
+      "color": "yellow",
+      "via": [
+        {
+          "x": 345,
+          "y": 10.9
+        },
+        {
+          "x": 345,
+          "y": 387.4
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "SDA"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "R-D21"
+      },
+      "color": "blue",
+      "via": [
+        {
+          "x": 330,
+          "y": -4.3
+        },
+        {
+          "x": 330,
+          "y": 463.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "GND"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": 505,
+          "y": -34.8
+        },
+        {
+          "x": 505,
+          "y": -75
+        },
+        {
+          "x": 15,
+          "y": -75
+        },
+        {
+          "x": 15,
+          "y": 692.2
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "lcd",
+        "pin": "VCC"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-VIN"
+      },
+      "color": "red",
+      "via": [
+        {
+          "x": 490,
+          "y": -19.6
+        },
+        {
+          "x": 490,
+          "y": -60
+        },
+        {
+          "x": 30,
+          "y": -60
+        },
+        {
+          "x": 30,
+          "y": 717.6
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "P"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-D25"
+      },
+      "color": "orange",
+      "via": [
+        {
+          "x": -184.7,
+          "y": 539.8
+        }
+      ]
+    },
+    {
+      "from": {
+        "part": "bz",
+        "pin": "N"
+      },
+      "to": {
+        "part": "esp",
+        "pin": "L-GND"
+      },
+      "color": "black",
+      "via": [
+        {
+          "x": -131.3,
+          "y": 600
+        },
+        {
+          "x": 0,
+          "y": 600
+        },
+        {
+          "x": 0,
+          "y": 692.2
+        }
+      ]
+    }
+  ]
+}

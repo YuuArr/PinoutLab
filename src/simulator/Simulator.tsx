@@ -1,3 +1,5 @@
+import { MemoryPanel } from './MemoryPanel';
+import type { PrefData } from '../sim/prefs';
 import { BrowserPanel } from './BrowserPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Circuit, PinRef, WireColor } from '../circuit/types';
@@ -12,7 +14,7 @@ import { getProgram, idbCache, type CompileError, type ProgramFormat } from './c
 import { addPart, removePart, removeWire } from './edit';
 import { CarArena } from './CarArena';
 import { InputsPanel, PhonePanel, SerialMonitor, TelegramPanel, Warnings } from './Panels';
-import { clearSaved, loadSaved, saveWork } from './storage';
+import { clearSaved, loadPrefs, loadSaved, savePrefs, saveWork } from './storage';
 import { resolveCompileUrl, type ServerSource } from './serverUrl';
 import { Palette, WireForm } from './Tools';
 import { useEngine, type StartParams } from './useEngine';
@@ -119,6 +121,16 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
   const usesBt = /BluetoothSerial/.test(allCode);
   const usesTg = /UniversalTelegramBot/.test(allCode);
   const usesWeb = /\bWebServer\b/.test(allCode);
+  const usesPrefs = /\bPreferences\b/.test(allCode);
+  /** Isi Preferences board utama, dibawa dari run ke run. */
+  const [prefs, setPrefs] = useState<PrefData>({});
+
+  useEffect(() => setPrefs(loadPrefs(project.slug)), [project.slug]);
+  useEffect(() => {
+    if (!view.prefs) return;
+    setPrefs(view.prefs);
+    savePrefs(project.slug, view.prefs);
+  }, [view.prefs, project.slug]);
 
   useEffect(() => {
     if (circuit === project.circuit && code === project.sketch && (!project.second || code2 === project.second.sketch)) return;
@@ -213,7 +225,7 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
         continue;
       }
       if (r.note) note = r.note;
-      params.push({ board: eb, program: r.program, interpret: r.interpret, circuit, boardId });
+      params.push({ board: eb, program: r.program, interpret: r.interpret, circuit, boardId, ...(boardId === board.id && eb === 'esp32' ? { prefs } : {}) });
     }
     if (errors.length) {
       setCompileErrors(errors);
@@ -380,6 +392,16 @@ function Bench({ project, manifest, compileUrl, serverSource }: BenchProps) {
                 onSend={(t) => {
                   engine.inputs.current?.push('bt', t);
                   engine.userLine('bt', t);
+                }}
+              />
+            )}
+            {usesPrefs && (
+              <MemoryPanel
+                data={prefs}
+                running={running}
+                onClear={() => {
+                  setPrefs({});
+                  savePrefs(project.slug, {});
                 }}
               />
             )}

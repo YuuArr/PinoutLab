@@ -1,5 +1,6 @@
 // Lapisan perangkat keras untuk penerjemah: pin, waktu, Serial, Bluetooth, WiFi, Telegram, register AVR.
 // Perilakunya mengikuti SDK ESP32 tiruan (esp32/runtime.ts) dan core Arduino AVR.
+import { PrefStore, type PrefData } from '../prefs';
 import { ESP32_INPUT_ONLY, atmegaPinId, esp32PinId, unoPinId } from '../boardPins';
 import type { CompileBoard } from '../boards';
 import type { SimBus } from '../bus';
@@ -15,6 +16,8 @@ export interface InterpHost {
   inputs: InputChannel;
   bus: SimBus;
   emit: (e: SimEvent) => void;
+  /** Isi Preferences dari run sebelumnya. */
+  prefs?: PrefData;
 }
 
 export type AvrPort = 'B' | 'C' | 'D';
@@ -48,6 +51,8 @@ export class Hal {
   private wifi?: { ssid: string; at: number; announced: boolean; ap?: boolean };
   /** Web server ESP32 (WebServer.h). */
   readonly web: WebHost;
+  /** Memori tetap ESP32 (Preferences.h). */
+  readonly prefs: PrefStore;
   private readonly toneStops = new Map<number, number>();
   /** Isi latch PORT per pin Arduino (AVR). */
   private readonly latch = new Map<number, number>();
@@ -64,6 +69,8 @@ export class Hal {
     host.bus.inputs = host.inputs;
     this.out = new Emitter(host.emit, host.clock, host.bus);
     this.web = new WebHost(host.inputs, (e) => this.out.event(e), () => this.online());
+    this.prefs = new PrefStore(host.prefs, (message) => this.warnOnce(`prefs:${message}`, message));
+    this.out.poll(() => this.prefs.takeChange());
     const m = PIN_MODES[board];
     this.modes = Object.fromEntries(Object.entries(m).map(([k, v]) => [v, k === 'OUTPUT' ? 'output' : k === 'INPUT_PULLUP' ? 'pullup' : k === 'INPUT_PULLDOWN' ? 'pulldown' : 'input']));
   }

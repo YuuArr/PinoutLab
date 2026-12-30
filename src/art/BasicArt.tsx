@@ -20,11 +20,19 @@ export const LED_COLORS: Record<string, { body: string; lit: string; edge: strin
   putih: { body: '#D9DEE3', lit: '#FFFFFF', edge: '#9AA1A8' },
 };
 
+/** Nama warna bahasa Inggris yang juga dipakai di circuit.json. */
+const LED_ALIASES: Record<string, string> = { red: 'merah', yellow: 'kuning', green: 'hijau', blue: 'biru', white: 'putih' };
+
+export function ledColor(value: unknown): (typeof LED_COLORS)[string] {
+  const name = String(value ?? '').trim().toLowerCase();
+  return LED_COLORS[LED_ALIASES[name] ?? name] ?? LED_COLORS.merah;
+}
+
 export const ledArt: PartArt = {
   draw: (state) => {
     const on = Boolean(state.on);
     const level = Math.max(0.15, Math.min(1, Number(state.brightness ?? 1)));
-    const c = LED_COLORS[String(state.value ?? '')] ?? LED_COLORS.merah;
+    const c = ledColor(state.value);
     return (
       <>
         {on && <circle data-led-glow cx={29} cy={30} r={34} fill={c.lit} opacity={0.28 * level} />}

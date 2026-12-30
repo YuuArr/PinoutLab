@@ -1,3 +1,4 @@
+import type { PrefData } from '../sim/prefs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PartState } from '../art/types';
 import type { Circuit } from '../circuit/types';
@@ -29,6 +30,8 @@ export interface EngineView {
   wifi?: { ssid: string; connected: boolean };
   /** Alamat IP web server board setelah server.begin(). */
   web?: string;
+  /** Isi Preferences terbaru dari board utama. */
+  prefs?: PrefData;
   warnings: string[];
   error?: string;
 }
@@ -88,6 +91,7 @@ function applyTagged(v: EngineView, { e, boardId, primary, owned }: Tagged): Eng
   if (e.t === 'trace') return { ...v, logBy: { ...v.logBy, [boardId]: appendTrace(v.logBy[boardId] ?? '', e.lines) } };
   // Board kedua tidak mengubah status keseluruhan kecuali error.
   if (!primary && (e.t === 'status' || e.t === 'stopped') && !(e.t === 'stopped' && e.reason === 'error')) return v;
+  if (!primary && e.t === 'prefs') return v;
   return apply(v, e);
 }
 
@@ -105,6 +109,8 @@ function apply(v: EngineView, e: SimEvent): EngineView {
       return { ...v, wifi: { ssid: e.ssid, connected: e.connected } };
     case 'web':
       return { ...v, web: e.ip };
+    case 'prefs':
+      return { ...v, prefs: e.data };
     case 'telegram':
       return { ...v, telegram: [...v.telegram, { who: 'board' as const, text: e.text }].slice(-200) };
     case 'warn':
@@ -127,6 +133,8 @@ export interface StartParams {
   interpret?: boolean;
   circuit: Circuit;
   boardId: string;
+  /** Isi Preferences dari run sebelumnya. */
+  prefs?: PrefData;
 }
 
 /** Rangkaian dua board: sambungan Serial dan pemilik tiap komponen. */

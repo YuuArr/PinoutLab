@@ -1,0 +1,58 @@
+{
+  "code": "RK-150",
+  "title": "Smart home: lampu, suhu, dan alarm dari HP",
+  "summary": "Satu ESP32 mengurus rumah kecil: lampu relay menyala sendiri saat gelap atau diatur manual, suhu dan kelembapan DHT22 tampil di HP, dan alarm PIR membunyikan buzzer saat ada gerakan. Pengaturan disimpan di Preferences, jadi tetap sama setelah listrik padam.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 120,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, DHT22 (DATA ke GPIO4, VCC ke 3V3), modul LDR (AO ke GPIO34), sensor PIR (OUT ke GPIO27, VCC ke VIN), relay 5V (IN ke GPIO26, VCC ke VIN), buzzer pasif di GPIO25, semua GND ke GND",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "Sensor DHT22",
+    "Modul sensor cahaya LDR",
+    "Sensor gerak PIR HC-SR501",
+    "Modul relay 1 kanal 5V + lampu",
+    "Buzzer pasif",
+    "Kabel jumper",
+    "HP dengan browser, tersambung ke WiFi yang sama"
+  ],
+  "notes": [
+    "Mode otomatis: lampu menyala saat cahaya di bawah ambang gelap. Geser cahaya LDR di panel Masukan untuk mencobanya.",
+    "Aktifkan alarm dari browser, lalu tekan sensor PIR: buzzer berbunyi putus-putus selama 5 detik.",
+    "Ubah pengaturan, lalu tekan Jalankan lagi. Mode, ambang, dan status alarm tetap sama karena tersimpan di Preferences."
+  ],
+  "concepts": [
+    {
+      "title": "Preferences: memori tetap",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Sensor DHT22",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Relay",
+      "minutes": 6,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: monitor suhu di browser (RK-147)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: lampu dari browser (RK-146)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "smart_home.ino"
+}

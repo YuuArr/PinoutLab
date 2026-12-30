@@ -1,3 +1,4 @@
+import type { PrefData } from './prefs';
 import type { PartState } from '../art/types';
 import type { Circuit } from '../circuit/types';
 
@@ -15,6 +16,8 @@ export type SimEvent =
   | { t: 'telegram'; chat: string; text: string }
   /** server.begin(): web server siap di alamat ini. */
   | { t: 'web'; ip: string }
+  /** Isi Preferences (memori tetap ESP32) setelah berubah. */
+  | { t: 'prefs'; data: PrefData }
   /** Jawaban web server untuk permintaan browser HP bernomor id. */
   | { t: 'http'; id: number; status: number; type: string; body: string; location?: string }
   | { t: 'warn'; message: string }
@@ -36,4 +39,6 @@ export interface StartMessage {
   boardId: string;
   inputs: SharedArrayBuffer;
   partIds: string[];
+  /** Isi Preferences dari run sebelumnya (memori tetap ESP32). */
+  prefs?: PrefData;
 }

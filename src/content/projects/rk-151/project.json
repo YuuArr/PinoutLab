@@ -1,0 +1,58 @@
+{
+  "code": "RK-151",
+  "title": "Parkir pintar dengan status di HP",
+  "summary": "Tiga sensor ultrasonik menjaga parkiran kecil: satu di gerbang dan satu di tiap slot. Palang servo terbuka saat ada mobil dan masih ada slot kosong, LCD menampilkan sisa slot, LED merah/hijau menandai tiap slot, dan statusnya bisa dilihat di browser HP.",
+  "board": "esp32-devkit-v1",
+  "level": "Mahir",
+  "minutes": 120,
+  "circuitLabel": "Rangkaian: ESP32 DevKit V1, HC-SR04 gerbang (TRIG ke GPIO32, ECHO lewat pembagi 1k/2k ke GPIO33), HC-SR04 slot 1 (GPIO25/GPIO26), HC-SR04 slot 2 (GPIO27/GPIO14), servo SG90 di GPIO13, LCD I2C (SDA GPIO21, SCL GPIO22), LED slot 1 hijau GPIO19 merah GPIO18, LED slot 2 hijau GPIO16 merah GPIO4, masing-masing lewat resistor 220 ohm",
+  "components": [
+    "ESP32 DevKit V1 + kabel USB",
+    "Adaptor USB 5V 2A",
+    "3 sensor ultrasonik HC-SR04",
+    "6 resistor (3 × 1 kΩ, 3 × 2 kΩ) untuk pembagi tegangan ECHO",
+    "Servo SG90 sebagai palang",
+    "LCD 16x2 dengan modul I2C (alamat 0x27)",
+    "2 LED hijau, 2 LED merah, 4 resistor 220 Ω",
+    "Kabel jumper",
+    "HP dengan browser, tersambung ke WiFi yang sama"
+  ],
+  "notes": [
+    "Atur jarak sensor slot di bawah 10 cm untuk menandai slot terisi. LED berubah merah dan LCD mengurangi jumlah slot kosong.",
+    "Atur jarak sensor gerbang di bawah 15 cm: palang terbuka bila masih ada slot kosong, lalu turun 2 detik setelah mobil lewat.",
+    "Jumlah mobil yang pernah masuk disimpan di Preferences, jadi tidak kembali ke nol saat simulasi dijalankan ulang."
+  ],
+  "concepts": [
+    {
+      "title": "Cara kerja sensor ultrasonik",
+      "minutes": 8,
+      "href": "#"
+    },
+    {
+      "title": "Servo dan PWM",
+      "minutes": 6,
+      "href": "#"
+    },
+    {
+      "title": "Web server ESP32",
+      "minutes": 10,
+      "href": "#"
+    },
+    {
+      "title": "Preferences: memori tetap",
+      "minutes": 10,
+      "href": "#"
+    }
+  ],
+  "variants": [
+    {
+      "title": "ESP32: servo dari HP lewat access point (RK-148)",
+      "href": "#"
+    },
+    {
+      "title": "ESP32: absensi RFID dengan rekap web (RK-149)",
+      "href": "#"
+    }
+  ],
+  "sketchName": "parkir_pintar.ino"
+}

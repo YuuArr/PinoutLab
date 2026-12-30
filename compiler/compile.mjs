@@ -28,6 +28,7 @@ export const ESP32_HOST_IMPORTS = [
   'i2c_write', 'i2c_read', 'spi_transfer', 'dht_read', 'uart2_write', 'uart2_avail', 'uart2_read', 'ds18b20',
   'wifi_ap', 'wifi_ip', 'http_route', 'http_not_found', 'http_begin', 'http_next', 'http_arg', 'http_arg_at', 'http_arg_count',
   'http_info', 'http_method', 'http_header', 'http_send', 'http_done',
+  'pref_begin', 'pref_end', 'pref_put_num', 'pref_get_num', 'pref_put_str', 'pref_get_str', 'pref_is_key', 'pref_remove', 'pref_clear', 'pref_free',
 ];
 
 const AVR_DEFS = ['-mmcu=atmega328p', '-DF_CPU=16000000L', '-DARDUINO=10806', '-DARDUINO_AVR_UNO', '-DARDUINO_ARCH_AVR'];

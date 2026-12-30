@@ -100,6 +100,13 @@
 .sim-browser-screen .note { margin: auto; padding: 16px; max-width: 34ch; text-align: center; color: #4a5560; font-size: 14px; }
 .sim-browser-status { margin: 6px 2px 0; min-height: 1.4em; font-size: 13px; color: var(--c-muted); }
 
+.sim-memory-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sim-memory-table th { text-align: left; font-weight: 600; color: var(--c-muted); padding: 4px 6px; border-bottom: 1px solid var(--c-line); }
+.sim-memory-table td { padding: 4px 6px; border-bottom: 1px solid var(--c-line); word-break: break-word; }
+.sim-memory-type { color: var(--c-muted); font-size: 11px; }
+.sim-memory .btn { cursor: pointer; }
+.sim-memory .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
 .sim-inputs { display: grid; gap: 12px; }
 .sim-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 14px; }
 .sim-slider span { grid-column: 1 / -1; color: var(--c-muted); }

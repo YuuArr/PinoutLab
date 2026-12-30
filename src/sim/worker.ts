@@ -30,7 +30,7 @@ async function start(m: StartMessage): Promise<void> {
   }
   if (m.interpret && m.board !== 'pi') {
     const { createInterpreter } = await import('./interp');
-    const engine = createInterpreter(m.program as string, m.board, { clock, inputs, bus, emit });
+    const engine = createInterpreter(m.program as string, m.board, { clock, inputs, bus, emit, prefs: m.prefs });
     if (engine.kind === 'loop') {
       engine.setup();
       for (;;) engine.loop();
@@ -41,7 +41,7 @@ async function start(m: StartMessage): Promise<void> {
   }
   if (m.board === 'esp32') {
     const { createEsp32 } = await import('./esp32/runtime');
-    const engine = await createEsp32(m.program as Uint8Array<ArrayBuffer>, { clock, inputs, bus, emit });
+    const engine = await createEsp32(m.program as Uint8Array<ArrayBuffer>, { clock, inputs, bus, emit, prefs: m.prefs });
     engine.setup();
     for (;;) engine.loop();
   }

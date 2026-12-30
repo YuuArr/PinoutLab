@@ -25,7 +25,7 @@ test.describe('beranda', () => {
 
   test('pencarian menyaring daftar proyek', async ({ page }) => {
     const search = page.getByLabel('Alat apa yang diminta?');
-    await search.fill('palang');
+    await search.fill('palang pintu');
     await expect(page.locator('[data-project]:visible')).toHaveCount(1);
     await search.fill('zzz tidak ada');
     await expect(page.locator('[data-project]:visible')).toHaveCount(0);

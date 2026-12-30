@@ -46,6 +46,18 @@ RK_IMPORT(http_method) int rk_http_method(void);
 RK_IMPORT(http_header) void rk_http_header(const char* np, size_t nn, const char* vp, size_t vn);
 RK_IMPORT(http_send) void rk_http_send(int code, const char* tp, size_t tn, const char* bp, size_t bn);
 RK_IMPORT(http_done) void rk_http_done(void);
+/** Preferences: handle dari pref_begin; type 0 = int, 1 = uint, 2 = float, 3 = bool. */
+RK_IMPORT(pref_begin) int rk_pref_begin(const char* p, size_t n, int read_only);
+RK_IMPORT(pref_end) void rk_pref_end(int h);
+RK_IMPORT(pref_put_num) int rk_pref_put_num(int h, const char* kp, size_t kn, int type, double value, int bytes);
+RK_IMPORT(pref_get_num) double rk_pref_get_num(int h, const char* kp, size_t kn, int type, double def);
+RK_IMPORT(pref_put_str) int rk_pref_put_str(int h, const char* kp, size_t kn, const char* vp, size_t vn);
+/** Hasil = panjang teks, -1 bila key tidak ada. */
+RK_IMPORT(pref_get_str) int rk_pref_get_str(int h, const char* kp, size_t kn, char* buf, size_t cap);
+RK_IMPORT(pref_is_key) int rk_pref_is_key(int h, const char* kp, size_t kn);
+RK_IMPORT(pref_remove) int rk_pref_remove(int h, const char* kp, size_t kn);
+RK_IMPORT(pref_clear) int rk_pref_clear(int h);
+RK_IMPORT(pref_free) int rk_pref_free(void);
 RK_IMPORT(tg_send) int rk_tg_send(const char* chat, size_t chat_n, const char* text, size_t text_n);
 RK_IMPORT(tg_poll) int rk_tg_poll(void);
 /** field: 0 = teks, 1 = chat_id, 2 = nama pengirim. Mengembalikan panjang. */

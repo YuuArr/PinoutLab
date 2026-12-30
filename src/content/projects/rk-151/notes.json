@@ -1,0 +1,32 @@
+[
+  {
+    "line": 7,
+    "why": "ESP32Servo menggerakkan palang. ESP32 tidak memakai pustaka Servo milik Uno."
+  },
+  {
+    "line": 22,
+    "why": "Jarak di bawah 15 cm dari sensor gerbang dianggap ada mobil yang menunggu.",
+    "tryIt": "Ubah JARAK_MOBIL menjadi 30 lalu geser jarak sensor gerbang di panel."
+  },
+  {
+    "line": 23,
+    "why": "Slot dianggap terisi bila mobil kurang dari 10 cm dari sensor slot.",
+    "tryIt": "Tambahkan slot ketiga: naikkan JUMLAH_SLOT dan isi pin TRIG, ECHO, dan LED barunya."
+  },
+  {
+    "line": 81,
+    "why": "Palang hanya dibuka bila masih ada slot kosong. Saat penuh, mobil di gerbang tetap menunggu."
+  },
+  {
+    "line": 85,
+    "why": "Jumlah mobil masuk disimpan ke flash setiap kali palang dibuka, jadi totalnya tidak mulai dari nol lagi."
+  },
+  {
+    "line": 187,
+    "why": "Batas pulsa 500-2400 µs sesuai servo SG90 agar sudut 0 dan 90 derajat tepat."
+  },
+  {
+    "line": 204,
+    "why": "Browser HP mengambil status slot dari /data setiap detik."
+  }
+]

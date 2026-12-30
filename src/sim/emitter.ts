@@ -16,6 +16,7 @@ export class Emitter {
   private chunkLen = 0;
   private seq = 0;
   private readonly tracer: PinTracer;
+  private readonly polls: (() => SimEvent | undefined)[] = [];
 
   constructor(
     private readonly send: (e: SimEvent) => void,
@@ -24,6 +25,11 @@ export class Emitter {
   ) {
     this.tracer = new PinTracer(pinLabeler(bus));
     bus.trace = (e) => this.tracer.observe(e, ++this.seq);
+  }
+
+  /** Sumber kejadian yang diperiksa setiap kali keluaran dikirim (mis. perubahan Preferences). */
+  poll(fn: () => SimEvent | undefined): void {
+    this.polls.push(fn);
   }
 
   dirty(): void {
@@ -45,6 +51,10 @@ export class Emitter {
 
   /** Kirim keluaran Serial dan log pin yang tertunda, berurutan sesuai kejadiannya. */
   private flushSerial(): void {
+    for (const p of this.polls) {
+      const e = p();
+      if (e) this.send(e);
+    }
     const lines = this.tracer.flushTagged(this.clock.nowUs());
     const chunks = this.chunks;
     if (!lines.length && !chunks.length) return;

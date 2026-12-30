@@ -1,0 +1,28 @@
+[
+  {
+    "line": 6,
+    "why": "Preferences menyimpan pengaturan rumah. Setelah listrik padam, mode lampu, ambang, dan alarm kembali seperti terakhir diatur."
+  },
+  {
+    "line": 27,
+    "why": "Ambang gelap dalam persen cahaya. Di bawah nilai ini lampu menyala dalam mode otomatis.",
+    "tryIt": "Ubah ambang dari Browser HP menjadi 60, lalu jalankan ulang simulasi: nilainya tetap 60."
+  },
+  {
+    "line": 41,
+    "why": "Nilai yang belum pernah disimpan memakai nilai bawaan pada argumen kedua get."
+  },
+  {
+    "line": 50,
+    "why": "Pembacaan LDR 0-4095 dibalik dan diubah ke 0-100 persen supaya angka besar berarti terang."
+  },
+  {
+    "line": 79,
+    "why": "PIR hanya dipantau saat alarm aktif. Setiap gerakan menambah hitungan alarm di flash.",
+    "tryIt": "Ubah LAMA_ALARM menjadi 10000 supaya buzzer berbunyi lebih lama."
+  },
+  {
+    "line": 176,
+    "why": "Setiap pengaturan dari web langsung disimpan. Halaman web memanggil /atur dengan fetch()."
+  }
+]

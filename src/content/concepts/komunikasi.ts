@@ -114,6 +114,32 @@ export const KOMUNIKASI: Concept[] = [
     aliases: ['Web server ESP32', 'Mode access point (softAP)'],
   },
   {
+    slug: 'preferences-esp32',
+    title: 'Preferences: memori tetap',
+    category: 'Komunikasi & IoT',
+    minutes: 10,
+    summary: 'Menyimpan angka dan teks di flash ESP32 agar tetap ada setelah listrik padam atau board dinyalakan ulang.',
+    body: [
+      'Variabel biasa hilang saat ESP32 mati. Pustaka `Preferences` menyimpan data di bagian flash bernama NVS, jadi nilainya masih ada saat board menyala lagi.',
+      'Data dikelompokkan dalam namespace. `memori.begin("absensi", false);` membuka namespace `absensi` untuk dibaca dan ditulis; `true` berarti hanya baca. Nama namespace dan key paling panjang 15 karakter.',
+      'Simpan dengan `putInt`, `putFloat`, `putBool`, atau `putString`, lalu baca dengan pasangan `getInt("key", nilaiBawaan)`. Nilai bawaan dipakai bila key belum pernah disimpan, misalnya saat board baru pertama kali dipakai.',
+      '`memori.remove("key")` menghapus satu key, `memori.clear()` menghapus seluruh namespace. `memori.isKey("key")` memeriksa apakah key sudah ada.',
+      'Flash punya batas tulis (puluhan ribu kali per sel). Simpan hanya saat nilai berubah, bukan di setiap putaran `loop()`.',
+      'Di simulator Rangkai, isi Preferences tampil di panel Memori board dan tetap ada saat simulasi dijalankan ulang. Tombol Hapus memori mengosongkannya, seperti board baru.',
+    ],
+    examples: [
+      { label: 'ESP32', code: '#include <Preferences.h>\n\nPreferences memori;\n\nvoid setup() {\n  Serial.begin(115200);\n  memori.begin("boot", false);\n  int hitung = memori.getInt("hitung", 0) + 1;\n  memori.putInt("hitung", hitung);\n  Serial.printf("ESP32 sudah menyala %d kali\\n", hitung);\n}\n\nvoid loop() {}' },
+      { label: 'Teks', code: 'memori.putString("nama", "Budi");\nString nama = memori.getString("nama", "belum ada");' },
+    ],
+    pitfalls: [
+      'Menyimpan di setiap putaran `loop()`. Flash cepat aus; simpan hanya saat nilainya berubah.',
+      'Membaca dengan jenis berbeda dari saat menyimpan, misalnya `putInt` lalu `getFloat`. Hasilnya nilai bawaan, bukan nilai yang disimpan.',
+      'Nama key lebih dari 15 karakter. Penyimpanan gagal tanpa pesan error yang jelas.',
+      'Lupa `begin()` sebelum `put` atau `get`.',
+    ],
+    aliases: ['Preferences: memori tetap', 'Preferences', 'Menyimpan data di flash ESP32'],
+  },
+  {
     slug: 'bot-telegram',
     title: 'Bot Telegram dan token',
     category: 'Komunikasi & IoT',

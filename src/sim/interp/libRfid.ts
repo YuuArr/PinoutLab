@@ -6,6 +6,10 @@ import { PIN_MODES } from './hal';
 import { arity, ce } from './libClasses';
 import { BOOL, CSTR, I, VOID, type CType } from './types';
 
+/** Batas tunggu MFRC522.cpp, dihitung dengan millis() seperti aslinya. */
+const CRC_WAIT_MS = 89;
+const TRANSCEIVE_WAIT_MS = 36;
+
 type Hal = NonNullable<Compiler['rt']['hal']>;
 
 const UID_BYTES = 10;
@@ -102,13 +106,19 @@ class Driver {
     if ((v & 0x03) !== 0x03) this.write(R.TxControl, v | 0x03);
   }
 
+  private millis(): number {
+    return Math.floor(this.hal.now() / 1000);
+  }
+
   crc(data: number[]): number[] | undefined {
     this.write(R.Command, CMD.Idle);
     this.write(R.DivIrq, 0x04);
     this.write(R.FIFOLevel, 0x80);
     this.write(R.FIFOData, ...data);
     this.write(R.Command, CMD.CalcCRC);
-    for (let i = 0; i < 20; i++) {
+    // Sama dengan MFRC522::PCD_CalculateCRC: tunggu paling lama 89 ms.
+    const deadline = this.millis() + CRC_WAIT_MS;
+    while (this.millis() < deadline) {
       if (this.read(R.DivIrq) & 0x04) {
         this.write(R.Command, CMD.Idle);
         return [this.read(R.CRCL), this.read(R.CRCH)];
@@ -126,8 +136,10 @@ class Driver {
     this.write(R.BitFraming, bits);
     this.write(R.Command, CMD.Transceive);
     this.setMask(R.BitFraming, 0x80);
+    // Sama dengan MFRC522::PCD_CommunicateWithPICC: tunggu paling lama 36 ms.
     let done = false;
-    for (let i = 0; i < 40 && !done; i++) {
+    const deadline = this.millis() + TRANSCEIVE_WAIT_MS;
+    while (!done && this.millis() < deadline) {
       const n = this.read(R.ComIrq);
       if (n & 0x30) done = true;
       else if (n & 0x01) return [TIMEOUT, [], 0];

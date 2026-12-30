@@ -4,6 +4,7 @@
 #include "Arduino.h"
 #include "UniversalTelegramBot.h"
 #include "WebServer.h"
+#include "Preferences.h"
 #include "WiFi.h"
 #include "Wire.h"
 
@@ -205,6 +206,44 @@ int UniversalTelegramBot::getUpdates(long offset) {
   // Seperti aslinya, getUpdates butuh waktu jaringan.
   rk_sleep_us(50000);
   return n;
+}
+
+// ---------- Preferences ----------
+bool Preferences::begin(const char* name, bool readOnly, const char*) {
+  if (handle_ >= 0) rk_pref_end(handle_);
+  handle_ = rk_pref_begin(name, strlen(name), readOnly ? 1 : 0);
+  return handle_ >= 0;
+}
+void Preferences::end() {
+  if (handle_ >= 0) rk_pref_end(handle_);
+  handle_ = -1;
+}
+bool Preferences::clear() { return rk_pref_clear(handle_) != 0; }
+bool Preferences::remove(const char* key) { return rk_pref_remove(handle_, key, strlen(key)) != 0; }
+bool Preferences::isKey(const char* key) { return rk_pref_is_key(handle_, key, strlen(key)) != 0; }
+size_t Preferences::freeEntries() { return (size_t)rk_pref_free(); }
+size_t Preferences::putNum(const char* key, int type, double value, int bytes) {
+  return (size_t)rk_pref_put_num(handle_, key, strlen(key), type, value, bytes);
+}
+double Preferences::getNum(const char* key, int type, double def) { return rk_pref_get_num(handle_, key, strlen(key), type, def); }
+size_t Preferences::putString(const char* key, const char* value) {
+  return (size_t)rk_pref_put_str(handle_, key, strlen(key), value, strlen(value));
+}
+String Preferences::getString(const char* key, String def) {
+  static char buf[4001];
+  int n = rk_pref_get_str(handle_, key, strlen(key), buf, sizeof buf - 1);
+  if (n < 0) return def;
+  if (n > (int)sizeof buf - 1) n = sizeof buf - 1;
+  buf[n] = 0;
+  return String(buf);
+}
+size_t Preferences::getString(const char* key, char* value, size_t maxLen) {
+  if (!maxLen) return 0;
+  int n = rk_pref_get_str(handle_, key, strlen(key), value, maxLen - 1);
+  if (n < 0) return 0;
+  if (n > (int)maxLen - 1) n = maxLen - 1;
+  value[n] = 0;
+  return (size_t)n + 1;
 }
 
 // ---------- WebServer ----------

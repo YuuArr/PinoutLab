@@ -392,6 +392,33 @@ test.describe('simulator — semua ukuran layar', () => {
     expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
   });
 
+  test('RK-149: data absen tetap ada saat simulasi dijalankan ulang, lalu bisa dihapus', async ({ page }) => {
+    await open(page, 'rk-149');
+    const serial = page.locator('[data-serial]');
+    const memory = page.locator('[data-memory]');
+    await run(page);
+    await expect(serial).toContainText('Data tersimpan: 0 absen', { timeout: 15_000 });
+    await page.locator('[data-card="rfid:1"]').click();
+    await expect(serial).toContainText('Absen #1: Andi (hadir 1 kali)', { timeout: 10_000 });
+    await expect(memory).toContainText('hadir0');
+    await page.locator('[data-stop]').click();
+    await run(page);
+    await expect(serial).toContainText('Data tersimpan: 1 absen', { timeout: 15_000 });
+    await page.locator('[data-stop]').click();
+    await page.locator('[data-memory-clear]').click();
+    await expect(memory).toContainText('Preferences masih kosong');
+    await run(page);
+    await expect(serial).toContainText('Data tersimpan: 0 absen', { timeout: 15_000 });
+  });
+
+  test('RK-151: parkir pintar menampilkan slot kosong di LCD dan Browser HP', async ({ page }) => {
+    await open(page, 'rk-151');
+    await run(page);
+    await expect(page.locator('[data-serial]')).toContainText('Total mobil masuk sejauh ini: 0', { timeout: 15_000 });
+    const web = page.frameLocator('[data-browser-frame]');
+    await expect(web.locator('h1')).toHaveText('Parkir Pintar', { timeout: 15_000 });
+  });
+
   test('RK-139: robot sumo menang melawan robot bawaan', async ({ page }) => {
     await open(page, 'rk-139');
     await run(page);
